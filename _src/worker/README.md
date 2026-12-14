@@ -8,12 +8,12 @@ Lets the SEO tools open a web page by its address. It answers only at
 You need Node.js and the Cloudflare account that manages `sujangainju.com.np`.
 
 1. Open a terminal in this folder (`_src/worker`).
-2. Run `npx wrangler login` and allow access in the browser window that opens.
-3. Run `npx wrangler deploy`.
+2. Run `npx wrangler@4 login` and allow access in the browser window that opens.
+3. Run `npx wrangler@4 deploy`.
 4. Open <https://sujangainju.com.np/api/page>. `{"error":"method"}` means it works.
 
-Do this before pushing the site, so visitors never see an address box that does
-not work. Run step 3 again whenever `page-opener.js` changes.
+This is already done for the live site. Run step 3 again whenever `page-opener.js`
+or `wrangler.toml` changes.
 
 ## What it allows
 
