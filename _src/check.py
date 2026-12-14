@@ -36,9 +36,10 @@ for f in glob.glob(os.path.join(ROOT, "**", "index.html"), recursive=True):
     rel = os.path.relpath(f, ROOT)
     if not rel.startswith(("_", ".", "node_modules")):
         pages["/" + rel[:-len("index.html")]] = re.sub(r"<!--.*?-->", "", open(f).read(), flags=re.S)
-moved = pages.pop("/tools/", "")
-if f'rel="canonical" href="{SITE}/"' not in moved:
-    bad("/tools/", "should only send visitors to the home page")
+MOVED = {"/tools/": "/", "/portfolio/": "/me/"}  # the same list as in build.py
+for old, new in MOVED.items():
+    if f'rel="canonical" href="{SITE}{new}"' not in pages.pop(old, ""):
+        bad(old, f"should only send visitors to {new}")
 
 titles, descs, inbound = collections.defaultdict(list), collections.defaultdict(list), collections.Counter()
 
@@ -78,8 +79,8 @@ for page, t in sorted(pages.items()):
         path = path.split("?")[0]
         if path in pages and path != page:
             inbound[path] += 1
-        if path == "/tools/":
-            bad(page, "links to /tools/, which has moved to /")
+        if path in MOVED:
+            bad(page, f"links to {path}, which has moved to {MOVED[path]}")
         if not os.path.exists(os.path.join(ROOT, path.strip("/"), "index.html") if path.endswith("/") else os.path.join(ROOT, path.strip("/"))):
             bad(page, f"broken link {target}")
         elif anchor and path in pages and f'id="{anchor}"' not in pages[path]:

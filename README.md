@@ -95,7 +95,7 @@ Rebuild after any of these, then deploy.
 | To change | Edit |
 | --- | --- |
 | Home page (the tools) | `_src/frag/tools.src.html` |
-| Portfolio | `portfolio/index.html` |
+| Portfolio | `me/index.html` |
 | About, Contact, Terms | `_src/frag/about.html`, `contact.html`, `terms.html` |
 | Website privacy policy | `privacy-policy/index.html` (change "Last updated" too) |
 | Text on a tool page | `_src/frag/<name>.html` |
@@ -312,7 +312,8 @@ Every folder with an `index.html` is an address on the site.
 ```
 Makefile                     commands (type "make")
 index.html                   generated: the home page with all tools
-portfolio/                   portfolio
+me/                          portfolio
+portfolio/                   generated: sends visitors to /me/
 404.html                     unknown addresses (also redirects some old ones)
 privacy-policy/              website policy, and one folder per app
 about/ contact/ terms/       generated
@@ -384,4 +385,5 @@ Bootstrap, rsuite) built to a `gh-pages` branch, using hash routing
 URLs. The React source is in the git history at commit `654785c`.
 
 In December 2026 the tools became the home page and the portfolio moved from `/` to
-`/portfolio/`. Old links such as `/#projects` and `/#/privacy-policy` are sent on.
+`/me/`. Old links such as `/portfolio/`, `/#projects` and `/#/privacy-policy` are
+sent on. The list of moved pages is `MOVED` in `_src/build.py`.

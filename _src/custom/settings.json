@@ -1,7 +1,7 @@
 {
   "ad_label": "Advertisements",
   "open_by_address": true,
-  "no_ads_on": ["/portfolio/", "/about/", "/contact/", "/terms/", "/privacy-policy/*"],
+  "no_ads_on": ["/me/", "/about/", "/contact/", "/terms/", "/privacy-policy/*"],
   "turn_off": {
     "/tools/example-tool/": ["below-intro"]
   }

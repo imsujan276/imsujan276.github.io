@@ -73,7 +73,7 @@ deploy: check ## Put the site live (asks first)
 	@echo "Sent. Wait a few minutes, then: make live"
 
 live: ## Check that the live site works
-	@ok=0; for p in / /portfolio/ /tools/qr-code-generator/ /about/ /privacy-policy/ /ads.txt /robots.txt /sitemap.xml; do \
+	@ok=0; for p in / /me/ /tools/qr-code-generator/ /about/ /privacy-policy/ /ads.txt /robots.txt /sitemap.xml; do \
 		code=$$(curl -s -o /dev/null -m 20 -w '%{http_code}' "$(SITE)$$p"); \
 		printf '  %s  %s\n' "$$code" "$$p"; [ "$$code" = 200 ] || ok=1; \
 	done; \

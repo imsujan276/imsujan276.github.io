@@ -18,7 +18,7 @@
       var h = location.hash;
       // Only paths on this site: "#//other.com" must not send anyone away.
       if (/^#\/[\w-]+(\/[\w-]+)*\/?$/.test(h)) location.replace(h.slice(1).replace(/\/$/, "") + "/");
-      else if (/^#(about|experience|projects)$/.test(h)) location.replace("/portfolio/" + h);
+      else if (/^#(about|experience|projects)$/.test(h)) location.replace("/me/" + h);
     })();
   </script>
 
@@ -364,7 +364,7 @@
         "@type": "Person",
         "@id": "https://sujangainju.com.np/#sujan",
         "name": "Sujan Gainju",
-        "url": "https://sujangainju.com.np/portfolio/",
+        "url": "https://sujangainju.com.np/me/",
         "image": "https://sujangainju.com.np/assets/profile.png",
         "sameAs": [
           "https://github.com/imsujan276",
@@ -385,7 +385,7 @@
       <a class="nav__brand" href="/">Sujan Gainju</a>
       <ul class="nav__links">
         <li><a class="nav__link nav__link--text" href="/" aria-current="page">tools</a></li>
-        <li><a class="nav__link nav__link--text" href="/portfolio/">portfolio</a></li>
+        <li><a class="nav__link nav__link--text" href="/me/">portfolio</a></li>
         <li><a class="nav__link nav__link--text" href="/about/">about</a></li>
         <li><a class="nav__link nav__link--text" href="/contact/">contact</a></li>
       </ul>
@@ -552,7 +552,7 @@
           </div>
           <div>
             <h3>Made in Bhaktapur</h3>
-            <p>I&rsquo;m <a href="/portfolio/">Sujan Gainju</a>, an app developer. If something looks
+            <p>I&rsquo;m <a href="/me/">Sujan Gainju</a>, an app developer. If something looks
               wrong, or a tool is missing, <a href="/contact/">let me know</a>.</p>
           </div>
         </div>
@@ -563,7 +563,7 @@
   <footer class="footer">
     <nav class="footer__links" aria-label="Footer">
       <a href="/">Tools</a>
-      <a href="/portfolio/">Portfolio</a>
+      <a href="/me/">Portfolio</a>
       <a href="/about/">About</a>
       <a href="/contact/">Contact</a>
       <a href="/privacy-policy/">Privacy Policy</a>

@@ -50,7 +50,7 @@ def nav(active):
         '      <a class="nav__brand" href="/">Sujan Gainju</a>\n'
         '      <ul class="nav__links">\n'
         + link("/", "tools", "tools")
-        + link("/portfolio/", "portfolio", "portfolio")
+        + link("/me/", "portfolio", "portfolio")
         + link("/about/", "about", "about")
         + link("/contact/", "contact", "contact")
         + '      </ul>\n'
@@ -62,7 +62,7 @@ def nav(active):
 FOOTER = '''  <footer class="footer">
     <nav class="footer__links" aria-label="Footer">
       <a href="/">Tools</a>
-      <a href="/portfolio/">Portfolio</a>
+      <a href="/me/">Portfolio</a>
       <a href="/about/">About</a>
       <a href="/contact/">Contact</a>
       <a href="/privacy-policy/">Privacy Policy</a>
@@ -336,7 +336,7 @@ FEATURED = [
     ("/tools/image-resizer/", "With common sizes like 1080 \u00d7 1080 built in"),
 ]
 
-PERSON = {"@type": "Person", "@id": SITE + "/#sujan", "name": "Sujan Gainju", "url": SITE + "/portfolio/",
+PERSON = {"@type": "Person", "@id": SITE + "/#sujan", "name": "Sujan Gainju", "url": SITE + "/me/",
           "image": SITE + "/assets/profile.png",
           "sameAs": ["https://github.com/imsujan276", "https://www.linkedin.com/in/sujan-gainju-415147114",
                      "https://pub.dev/publishers/sujangainju.com.np/packages"]}
@@ -352,7 +352,7 @@ HOME_HEAD = '''  <meta name="google-site-verification" content="4d2B-Z0NwFqyLajV
       var h = location.hash;
       // Only paths on this site: "#//other.com" must not send anyone away.
       if (/^#\\/[\\w-]+(\\/[\\w-]+)*\\/?$/.test(h)) location.replace(h.slice(1).replace(/\\/$/, "") + "/");
-      else if (/^#(about|experience|projects)$/.test(h)) location.replace("/portfolio/" + h);
+      else if (/^#(about|experience|projects)$/.test(h)) location.replace("/me/" + h);
     })();
   </script>
 '''
@@ -438,7 +438,7 @@ def read(*parts):
     return open(os.path.join(*parts)).read()
 
 
-HAND_WRITTEN = ["portfolio/index.html"] + sorted(
+HAND_WRITTEN = ["me/index.html"] + sorted(
     os.path.relpath(x, ROOT) for x in glob.glob(os.path.join(ROOT, "privacy-policy", "**", "index.html"), recursive=True))
 
 for d in defs:
@@ -458,20 +458,27 @@ for d in defs:
          wide=d.get("wide", False), script=d.get("script"), vendor=d.get("vendor"), full=d.get("full", False), uses=d.get("uses"))
 
 
-# The tools list used to be at /tools/. Send visitors on, and tell search engines it moved.
-open(os.path.join(ROOT, "tools", "index.html"), "w").write(f'''<!DOCTYPE html>
+# Old addresses: {old: (new, title)}. Visitors are sent on, and search engines are told
+# the page moved. GitHub Pages cannot do a server redirect, so each one is a small page.
+MOVED = {
+    "/tools/": ("/", "Free Online Tools - Sujan Gainju"),
+    "/portfolio/": ("/me/", "Portfolio - Sujan Gainju"),
+}
+for old, (new, title) in MOVED.items():
+    os.makedirs(os.path.join(ROOT, old.strip("/")), exist_ok=True)
+    open(os.path.join(ROOT, old.strip("/"), "index.html"), "w").write(f'''<!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="utf-8">
-  <title>Free Online Tools - Sujan Gainju</title>
-  <link rel="canonical" href="{SITE}/">
-  <script>location.replace("/" + location.search + location.hash);</script>
-  <meta http-equiv="refresh" content="0; url=/">
+  <title>{title}</title>
+  <link rel="canonical" href="{SITE}{new}">
+  <script>location.replace("{new}" + location.search + location.hash);</script>
+  <meta http-equiv="refresh" content="0; url={new}">
 </head>
 
 <body>
-  <p>The tools are now on the <a href="/">home page</a>.</p>
+  <p>This page has moved to <a href="{new}">{SITE[8:]}{new}</a>.</p>
 </body>
 
 </html>
