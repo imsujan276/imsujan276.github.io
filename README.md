@@ -352,8 +352,9 @@ assets/  fonts/              images and the NTR font
 
 ## Colours
 
-There is a light and a dark theme. Visitors get the one their device uses, and the
-button in the menu changes it. Their choice is kept in their own browser.
+There is a light and a dark theme. Visitors get the one their device uses, except on
+the portfolio, which starts dark (`data-start-theme="dark"` in `me/index.html`). The
+button in the menu changes it everywhere. Their choice is kept in their own browser.
 
 Every colour is a variable at the top of `css/global.css`: `:root` is the dark theme
 and `[data-theme="light"]` the light one. Change both. In other styles use the

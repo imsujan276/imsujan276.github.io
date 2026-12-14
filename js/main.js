@@ -411,7 +411,8 @@
 
   /* --- Light and dark ---------------------------------------------------
      The page picks a theme before it is drawn (see THEME in _src/build.py).
-     Until someone presses the button, it follows the device. */
+     Until someone presses the button, it follows the device, except on the
+     portfolio, which starts dark. */
 
   function initTheme() {
     var root = document.documentElement;
@@ -437,7 +438,7 @@
       });
     }
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
-      if (!saved()) apply(e.matches ? "dark" : "light");
+      if (!saved() && !root.hasAttribute("data-start-theme")) apply(e.matches ? "dark" : "light");
     });
     // Another open tab of the site changed it.
     window.addEventListener("storage", function (e) {

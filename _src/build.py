@@ -59,8 +59,10 @@ THEME = '''  <script>
     (function () {
       var t = "";
       try { t = localStorage.getItem("theme"); } catch (e) { /* storage is off */ }
-      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", t);
+      var r = document.documentElement;
+      // No choice yet: the page's own start theme (the portfolio has one), or the device's.
+      if (t !== "light" && t !== "dark") t = r.getAttribute("data-start-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      r.setAttribute("data-theme", t);
       var m = document.querySelector('meta[name="theme-color"]');
       if (m) m.content = t === "light" ? "#f4f7fb" : "#0a192f";
     })();
