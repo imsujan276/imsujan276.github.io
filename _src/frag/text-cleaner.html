@@ -1,0 +1,151 @@
+    <div class="doc__header">
+      <h1>Text Cleaner</h1>
+    </div>
+    <p class="doc__intro">
+      Paste a list or any text and tidy it with one press: remove repeated lines, sort, number,
+      trim spaces, or find and replace.
+    </p>
+
+    <form class="tool" id="text-cleaner" novalidate onsubmit="return false">
+      <div class="field">
+        <label for="tc-text">Your text, one item per line</label>
+        <textarea id="tc-text" spellcheck="false" placeholder="Paste your list or text here"></textarea>
+      </div>
+
+      <div class="tool__actions" role="group" aria-label="Clean the text">
+        <button class="btn btn--sm" type="button" data-do="dedupe">Remove duplicates</button>
+        <button class="btn btn--sm" type="button" data-do="empty">Remove empty lines</button>
+        <button class="btn btn--sm" type="button" data-do="trim">Trim spaces</button>
+        <button class="btn btn--sm" type="button" data-do="az">Sort A&ndash;Z</button>
+        <button class="btn btn--sm" type="button" data-do="za">Sort Z&ndash;A</button>
+        <button class="btn btn--sm" type="button" data-do="reverse">Reverse order</button>
+        <button class="btn btn--sm" type="button" data-do="number">Number the lines</button>
+      </div>
+
+      <div class="tool__actions">
+        <button class="btn btn--sm btn--ghost" type="button" id="tc-copy">Copy</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="tc-undo" disabled>Undo</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="tc-clear">Clear</button>
+      </div>
+
+      <p class="tool__error" id="tc-error" role="alert"></p>
+      <p class="tool__note" id="tc-note" role="status"></p>
+
+      <dl class="stats">
+        <div class="stat">
+          <dt>Lines before</dt>
+          <dd id="tc-before">&ndash;</dd>
+        </div>
+        <div class="stat stat--accent">
+          <dt>Lines now</dt>
+          <dd id="tc-now">&ndash;</dd>
+        </div>
+      </dl>
+
+      <fieldset>
+        <legend>Find and replace</legend>
+        <div class="field-row">
+          <div class="field">
+            <label for="tc-find">Find</label>
+            <input type="text" id="tc-find" autocomplete="off" spellcheck="false" placeholder="e.g. Street">
+          </div>
+          <div class="field">
+            <label for="tc-replace">Replace with</label>
+            <input type="text" id="tc-replace" autocomplete="off" spellcheck="false" placeholder="leave empty to delete">
+          </div>
+        </div>
+        <div class="tool__actions">
+          <button class="btn btn--sm" type="button" id="tc-replace-go">Replace all</button>
+          <label class="check" for="tc-case">
+            <input type="checkbox" id="tc-case"> Match capital letters
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Join lines into one</legend>
+        <div class="field-row">
+          <div class="field">
+            <label for="tc-sep">Put between the lines</label>
+            <select id="tc-sep">
+              <option value=", " selected>Comma and space</option>
+              <option value=" ">Space</option>
+              <option value="; ">Semicolon and space</option>
+              <option value="">Nothing</option>
+            </select>
+          </div>
+        </div>
+        <div class="tool__actions">
+          <button class="btn btn--sm" type="button" data-do="join">Join lines</button>
+        </div>
+      </fieldset>
+    </form>
+
+    <h2 id="how-to-use">How to use the text cleaner</h2>
+    <ul>
+      <li>Paste your text into the box. Each line is treated as one item.</li>
+      <li>Press any button. The text changes in the same box, so you can press several, one after
+        another.</li>
+      <li>Not what you wanted? <strong>Undo</strong> goes back one step at a time.</li>
+      <li>Press <strong>Copy</strong> when you are happy with it. The text stays in your browser and
+        is never uploaded.</li>
+    </ul>
+
+    <h2 id="what-each-button-does">What each button does</h2>
+    <ul>
+      <li><strong>Remove duplicates</strong> keeps the first copy of each line and removes later
+        ones. Two lines must match exactly, including capital letters and spaces. Empty lines are
+        left alone.</li>
+      <li><strong>Trim spaces</strong> removes spaces at the start and end of every line, and turns
+        double spaces into one.</li>
+      <li><strong>Sort</strong> puts lines in alphabetical order, in English or Nepali. Numbers are
+        read as whole numbers, so &ldquo;Room 2&rdquo; comes before &ldquo;Room 10&rdquo;. Empty
+        lines move to the end.</li>
+      <li><strong>Reverse order</strong> turns the list upside down without sorting it.</li>
+      <li><strong>Number the lines</strong> adds 1., 2., 3. in front, skipping empty lines.</li>
+      <li><strong>Join lines</strong> makes one long line with a comma, space or semicolon between
+        the items. Empty lines are skipped.</li>
+      <li><strong>Find and replace</strong> changes every match at once. It looks for exactly what
+        you type, so signs such as * and ? have no special meaning.</li>
+    </ul>
+
+    <h2 id="example">A worked example</h2>
+    <p>Say you copied this guest list from a chat, with stray spaces and a repeated name:</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Step</th><th scope="col">The list now</th><th scope="col" class="num">Lines</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Pasted</td><td>Sita / Ram / (empty) / Sita with a space after it / Hari</td><td class="num">5</td></tr>
+          <tr><td>Trim spaces</td><td>Sita / Ram / (empty) / Sita / Hari</td><td class="num">5</td></tr>
+          <tr><td>Remove duplicates</td><td>Sita / Ram / (empty) / Hari</td><td class="num">4</td></tr>
+          <tr><td>Remove empty lines</td><td>Sita / Ram / Hari</td><td class="num">3</td></tr>
+          <tr><td>Sort A&ndash;Z</td><td>Hari / Ram / Sita</td><td class="num">3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The order matters. The second &ldquo;Sita&rdquo; had a space after it, so it only counts as a
+      repeat once the spaces are trimmed. Joining the result with a comma gives
+      <code>Hari, Ram, Sita</code>.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Why is a repeated line still there?</strong> Something small is different, usually a
+      space or a capital letter. Press <strong>Trim spaces</strong> first. If the capitals differ,
+      make them the same with the <a href="/tools/case-converter/">case converter</a>.
+    </p>
+    <p>
+      <strong>Can I replace something with nothing?</strong> Yes. Leave <strong>Replace with</strong>
+      empty and every match is deleted.
+    </p>
+    <p>
+      <strong>How do I see what changed?</strong> Keep a copy of the original and put both into
+      <a href="/tools/text-compare/">text compare</a>.
+    </p>
+    <p>
+      <strong>Is my text saved?</strong> No. Closing or reloading the page clears the box, so copy
+      the result first.
+    </p>

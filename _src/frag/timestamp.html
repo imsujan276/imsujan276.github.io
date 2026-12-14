@@ -1,0 +1,147 @@
+    <div class="doc__header">
+      <h1>Unix Timestamp Converter</h1>
+    </div>
+    <p class="doc__intro">
+      Convert a Unix timestamp to a readable date in UTC, your local time and Nepal Time, or turn a
+      date and time back into a timestamp.
+    </p>
+
+    <form class="tool" id="ts" novalidate onsubmit="return false">
+      <dl class="stats" aria-live="off">
+        <div class="stat stat--accent">
+          <dt>Current Unix time (seconds)</dt>
+          <dd id="ts-now-s" class="mono">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Milliseconds</dt>
+          <dd id="ts-now-ms" class="mono">&ndash;</dd>
+        </div>
+      </dl>
+      <div class="tool__actions">
+        <button class="btn btn--sm btn--ghost" type="button" id="ts-now-use">Convert the current time</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="ts-now-copy">Copy current timestamp</button>
+      </div>
+
+      <fieldset>
+        <legend>Timestamp to date</legend>
+        <div class="field-row">
+          <div class="field">
+            <label for="ts-in">Unix timestamp</label>
+            <input type="text" id="ts-in" class="mono" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 1700000000">
+          </div>
+          <div class="field">
+            <label for="ts-unit">Unit</label>
+            <select id="ts-unit">
+              <option value="auto" selected>Detect automatically</option>
+              <option value="s">Seconds</option>
+              <option value="ms">Milliseconds</option>
+              <option value="us">Microseconds</option>
+              <option value="ns">Nanoseconds</option>
+            </select>
+          </div>
+        </div>
+        <p class="tool__error" id="ts-error" role="alert"></p>
+        <p class="tool__note" id="ts-assumed" aria-live="polite"></p>
+        <h3 class="visually-hidden">Converted date</h3>
+        <ul class="copy-list" id="ts-out"></ul>
+      </fieldset>
+
+      <fieldset>
+        <legend>Date and time to timestamp</legend>
+        <div class="field-row">
+          <div class="field">
+            <label for="d-date">Date (YYYY-MM-DD)</label>
+            <input type="text" id="d-date" class="mono" autocomplete="off" spellcheck="false" placeholder="e.g. 2026-12-14">
+          </div>
+          <div class="field">
+            <label for="d-time">Time (HH:MM:SS, 24-hour)</label>
+            <input type="text" id="d-time" class="mono" autocomplete="off" spellcheck="false" placeholder="00:00:00">
+          </div>
+          <div class="field">
+            <label for="d-zone">Time zone</label>
+            <select id="d-zone">
+              <option value="UTC" selected>UTC</option>
+              <option value="local">My local time</option>
+              <option value="Asia/Kathmandu">Nepal Time (Asia/Kathmandu)</option>
+            </select>
+          </div>
+        </div>
+        <p class="tool__error" id="d-error" role="alert"></p>
+        <h3 class="visually-hidden">Timestamp</h3>
+        <ul class="copy-list" id="d-out"></ul>
+      </fieldset>
+    </form>
+
+    <h2 id="how-to-use">How to use it</h2>
+    <ul>
+      <li>The current Unix time at the top updates every second.</li>
+      <li>Paste a timestamp into <strong>Timestamp to date</strong>. The tool works out whether it
+        is in seconds, milliseconds, microseconds or nanoseconds from its size and tells you what
+        it assumed; choose the unit yourself if the guess is wrong.</li>
+      <li>To go the other way, type a date and a 24-hour time, pick the time zone they are in, and
+        copy the timestamp in seconds or milliseconds.</li>
+      <li>All conversions run in your browser with its built-in time zone data. Nothing is sent
+        anywhere.</li>
+    </ul>
+
+    <h2 id="what-is-unix-time">What a Unix timestamp is</h2>
+    <p>
+      Unix time counts the seconds since the <strong>Unix epoch</strong>, midnight UTC on
+      1&nbsp;January&nbsp;1970. Times before the epoch are negative. It is the same number
+      everywhere in the world at a given moment, which is why servers, databases and APIs use it:
+      the time zone is only applied when the number is shown to a person.
+    </p>
+    <p>
+      Many systems use a finer unit. JavaScript's <code>Date.now()</code> and Java's
+      <code>System.currentTimeMillis()</code> give milliseconds, and Dart's
+      <code>DateTime.millisecondsSinceEpoch</code> does the same. A present-day timestamp has 10
+      digits in seconds and 13 in milliseconds, so the number of digits is usually enough to tell
+      them apart. This tool treats a value below 100 billion as seconds, then milliseconds,
+      microseconds and nanoseconds as the numbers get larger.
+    </p>
+    <p>
+      Unix time ignores leap seconds: every day is counted as exactly 86,400 seconds. That keeps
+      the arithmetic simple and is why converting between timestamps and calendar dates is exact.
+    </p>
+
+    <h2 id="example">Worked example, including Nepal Time</h2>
+    <p>
+      The timestamp <code>1700000000</code> is 1,700,000,000 seconds after the epoch. That is
+      Tuesday 14 November 2023 at 22:13:20 UTC. Nepal Time is UTC+5:45, so in Kathmandu it was
+      already Wednesday 15 November 2023, at 03:58:20. The same number in milliseconds would be
+      <code>1700000000000</code>.
+    </p>
+    <p>
+      Nepal has used UTC+5:45 since 1986; before that it was UTC+5:30. The time zone database
+      built into your browser knows this, so a timestamp from, say, 1980 is shown with the +5:30
+      offset that applied then.
+    </p>
+
+    <h2 id="y2038">The year 2038 problem</h2>
+    <p>
+      Many older systems store Unix time as a signed 32-bit integer. The largest value it can hold
+      is 2,147,483,647, which is 03:14:07 UTC on 19 January 2038 (08:59:07 in Nepal). One second
+      later the number overflows and wraps round to &minus;2,147,483,648, which such a system reads
+      as 20:45:52 UTC on 13 December 1901.
+    </p>
+    <p>
+      Most current operating systems and languages now use a 64-bit time value, which lasts far
+      longer, but old embedded devices, file formats and database columns that still use 32 bits
+      remain at risk. JavaScript is not affected: it stores time as milliseconds in a 64-bit
+      floating-point number and can represent dates up to the year 275,760.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Why is my date in 1970?</strong> You probably gave a value in seconds to code that
+      expected milliseconds, so the result is only a few days or weeks after the epoch. Multiply
+      by 1,000.
+    </p>
+    <p>
+      <strong>Why is my date tens of thousands of years in the future?</strong> The opposite: a
+      millisecond value was read as seconds. Divide by 1,000, or set the unit above.
+    </p>
+    <p>
+      <strong>Does a timestamp contain a time zone?</strong> No. It always counts from midnight
+      UTC. The zone only matters when you turn it into a date and time on a clock.
+    </p>

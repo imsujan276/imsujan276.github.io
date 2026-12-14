@@ -1,0 +1,141 @@
+    <div class="doc__header">
+      <h1>Image Compressor</h1>
+    </div>
+    <p class="doc__intro">
+      Make JPG, PNG and WebP images smaller before you upload, email or publish them. Add one image
+      or a whole batch, pick a quality, and download the results.
+    </p>
+
+    <form class="tool" id="image-compressor" novalidate onsubmit="return false">
+      <div class="dropzone" id="ic-drop">
+        <p class="dropzone__text">Drag and drop up to 10 pictures here, paste, or choose files.</p>
+        <label class="visually-hidden" for="ic-file">Choose images to compress</label>
+        <input type="file" id="ic-file" accept="image/jpeg,image/png,image/webp" multiple>
+        <p class="field__hint">JPG, PNG or WebP. Nothing leaves your device.</p>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="ic-format">Output format</label>
+          <select id="ic-format">
+            <option value="image/jpeg" selected>JPEG (best for photos)</option>
+            <option value="image/webp">WebP (smaller, keeps transparency)</option>
+            <option value="image/png">PNG (lossless, may not shrink)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ic-quality">Quality: <span id="ic-quality-val">75</span></label>
+          <input type="range" id="ic-quality" min="10" max="100" step="1" value="75">
+        </div>
+        <div class="field">
+          <label for="ic-maxw">Max width (px, optional)</label>
+          <input type="number" id="ic-maxw" inputmode="numeric" min="16" max="10000" step="1" placeholder="No limit">
+        </div>
+      </div>
+      <p class="tool__note" id="ic-format-note" aria-live="polite"></p>
+
+      <div class="tool__actions">
+        <button class="btn btn--sm btn--ghost" type="button" id="ic-clear">Clear</button>
+      </div>
+
+      <p class="tool__error" id="ic-error" role="alert"></p>
+
+      <dl class="stats" aria-live="polite">
+        <div class="stat">
+          <dt>Images</dt>
+          <dd id="ic-count">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Original total</dt>
+          <dd id="ic-before">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>New total</dt>
+          <dd id="ic-after">&ndash;</dd>
+        </div>
+        <div class="stat stat--accent">
+          <dt>Saved</dt>
+          <dd id="ic-saved">&ndash;</dd>
+        </div>
+      </dl>
+
+      <h3 class="visually-hidden">Compressed images</h3>
+      <div class="tool__actions">
+        <button class="btn btn--sm" type="button" id="ic-zip" hidden>Download all (ZIP)</button>
+      </div>
+      <div class="img-results" id="ic-results"></div>
+    </form>
+
+    <h2 id="how-to-use">How to use the image compressor</h2>
+    <ul>
+      <li>Choose up to 10 pictures. Each one is compressed in your browser; nothing is
+        uploaded.</li>
+      <li>Compare before and after. Tap a picture to see it full size. Download them one by one, or
+        all together in a ZIP file.</li>
+      <li>Choose <strong>JPEG</strong> for photos, or <strong>WebP</strong> if the site you are
+        uploading to accepts it and you want a smaller file or need to keep transparency.</li>
+      <li>Move the quality slider and watch the sizes and previews update. Start around 70&ndash;80
+        and go lower only if the preview still looks right to you.</li>
+      <li>If a photo is much larger than it will ever be shown, set a <strong>max width</strong>.
+        This usually saves more than lowering the quality.</li>
+    </ul>
+    <p>
+      Online forms in Nepal and elsewhere, such as job, admission and visa applications, often set a
+      maximum file size for photos and scanned documents. Setting a max width of 1000&ndash;1600
+      pixels and a quality of about 70 often brings a phone photo down to a few hundred kilobytes;
+      check the result against the limit you have been given.
+    </p>
+
+    <h2 id="how-it-works">How the compression works</h2>
+    <p>
+      Your browser decodes the image into pixels, draws it onto a canvas (scaled down if you set a
+      max width) and saves it again with its own JPEG, WebP or PNG encoder. JPEG and lossy WebP
+      make files smaller by throwing away fine detail the eye is least likely to notice. The lower
+      the quality, the more they discard, until you start to see blocky patches, smeared edges or
+      halos around text.
+    </p>
+    <p>
+      Pixel count matters even more than quality. A 4000 &times; 3000 photo has 12 million pixels.
+      Scaled to 1600 pixels wide it becomes 1600 &times; 1200, or 1.92 million pixels: only 16% of
+      the original, so the file shrinks a lot even at the same quality.
+    </p>
+    <p>
+      The saving shown is <code>(1 &minus; new size &divide; original size) &times; 100</code>.
+      For example, a 2,400 KB photo compressed to 380 KB is
+      (1 &minus; 380 &divide; 2400) &times; 100 = 84.2% smaller.
+    </p>
+    <p>
+      PNG is lossless, so the quality slider does not apply to it. Browsers save PNG without the
+      extra optimisation that dedicated PNG tools perform, so a PNG may come out the same size or
+      larger; it is mainly useful together with a max width.
+    </p>
+
+    <h2 id="metadata">Location and camera data are removed</h2>
+    <p>
+      Photos from phones and cameras usually carry hidden EXIF metadata: the camera model, the date
+      and time, and often the GPS location where the photo was taken. Re-encoding through a canvas
+      saves only the pixels, so the compressed file contains none of that. This is a useful privacy
+      step before you post a photo of your home or share it with strangers. If you need to keep the
+      date taken or location, keep the original file as well.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Why is my compressed file bigger than the original?</strong> The original was
+      probably already well compressed, or you chose PNG or a high quality. The tool tells you when
+      this happens and offers the original for download instead.
+    </p>
+    <p>
+      <strong>Can I compress the same image again to make it smaller?</strong> You can, but each
+      lossy save loses a little more detail. For the best result, always start from the original
+      and lower the quality or the width in one step.
+    </p>
+    <p>
+      <strong>What happens to transparent areas?</strong> JPEG has no transparency, so transparent
+      parts of a PNG or WebP are filled with white. Choose WebP or PNG to keep them.
+    </p>
+    <p>
+      <strong>Is there a size or number limit?</strong> There is no fixed limit, but very large
+      images use a lot of memory once decoded (a 4000 &times; 3000 image needs about 48 MB), so
+      phones may struggle with big batches. Images are processed one at a time to help.
+    </p>

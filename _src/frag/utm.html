@@ -1,0 +1,127 @@
+    <div class="doc__header">
+      <h1>UTM Link Builder</h1>
+    </div>
+    <p class="doc__intro">
+      Add labels to a link so your website statistics can tell you which post, ad, email or poster
+      each visitor came from. Anyone who opens the link still lands on the same page.
+    </p>
+
+    <form class="tool" id="utm" novalidate onsubmit="return false">
+      <div class="field">
+        <label for="utm-url">Link to your page</label>
+        <input type="text" id="utm-url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. https://example.com/offer">
+      </div>
+
+      <div class="field">
+        <span class="field__label" id="utm-presets-label">Where will you share it? Tap to fill in source and medium</span>
+        <div class="chips" id="utm-presets" role="group" aria-labelledby="utm-presets-label">
+          <button class="copy-btn" type="button" data-source="facebook" data-medium="social">Facebook post</button>
+          <button class="copy-btn" type="button" data-source="facebook" data-medium="paid-social">Facebook ad</button>
+          <button class="copy-btn" type="button" data-source="instagram" data-medium="social">Instagram bio</button>
+          <button class="copy-btn" type="button" data-source="whatsapp" data-medium="social">WhatsApp</button>
+          <button class="copy-btn" type="button" data-source="newsletter" data-medium="email">Email newsletter</button>
+          <button class="copy-btn" type="button" data-source="poster" data-medium="qr">QR code poster</button>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="utm-source">Source: which place?</label>
+          <input type="text" id="utm-source" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. facebook">
+        </div>
+        <div class="field">
+          <label for="utm-medium">Medium: what kind?</label>
+          <input type="text" id="utm-medium" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. social">
+        </div>
+        <div class="field">
+          <label for="utm-campaign">Campaign: what for?</label>
+          <input type="text" id="utm-campaign" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. dashain-sale">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="utm-term">Term: ad keyword (optional)</label>
+          <input type="text" id="utm-term" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. running-shoes">
+        </div>
+        <div class="field">
+          <label for="utm-content">Content: which version? (optional)</label>
+          <input type="text" id="utm-content" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. blue-button">
+        </div>
+      </div>
+
+      <label class="check" for="utm-tidy"><input type="checkbox" id="utm-tidy" checked> Use lower case, and dashes instead of spaces</label>
+
+      <p class="tool__error" id="utm-error" role="alert"></p>
+
+      <div class="field">
+        <label for="utm-out">Your tagged link</label>
+        <textarea id="utm-out" class="mono" readonly spellcheck="false" style="min-height: 110px"></textarea>
+      </div>
+      <p class="tool__note" id="utm-note" aria-live="polite"></p>
+      <div class="tool__actions">
+        <button class="btn btn--sm" type="button" id="utm-copy" disabled>Copy link</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="utm-clear">Clear</button>
+      </div>
+      <p class="tool__note">Putting it on a poster, menu or packet? Copy the link, then turn it into a
+        code with the <a href="/tools/qr-code-generator/">QR code generator</a>.</p>
+    </form>
+
+    <h2 id="how-to-use">How to use the UTM link builder</h2>
+    <ul>
+      <li>Paste the link to the page you want people to open.</li>
+      <li>Tap where you will share it, or type your own source and medium.</li>
+      <li>Give the campaign a short name you will recognise later, such as
+        <code>dashain-sale</code>.</li>
+      <li>Copy the finished link and use it in that one place. Make a different link for each
+        place you share.</li>
+    </ul>
+    <p>The link is put together in your browser. Nothing you type is uploaded.</p>
+
+    <h2 id="how-it-works">What the labels mean</h2>
+    <p>
+      The labels are called UTM tags. They sit at the end of the link, after a <code>?</code>.
+      Google Analytics and many other statistics tools read them and group your visitors by them.
+      Your website needs a tool like that for the labels to be of any use.
+    </p>
+    <ul>
+      <li><strong>Source</strong> is the place: facebook, newsletter, poster.</li>
+      <li><strong>Medium</strong> is the kind of place: social, email, qr.</li>
+      <li><strong>Campaign</strong> is the reason you are sharing: a sale, an event, a new
+        product.</li>
+      <li><strong>Term</strong> is the keyword you paid for in a search ad.</li>
+      <li><strong>Content</strong> tells two similar links apart, such as a picture and a button in
+        the same email.</li>
+    </ul>
+
+    <h2 id="example">A worked example</h2>
+    <p>
+      You are sharing <code>https://example.com/shoes?size=40#reviews</code> in a Facebook post.
+      Tap <strong>Facebook post</strong> and type <code>Dashain Sale</code> as the campaign. You
+      get:
+    </p>
+    <p><code>https://example.com/shoes?size=40&amp;utm_source=facebook&amp;utm_medium=social&amp;utm_campaign=dashain-sale#reviews</code></p>
+    <p>
+      The size and the jump to the reviews are kept. If the link already had UTM tags, they are
+      taken out first, so old and new labels never mix.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Why use lower case?</strong> Google Analytics treats <code>Facebook</code> and
+      <code>facebook</code> as two different sources, which splits your numbers. Leave the box
+      ticked and the names always match.
+    </p>
+    <p>
+      <strong>Should I tag links inside my own website?</strong> No. Keep tags for links you share
+      somewhere else. Tagging your own menu or buttons can hide where a visitor really came from.
+    </p>
+    <p>
+      <strong>Can visitors see the tags?</strong> Yes, in the address bar. Never put a
+      person&rsquo;s name, email address or phone number in one.
+    </p>
+    <p>
+      <strong>The link is very long. Is that a problem?</strong> It works the same. On a web page or
+      in an email you can put it behind a button or a few words. For print, a QR code saves people
+      from typing it.
+    </p>

@@ -1,0 +1,53 @@
+    <div class="hub">
+      <header class="hub-hero">
+        <h1>What do you need to do?</h1>
+        <p>{{COUNT}} free tools for Nepal, photos, PDFs and everyday jobs. No sign-up, and your files
+          never leave your device.</p>
+        <div class="hub-search" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l5 5"/></svg>
+          <label class="visually-hidden" for="hub-q">Search tools</label>
+          <input type="search" id="hub-q" placeholder="Search, e.g. ropani, loan or pdf" autocomplete="off" spellcheck="false">
+          <kbd aria-hidden="true">/</kbd>
+        </div>
+      </header>
+
+      <nav class="hub-chips" aria-label="Tool categories">
+{{CHIPS}}
+      </nav>
+
+      <section class="hub-start" aria-labelledby="h-start">
+        <h2 class="visually-hidden" id="h-start">Start here</h2>
+        <ul class="hub-features">
+{{FEATURED}}
+        </ul>
+      </section>
+
+      <p class="hub-status" id="hub-status" role="status"></p>
+{{GROUPS}}
+      <div class="hub-none" id="hub-none" hidden>
+        <p><strong>No tool for that yet.</strong></p>
+        <p>Try another word, or <a href="/contact/">tell me what you need</a> and I may build it.</p>
+        <button class="btn btn--sm" type="button" id="hub-reset">Show all tools</button>
+      </div>
+
+      <section class="hub-about" aria-labelledby="h-about">
+        <h2 id="h-about">Good to know</h2>
+        <div class="hub-about__grid">
+          <div>
+            <h3>Your files stay with you</h3>
+            <p>The tools do their work inside your browser. Your photos, PDFs, salary figures and
+              passwords are not sent to me or anyone else.</p>
+          </div>
+          <div>
+            <h3>You can check the answer</h3>
+            <p>Every page explains how the result is worked out, with a worked example. The tax
+              page links to the official rates it uses.</p>
+          </div>
+          <div>
+            <h3>Made in Bhaktapur</h3>
+            <p>I&rsquo;m <a href="/about/">Sujan Gainju</a>, an app developer. If something looks
+              wrong, or a tool is missing, <a href="/contact/">let me know</a>.</p>
+          </div>
+        </div>
+      </section>
+    </div>

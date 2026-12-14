@@ -1,0 +1,92 @@
+    <div class="doc__header">
+      <h1>Base64 Encode and Decode</h1>
+    </div>
+    <p class="doc__intro">
+      Convert text to Base64 and back. Handles any Unicode text, including Nepali and emoji, and
+      can produce URL-safe Base64 for tokens and links. Everything happens in your browser.
+    </p>
+
+    <form class="tool" id="b64" novalidate onsubmit="return false">
+      <div class="tool__actions" role="radiogroup" aria-label="Direction">
+        <label class="check"><input type="radio" name="b64-mode" value="encode" checked> Encode (text &rarr; Base64)</label>
+        <label class="check"><input type="radio" name="b64-mode" value="decode"> Decode (Base64 &rarr; text)</label>
+        <label class="check"><input type="checkbox" id="b64-url"> URL-safe</label>
+      </div>
+
+      <div class="field">
+        <label for="b64-in" id="b64-in-label">Text to encode</label>
+        <textarea id="b64-in" class="mono" spellcheck="false" autocomplete="off" placeholder="Type or paste your text here"></textarea>
+      </div>
+
+      <p class="tool__error" id="b64-err" role="alert"></p>
+
+      <div class="field">
+        <label for="b64-out" id="b64-out-label">Base64</label>
+        <textarea id="b64-out" class="mono" spellcheck="false" readonly></textarea>
+      </div>
+
+      <div class="tool__actions">
+        <button class="btn btn--sm" type="button" id="b64-copy">Copy result</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="b64-swap">Swap</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="b64-clear">Clear</button>
+      </div>
+      <p class="tool__note" id="b64-stats"></p>
+    </form>
+
+    <h2 id="how-to-use">How to use it</h2>
+    <ul>
+      <li>Choose <strong>Encode</strong> to turn text into Base64, or <strong>Decode</strong> to
+        read a Base64 string. The result updates as you type.</li>
+      <li>Tick <strong>URL-safe</strong> to use <code>-</code> and <code>_</code> instead of
+        <code>+</code> and <code>/</code>, without <code>=</code> padding. When decoding, both
+        forms are accepted either way.</li>
+      <li><strong>Swap</strong> moves the result into the input and flips the direction, which is
+        a quick way to check a round trip.</li>
+    </ul>
+
+    <h2 id="how-it-works">How Base64 works</h2>
+    <p>
+      Base64 represents binary data using 64 safe characters: <code>A&ndash;Z</code>,
+      <code>a&ndash;z</code>, <code>0&ndash;9</code>, <code>+</code> and <code>/</code>. It takes
+      the input three bytes (24 bits) at a time and splits them into four groups of 6 bits; each
+      group becomes one character. When the input length is not a multiple of three, the output is
+      padded with one or two <code>=</code> signs.
+    </p>
+    <p>
+      Because every 3 bytes become 4 characters, Base64 output is about 33% larger than the
+      input. For example, the text <code>Nepal</code> (5 bytes) encodes to <code>TmVwYWw=</code>
+      (8 characters).
+    </p>
+    <p>
+      Text is first turned into bytes using UTF-8. That matters for Nepali: each Devanagari
+      character takes three bytes in UTF-8, so <code>नमस्ते</code> (six code points) becomes 18
+      bytes and 24 Base64 characters. Tools that skip the UTF-8 step, such as calling the
+      browser's <code>btoa()</code> directly, fail on any character outside Latin-1.
+    </p>
+
+    <h2 id="uses">Where you will see it</h2>
+    <ul>
+      <li><strong>JWTs</strong> (JSON Web Tokens) are three URL-safe Base64 parts separated by
+        dots. Decoding the middle part shows the token's claims &mdash; but decoding is not
+        verifying, and the signature still needs checking on the server.</li>
+      <li><strong>Data URIs</strong> embed small images in HTML or CSS as
+        <code>data:image/png;base64,...</code>.</li>
+      <li><strong>Email attachments</strong> and <strong>HTTP Basic authentication</strong>
+        headers both use Base64.</li>
+    </ul>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Is Base64 encryption?</strong> No. Anyone can decode it instantly. It is an encoding
+      for moving data safely through systems that expect text; never use it to hide a password or
+      secret.
+    </p>
+    <p>
+      <strong>Why does decoding say the input is invalid?</strong> The string may contain
+      characters outside the Base64 alphabet, or may have been cut off. Spaces and line breaks are
+      ignored, so wrapped Base64 from an email is fine.
+    </p>
+    <p>
+      <strong>The decoded text looks garbled. Why?</strong> The original data was probably binary
+      (an image or a compressed file), not text, so it cannot be shown as readable characters.
+    </p>

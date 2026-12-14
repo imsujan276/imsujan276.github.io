@@ -1,0 +1,160 @@
+    <div class="doc__header">
+      <h1>Image Cropper</h1>
+    </div>
+    <p class="doc__intro">
+      Cut out the part of a photo you want to keep. Drag the box, pick a shape such as square or
+      16:9, turn or flip the picture, and download the result.
+    </p>
+
+    <form class="tool" id="image-cropper" novalidate onsubmit="return false">
+      <div class="dropzone" id="crop-drop">
+        <p class="dropzone__text">Drag and drop a photo here, paste one, or choose a file.</p>
+        <label class="visually-hidden" for="crop-file">Choose a photo to crop</label>
+        <input type="file" id="crop-file" accept="image/*">
+        <p class="field__hint" id="crop-info">JPG, PNG, WebP, GIF or BMP. Nothing leaves your device.</p>
+      </div>
+
+      <p class="tool__error" id="crop-error" role="alert"></p>
+
+      <fieldset id="crop-edit" hidden>
+        <legend>Choose the part to keep</legend>
+        <div class="field-row">
+          <div class="field">
+            <label for="crop-shape">Shape</label>
+            <select id="crop-shape">
+              <option value="free" selected>Free: any shape</option>
+              <option value="1:1">Square (1:1)</option>
+              <option value="4:3">4:3</option>
+              <option value="3:4">3:4 upright</option>
+              <option value="3:2">3:2</option>
+              <option value="2:3">2:3 upright</option>
+              <option value="16:9">16:9 widescreen</option>
+              <option value="9:16">9:16 upright, full phone screen</option>
+            </select>
+          </div>
+        </div>
+        <div class="tool__actions">
+          <button class="btn btn--sm btn--ghost" type="button" data-turn="left">Turn left</button>
+          <button class="btn btn--sm btn--ghost" type="button" data-turn="right">Turn right</button>
+          <button class="btn btn--sm btn--ghost" type="button" data-turn="h">Flip sideways</button>
+          <button class="btn btn--sm btn--ghost" type="button" data-turn="v">Flip upside down</button>
+          <button class="btn btn--sm btn--ghost" type="button" id="crop-reset">Start again</button>
+        </div>
+
+        <div>
+          <div class="crop-stage" id="crop-stage">
+            <div class="crop-view">
+              <canvas id="crop-canvas" role="img" aria-label="Your photo"></canvas>
+              <div class="crop-shade" id="crop-shade"></div>
+            </div>
+            <div class="crop-box" id="crop-box" tabindex="0" role="application" aria-label="Crop box" aria-describedby="crop-keys">
+              <span class="crop-handle crop-handle--n" data-h="n"></span>
+              <span class="crop-handle crop-handle--s" data-h="s"></span>
+              <span class="crop-handle crop-handle--w" data-h="w"></span>
+              <span class="crop-handle crop-handle--e" data-h="e"></span>
+              <span class="crop-handle crop-handle--nw" data-h="nw"></span>
+              <span class="crop-handle crop-handle--ne" data-h="ne"></span>
+              <span class="crop-handle crop-handle--sw" data-h="sw"></span>
+              <span class="crop-handle crop-handle--se" data-h="se"></span>
+            </div>
+          </div>
+        </div>
+        <p class="visually-hidden" id="crop-live" role="status"></p>
+        <p class="tool__note" id="crop-keys">Drag the box to move it, or drag its edges and corners to
+          resize it. On a keyboard, select the box, then use the arrow keys to move it and Shift with
+          the arrow keys to resize it.</p>
+      </fieldset>
+
+      <fieldset id="crop-save" hidden>
+        <legend>Save it</legend>
+        <div class="field-row">
+          <div class="field">
+            <label for="crop-format">File type</label>
+            <select id="crop-format">
+              <option value="image/jpeg" selected>JPG</option>
+              <option value="image/png">PNG</option>
+              <option value="image/webp">WebP</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="crop-q">Quality: <span id="crop-q-val">90</span></label>
+            <input type="range" id="crop-q" min="10" max="100" step="1" value="90">
+          </div>
+        </div>
+
+        <dl class="stats">
+          <div class="stat stat--accent">
+            <dt>Cropped size (px)</dt>
+            <dd id="crop-dims">&ndash;</dd>
+          </div>
+          <div class="stat">
+            <dt>File size</dt>
+            <dd id="crop-bytes">&ndash;</dd>
+          </div>
+          <div class="stat">
+            <dt>Whole photo (px)</dt>
+            <dd id="crop-orig">&ndash;</dd>
+          </div>
+        </dl>
+        <p class="tool__note" id="crop-note"></p>
+        <div class="tool__actions">
+          <button class="btn btn--sm" type="button" id="crop-download">Download</button>
+        </div>
+      </fieldset>
+    </form>
+
+    <h2 id="how-to-use">How to crop a photo</h2>
+    <ul>
+      <li>Choose a photo. It opens in your browser and is never uploaded.</li>
+      <li>Drag the box over the part you want. Everything darkened outside it will be cut away.</li>
+      <li>Pick a <strong>Shape</strong> if the result must be square or widescreen. The box then
+        keeps that shape while you resize it.</li>
+      <li>If the photo is sideways or mirrored, use the turn and flip buttons. The box stays on the
+        same part of the picture.</li>
+      <li>Choose a file type and press <strong>Download</strong>. Your original file is not
+        changed.</li>
+    </ul>
+
+    <h2 id="shapes">Which shape should I choose?</h2>
+    <ul>
+      <li><strong>Square (1:1)</strong> suits profile pictures, which are often shown in a square or
+        a circle.</li>
+      <li><strong>4:3</strong> and <strong>3:2</strong> are common camera photo shapes. 3:2 also
+        matches a 6 &times; 4 inch print.</li>
+      <li><strong>16:9</strong> fills a widescreen TV, and is a common video shape.</li>
+      <li><strong>9:16</strong> is the same shape standing up, for a full phone screen.</li>
+      <li><strong>Free</strong> is best when you only want to trim an edge.</li>
+    </ul>
+
+    <h2 id="example">A worked example</h2>
+    <p>
+      A phone photo is 4032 &times; 3024 pixels. Choosing <strong>Square</strong> gives the largest
+      square that fits, 3024 &times; 3024, so 4032 &minus; 3024 = 1008 pixels of width are cut away.
+      Choosing <strong>16:9</strong> keeps the full width: 4032 &times; 9 &divide; 16 = 2268, so the
+      result is 4032 &times; 2268.
+    </p>
+    <p>
+      Cropping does not shrink what you keep. The download is cut from the full-size photo, not from
+      the smaller picture on the screen, so the part inside the box has all its original detail.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>I need an exact size, such as 600 &times; 600. What do I do?</strong> Crop to a square
+      here first, then set the exact pixels with the
+      <a href="/tools/image-resizer/">image resizer</a>.
+    </p>
+    <p>
+      <strong>JPG, PNG or WebP?</strong> JPG is the safe choice for photos. PNG suits logos and
+      screenshots, and keeps see-through areas. WebP files are often smaller, but some older
+      programs cannot open them.
+    </p>
+    <p>
+      <strong>Can I crop a passport photo here?</strong> You can, but the
+      <a href="/tools/passport-photo-maker/">passport photo maker</a> sets the print size for you and
+      prepares a sheet with several copies.
+    </p>
+    <p>
+      <strong>Does the cropped photo still hold my location?</strong> No. Details the camera stores
+      with a photo, such as the place and time it was taken, are not copied to the new file.
+    </p>

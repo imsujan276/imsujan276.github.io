@@ -1,0 +1,132 @@
+    <div class="doc__header">
+      <h1>PDF Editor</h1>
+    </div>
+    <p class="doc__intro">
+      Add text, change existing words, highlight, draw, sign and add pictures to a PDF. You can also
+      delete pages or change their order. Your file stays on your device.
+    </p>
+
+    <form class="tool pdfed" id="pdfed" novalidate onsubmit="return false">
+      <div class="dropzone" id="e-drop">
+        <p class="dropzone__text">Drag and drop a PDF here, or</p>
+        <label class="btn btn--sm" for="e-file">Choose a PDF</label>
+        <input type="file" id="e-file" class="visually-hidden" accept="application/pdf,.pdf">
+        <p class="field__hint">Nothing is uploaded. The original file is not changed.</p>
+      </div>
+
+      <div class="pdfed-work" id="e-work" hidden>
+        <div class="pdfed-bar" role="toolbar" aria-label="Editing tools">
+          <div class="pdfed-tools">
+          <button type="button" class="pdfed-tool" data-tool="select" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 2-3 6L5 3z"/></svg>Select</button>
+          <button type="button" class="pdfed-tool" data-tool="text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Text</button>
+          <button type="button" class="pdfed-tool" data-tool="edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg>Change text</button>
+          <button type="button" class="pdfed-tool" data-tool="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M5 15c4-11 8-13 7-7s-5 8-2 8 3-4 5-4 0 3 4 2"/></svg>Sign</button>
+          <button type="button" class="pdfed-tool" data-tool="image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5M15.5 9h.01"/></svg>Picture</button>
+          <button type="button" class="pdfed-tool" data-tool="highlight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 15l-1-4 9-8 4 4-8 9-4-1z"/></svg>Highlight</button>
+          <button type="button" class="pdfed-tool" data-tool="draw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-8 6-8 6-3s3 5 5 0 3-6 7-5"/></svg>Draw</button>
+          <button type="button" class="pdfed-tool" data-tool="rect"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/></svg>Box</button>
+          <button type="button" class="pdfed-tool" data-tool="cover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM7 9h10M7 12h10M7 15h6"/></svg>Cover</button>
+          </div>
+          <div class="pdfed-props">
+            <label class="pdfed-prop">Colour <input type="color" id="e-color" value="#111111"></label>
+            <label class="pdfed-prop">Size <input type="number" id="e-size" min="1" max="200" step="1" value="14"></label>
+            <label class="pdfed-prop pdfed-textonly">Font
+              <select id="e-font"><option value="sans">Plain</option><option value="serif">Book</option></select></label>
+            <label class="check pdfed-textonly"><input type="checkbox" id="e-bold"> Bold</label>
+            <button type="button" class="btn btn--sm btn--ghost" id="e-remove" disabled>Remove</button>
+            <span class="pdfed-gap"></span>
+            <button type="button" class="btn btn--sm btn--ghost" id="e-undo" disabled>Undo</button>
+            <button type="button" class="btn btn--sm btn--ghost" id="e-redo" disabled>Redo</button>
+            <button type="button" class="btn btn--sm btn--ghost" id="e-out" aria-label="Zoom out">&minus;</button>
+            <span id="e-zoom" class="pdfed-zoom">100%</span>
+            <button type="button" class="btn btn--sm btn--ghost" id="e-in" aria-label="Zoom in">+</button>
+            <button type="button" class="btn btn--sm btn--ghost" id="e-show">Preview</button>
+            <button type="button" class="btn btn--sm pdfed-save" id="e-save">Save PDF</button>
+          </div>
+          <p class="pdfed-hint" id="e-hint" role="status"></p>
+        </div>
+        <div class="pdfed-pages" id="e-pages"></div>
+        <div class="tool__actions pdfed-end">
+          <button type="button" class="btn btn--sm btn--ghost" id="e-close">Open another PDF</button>
+        </div>
+      </div>
+
+      <p class="tool__error" id="e-error" role="alert"></p>
+      <input type="file" id="e-pic" class="visually-hidden" accept="image/*" aria-label="Choose a picture" tabindex="-1">
+    </form>
+
+    <dialog class="pv-dialog" id="e-preview" aria-label="Preview of the edited PDF">
+      <div class="pv-dialog__close"><button type="button" class="btn btn--sm" id="e-back">Back to editing</button></div>
+      <div id="e-view"></div>
+    </dialog>
+
+    <dialog class="pdfed-dialog" id="e-sign" aria-labelledby="e-sign-h">
+      <h2 id="e-sign-h">Draw your signature</h2>
+      <p>Use your finger, a pen or the mouse.</p>
+      <canvas id="e-pad" width="1000" height="360"></canvas>
+      <div class="tool__actions">
+        <button type="button" class="btn btn--sm" id="e-sign-ok" disabled>Add to page</button>
+        <button type="button" class="btn btn--sm btn--ghost" id="e-sign-clear">Clear</button>
+        <button type="button" class="btn btn--sm btn--ghost" id="e-sign-pic">Use a picture instead</button>
+        <button type="button" class="btn btn--sm btn--ghost" id="e-sign-cancel">Cancel</button>
+      </div>
+    </dialog>
+
+    <h2 id="how-to-use">How to edit a PDF</h2>
+    <ul>
+      <li>Open your PDF, then pick a tool from the bar above the pages.</li>
+      <li><strong>Text:</strong> tap where you want to write and start typing. Nepali works too.</li>
+      <li><strong>Change text:</strong> tap a line that is already in the PDF, then type over it.</li>
+      <li><strong>Sign:</strong> draw your signature once, then drag it into place.</li>
+      <li><strong>Select:</strong> move things, make them bigger with the corner dot, or remove them.</li>
+      <li>Press <strong>Preview</strong> to look through the finished pages, then
+        <strong>Save PDF</strong>. You get a new file, and your original stays as it was.</li>
+    </ul>
+
+    <h2 id="good-for">What it is good for</h2>
+    <ul>
+      <li>Filling in a form that can&rsquo;t be typed into.</li>
+      <li>Signing a letter or an agreement without printing it.</li>
+      <li>Fixing a date, a name or a small typing mistake.</li>
+      <li>Marking important lines before you share a document.</li>
+      <li>Removing a blank page or putting pages in the right order.</li>
+    </ul>
+
+    <h2 id="limits">What to know before you start</h2>
+    <p>
+      <strong>Changed words may look slightly different.</strong> A PDF often holds only the letters
+      it needs, so new text uses a similar common font instead of the original one.
+    </p>
+    <p>
+      <strong>&ldquo;Cover&rdquo; hides things from view, but does not delete them.</strong> Someone
+      with the right software can still find what is underneath. Don&rsquo;t use Cover or Change text
+      to hide private details such as a citizenship or bank account number. For that, turn the page
+      into a picture after covering it, with <a href="/tools/pdf-to-jpg/">PDF to JPG</a>.
+    </p>
+    <p>
+      <strong>Scanned pages are pictures.</strong> You can write on them, sign them and cover parts,
+      but there are no words to change.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Is it free, and is there a watermark?</strong> It is free, and nothing is added to your
+      file except what you put there.
+    </p>
+    <p>
+      <strong>Is my document private?</strong> Yes. The editing happens in your browser, and the file
+      is not sent anywhere.
+    </p>
+    <p>
+      <strong>Why does &ldquo;Change text&rdquo; show strange letters?</strong> Some older Nepali
+      documents store the words in a special way, and the letters come out scrambled. Use Cover to
+      hide the line, then Text to write the new one.
+    </p>
+    <p>
+      <strong>Can it open a PDF with a password?</strong> No. Remove the password first in the
+      program that added it, if you are allowed to.
+    </p>
+    <p>
+      <strong>How do I turn a page around or join two files?</strong> Use
+      <a href="/tools/rotate-pdf/">Rotate PDF</a> and <a href="/tools/merge-pdf/">Merge PDF</a>.
+    </p>

@@ -1,0 +1,159 @@
+    <div class="doc__header">
+      <h1>Percentage Calculator</h1>
+    </div>
+    <p class="doc__intro">
+      Four quick percentage calculators in one place: a percentage of a number, what percent one
+      number is of another, percentage increase or decrease, and a discount calculator.
+    </p>
+
+    <form class="tool" id="pct" novalidate onsubmit="return false">
+      <fieldset>
+        <legend>What is X% of Y?</legend>
+        <div class="field-row">
+          <div class="field">
+            <label for="p1-x">Percentage (X %)</label>
+            <input type="number" id="p1-x" inputmode="decimal" step="any" placeholder="e.g. 15">
+          </div>
+          <div class="field">
+            <label for="p1-y">Of the number (Y)</label>
+            <input type="number" id="p1-y" inputmode="decimal" step="any" placeholder="e.g. 250">
+          </div>
+        </div>
+        <p class="tool__error" id="p1-error" role="alert"></p>
+        <dl class="stats" aria-live="polite">
+          <div class="stat stat--accent">
+            <dt>Result</dt>
+            <dd id="p1-out">&ndash;</dd>
+          </div>
+        </dl>
+        <p class="tool__note mono" id="p1-formula"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>X is what percent of Y?</legend>
+        <div class="field-row">
+          <div class="field">
+            <label for="p2-x">Part (X)</label>
+            <input type="number" id="p2-x" inputmode="decimal" step="any" placeholder="e.g. 45">
+          </div>
+          <div class="field">
+            <label for="p2-y">Whole (Y)</label>
+            <input type="number" id="p2-y" inputmode="decimal" step="any" placeholder="e.g. 180">
+          </div>
+        </div>
+        <p class="tool__error" id="p2-error" role="alert"></p>
+        <dl class="stats" aria-live="polite">
+          <div class="stat stat--accent">
+            <dt>Percentage</dt>
+            <dd id="p2-out">&ndash;</dd>
+          </div>
+        </dl>
+        <p class="tool__note mono" id="p2-formula"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Percentage change from X to Y</legend>
+        <div class="field-row">
+          <div class="field">
+            <label for="p3-x">Old value (X)</label>
+            <input type="number" id="p3-x" inputmode="decimal" step="any" placeholder="e.g. 2000">
+          </div>
+          <div class="field">
+            <label for="p3-y">New value (Y)</label>
+            <input type="number" id="p3-y" inputmode="decimal" step="any" placeholder="e.g. 2600">
+          </div>
+        </div>
+        <p class="tool__error" id="p3-error" role="alert"></p>
+        <dl class="stats" aria-live="polite">
+          <div class="stat stat--accent">
+            <dt id="p3-label">Change</dt>
+            <dd id="p3-out">&ndash;</dd>
+          </div>
+          <div class="stat">
+            <dt>Difference</dt>
+            <dd id="p3-diff">&ndash;</dd>
+          </div>
+        </dl>
+        <p class="tool__note mono" id="p3-formula"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Discount calculator</legend>
+        <div class="field-row">
+          <div class="field">
+            <label for="p4-price">Original price (Rs.)</label>
+            <input type="number" id="p4-price" inputmode="decimal" min="0" step="any" placeholder="e.g. 3500">
+          </div>
+          <div class="field">
+            <label for="p4-off">Discount (%)</label>
+            <input type="number" id="p4-off" inputmode="decimal" min="0" max="100" step="any" placeholder="e.g. 20">
+          </div>
+        </div>
+        <p class="tool__error" id="p4-error" role="alert"></p>
+        <dl class="stats" aria-live="polite">
+          <div class="stat stat--accent">
+            <dt>Final price</dt>
+            <dd id="p4-final">&ndash;</dd>
+          </div>
+          <div class="stat">
+            <dt>You save</dt>
+            <dd id="p4-save">&ndash;</dd>
+          </div>
+        </dl>
+        <p class="tool__note mono" id="p4-formula"></p>
+      </fieldset>
+    </form>
+
+    <h2 id="how-to-use">How to use it</h2>
+    <p>
+      Each box is a separate calculator. Type your numbers and the result appears straight away,
+      with the formula and your numbers written out underneath, so you can check the working or
+      copy it into homework or a report. Decimals and negative numbers are accepted where they
+      make sense. The calculations run in your browser; nothing is uploaded.
+    </p>
+
+    <h2 id="formulas">The formulas</h2>
+    <ul>
+      <li><strong>X% of Y</strong> = X &divide; 100 &times; Y. For example, 15% of 250 is
+        0.15 &times; 250 = 37.5.</li>
+      <li><strong>X as a percentage of Y</strong> = X &divide; Y &times; 100. If you scored 45
+        out of 180, that is 45 &divide; 180 &times; 100 = 25%.</li>
+      <li><strong>Percentage change</strong> = (new &minus; old) &divide; old &times; 100. A
+        positive answer is an increase and a negative one a decrease.</li>
+      <li><strong>Discount</strong>: saving = price &times; discount &divide; 100, and final
+        price = price &minus; saving, which is the same as price &times; (1 &minus; discount
+        &divide; 100).</li>
+    </ul>
+
+    <h2 id="examples">Worked examples</h2>
+    <p>
+      <strong>Salary rise.</strong> A monthly salary goes from Rs. 20,000 to Rs. 26,000. The
+      change is (26,000 &minus; 20,000) &divide; 20,000 &times; 100 = 30%, an increase. If it
+      had fallen from Rs. 20,000 to Rs. 15,000, the change would be &minus;25%, a decrease.
+    </p>
+    <p>
+      <strong>Festival sale.</strong> A jacket marked Rs. 3,500 is offered at 20% off during a
+      Dashain sale. The saving is 3,500 &times; 20 &divide; 100 = Rs. 700, so you pay Rs. 2,800.
+    </p>
+    <p>
+      <strong>Two discounts do not add up.</strong> &ldquo;20% off, then a further 10%
+      off&rdquo; is not 30% off. After the first discount the jacket costs Rs. 2,800; 10% off that
+      is Rs. 280, leaving Rs. 2,520. That is a total discount of 28%, not 30%.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Why is a 50% rise followed by a 50% fall not back to the start?</strong> Because
+      the second percentage is taken from a bigger number. Rs. 100 rising 50% becomes Rs. 150;
+      falling 50% from Rs. 150 leaves Rs. 75.
+    </p>
+    <p>
+      <strong>What is the difference between percent and percentage points?</strong> If an
+      interest rate moves from 10% to 12%, it has risen by 2 percentage points, but by 20% in
+      relative terms, since 2 is 20% of 10.
+    </p>
+    <p>
+      <strong>Why can I not work out a change from zero?</strong> The formula divides by the old
+      value, and dividing by zero has no answer. Any rise from zero is an infinite percentage, so
+      the calculator shows an error instead.
+    </p>

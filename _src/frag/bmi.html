@@ -1,0 +1,142 @@
+    <div class="doc__header">
+      <h1>BMI Calculator</h1>
+    </div>
+    <p class="doc__intro">
+      Work out your body mass index (BMI) from your height and weight, see which WHO adult
+      category it falls in, and find the healthy weight range for your height.
+    </p>
+
+    <form class="tool" id="bmi" novalidate onsubmit="return false">
+      <div class="field-row">
+        <div class="field">
+          <label for="bmi-units">Units</label>
+          <select id="bmi-units">
+            <option value="metric" selected>Metric (cm, kg)</option>
+            <option value="imperial">Imperial (ft and in, lb)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="bmi-metric">
+        <div class="field-row">
+          <div class="field">
+            <label for="bmi-cm">Height (cm)</label>
+            <input type="number" id="bmi-cm" inputmode="decimal" min="0" step="any" placeholder="e.g. 170">
+          </div>
+          <div class="field">
+            <label for="bmi-kg">Weight (kg)</label>
+            <input type="number" id="bmi-kg" inputmode="decimal" min="0" step="any" placeholder="e.g. 65">
+          </div>
+        </div>
+      </div>
+
+      <div id="bmi-imperial" hidden>
+        <div class="field-row">
+          <div class="field">
+            <label for="bmi-ft">Height (ft)</label>
+            <input type="number" id="bmi-ft" inputmode="numeric" min="0" step="1" placeholder="e.g. 5">
+          </div>
+          <div class="field">
+            <label for="bmi-in">+ inches</label>
+            <input type="number" id="bmi-in" inputmode="decimal" min="0" max="11.99" step="any" placeholder="e.g. 7">
+          </div>
+          <div class="field">
+            <label for="bmi-lb">Weight (lb)</label>
+            <input type="number" id="bmi-lb" inputmode="decimal" min="0" step="any" placeholder="e.g. 150">
+          </div>
+        </div>
+      </div>
+
+      <p class="tool__error" id="bmi-error" role="alert"></p>
+
+      <dl class="stats" aria-live="polite">
+        <div class="stat stat--accent">
+          <dt>BMI</dt>
+          <dd id="bmi-out">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>WHO category</dt>
+          <dd id="bmi-cat">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Healthy weight</dt>
+          <dd id="bmi-range">&ndash;</dd>
+        </div>
+      </dl>
+      <p class="tool__note" id="bmi-note"></p>
+    </form>
+
+    <h2 id="how-to-use">How to use the BMI calculator</h2>
+    <ul>
+      <li>Pick metric or imperial units. In imperial, enter your height in feet and inches, for
+        example 5 ft and 7 in.</li>
+      <li>Enter your weight. The BMI, the category and the healthy weight range for your height
+        update as you type.</li>
+      <li>The calculation runs in your browser. Your height and weight are not uploaded or
+        stored.</li>
+    </ul>
+
+    <h2 id="formula">The BMI formula and WHO categories</h2>
+    <p>
+      BMI is your weight in kilograms divided by the square of your height in metres:
+      <code>BMI = kg &divide; m&sup2;</code>. In imperial units the same thing is
+      <code>703 &times; lb &divide; in&sup2;</code>.
+    </p>
+    <p>For adults, the World Health Organization (WHO) uses these categories:</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>BMI</th><th>Category</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Below 18.5</td><td>Underweight</td></tr>
+          <tr><td>18.5 to 24.9</td><td>Normal weight</td></tr>
+          <tr><td>25.0 to 29.9</td><td>Overweight (pre-obese)</td></tr>
+          <tr><td>30.0 and above</td><td>Obese (class I 30&ndash;34.9, class II 35&ndash;39.9,
+            class III 40 and above)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The healthy weight range shown by the calculator is the weight that would give a BMI from
+      18.5 to 24.9 at the height you entered.
+    </p>
+
+    <h2 id="example">Worked example</h2>
+    <p>
+      A person 170 cm tall who weighs 65 kg has a BMI of 65 &divide; (1.70 &times; 1.70) =
+      65 &divide; 2.89 = <strong>22.5</strong>, in the normal range. At that height, a BMI of
+      18.5 to 24.9 corresponds to about 53.5 kg to 72.0 kg.
+    </p>
+    <p>
+      In imperial units, 5 ft 7 in is 67 inches. At 150 lb the BMI is 703 &times; 150 &divide;
+      (67 &times; 67) = 105,450 &divide; 4,489 = <strong>23.5</strong>.
+    </p>
+
+    <h2 id="asian">BMI for people of Asian origin, including Nepal</h2>
+    <p>
+      A WHO expert consultation published in 2004 looked at evidence that many Asian populations
+      have a higher risk of type 2 diabetes and heart disease at BMIs below 25. It kept the
+      standard categories above as the international classification, but suggested extra
+      public-health action points for Asian populations: a BMI of <strong>23</strong> or more
+      as increased risk and <strong>27.5</strong> or more as high risk. The calculator mentions
+      these points alongside your result. They are meant for public-health planning rather than
+      as personal diagnoses, so talk to a doctor about what your number means for you.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Is BMI a diagnosis?</strong> No. It is a quick screening measure. It does not
+      measure body fat directly or show where fat is carried, so a doctor may also look at waist
+      size, blood pressure, blood tests and family history.
+    </p>
+    <p>
+      <strong>Can I use it for children?</strong> Not as it is. Children and teenagers are
+      assessed with BMI-for-age charts, which compare them with others of the same age and sex.
+      The adult categories here do not apply.
+    </p>
+    <p>
+      <strong>Who else should not rely on it?</strong> The adult categories are not meant for
+      pregnancy, and they can mislead for very muscular people, such as athletes, because muscle
+      is heavy and BMI cannot tell it apart from fat.
+    </p>

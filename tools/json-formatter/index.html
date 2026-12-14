@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSON Formatter and Validator - Pretty Print or Minify JSON</title>
+  <meta name="description" content="Format, validate and minify JSON in your browser. Shows the line and column of syntax errors and can sort keys. Nothing is uploaded.">
+  <meta name="author" content="Sujan Gainju">
+  <meta name="theme-color" content="#0a192f">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sujangainju.com.np/tools/json-formatter/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sujangainju.com.np/tools/json-formatter/">
+  <meta property="og:title" content="JSON Formatter and Validator - Pretty Print or Minify JSON">
+  <meta property="og:description" content="Format, validate and minify JSON in your browser. Shows the line and column of syntax errors and can sort keys. Nothing is uploaded.">
+  <meta property="og:image" content="https://sujangainju.com.np/assets/profile.png">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/logo192.png">
+  <link rel="manifest" href="/manifest.json">
+
+  <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/global.css?v=3e797eb1">
+  <link rel="stylesheet" href="/css/page.css?v=3e797eb1">
+  <link rel="stylesheet" href="/css/tools.css?v=3e797eb1">
+
+  <!-- Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-9000154121468885">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9000154121468885"
+    crossorigin="anonymous"></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4YWZT8ERH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-P4YWZT8ERH');
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://sujangainju.com.np/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://sujangainju.com.np/tools/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "JSON Formatter and Validator",
+        "item": "https://sujangainju.com.np/tools/json-formatter/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "JSON Formatter",
+    "url": "https://sujangainju.com.np/tools/json-formatter/",
+    "description": "Format, validate and minify JSON in your browser. Shows the line and column of syntax errors and can sort keys. Nothing is uploaded.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (runs in the browser)",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "NPR"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Sujan Gainju",
+      "url": "https://sujangainju.com.np/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="nav nav--pages" aria-label="Primary">
+    <div class="nav__inner">
+      <a class="nav__brand" href="/">Sujan Gainju</a>
+      <ul class="nav__links">
+        <li><a class="nav__link nav__link--text" href="/tools/" aria-current="true">tools</a></li>
+        <li><a class="nav__link nav__link--text" href="/about/">about</a></li>
+        <li><a class="nav__link nav__link--text" href="/contact/">contact</a></li>
+        <li class="nav__social">
+          <a class="nav__link nav__link--icon" href="mailto:sujangainju01@gmail.com" aria-label="Email Sujan">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://github.com/imsujan276" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://www.linkedin.com/in/sujan-gainju-415147114" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://pub.dev/publishers/sujangainju.com.np/packages" target="_blank" rel="noopener" aria-label="Packages on pub.dev">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="doc doc--wide" id="main">
+    <a class="doc__eyebrow" href="/tools/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      All tools
+    </a>
+
+    <div class="doc__header">
+      <h1>JSON Formatter and Validator</h1>
+    </div>
+    <p class="doc__intro">
+      Paste JSON to pretty-print it, check it for errors, or minify it. Your data stays in your
+      browser: nothing is uploaded, so it is safe to use with API responses that contain tokens.
+    </p>
+    <div class="ad-spot" data-spot="below-intro" hidden></div>
+
+    <form class="tool" id="json" novalidate onsubmit="return false">
+      <div class="field">
+        <label for="j-in">JSON input</label>
+        <textarea id="j-in" class="mono" spellcheck="false" autocomplete="off" placeholder="Paste your JSON here"></textarea>
+      </div>
+
+      <div class="tool__actions">
+        <button class="btn btn--sm" type="button" id="j-format">Format</button>
+        <button class="btn btn--sm" type="button" id="j-minify">Minify</button>
+        <label class="check" for="j-indent-sel">Indent
+          <select id="j-indent-sel" style="width: auto">
+            <option value="2">2 spaces</option>
+            <option value="4">4 spaces</option>
+            <option value="tab">Tab</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="j-sort"> Sort keys</label>
+        <button class="btn btn--sm btn--ghost" type="button" id="j-copy">Copy result</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="j-clear">Clear</button>
+      </div>
+
+      <p class="tool__error" id="j-msg" role="status" aria-live="polite"></p>
+
+      <div class="field">
+        <label for="j-out">Result</label>
+        <textarea id="j-out" class="mono" spellcheck="false" readonly></textarea>
+      </div>
+    </form>
+    <div class="ad-spot" data-spot="below-tool" hidden></div>
+
+    <h2 id="how-to-use">How to use it</h2>
+    <ul>
+      <li>Paste or type JSON into the input box. It is checked as you type, and the message under
+        the buttons tells you whether it is valid.</li>
+      <li><strong>Format</strong> adds line breaks and indentation so you can read it.
+        <strong>Minify</strong> removes all unnecessary whitespace to make it as small as
+        possible.</li>
+      <li>Turn on <strong>Sort keys</strong> to order every object's keys alphabetically, which
+        makes two JSON documents much easier to compare.</li>
+    </ul>
+
+    <h2 id="errors">Reading error messages</h2>
+    <p>
+      When the JSON is invalid, the tool shows the line and column where parsing stopped. The real
+      mistake is usually at that spot or just before it. The most common causes are:
+    </p>
+    <ul>
+      <li><strong>A trailing comma</strong> after the last item, as in <code>[1, 2, 3,]</code>.
+        JavaScript allows it; JSON does not.</li>
+      <li><strong>Single quotes.</strong> JSON strings and keys must use double quotes:
+        <code>{"name": "Sujan"}</code>, not <code>{'name': 'Sujan'}</code>.</li>
+      <li><strong>Unquoted keys</strong>, such as <code>{name: "Sujan"}</code>.</li>
+      <li><strong>Comments.</strong> Standard JSON has no comments. Remove <code>//</code> and
+        <code>/* */</code> lines before parsing.</li>
+      <li><strong>Special values</strong> like <code>undefined</code>, <code>NaN</code> or
+        <code>Infinity</code>, which are not valid JSON. Use <code>null</code> instead.</li>
+    </ul>
+
+    <div class="ad-spot" data-spot="in-article" hidden></div>
+    <h2 id="what-is-json">What JSON is</h2>
+    <p>
+      JSON (JavaScript Object Notation) is a plain-text format for structured data, defined in
+      RFC 8259. It has six kinds of value: objects in braces, arrays in square brackets, strings in
+      double quotes, numbers, <code>true</code>/<code>false</code>, and <code>null</code>. Almost
+      every web API sends and receives JSON, and in Flutter you decode it with
+      <code>jsonDecode()</code> from <code>dart:convert</code>.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Is my JSON sent to a server?</strong> No. Formatting uses your browser's built-in
+      <code>JSON.parse</code> and <code>JSON.stringify</code>. You can disconnect from the internet
+      and the tool still works.
+    </p>
+    <p>
+      <strong>Why did a very large number change?</strong> JavaScript stores numbers as 64-bit
+      floating point, so integers above 9,007,199,254,740,991 lose precision when parsed. If your
+      data has large IDs, keep them as strings.
+    </p>
+    <p>
+      <strong>Does sorting keys change the meaning?</strong> No. Key order in a JSON object carries
+      no meaning, so sorted output is equivalent. Array order is never changed.
+    </p>
+    <div class="ad-spot" data-spot="page-end" hidden></div>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer__links" aria-label="Footer">
+      <a href="/tools/">Tools</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Use</a>
+    </nav>
+    <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
+  </footer>
+
+  <script src="/js/main.js?v=3e797eb1" defer></script>
+  <script src="/js/tools/json.js?v=3e797eb1" defer></script>
+</body>
+
+</html>

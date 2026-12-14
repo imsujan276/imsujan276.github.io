@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>URL Encoder and Decoder - Percent-Encode, Decode and Parse URLs</title>
+  <meta name="description" content="Encode or decode URLs and query values with encodeURIComponent or encodeURI, and split a URL into host, path and query parameters. Runs in your browser.">
+  <meta name="author" content="Sujan Gainju">
+  <meta name="theme-color" content="#0a192f">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sujangainju.com.np/tools/url-encoder-decoder/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sujangainju.com.np/tools/url-encoder-decoder/">
+  <meta property="og:title" content="URL Encoder and Decoder - Percent-Encode, Decode and Parse URLs">
+  <meta property="og:description" content="Encode or decode URLs and query values with encodeURIComponent or encodeURI, and split a URL into host, path and query parameters. Runs in your browser.">
+  <meta property="og:image" content="https://sujangainju.com.np/assets/profile.png">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/logo192.png">
+  <link rel="manifest" href="/manifest.json">
+
+  <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/global.css?v=3e797eb1">
+  <link rel="stylesheet" href="/css/page.css?v=3e797eb1">
+  <link rel="stylesheet" href="/css/tools.css?v=3e797eb1">
+
+  <!-- Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-9000154121468885">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9000154121468885"
+    crossorigin="anonymous"></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4YWZT8ERH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-P4YWZT8ERH');
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://sujangainju.com.np/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://sujangainju.com.np/tools/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "URL Encoder and Decoder",
+        "item": "https://sujangainju.com.np/tools/url-encoder-decoder/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "URL Encoder and Decoder",
+    "url": "https://sujangainju.com.np/tools/url-encoder-decoder/",
+    "description": "Encode or decode URLs and query values with encodeURIComponent or encodeURI, and split a URL into host, path and query parameters. Runs in your browser.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (runs in the browser)",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "NPR"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Sujan Gainju",
+      "url": "https://sujangainju.com.np/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="nav nav--pages" aria-label="Primary">
+    <div class="nav__inner">
+      <a class="nav__brand" href="/">Sujan Gainju</a>
+      <ul class="nav__links">
+        <li><a class="nav__link nav__link--text" href="/tools/" aria-current="true">tools</a></li>
+        <li><a class="nav__link nav__link--text" href="/about/">about</a></li>
+        <li><a class="nav__link nav__link--text" href="/contact/">contact</a></li>
+        <li class="nav__social">
+          <a class="nav__link nav__link--icon" href="mailto:sujangainju01@gmail.com" aria-label="Email Sujan">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://github.com/imsujan276" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://www.linkedin.com/in/sujan-gainju-415147114" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://pub.dev/publishers/sujangainju.com.np/packages" target="_blank" rel="noopener" aria-label="Packages on pub.dev">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="doc doc--wide" id="main">
+    <a class="doc__eyebrow" href="/tools/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      All tools
+    </a>
+
+    <div class="doc__header">
+      <h1>URL Encoder and Decoder</h1>
+    </div>
+    <p class="doc__intro">
+      Percent-encode text for use in a URL, decode an encoded URL back to readable text, or break
+      a URL into its parts and query parameters.
+    </p>
+    <div class="ad-spot" data-spot="below-intro" hidden></div>
+
+    <form class="tool" id="url" novalidate onsubmit="return false">
+      <div class="field">
+        <label for="u-in">Input</label>
+        <textarea id="u-in" class="mono" spellcheck="false" autocomplete="off" placeholder="Type or paste text or an encoded URL here"></textarea>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="u-mode">Encode with</label>
+          <select id="u-mode">
+            <option value="component" selected>encodeURIComponent (a value)</option>
+            <option value="uri">encodeURI (a whole URL)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tool__actions">
+        <button class="btn btn--sm" type="button" id="u-encode">Encode</button>
+        <button class="btn btn--sm" type="button" id="u-decode">Decode</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="u-swap">Use output as input</button>
+        <label class="check" for="u-plus"><input type="checkbox" id="u-plus"> Decode + as a space</label>
+      </div>
+
+      <p class="tool__error" id="u-error" role="alert"></p>
+
+      <div class="field">
+        <label for="u-out">Output</label>
+        <textarea id="u-out" class="mono" readonly spellcheck="false"></textarea>
+      </div>
+      <div class="tool__actions">
+        <button class="btn btn--sm btn--ghost" type="button" id="u-copy">Copy output</button>
+      </div>
+    </form>
+
+    <form class="tool" id="url-parse" novalidate onsubmit="return false">
+      <div class="field">
+        <label for="p-in">Parse a URL</label>
+        <input type="text" id="p-in" class="mono" spellcheck="false" autocomplete="off" placeholder="https://example.com/page?id=42">
+      </div>
+
+      <p class="tool__error" id="p-error" role="alert"></p>
+
+      <h3 class="visually-hidden">URL parts</h3>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Part</th><th>Value</th></tr>
+          </thead>
+          <tbody id="p-parts"></tbody>
+        </table>
+      </div>
+
+      <h3 class="visually-hidden">Query parameters</h3>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Parameter</th><th>Decoded value</th></tr>
+          </thead>
+          <tbody id="p-query"></tbody>
+        </table>
+      </div>
+    </form>
+    <div class="ad-spot" data-spot="below-tool" hidden></div>
+
+    <h2 id="how-to-use">How to use it</h2>
+    <ul>
+      <li>Paste text or a URL into <strong>Input</strong>, then press <strong>Encode</strong> or
+        <strong>Decode</strong>. Everything happens in your browser; nothing is uploaded.</li>
+      <li>Choose <strong>encodeURIComponent</strong> when you are encoding one piece of a URL, such
+        as a search term or a parameter value. Choose <strong>encodeURI</strong> when you have a
+        complete URL that only needs spaces and non-ASCII characters fixed.</li>
+      <li>Tick <strong>Decode + as a space</strong> for data from HTML forms or query strings,
+        where a space is often sent as <code>+</code>.</li>
+      <li>Use <strong>Parse a URL</strong> to see the protocol, host, path and each query
+        parameter, already decoded.</li>
+    </ul>
+
+    <h2 id="percent-encoding">What percent-encoding does</h2>
+    <p>
+      A URL may only contain a limited set of ASCII characters, and some of those, such as
+      <code>?</code>, <code>&amp;</code>, <code>=</code> and <code>#</code>, have special jobs.
+      Anything else has to be written as bytes in the form <code>%XX</code>, where XX is the byte
+      in hexadecimal. A space becomes <code>%20</code> and <code>&amp;</code> becomes
+      <code>%26</code>.
+    </p>
+    <p>
+      Characters outside ASCII are first converted to UTF-8 bytes, and each byte is encoded. The
+      Nepali word <code>नमस्ते</code> is six characters but 18 bytes in UTF-8, so it becomes
+      <code>%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87</code>. Modern browsers show
+      the readable form in the address bar, but send the encoded form.
+    </p>
+
+    <div class="ad-spot" data-spot="in-article" hidden></div>
+    <h2 id="component-vs-uri">encodeURIComponent or encodeURI?</h2>
+    <p>
+      Both are built into JavaScript and both encode spaces and non-ASCII characters. They differ
+      in which ASCII punctuation they leave alone.
+    </p>
+    <ul>
+      <li><code>encodeURIComponent</code> leaves only letters, digits and
+        <code>- _ . ! ~ * ' ( )</code> unchanged. Everything else, including <code>/ ? : &amp; = #</code>,
+        is encoded. Use it for a single value you are putting inside a URL.</li>
+      <li><code>encodeURI</code> also leaves <code>; , / ? : @ &amp; = + $ #</code> unchanged,
+        because they give a URL its structure. Use it only on a whole URL.</li>
+    </ul>
+    <p>
+      For example, <code>a b&amp;c=d/é</code> encoded with <code>encodeURIComponent</code> becomes
+      <code>a%20b%26c%3Dd%2F%C3%A9</code>, safe to use as one parameter value. Applied to the URL
+      <code>https://example.com/a b?q=é&amp;x=1#top</code>, <code>encodeURI</code> gives
+      <code>https://example.com/a%20b?q=%C3%A9&amp;x=1#top</code>, which still works as a link.
+      <code>encodeURIComponent</code> on the same URL encodes the <code>://</code>, the slashes
+      and the <code>?</code> too, so it is no longer a usable link on its own.
+    </p>
+    <p>
+      The common bug is using <code>encodeURI</code> on a parameter value. A search for
+      <code>momo &amp; chiya</code> would then keep its <code>&amp;</code>, and the server would
+      read <code>chiya</code> as the start of a new parameter. <code>encodeURIComponent</code>
+      gives <code>momo%20%26%20chiya</code>, which arrives intact.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Why does decoding fail with &ldquo;malformed&rdquo;?</strong> The input contains a
+      <code>%</code> that is not followed by two hex digits, such as <code>100%</code>, or the
+      <code>%XX</code> bytes do not form valid UTF-8, for example a multi-byte character that
+      was cut off. The tool tells you which, and leaves your input as it is.
+    </p>
+    <p>
+      <strong>Should a space be %20 or +?</strong> In the path of a URL, a space must be
+      <code>%20</code>. In a query string sent by an HTML form, browsers encode it as
+      <code>+</code>. Both JavaScript functions produce <code>%20</code>, which servers accept in
+      either place.
+    </p>
+    <p>
+      <strong>What about encoding twice?</strong> Encoding an already encoded string turns
+      <code>%20</code> into <code>%2520</code>. If you see <code>%25</code> in a URL, the text was
+      probably encoded twice; decode it twice to get the original.
+    </p>
+    <div class="ad-spot" data-spot="page-end" hidden></div>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer__links" aria-label="Footer">
+      <a href="/tools/">Tools</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Use</a>
+    </nav>
+    <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
+  </footer>
+
+  <script src="/js/main.js?v=3e797eb1" defer></script>
+  <script src="/js/tools/url-encode.js?v=3e797eb1" defer></script>
+</body>
+
+</html>

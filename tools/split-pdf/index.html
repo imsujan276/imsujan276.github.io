@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Split PDF - Extract Pages or Split Into Single Pages</title>
+  <meta name="description" content="Extract pages from a PDF with ranges like 1-3, 5, 8-10, or split every page into its own PDF. Runs in your browser; nothing is uploaded.">
+  <meta name="author" content="Sujan Gainju">
+  <meta name="theme-color" content="#0a192f">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sujangainju.com.np/tools/split-pdf/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sujangainju.com.np/tools/split-pdf/">
+  <meta property="og:title" content="Split PDF - Extract Pages or Split Into Single Pages">
+  <meta property="og:description" content="Extract pages from a PDF with ranges like 1-3, 5, 8-10, or split every page into its own PDF. Runs in your browser; nothing is uploaded.">
+  <meta property="og:image" content="https://sujangainju.com.np/assets/profile.png">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/logo192.png">
+  <link rel="manifest" href="/manifest.json">
+
+  <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/global.css?v=3e797eb1">
+  <link rel="stylesheet" href="/css/page.css?v=3e797eb1">
+  <link rel="stylesheet" href="/css/tools.css?v=3e797eb1">
+
+  <!-- Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-9000154121468885">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9000154121468885"
+    crossorigin="anonymous"></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4YWZT8ERH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-P4YWZT8ERH');
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://sujangainju.com.np/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://sujangainju.com.np/tools/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Split PDF",
+        "item": "https://sujangainju.com.np/tools/split-pdf/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Split PDF",
+    "url": "https://sujangainju.com.np/tools/split-pdf/",
+    "description": "Extract pages from a PDF with ranges like 1-3, 5, 8-10, or split every page into its own PDF. Runs in your browser; nothing is uploaded.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (runs in the browser)",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "NPR"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Sujan Gainju",
+      "url": "https://sujangainju.com.np/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="nav nav--pages" aria-label="Primary">
+    <div class="nav__inner">
+      <a class="nav__brand" href="/">Sujan Gainju</a>
+      <ul class="nav__links">
+        <li><a class="nav__link nav__link--text" href="/tools/" aria-current="true">tools</a></li>
+        <li><a class="nav__link nav__link--text" href="/about/">about</a></li>
+        <li><a class="nav__link nav__link--text" href="/contact/">contact</a></li>
+        <li class="nav__social">
+          <a class="nav__link nav__link--icon" href="mailto:sujangainju01@gmail.com" aria-label="Email Sujan">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://github.com/imsujan276" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://www.linkedin.com/in/sujan-gainju-415147114" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://pub.dev/publishers/sujangainju.com.np/packages" target="_blank" rel="noopener" aria-label="Packages on pub.dev">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="doc doc--wide" id="main">
+    <a class="doc__eyebrow" href="/tools/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      All tools
+    </a>
+
+    <div class="doc__header">
+      <h1>Split PDF</h1>
+    </div>
+    <p class="doc__intro">
+      Pull out the pages you need from a PDF into a new file, or split every page into its own
+      PDF. Everything happens in your browser; the file is never uploaded.
+    </p>
+    <div class="ad-spot" data-spot="below-intro" hidden></div>
+
+    <form class="tool" id="split" novalidate onsubmit="return false">
+      <div class="dropzone" id="s-drop">
+        <p>Drag and drop a PDF here, or</p>
+        <label class="btn btn--sm" for="s-file">Choose a PDF</label>
+        <input type="file" id="s-file" class="visually-hidden" accept="application/pdf,.pdf">
+      </div>
+
+      <h3 class="visually-hidden">Selected file</h3>
+      <ol class="file-list" id="s-list"></ol>
+      <div id="s-view"></div>
+
+      <fieldset>
+        <legend>What to do</legend>
+        <div class="tool__actions">
+          <label class="check" for="s-mode-extract"><input type="radio" name="s-mode" id="s-mode-extract" value="extract" checked> Extract pages into one PDF</label>
+          <label class="check" for="s-mode-single"><input type="radio" name="s-mode" id="s-mode-single" value="single"> Split into single pages</label>
+        </div>
+        <div class="field" id="s-range-field">
+          <label for="s-range">Pages to extract</label>
+          <input type="text" id="s-range" class="mono" autocomplete="off" spellcheck="false" aria-describedby="s-range-hint" placeholder="e.g. 1-3, 5">
+          <span class="field__hint" id="s-range-hint">Page numbers and ranges separated by commas, for example <code>1-3, 5, 8-10</code>. <code>8-</code> means page 8 to the end.</span>
+        </div>
+      </fieldset>
+
+      <p class="tool__error" id="s-error" role="alert"></p>
+
+      <div class="tool__actions">
+        <button class="btn btn--sm" type="button" id="s-run" disabled>Extract pages</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="s-clear" disabled>Choose another file</button>
+      </div>
+
+      <div id="s-result" hidden>
+        <div class="tool__actions">
+          <a class="btn btn--sm" id="s-download" href="#" download="extracted.pdf">Download</a>
+        </div>
+      </div>
+      <h3 class="visually-hidden" id="s-pages-title" hidden>Single-page files</h3>
+      <ol class="file-list" id="s-pages"></ol>
+      <p class="tool__note" id="s-status" role="status" aria-live="polite"></p>
+    </form>
+    <div class="ad-spot" data-spot="below-tool" hidden></div>
+
+    <h2 id="how-to-use">How to split a PDF</h2>
+    <ul>
+      <li>Drop a PDF on the box or press <strong>Choose a PDF</strong>. Its name, size and number
+        of pages appear below the box.</li>
+      <li>To keep some pages, leave <strong>Extract pages into one PDF</strong> selected and type
+        the pages you want, then press <strong>Extract pages</strong>. You get one new PDF.</li>
+      <li>To break the whole file apart, choose <strong>Split into single pages</strong>. You get
+        a list with one download link per page, named after the original file and the page
+        number, such as <code>report-page-007.pdf</code>.</li>
+    </ul>
+
+    <h2 id="ranges">Writing page ranges</h2>
+    <p>
+      Separate page numbers and ranges with commas. A range is two page numbers joined by a
+      hyphen, smaller number first. Spaces do not matter. The pages appear in the new PDF in the
+      order you type them, so <code>5, 1-3</code> puts page 5 first, and a page you list twice is
+      only included once.
+    </p>
+    <p>
+      For example, in a 12-page PDF, <code>1-3, 5, 8-10</code> selects seven pages: 1, 2, 3, 5,
+      8, 9 and 10. <code>10-</code> selects pages 10, 11 and 12. If you type a page that does not
+      exist, such as <code>14</code>, or a backwards range such as <code>8-3</code>, the tool tells
+      you what is wrong instead of guessing.
+    </p>
+
+    <div class="ad-spot" data-spot="in-article" hidden></div>
+    <h2 id="how-it-works">How it works, and its limits</h2>
+    <p>
+      The tool uses the open-source
+      <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener">pdf-lib</a> library inside
+      this page. It copies the chosen pages, along with the fonts and images they use, into a new
+      document. Nothing is redrawn or re-compressed, so the quality is identical to the original.
+      A single page can still be fairly large if it uses big embedded fonts or images, because
+      those come with it.
+    </p>
+    <p>
+      Since the file stays on your device, speed depends on that device. Splitting a long document
+      into single pages creates many files at once and can take a while on a phone. Bookmarks are
+      not carried into the new files, and fillable form fields may not keep working. The tool
+      cannot open password-protected or encrypted PDFs, and it cannot remove a password or shrink
+      a file.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Can I download all the single pages at once?</strong> Not as one ZIP file. Each page
+      has its own link, so you can download just the pages you need.
+    </p>
+    <p>
+      <strong>Can I delete pages with this?</strong> Yes, indirectly: extract every page except the
+      ones you want to remove. To drop page 4 from a 10-page file, extract <code>1-3, 5-10</code>.
+    </p>
+    <p>
+      <strong>Is the original file changed?</strong> No. The tool only reads it and creates new
+      files; your original stays exactly as it was.
+    </p>
+    <div class="ad-spot" data-spot="page-end" hidden></div>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer__links" aria-label="Footer">
+      <a href="/tools/">Tools</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Use</a>
+    </nav>
+    <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
+  </footer>
+
+  <script src="/js/main.js?v=3e797eb1" defer></script>
+  <script src="/js/vendor/pdf-lib.min.js?v=3e797eb1" defer></script>
+  <script src="/js/pdf-viewer.js?v=3e797eb1" defer></script>
+  <script src="/js/tools/split-pdf.js?v=3e797eb1" defer></script>
+</body>
+
+</html>

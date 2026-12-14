@@ -1,0 +1,103 @@
+    <div class="doc__header">
+      <h1>Unit Converter</h1>
+    </div>
+    <p class="doc__intro">
+      Convert length, weight, temperature, volume, area, speed and file size, including tola for
+      gold and silver.
+    </p>
+
+    <form class="tool" id="un" novalidate onsubmit="return false">
+      <div class="field-row">
+        <div class="field">
+          <label for="un-kind">What do you want to convert?</label>
+          <select id="un-kind">
+            <option value="length" selected>Length</option>
+            <option value="weight">Weight (and tola)</option>
+            <option value="temperature">Temperature</option>
+            <option value="volume">Volume</option>
+            <option value="area">Area</option>
+            <option value="speed">Speed</option>
+            <option value="data">File size</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="un-amount">Amount</label>
+          <input type="text" id="un-amount" inputmode="decimal" placeholder="e.g. 5" autocomplete="off">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="un-from">From</label>
+          <select id="un-from"></select>
+        </div>
+        <div class="field">
+          <label for="un-to">To</label>
+          <select id="un-to"></select>
+        </div>
+      </div>
+      <p class="tool__error" id="un-error" role="alert"></p>
+      <dl class="stats" aria-live="polite">
+        <div class="stat stat--accent">
+          <dt>Result</dt>
+          <dd id="un-result">&ndash;</dd>
+        </div>
+      </dl>
+      <div class="tool__actions">
+        <button class="btn btn--sm btn--ghost" type="button" id="un-swap">Swap units</button>
+      </div>
+      <p class="tool__note" id="un-rate"></p>
+      <div class="table-scroll table-scroll--full">
+        <table>
+          <thead><tr><th>In every unit</th><th class="num">Amount</th></tr></thead>
+          <tbody id="un-all"></tbody>
+        </table>
+      </div>
+    </form>
+
+    <h2 id="how-to-use">How to use it</h2>
+    <ul>
+      <li>Choose what you are converting, type the amount and pick the two units.</li>
+      <li><strong>Swap units</strong> turns the conversion around.</li>
+      <li>The table below the result shows the same amount in every unit of that kind.</li>
+    </ul>
+    <p>
+      For Ropani, Aana, Bigha and Kattha, use the
+      <a href="/tools/land-area-converter/">Land Area Converter</a>. Everything is worked out in your
+      browser.
+    </p>
+
+    <h2 id="values">Useful values</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Unit</th><th>Equals</th></tr></thead>
+        <tbody>
+          <tr><td>1 inch</td><td>2.54 centimetres</td></tr>
+          <tr><td>1 foot</td><td>30.48 centimetres</td></tr>
+          <tr><td>1 mile</td><td>1.609344 kilometres</td></tr>
+          <tr><td>1 tola</td><td>11.6638 grams</td></tr>
+          <tr><td>1 pound</td><td>0.4536 kilograms</td></tr>
+          <tr><td>1 quintal</td><td>100 kilograms</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="example">Worked example</h2>
+    <p>
+      A person who is 5 feet 7 inches tall is 67 inches (5 &times; 12 + 7). Multiply by 2.54 to get
+      170.18 centimetres.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Why does my 1 TB drive show less space?</strong> Drive makers count in thousands, while
+      some computers count in 1,024s. A drive sold as 1 TB shows as about 931 GiB, which some systems
+      still label &ldquo;GB&rdquo;. Nothing is missing.
+    </p>
+    <p>
+      <strong>Are the results exact?</strong> Very close. Long results are rounded to a sensible
+      number of digits on screen.
+    </p>
+    <p>
+      <strong>Is a tola the same everywhere?</strong> This page uses 11.6638 grams. Some sellers
+      round it, so check the grams when you buy gold.
+    </p>

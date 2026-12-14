@@ -1,0 +1,111 @@
+    <div class="doc__header">
+      <h1>Rotate PDF Pages</h1>
+    </div>
+    <p class="doc__intro">
+      Turn every page of a PDF, or just the pages you pick, by 90, 180 or 270 degrees and save
+      the result. It runs in your browser, so the file is never uploaded.
+    </p>
+
+    <form class="tool" id="rotate" novalidate onsubmit="return false">
+      <div class="dropzone" id="r-drop">
+        <p>Drag and drop a PDF here, or</p>
+        <label class="btn btn--sm" for="r-file">Choose a PDF</label>
+        <input type="file" id="r-file" class="visually-hidden" accept="application/pdf,.pdf">
+      </div>
+
+      <h3 class="visually-hidden">Selected file</h3>
+      <ol class="file-list" id="r-list"></ol>
+      <div id="r-view"></div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="r-angle">Rotate by</label>
+          <select id="r-angle">
+            <option value="90">90&deg; clockwise</option>
+            <option value="180">180&deg; (upside down)</option>
+            <option value="270">90&deg; anticlockwise</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="r-which">Pages</label>
+          <select id="r-which">
+            <option value="all">All pages</option>
+            <option value="some">Only these pages&hellip;</option>
+          </select>
+        </div>
+      </div>
+      <div class="field" id="r-range-field" style="display: none; margin-bottom: 18px">
+        <label for="r-range">Pages to rotate</label>
+        <input type="text" id="r-range" class="mono" autocomplete="off" spellcheck="false" aria-describedby="r-range-hint" placeholder="e.g. 1-3, 5">
+        <span class="field__hint" id="r-range-hint">Page numbers and ranges separated by commas, for example <code>1-3, 5, 8-10</code>. <code>8-</code> means page 8 to the end.</span>
+      </div>
+
+      <p class="tool__error" id="r-error" role="alert"></p>
+
+      <div class="tool__actions">
+        <button class="btn btn--sm" type="button" id="r-run" disabled>Rotate and download</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="r-clear" disabled>Choose another file</button>
+      </div>
+
+      <div id="r-result" hidden>
+        <div class="tool__actions">
+          <a class="btn btn--sm" id="r-download" href="#" download="rotated.pdf">Download</a>
+        </div>
+      </div>
+      <p class="tool__note" id="r-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <h2 id="how-to-use">How to rotate a PDF</h2>
+    <ul>
+      <li>Drop a PDF on the box or press <strong>Choose a PDF</strong>. The tool shows its page
+        count and how many pages are already rotated.</li>
+      <li>Choose the direction. Clockwise is the way a clock's hands move; 180&deg; turns a page
+        upside down.</li>
+      <li>Keep <strong>All pages</strong>, or choose <strong>Only these pages</strong> and type
+        page numbers and ranges such as <code>2, 4-6</code>. This is handy when a few pages of a
+        scanned document came out sideways.</li>
+      <li>Press <strong>Rotate and download</strong>. The new file is named after the original
+        with <code>-rotated</code> added. You can change the settings and download again; each
+        download starts from your original file.</li>
+    </ul>
+
+    <h2 id="how-it-works">How rotation is stored in a PDF</h2>
+    <p>
+      Every PDF page can carry a rotation value, a multiple of 90 degrees, that tells a reader to
+      turn the page clockwise when it displays or prints it. This tool changes only that value,
+      using the open-source <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener">pdf-lib</a>
+      library. The page content is not redrawn, so the rotation is lossless: text stays sharp and
+      selectable, and images are not re-compressed.
+    </p>
+    <p>
+      The new rotation is added to whatever the page already had. A page stored at 90&deg; that
+      you rotate a further 90&deg; clockwise ends up at 180&deg;. A page at 270&deg; rotated by
+      180&deg; reaches 450&deg;, which is the same as 90&deg;, so it is saved as 90&deg;. Rotating
+      90&deg; anticlockwise is the same as 270&deg; clockwise.
+    </p>
+    <p>
+      Unlike merging or splitting, the rest of the document is kept as it is, including bookmarks
+      and form fields. The file stays on your device, so a very large PDF is limited by your
+      device's memory and speed rather than by an upload.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>My PDF viewer already lets me rotate the view. Why use this?</strong> A viewer's
+      rotate button usually changes only what you see on your screen. Saving the rotation into the
+      file means anyone who opens it, or prints it, sees the pages the right way up.
+    </p>
+    <p>
+      <strong>Can it straighten a slightly crooked scan?</strong> No. PDF page rotation only works
+      in steps of 90 degrees.
+    </p>
+    <p>
+      <strong>What about password-protected or signed PDFs?</strong> Encrypted or
+      password-protected files cannot be opened here, and the tool cannot remove passwords. If a
+      PDF has a digital signature, any change, including a rotation, will make that signature
+      show as invalid, so rotate before signing.
+    </p>
+    <p>
+      <strong>Does it make the file smaller?</strong> No, this tool does not compress. The saved
+      file is usually close to the original size.
+    </p>

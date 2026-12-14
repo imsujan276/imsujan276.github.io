@@ -1,0 +1,146 @@
+    <div class="doc__header">
+      <h1>Image Converter</h1>
+    </div>
+    <p class="doc__intro">
+      Convert an image to PNG, JPEG or WebP. It also opens GIF, BMP and SVG files, as long as your
+      browser can display them.
+    </p>
+
+    <form class="tool" id="image-converter" novalidate onsubmit="return false">
+      <div class="dropzone" id="cv-drop">
+        <p class="dropzone__text">Drag and drop an image here, paste one, or choose a file.</p>
+        <label class="visually-hidden" for="cv-file">Choose an image to convert</label>
+        <input type="file" id="cv-file" accept="image/*,.svg">
+        <p class="field__hint" id="cv-info">PNG, JPG, WebP, GIF, BMP or SVG. Nothing leaves your device.</p>
+      </div>
+
+      <div class="tool__actions">
+        <button class="btn btn--sm btn--ghost" type="button" id="cv-sample">Try a transparent sample</button>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="cv-format">Convert to</label>
+          <select id="cv-format">
+            <option value="image/png" selected>PNG</option>
+            <option value="image/jpeg">JPEG</option>
+            <option value="image/webp">WebP</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cv-q">Quality (JPEG, WebP): <span id="cv-q-val">90</span></label>
+          <input type="range" id="cv-q" min="10" max="100" step="1" value="90">
+        </div>
+        <div class="field">
+          <label for="cv-bg">Background for JPEG</label>
+          <input type="color" id="cv-bg" value="#ffffff">
+        </div>
+        <div class="field">
+          <label for="cv-scale">Scale (handy for SVG)</label>
+          <select id="cv-scale">
+            <option value="1" selected>1&times; (original size)</option>
+            <option value="2">2&times;</option>
+            <option value="3">3&times;</option>
+            <option value="4">4&times;</option>
+          </select>
+        </div>
+      </div>
+      <p class="tool__note" id="cv-webp-note" aria-live="polite"></p>
+
+      <p class="tool__error" id="cv-error" role="alert"></p>
+
+      <dl class="stats" aria-live="polite">
+        <div class="stat">
+          <dt>Input</dt>
+          <dd id="cv-in">&ndash;</dd>
+        </div>
+        <div class="stat stat--accent">
+          <dt>Output</dt>
+          <dd id="cv-out">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Dimensions (px)</dt>
+          <dd id="cv-dims">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Transparency</dt>
+          <dd id="cv-alpha">&ndash;</dd>
+        </div>
+      </dl>
+      <p class="tool__note" id="cv-note" aria-live="polite"></p>
+
+      <div id="cv-result" hidden>
+        <figure class="img-preview">
+          <img id="cv-preview" alt="">
+        </figure>
+        <div class="tool__actions">
+          <a class="btn btn--sm" id="cv-download" href="#" download>Download</a>
+        </div>
+      </div>
+    </form>
+
+    <h2 id="how-to-use">How to use the image converter</h2>
+    <ul>
+      <li>Drop an image on the box, paste one, or choose a file. The conversion runs in your
+        browser, so the image is never uploaded.</li>
+      <li>Choose the format to convert to. For JPEG and WebP, set the quality; for JPEG, also pick
+        the colour that transparent areas should become.</li>
+      <li>Check the preview, which sits on a checkerboard so you can see any transparency, then
+        press <strong>Download</strong>.</li>
+    </ul>
+
+    <h2 id="formats">PNG, JPEG or WebP: which to choose</h2>
+    <ul>
+      <li><strong>PNG</strong> is lossless and supports transparency. Use it for logos, icons,
+        screenshots and graphics with sharp text, and for copies you will edit again.</li>
+      <li><strong>JPEG</strong> is lossy and has no transparency, but gives small files for
+        photographs and is accepted almost everywhere, including older software and strict upload
+        forms.</li>
+      <li><strong>WebP</strong> can be lossy or lossless and supports transparency. It usually
+        gives smaller files than JPEG or PNG for the same look, and all current major browsers
+        display it, though some upload forms and older programs still accept only JPEG or PNG.</li>
+    </ul>
+    <p>
+      Some browsers cannot create WebP files from a canvas. This page checks yours when it loads;
+      if WebP saving is not supported, the option is turned off and a message says so.
+    </p>
+
+    <h2 id="transparency">Why transparent images need a background for JPEG</h2>
+    <p>
+      A PNG or WebP can mark pixels as fully or partly transparent. JPEG cannot: every pixel must
+      have a solid colour. If transparent pixels were simply saved as they are, the browser's
+      encoder would turn them black, which is why a logo converted carelessly often ends up on a
+      black box.
+    </p>
+    <p>
+      So when the image has transparency and you choose JPEG, this tool first paints your chosen
+      background colour (white by default) behind the image. Soft, semi-transparent edges are
+      blended with that colour, so pick the colour of the page or slide where the image will sit to
+      avoid a light or dark fringe. If you need the transparency itself, convert to PNG or WebP
+      instead.
+    </p>
+
+    <h2 id="other-inputs">GIF, BMP and SVG files</h2>
+    <p>
+      The converter can read anything your browser can display. A <strong>GIF</strong> is
+      converted as a single still frame, so animation is lost. A <strong>BMP</strong> is usually
+      uncompressed, so converting it to PNG keeps exactly the same pixels in a much smaller file.
+      An <strong>SVG</strong> is a vector drawing, so it is drawn at its own width and height; use
+      the scale option to get a sharp, larger PNG for an app icon or a slide. An SVG with no width
+      or height set may not open.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Does converting a JPEG to PNG improve its quality?</strong> No. The detail JPEG threw
+      away does not come back; the PNG only stops further loss, and is usually larger.
+    </p>
+    <p>
+      <strong>Is photo metadata kept?</strong> No. The new file contains only pixels, so EXIF data
+      such as camera details and GPS location is removed.
+    </p>
+    <p>
+      <strong>Can I convert several images at once?</strong> This page does one at a time. The
+      <a href="/tools/image-compressor/">image compressor</a> accepts a batch and can save them all
+      as JPEG, WebP or PNG.
+    </p>

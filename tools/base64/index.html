@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Base64 Encode and Decode - UTF-8 and URL-safe</title>
+  <meta name="description" content="Encode text to Base64 or decode Base64 to text, with full UTF-8 support (including Nepali) and a URL-safe option. Runs entirely in your browser.">
+  <meta name="author" content="Sujan Gainju">
+  <meta name="theme-color" content="#0a192f">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sujangainju.com.np/tools/base64/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sujangainju.com.np/tools/base64/">
+  <meta property="og:title" content="Base64 Encode and Decode - UTF-8 and URL-safe">
+  <meta property="og:description" content="Encode text to Base64 or decode Base64 to text, with full UTF-8 support (including Nepali) and a URL-safe option. Runs entirely in your browser.">
+  <meta property="og:image" content="https://sujangainju.com.np/assets/profile.png">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/logo192.png">
+  <link rel="manifest" href="/manifest.json">
+
+  <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/global.css?v=3e797eb1">
+  <link rel="stylesheet" href="/css/page.css?v=3e797eb1">
+  <link rel="stylesheet" href="/css/tools.css?v=3e797eb1">
+
+  <!-- Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-9000154121468885">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9000154121468885"
+    crossorigin="anonymous"></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4YWZT8ERH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-P4YWZT8ERH');
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://sujangainju.com.np/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://sujangainju.com.np/tools/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Base64 Encode and Decode",
+        "item": "https://sujangainju.com.np/tools/base64/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Base64 Encoder and Decoder",
+    "url": "https://sujangainju.com.np/tools/base64/",
+    "description": "Encode text to Base64 or decode Base64 to text, with full UTF-8 support (including Nepali) and a URL-safe option. Runs entirely in your browser.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (runs in the browser)",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "NPR"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Sujan Gainju",
+      "url": "https://sujangainju.com.np/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="nav nav--pages" aria-label="Primary">
+    <div class="nav__inner">
+      <a class="nav__brand" href="/">Sujan Gainju</a>
+      <ul class="nav__links">
+        <li><a class="nav__link nav__link--text" href="/tools/" aria-current="true">tools</a></li>
+        <li><a class="nav__link nav__link--text" href="/about/">about</a></li>
+        <li><a class="nav__link nav__link--text" href="/contact/">contact</a></li>
+        <li class="nav__social">
+          <a class="nav__link nav__link--icon" href="mailto:sujangainju01@gmail.com" aria-label="Email Sujan">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://github.com/imsujan276" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://www.linkedin.com/in/sujan-gainju-415147114" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://pub.dev/publishers/sujangainju.com.np/packages" target="_blank" rel="noopener" aria-label="Packages on pub.dev">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="doc doc--wide" id="main">
+    <a class="doc__eyebrow" href="/tools/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      All tools
+    </a>
+
+    <div class="doc__header">
+      <h1>Base64 Encode and Decode</h1>
+    </div>
+    <p class="doc__intro">
+      Convert text to Base64 and back. Handles any Unicode text, including Nepali and emoji, and
+      can produce URL-safe Base64 for tokens and links. Everything happens in your browser.
+    </p>
+    <div class="ad-spot" data-spot="below-intro" hidden></div>
+
+    <form class="tool" id="b64" novalidate onsubmit="return false">
+      <div class="tool__actions" role="radiogroup" aria-label="Direction">
+        <label class="check"><input type="radio" name="b64-mode" value="encode" checked> Encode (text &rarr; Base64)</label>
+        <label class="check"><input type="radio" name="b64-mode" value="decode"> Decode (Base64 &rarr; text)</label>
+        <label class="check"><input type="checkbox" id="b64-url"> URL-safe</label>
+      </div>
+
+      <div class="field">
+        <label for="b64-in" id="b64-in-label">Text to encode</label>
+        <textarea id="b64-in" class="mono" spellcheck="false" autocomplete="off" placeholder="Type or paste your text here"></textarea>
+      </div>
+
+      <p class="tool__error" id="b64-err" role="alert"></p>
+
+      <div class="field">
+        <label for="b64-out" id="b64-out-label">Base64</label>
+        <textarea id="b64-out" class="mono" spellcheck="false" readonly></textarea>
+      </div>
+
+      <div class="tool__actions">
+        <button class="btn btn--sm" type="button" id="b64-copy">Copy result</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="b64-swap">Swap</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="b64-clear">Clear</button>
+      </div>
+      <p class="tool__note" id="b64-stats"></p>
+    </form>
+    <div class="ad-spot" data-spot="below-tool" hidden></div>
+
+    <h2 id="how-to-use">How to use it</h2>
+    <ul>
+      <li>Choose <strong>Encode</strong> to turn text into Base64, or <strong>Decode</strong> to
+        read a Base64 string. The result updates as you type.</li>
+      <li>Tick <strong>URL-safe</strong> to use <code>-</code> and <code>_</code> instead of
+        <code>+</code> and <code>/</code>, without <code>=</code> padding. When decoding, both
+        forms are accepted either way.</li>
+      <li><strong>Swap</strong> moves the result into the input and flips the direction, which is
+        a quick way to check a round trip.</li>
+    </ul>
+
+    <h2 id="how-it-works">How Base64 works</h2>
+    <p>
+      Base64 represents binary data using 64 safe characters: <code>A&ndash;Z</code>,
+      <code>a&ndash;z</code>, <code>0&ndash;9</code>, <code>+</code> and <code>/</code>. It takes
+      the input three bytes (24 bits) at a time and splits them into four groups of 6 bits; each
+      group becomes one character. When the input length is not a multiple of three, the output is
+      padded with one or two <code>=</code> signs.
+    </p>
+    <p>
+      Because every 3 bytes become 4 characters, Base64 output is about 33% larger than the
+      input. For example, the text <code>Nepal</code> (5 bytes) encodes to <code>TmVwYWw=</code>
+      (8 characters).
+    </p>
+    <p>
+      Text is first turned into bytes using UTF-8. That matters for Nepali: each Devanagari
+      character takes three bytes in UTF-8, so <code>नमस्ते</code> (six code points) becomes 18
+      bytes and 24 Base64 characters. Tools that skip the UTF-8 step, such as calling the
+      browser's <code>btoa()</code> directly, fail on any character outside Latin-1.
+    </p>
+
+    <div class="ad-spot" data-spot="in-article" hidden></div>
+    <h2 id="uses">Where you will see it</h2>
+    <ul>
+      <li><strong>JWTs</strong> (JSON Web Tokens) are three URL-safe Base64 parts separated by
+        dots. Decoding the middle part shows the token's claims &mdash; but decoding is not
+        verifying, and the signature still needs checking on the server.</li>
+      <li><strong>Data URIs</strong> embed small images in HTML or CSS as
+        <code>data:image/png;base64,...</code>.</li>
+      <li><strong>Email attachments</strong> and <strong>HTTP Basic authentication</strong>
+        headers both use Base64.</li>
+    </ul>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Is Base64 encryption?</strong> No. Anyone can decode it instantly. It is an encoding
+      for moving data safely through systems that expect text; never use it to hide a password or
+      secret.
+    </p>
+    <p>
+      <strong>Why does decoding say the input is invalid?</strong> The string may contain
+      characters outside the Base64 alphabet, or may have been cut off. Spaces and line breaks are
+      ignored, so wrapped Base64 from an email is fine.
+    </p>
+    <p>
+      <strong>The decoded text looks garbled. Why?</strong> The original data was probably binary
+      (an image or a compressed file), not text, so it cannot be shown as readable characters.
+    </p>
+    <div class="ad-spot" data-spot="page-end" hidden></div>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer__links" aria-label="Footer">
+      <a href="/tools/">Tools</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Use</a>
+    </nav>
+    <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
+  </footer>
+
+  <script src="/js/main.js?v=3e797eb1" defer></script>
+  <script src="/js/tools/base64.js?v=3e797eb1" defer></script>
+</body>
+
+</html>

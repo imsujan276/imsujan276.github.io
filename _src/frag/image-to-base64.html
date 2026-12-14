@@ -1,0 +1,108 @@
+    <div class="doc__header">
+      <h1>Image to Base64 Converter</h1>
+    </div>
+    <p class="doc__intro">
+      Turn an image into a Base64 data URI, ready to paste into HTML, CSS or JSON.
+    </p>
+
+    <form class="tool" id="image-to-base64" novalidate onsubmit="return false">
+      <div class="dropzone" id="b64-drop">
+        <p class="dropzone__text">Drag and drop an image here, paste one, or choose a file.</p>
+        <label class="visually-hidden" for="b64-file">Choose an image to encode</label>
+        <input type="file" id="b64-file" accept="image/*,.svg,.ico">
+        <p class="field__hint">PNG, JPG, WebP, GIF, SVG or ICO. Nothing leaves your device.</p>
+      </div>
+
+      <p class="tool__error" id="b64-error" role="alert"></p>
+
+      <dl class="stats" aria-live="polite">
+        <div class="stat">
+          <dt>Original file</dt>
+          <dd id="b64-orig">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Base64 length</dt>
+          <dd id="b64-len">&ndash;</dd>
+        </div>
+        <div class="stat stat--accent">
+          <dt>Size increase</dt>
+          <dd id="b64-inc">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Pixels</dt>
+          <dd id="b64-dims">&ndash;</dd>
+        </div>
+      </dl>
+
+      <h3 class="visually-hidden">Encoded output</h3>
+      <ul class="copy-list" id="b64-out"></ul>
+      <p class="tool__note" id="b64-note" aria-live="polite"></p>
+
+    </form>
+
+    <h2 id="how-to-use">How to use it</h2>
+    <ul>
+      <li>Drop an image on the box, paste one, or choose a file. It is read in your browser and
+        never uploaded.</li>
+      <li>Copy the line you need: the full <strong>data URI</strong>, the <strong>raw
+        Base64</strong> (for an API or JSON field that asks for it), a ready <code>&lt;img&gt;</code>
+        tag, or a CSS <code>background-image</code> declaration.</li>
+      <li>Fill in the <code>alt</code> text in the <code>&lt;img&gt;</code> tag with a short
+        description of the image, or leave it empty if the image is purely decorative.</li>
+    </ul>
+    <p>
+      The file's bytes are encoded exactly as they are, without re-saving the image, so the picture
+      is identical to the original.
+    </p>
+
+    <h2 id="size">Why Base64 is about a third bigger</h2>
+    <p>
+      Base64 writes binary data using only 64 safe text characters (A&ndash;Z, a&ndash;z,
+      0&ndash;9, <code>+</code> and <code>/</code>). Each character carries 6 bits, so every 3 bytes
+      of the file become 4 characters, padded with <code>=</code> at the end. The encoded length is
+      <code>4 &times; ceil(bytes &divide; 3)</code>.
+    </p>
+    <p>
+      A 30,000-byte PNG becomes 40,000 characters of Base64: 33.3% larger. The data URI adds the
+      22-character prefix <code>data:image/png;base64,</code>, for 40,022 characters in total. Very
+      small files show slightly more than 33% because of the padding: 5,000 bytes become 6,668
+      characters, a 33.4% increase. The figures above are calculated from your actual file.
+    </p>
+
+    <h2 id="when-to-inline">When inlining an image makes sense</h2>
+    <ul>
+      <li>Tiny images such as small icons, bullets or blurred placeholders, where an extra request
+        would cost more than the few bytes added.</li>
+      <li>Self-contained files: a single HTML report, demo or offline page that must work without
+        any separate image files.</li>
+      <li>APIs, JSON and test fixtures that need an image carried as text.</li>
+    </ul>
+
+    <h2 id="when-not">When it does not</h2>
+    <ul>
+      <li>Anything over a few kilobytes. The 33% overhead adds up, and compression on the server
+        only recovers part of it.</li>
+      <li>Images used on many pages. A separate file is downloaded once and cached; an inline copy
+        is downloaded again inside every page or stylesheet that contains it, and again whenever
+        that file changes.</li>
+      <li>Large images in CSS. Stylesheets block rendering until they load, so a big inline image
+        there delays the whole page.</li>
+      <li>Email. Support for data URI images varies between email clients, so attached or hosted
+        images are safer.</li>
+    </ul>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>What is the difference between the data URI and the raw Base64?</strong> The raw
+      Base64 is just the encoded bytes. The data URI adds <code>data:</code>, the file type and
+      <code>;base64,</code> in front, so a browser knows how to read it.
+    </p>
+    <p>
+      <strong>Is there a better option for SVG?</strong> Often, yes. SVG is already text, so a
+      URL-encoded SVG data URI is usually smaller than a Base64 one.
+    </p>
+    <p>
+      <strong>Should I compress the image first?</strong> Yes. Each byte you save removes about
+      1.33 characters from the Base64, so run large images through the
+      <a href="/tools/image-compressor/">image compressor</a> first.
+    </p>

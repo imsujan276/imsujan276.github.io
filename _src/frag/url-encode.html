@@ -1,0 +1,144 @@
+    <div class="doc__header">
+      <h1>URL Encoder and Decoder</h1>
+    </div>
+    <p class="doc__intro">
+      Percent-encode text for use in a URL, decode an encoded URL back to readable text, or break
+      a URL into its parts and query parameters.
+    </p>
+
+    <form class="tool" id="url" novalidate onsubmit="return false">
+      <div class="field">
+        <label for="u-in">Input</label>
+        <textarea id="u-in" class="mono" spellcheck="false" autocomplete="off" placeholder="Type or paste text or an encoded URL here"></textarea>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="u-mode">Encode with</label>
+          <select id="u-mode">
+            <option value="component" selected>encodeURIComponent (a value)</option>
+            <option value="uri">encodeURI (a whole URL)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tool__actions">
+        <button class="btn btn--sm" type="button" id="u-encode">Encode</button>
+        <button class="btn btn--sm" type="button" id="u-decode">Decode</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="u-swap">Use output as input</button>
+        <label class="check" for="u-plus"><input type="checkbox" id="u-plus"> Decode + as a space</label>
+      </div>
+
+      <p class="tool__error" id="u-error" role="alert"></p>
+
+      <div class="field">
+        <label for="u-out">Output</label>
+        <textarea id="u-out" class="mono" readonly spellcheck="false"></textarea>
+      </div>
+      <div class="tool__actions">
+        <button class="btn btn--sm btn--ghost" type="button" id="u-copy">Copy output</button>
+      </div>
+    </form>
+
+    <form class="tool" id="url-parse" novalidate onsubmit="return false">
+      <div class="field">
+        <label for="p-in">Parse a URL</label>
+        <input type="text" id="p-in" class="mono" spellcheck="false" autocomplete="off" placeholder="https://example.com/page?id=42">
+      </div>
+
+      <p class="tool__error" id="p-error" role="alert"></p>
+
+      <h3 class="visually-hidden">URL parts</h3>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Part</th><th>Value</th></tr>
+          </thead>
+          <tbody id="p-parts"></tbody>
+        </table>
+      </div>
+
+      <h3 class="visually-hidden">Query parameters</h3>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Parameter</th><th>Decoded value</th></tr>
+          </thead>
+          <tbody id="p-query"></tbody>
+        </table>
+      </div>
+    </form>
+
+    <h2 id="how-to-use">How to use it</h2>
+    <ul>
+      <li>Paste text or a URL into <strong>Input</strong>, then press <strong>Encode</strong> or
+        <strong>Decode</strong>. Everything happens in your browser; nothing is uploaded.</li>
+      <li>Choose <strong>encodeURIComponent</strong> when you are encoding one piece of a URL, such
+        as a search term or a parameter value. Choose <strong>encodeURI</strong> when you have a
+        complete URL that only needs spaces and non-ASCII characters fixed.</li>
+      <li>Tick <strong>Decode + as a space</strong> for data from HTML forms or query strings,
+        where a space is often sent as <code>+</code>.</li>
+      <li>Use <strong>Parse a URL</strong> to see the protocol, host, path and each query
+        parameter, already decoded.</li>
+    </ul>
+
+    <h2 id="percent-encoding">What percent-encoding does</h2>
+    <p>
+      A URL may only contain a limited set of ASCII characters, and some of those, such as
+      <code>?</code>, <code>&amp;</code>, <code>=</code> and <code>#</code>, have special jobs.
+      Anything else has to be written as bytes in the form <code>%XX</code>, where XX is the byte
+      in hexadecimal. A space becomes <code>%20</code> and <code>&amp;</code> becomes
+      <code>%26</code>.
+    </p>
+    <p>
+      Characters outside ASCII are first converted to UTF-8 bytes, and each byte is encoded. The
+      Nepali word <code>नमस्ते</code> is six characters but 18 bytes in UTF-8, so it becomes
+      <code>%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87</code>. Modern browsers show
+      the readable form in the address bar, but send the encoded form.
+    </p>
+
+    <h2 id="component-vs-uri">encodeURIComponent or encodeURI?</h2>
+    <p>
+      Both are built into JavaScript and both encode spaces and non-ASCII characters. They differ
+      in which ASCII punctuation they leave alone.
+    </p>
+    <ul>
+      <li><code>encodeURIComponent</code> leaves only letters, digits and
+        <code>- _ . ! ~ * ' ( )</code> unchanged. Everything else, including <code>/ ? : &amp; = #</code>,
+        is encoded. Use it for a single value you are putting inside a URL.</li>
+      <li><code>encodeURI</code> also leaves <code>; , / ? : @ &amp; = + $ #</code> unchanged,
+        because they give a URL its structure. Use it only on a whole URL.</li>
+    </ul>
+    <p>
+      For example, <code>a b&amp;c=d/é</code> encoded with <code>encodeURIComponent</code> becomes
+      <code>a%20b%26c%3Dd%2F%C3%A9</code>, safe to use as one parameter value. Applied to the URL
+      <code>https://example.com/a b?q=é&amp;x=1#top</code>, <code>encodeURI</code> gives
+      <code>https://example.com/a%20b?q=%C3%A9&amp;x=1#top</code>, which still works as a link.
+      <code>encodeURIComponent</code> on the same URL encodes the <code>://</code>, the slashes
+      and the <code>?</code> too, so it is no longer a usable link on its own.
+    </p>
+    <p>
+      The common bug is using <code>encodeURI</code> on a parameter value. A search for
+      <code>momo &amp; chiya</code> would then keep its <code>&amp;</code>, and the server would
+      read <code>chiya</code> as the start of a new parameter. <code>encodeURIComponent</code>
+      gives <code>momo%20%26%20chiya</code>, which arrives intact.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Why does decoding fail with &ldquo;malformed&rdquo;?</strong> The input contains a
+      <code>%</code> that is not followed by two hex digits, such as <code>100%</code>, or the
+      <code>%XX</code> bytes do not form valid UTF-8, for example a multi-byte character that
+      was cut off. The tool tells you which, and leaves your input as it is.
+    </p>
+    <p>
+      <strong>Should a space be %20 or +?</strong> In the path of a URL, a space must be
+      <code>%20</code>. In a query string sent by an HTML form, browsers encode it as
+      <code>+</code>. Both JavaScript functions produce <code>%20</code>, which servers accept in
+      either place.
+    </p>
+    <p>
+      <strong>What about encoding twice?</strong> Encoding an already encoded string turns
+      <code>%20</code> into <code>%2520</code>. If you see <code>%25</code> in a URL, the text was
+      probably encoded twice; decode it twice to get the original.
+    </p>

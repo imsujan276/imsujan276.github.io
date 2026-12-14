@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VAT Calculator Nepal - Add or Remove 13% VAT</title>
+  <meta name="description" content="Add 13% VAT to a price or extract VAT from a VAT-inclusive amount. Shows the price before VAT, the VAT and the total, with formulas and examples.">
+  <meta name="author" content="Sujan Gainju">
+  <meta name="theme-color" content="#0a192f">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sujangainju.com.np/tools/vat-calculator-nepal/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sujangainju.com.np/tools/vat-calculator-nepal/">
+  <meta property="og:title" content="VAT Calculator Nepal - Add or Remove 13% VAT">
+  <meta property="og:description" content="Add 13% VAT to a price or extract VAT from a VAT-inclusive amount. Shows the price before VAT, the VAT and the total, with formulas and examples.">
+  <meta property="og:image" content="https://sujangainju.com.np/assets/profile.png">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/logo192.png">
+  <link rel="manifest" href="/manifest.json">
+
+  <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/global.css?v=3e797eb1">
+  <link rel="stylesheet" href="/css/page.css?v=3e797eb1">
+  <link rel="stylesheet" href="/css/tools.css?v=3e797eb1">
+
+  <!-- Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-9000154121468885">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9000154121468885"
+    crossorigin="anonymous"></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4YWZT8ERH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-P4YWZT8ERH');
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://sujangainju.com.np/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://sujangainju.com.np/tools/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "VAT Calculator Nepal",
+        "item": "https://sujangainju.com.np/tools/vat-calculator-nepal/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "VAT Calculator Nepal",
+    "url": "https://sujangainju.com.np/tools/vat-calculator-nepal/",
+    "description": "Add 13% VAT to a price or extract VAT from a VAT-inclusive amount. Shows the price before VAT, the VAT and the total, with formulas and examples.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (runs in the browser)",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "NPR"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Sujan Gainju",
+      "url": "https://sujangainju.com.np/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="nav nav--pages" aria-label="Primary">
+    <div class="nav__inner">
+      <a class="nav__brand" href="/">Sujan Gainju</a>
+      <ul class="nav__links">
+        <li><a class="nav__link nav__link--text" href="/tools/" aria-current="true">tools</a></li>
+        <li><a class="nav__link nav__link--text" href="/about/">about</a></li>
+        <li><a class="nav__link nav__link--text" href="/contact/">contact</a></li>
+        <li class="nav__social">
+          <a class="nav__link nav__link--icon" href="mailto:sujangainju01@gmail.com" aria-label="Email Sujan">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://github.com/imsujan276" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://www.linkedin.com/in/sujan-gainju-415147114" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://pub.dev/publishers/sujangainju.com.np/packages" target="_blank" rel="noopener" aria-label="Packages on pub.dev">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="doc" id="main">
+    <a class="doc__eyebrow" href="/tools/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      All tools
+    </a>
+
+    <div class="doc__header">
+      <h1>VAT Calculator (Nepal)</h1>
+    </div>
+    <p class="doc__intro">
+      Add 13% VAT to a price, or take the VAT out of a price that already includes it. See the
+      amount before VAT, the VAT itself and the total.
+    </p>
+    <div class="ad-spot" data-spot="below-intro" hidden></div>
+
+    <form class="tool" id="vat" novalidate onsubmit="return false">
+      <div class="field-row field-row--tight">
+        <div class="field">
+          <label for="vat-mode">Calculation</label>
+          <select id="vat-mode">
+            <option value="add" selected>Add VAT to a price</option>
+            <option value="extract">Extract VAT from a VAT-inclusive price</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="vat-amount" id="vat-amount-label">Price before VAT (Rs.)</label>
+          <input type="text" id="vat-amount" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,000">
+        </div>
+        <div class="field">
+          <label for="vat-rate">VAT rate (%)</label>
+          <input type="number" id="vat-rate" inputmode="decimal" min="0" max="100" step="any" value="13">
+        </div>
+      </div>
+
+      <p class="tool__error" id="vat-error" role="alert"></p>
+
+      <dl class="stats" aria-live="polite">
+        <div class="stat">
+          <dt>Amount before VAT</dt>
+          <dd id="vat-net">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>VAT</dt>
+          <dd id="vat-tax">&ndash;</dd>
+        </div>
+        <div class="stat stat--accent">
+          <dt>Total with VAT</dt>
+          <dd id="vat-total">&ndash;</dd>
+        </div>
+      </dl>
+      <p class="tool__note mono" id="vat-formula"></p>
+    </form>
+    <div class="ad-spot" data-spot="below-tool" hidden></div>
+
+    <h2 id="how-to-use">How to use the VAT calculator</h2>
+    <ul>
+      <li>Choose <strong>Add VAT</strong> when you have a price without VAT, for example a
+        quotation that says &ldquo;plus VAT&rdquo;, and want the amount the customer pays.</li>
+      <li>Choose <strong>Extract VAT</strong> when you have a total that already includes VAT,
+        such as a shop price or the grand total on a bill, and want to split it into the price
+        and the tax.</li>
+      <li>The rate starts at Nepal's standard 13%. You can change it if the rate changes or if you
+        need a different rate for another country.</li>
+    </ul>
+    <p>
+      Amounts are rounded to the nearest paisa (two decimal places). The calculation happens in
+      your browser and nothing is uploaded.
+    </p>
+
+    <h2 id="formulas">VAT formulas</h2>
+    <p><strong>Adding VAT</strong> to a price before VAT:</p>
+    <ul>
+      <li>VAT = price &times; rate &divide; 100</li>
+      <li>Total = price + VAT = price &times; (1 + rate &divide; 100). At 13% this is price
+        &times; 1.13.</li>
+    </ul>
+    <p><strong>Extracting VAT</strong> from a VAT-inclusive total:</p>
+    <ul>
+      <li>Price before VAT = total &divide; (1 + rate &divide; 100). At 13% this is total
+        &divide; 1.13.</li>
+      <li>VAT = total &minus; price before VAT. At 13% this is the same as total &times; 13
+        &divide; 113.</li>
+    </ul>
+
+    <div class="ad-spot" data-spot="in-article" hidden></div>
+    <h2 id="examples">Worked examples</h2>
+    <p>
+      <strong>Adding VAT.</strong> A service is quoted at Rs. 2,500 plus VAT. The VAT is
+      2,500 &times; 13 &divide; 100 = Rs. 325, so the bill comes to Rs. 2,825.
+    </p>
+    <p>
+      <strong>Extracting VAT.</strong> A phone costs Rs. 5,000 including VAT. The price before
+      VAT is 5,000 &divide; 1.13 = Rs. 4,424.78, and the VAT is 5,000 &minus; 4,424.78 =
+      Rs. 575.22.
+    </p>
+    <p>
+      <strong>A common mistake.</strong> Taking 13% of the inclusive price, 5,000 &times; 0.13 =
+      Rs. 650, overstates the VAT. The 13% applies to the price before VAT, not to a total that
+      already contains the tax. You can check: Rs. 1,000 plus 13% is Rs. 1,130, but 13% of
+      Rs. 1,130 is Rs. 146.90, not Rs. 130.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>What is the VAT rate in Nepal?</strong> The standard rate is 13%. Some goods and
+      services are exempt from VAT, so not every bill will include it.
+    </p>
+    <p>
+      <strong>Is this tax advice?</strong> No. It is a calculator for the arithmetic only.
+      Whether VAT applies to a particular sale, and how to file it, depends on your situation;
+      check with the Inland Revenue Department or a tax adviser.
+    </p>
+    <p>
+      <strong>Why is my bill a paisa or two different?</strong> Businesses may round each line
+      item before adding them up, while this calculator rounds only the final figures. Small
+      differences from rounding are normal.
+    </p>
+    <div class="ad-spot" data-spot="page-end" hidden></div>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer__links" aria-label="Footer">
+      <a href="/tools/">Tools</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Use</a>
+    </nav>
+    <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
+  </footer>
+
+  <script src="/js/main.js?v=3e797eb1" defer></script>
+  <script src="/js/tools/vat.js?v=3e797eb1" defer></script>
+</body>
+
+</html>

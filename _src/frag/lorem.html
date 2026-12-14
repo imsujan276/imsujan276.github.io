@@ -1,0 +1,108 @@
+    <div class="doc__header">
+      <h1>Lorem Ipsum Generator</h1>
+    </div>
+    <p class="doc__intro">
+      Generate placeholder text for mock-ups, layouts and templates, by paragraphs, sentences or
+      words, as plain text or ready-made HTML paragraphs.
+    </p>
+
+    <form class="tool" id="lorem" novalidate onsubmit="return false">
+      <div class="field-row field-row--tight">
+        <div class="field">
+          <label for="lo-count">How many</label>
+          <input type="number" id="lo-count" inputmode="numeric" min="1" step="1" value="3">
+        </div>
+        <div class="field">
+          <label for="lo-unit">Of</label>
+          <select id="lo-unit">
+            <option value="paragraphs" selected>Paragraphs</option>
+            <option value="sentences">Sentences</option>
+            <option value="words">Words</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="lo-format">Output</label>
+          <select id="lo-format">
+            <option value="text" selected>Plain text</option>
+            <option value="html">HTML &lt;p&gt; tags</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tool__actions">
+        <label class="check" for="lo-classic"><input type="checkbox" id="lo-classic" checked> Start with &ldquo;Lorem ipsum dolor sit amet&hellip;&rdquo;</label>
+      </div>
+
+      <div class="tool__actions">
+        <button class="btn btn--sm" type="button" id="lo-generate">Generate again</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="lo-copy">Copy text</button>
+      </div>
+
+      <p class="tool__error" id="lo-error" role="alert"></p>
+
+      <div class="field">
+        <label for="lo-out">Generated text</label>
+        <textarea id="lo-out" readonly spellcheck="false"></textarea>
+      </div>
+
+      <p class="tool__note" id="lo-summary" aria-live="polite"></p>
+    </form>
+
+    <h2 id="how-to-use">How to use it</h2>
+    <ul>
+      <li>Choose a number and whether you want paragraphs, sentences or words. You can make up to
+        100 paragraphs, 500 sentences or 10,000 words at a time.</li>
+      <li>Keep <strong>Start with &ldquo;Lorem ipsum dolor sit amet&hellip;&rdquo;</strong> ticked
+        if you want the familiar opening; untick it for text that starts at random.</li>
+      <li>Pick <strong>HTML &lt;p&gt; tags</strong> to get each paragraph wrapped and ready to paste
+        into a template, or plain text for a design tool, word processor or CMS.</li>
+      <li>Press <strong>Generate again</strong> for a different mix, then <strong>Copy text</strong>.
+        The text is made in your browser; nothing is uploaded.</li>
+    </ul>
+
+    <h2 id="origin">Where lorem ipsum comes from</h2>
+    <p>
+      Lorem ipsum looks like Latin because it mostly is. It is a scrambled and shortened version of
+      a passage from <em>De finibus bonorum et malorum</em> (&ldquo;On the Ends of Good and
+      Evil&rdquo;), a work on ethics written by the Roman statesman and philosopher Cicero in
+      45&nbsp;BC. The source is in Book&nbsp;1, sections 1.10.32&ndash;33, where Cicero discusses
+      pleasure and pain.
+    </p>
+    <p>
+      The opening words show how it was cut up. Cicero's sentence includes the phrase
+      &ldquo;dolorem ipsum quia dolor sit amet&rdquo;, roughly &ldquo;pain itself, because it is
+      pain&rdquo;. In the filler text the first syllables of <em>dolorem</em> were dropped, leaving
+      &ldquo;lorem ipsum&rdquo;. Many later words were altered, shuffled or added, so the result is
+      not meaningful Latin, and it is not meant to be translated.
+    </p>
+
+    <h2 id="why">Why designers use placeholder text</h2>
+    <p>
+      When you are judging a layout, readable text pulls attention to what it says. Lorem ipsum
+      has a natural-looking mix of short and long words, sentences and paragraphs, so a page looks
+      roughly as it will with real copy, while nobody stops to comment on the wording. It is handy
+      for testing typography, line length, column widths, card heights and how a template copes
+      with longer or shorter content.
+    </p>
+    <p>
+      It has limits. Real content is often shorter, longer or more awkward than a tidy block of
+      filler, so test your design with real text before launch. And placeholder text left on a
+      live site looks careless: search the finished pages for &ldquo;lorem&rdquo; before you
+      publish.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Is lorem ipsum free to use?</strong> Yes. The underlying Latin is more than two
+      thousand years old, and the generated text here is random. You can use it in any project.
+    </p>
+    <p>
+      <strong>Does it work for Nepali or other non-Latin layouts?</strong> Lorem ipsum only shows
+      how Latin letters fill the space. Devanagari text has different character widths and line
+      heights, so for a Nepali layout it is better to test with real Nepali sample text.
+    </p>
+    <p>
+      <strong>What does the HTML option change?</strong> Each paragraph is wrapped in
+      <code>&lt;p&gt;&hellip;&lt;/p&gt;</code> on its own line. Sentences and words come out as a
+      single paragraph.
+    </p>

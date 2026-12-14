@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Word Counter - Words, Characters and Reading Time</title>
+  <meta name="description" content="Count words, characters, sentences and paragraphs, and estimate reading and speaking time. Works with English and Nepali text.">
+  <meta name="author" content="Sujan Gainju">
+  <meta name="theme-color" content="#0a192f">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sujangainju.com.np/tools/word-counter/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sujangainju.com.np/tools/word-counter/">
+  <meta property="og:title" content="Word Counter - Words, Characters and Reading Time">
+  <meta property="og:description" content="Count words, characters, sentences and paragraphs, and estimate reading and speaking time. Works with English and Nepali text.">
+  <meta property="og:image" content="https://sujangainju.com.np/assets/profile.png">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/logo192.png">
+  <link rel="manifest" href="/manifest.json">
+
+  <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/global.css?v=3e797eb1">
+  <link rel="stylesheet" href="/css/page.css?v=3e797eb1">
+  <link rel="stylesheet" href="/css/tools.css?v=3e797eb1">
+
+  <!-- Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-9000154121468885">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9000154121468885"
+    crossorigin="anonymous"></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4YWZT8ERH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-P4YWZT8ERH');
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://sujangainju.com.np/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://sujangainju.com.np/tools/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Word Counter",
+        "item": "https://sujangainju.com.np/tools/word-counter/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Word Counter",
+    "url": "https://sujangainju.com.np/tools/word-counter/",
+    "description": "Count words, characters, sentences and paragraphs, and estimate reading and speaking time. Works with English and Nepali text.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (runs in the browser)",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "NPR"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Sujan Gainju",
+      "url": "https://sujangainju.com.np/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="nav nav--pages" aria-label="Primary">
+    <div class="nav__inner">
+      <a class="nav__brand" href="/">Sujan Gainju</a>
+      <ul class="nav__links">
+        <li><a class="nav__link nav__link--text" href="/tools/" aria-current="true">tools</a></li>
+        <li><a class="nav__link nav__link--text" href="/about/">about</a></li>
+        <li><a class="nav__link nav__link--text" href="/contact/">contact</a></li>
+        <li class="nav__social">
+          <a class="nav__link nav__link--icon" href="mailto:sujangainju01@gmail.com" aria-label="Email Sujan">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://github.com/imsujan276" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://www.linkedin.com/in/sujan-gainju-415147114" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://pub.dev/publishers/sujangainju.com.np/packages" target="_blank" rel="noopener" aria-label="Packages on pub.dev">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="doc doc--wide" id="main">
+    <a class="doc__eyebrow" href="/tools/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      All tools
+    </a>
+
+    <div class="doc__header">
+      <h1>Word Counter</h1>
+    </div>
+    <p class="doc__intro">
+      Paste or type your text to count words, characters, sentences and paragraphs, and see how
+      long it takes to read aloud or silently. Works with English and Nepali, and nothing you type
+      leaves your browser.
+    </p>
+    <div class="ad-spot" data-spot="below-intro" hidden></div>
+
+    <form class="tool" id="words" novalidate onsubmit="return false">
+      <dl class="stats" aria-live="polite">
+        <div class="stat stat--accent"><dt>Words</dt><dd id="w-words">0</dd></div>
+        <div class="stat"><dt>Characters</dt><dd id="w-chars">0</dd></div>
+        <div class="stat"><dt>Without spaces</dt><dd id="w-nospace">0</dd></div>
+        <div class="stat"><dt>Sentences</dt><dd id="w-sentences">0</dd></div>
+        <div class="stat"><dt>Paragraphs</dt><dd id="w-paras">0</dd></div>
+        <div class="stat"><dt>Reading time</dt><dd id="w-read">0 sec</dd></div>
+        <div class="stat"><dt>Speaking time</dt><dd id="w-speak">0 sec</dd></div>
+      </dl>
+
+      <div class="field">
+        <label for="w-in">Your text</label>
+        <textarea id="w-in" spellcheck="true" style="min-height: 280px" placeholder="Start typing, or paste your text here..."></textarea>
+      </div>
+
+      <div class="tool__actions">
+        <button class="btn btn--sm btn--ghost" type="button" id="w-clear">Clear</button>
+      </div>
+
+      <h3 style="color: var(--lightest-slate); font-size: 19px; margin: 8px 0 10px">Most used words</h3>
+      <p class="tool__note" id="w-top">Common short words like &ldquo;the&rdquo; and &ldquo;and&rdquo; are left out.</p>
+    </form>
+    <div class="ad-spot" data-spot="below-tool" hidden></div>
+
+    <h2 id="how-counted">How things are counted</h2>
+    <ul>
+      <li><strong>Words</strong> are runs of letters or numbers separated by spaces or
+        punctuation. &ldquo;Don't&rdquo; and &ldquo;well-known&rdquo; count as one word each, and
+        a Devanagari word with its vowel signs and conjuncts counts as one word.</li>
+      <li><strong>Characters</strong> are counted as you see them on screen, so an emoji or a
+        Devanagari syllable with a vowel sign is counted as one character, not as several code
+        units.</li>
+      <li><strong>Sentences</strong> end with <code>.</code>, <code>!</code>, <code>?</code> or the
+        Nepali purna viram <code>।</code>.</li>
+      <li><strong>Paragraphs</strong> are blocks of text separated by one or more blank lines.</li>
+    </ul>
+
+    <h2 id="times">Reading and speaking time</h2>
+    <p>
+      Reading time assumes an average silent reading speed of 238 words per minute, a figure from
+      a large 2019 review of reading-rate studies of adults reading English non-fiction. Speaking
+      time assumes 130 words per minute, a comfortable pace for a talk or presentation. Your own
+      speed may be quite different, especially for technical text or a language you read less
+      often, so treat both as a guide.
+    </p>
+
+    <div class="ad-spot" data-spot="in-article" hidden></div>
+    <h2 id="limits">Common length limits</h2>
+    <p>
+      A word counter is most useful when you are writing to a limit. A few you may meet:
+    </p>
+    <ul>
+      <li>Google Play allows an app title of 30 characters, a short description of 80 characters
+        and a full description of 4,000 characters.</li>
+      <li>On X (Twitter), a standard post is limited to 280 characters.</li>
+      <li>A search result title is usually cut off at around 50&ndash;60 characters, and a meta
+        description at around 150&ndash;160, though the real limit is measured in pixels.</li>
+    </ul>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Why does my word processor show a slightly different count?</strong> Programs differ
+      in how they treat hyphenated words, numbers, URLs and symbols. Differences of a few words in
+      a long document are normal.
+    </p>
+    <p>
+      <strong>Is my text saved or sent anywhere?</strong> No. The counting happens in your browser
+      as you type. If you refresh the page, the text is gone.
+    </p>
+    <div class="ad-spot" data-spot="page-end" hidden></div>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer__links" aria-label="Footer">
+      <a href="/tools/">Tools</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Use</a>
+    </nav>
+    <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
+  </footer>
+
+  <script src="/js/main.js?v=3e797eb1" defer></script>
+  <script src="/js/tools/words.js?v=3e797eb1" defer></script>
+</body>
+
+</html>

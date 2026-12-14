@@ -1,0 +1,80 @@
+    <div class="doc__header">
+      <h1>Flutter Color Converter</h1>
+    </div>
+    <p class="doc__intro">
+      Paste a hex code from a design file, or pick a colour, and copy it as Flutter
+      <code>Color</code> code or CSS.
+    </p>
+
+    <form class="tool" id="color" novalidate onsubmit="return false">
+      <div class="swatch" id="c-swatch" aria-hidden="true"></div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="c-hex">Hex, rgb() or 0xAARRGGBB</label>
+          <input type="text" id="c-hex" class="mono" autocomplete="off" spellcheck="false" placeholder="e.g. #2196F3">
+        </div>
+        <div class="field">
+          <label for="c-picker">Pick a colour</label>
+          <input type="color" id="c-picker" value="#ffffff">
+        </div>
+        <div class="field">
+          <label for="c-alpha">Opacity: <span id="c-alpha-val">100%</span></label>
+          <input type="range" id="c-alpha" min="0" max="100" step="1" value="100">
+        </div>
+      </div>
+
+      <p class="tool__error" id="c-error" role="alert"></p>
+
+      <h3 class="visually-hidden">Converted values</h3>
+      <ul class="copy-list" id="c-out"></ul>
+    </form>
+
+    <h2 id="how-to-use">How to use it</h2>
+    <ul>
+      <li>Type or paste a colour in any common format: <code>#2196F3</code>, <code>2196F3</code>,
+        short <code>#29F</code>, CSS <code>#2196F380</code> with alpha, Flutter
+        <code>0xFF2196F3</code>, or <code>rgb(33, 150, 243)</code> / <code>rgba(...)</code>.</li>
+      <li>Or use the colour picker, then adjust the opacity slider.</li>
+      <li>Press <strong>Copy</strong> next to the line you need and paste it into your Dart code.</li>
+    </ul>
+
+    <h2 id="argb">Why Flutter puts the alpha first</h2>
+    <p>
+      The most common mistake when moving colours from a design tool to Flutter is the byte order.
+      CSS and most design tools write an 8-digit hex colour as <code>#RRGGBBAA</code>, with the
+      alpha (opacity) at the end. Flutter's <code>Color</code> constructor takes a 32-bit integer in
+      <strong>ARGB</strong> order: <code>0xAARRGGBB</code>, with the alpha first.
+    </p>
+    <p>
+      So the design colour <code>#2196F3</code> becomes <code>Color(0xFF2196F3)</code>: the
+      <code>FF</code> prefix means fully opaque. If you write <code>Color(0x2196F3)</code> without
+      it, the alpha is <code>00</code> and the colour is completely transparent &mdash; your widget
+      seems to disappear. This converter always adds the alpha for you.
+    </p>
+
+    <h2 id="constructors">Which constructor should I use?</h2>
+    <ul>
+      <li><code>Color(0xFF2196F3)</code> is the shortest and works as a <code>const</code>, which
+        is ideal for a theme or a colour constants file.</li>
+      <li><code>Color.fromARGB(255, 33, 150, 243)</code> is clearer when you have separate 0&ndash;255
+        values, for example from a colour picker.</li>
+      <li><code>Color.fromRGBO(33, 150, 243, 1.0)</code> mirrors CSS <code>rgba()</code>, with
+        opacity from 0.0 to 1.0.</li>
+      <li><code>Color.from(alpha: ..., red: ..., ...)</code> takes each channel as a 0.0&ndash;1.0
+        value. It was added in Flutter 3.27 alongside wide-gamut colour support, and the old
+        <code>withOpacity()</code> is deprecated in favour of
+        <code>withValues(alpha: ...)</code>.</li>
+    </ul>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>How do I get the hex value back from a Flutter Color?</strong> On recent Flutter
+      versions, use <code>color.toARGB32().toRadixString(16)</code>. On older versions,
+      <code>color.value.toRadixString(16)</code> does the same thing.
+    </p>
+    <p>
+      <strong>Why does 50% opacity show as 0x80 and not 0x7F?</strong> 50% of 255 is 127.5, which
+      rounds to 128, or <code>0x80</code> in hex. Either is close enough that you will not see the
+      difference on screen.
+    </p>

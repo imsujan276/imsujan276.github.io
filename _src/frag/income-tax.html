@@ -1,0 +1,212 @@
+    <div class="doc__header">
+      <h1>Income Tax Calculator (Nepal)</h1>
+    </div>
+    <p class="doc__intro">
+      Work out the income tax on your salary in Nepal, single or married, for fiscal year 2083/84
+      or 2082/83. See the tax for the year, the monthly amount and how each band adds up.
+    </p>
+
+    <form class="tool" id="tax" novalidate onsubmit="return false">
+      <fieldset>
+        <legend>Your income</legend>
+        <div class="field-row">
+          <div class="field">
+            <label for="tax-year">Fiscal year</label>
+            <select id="tax-year">
+              <option value="2083" selected>2083/84 (current)</option>
+              <option value="2082">2082/83 (last year)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tax-status">You are filing as</label>
+            <select id="tax-status">
+              <option value="single" selected>Single</option>
+              <option value="couple">Married</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row field-row--tight">
+          <div class="field">
+            <label for="tax-income">Salary before tax (Rs.)</label>
+            <input type="text" id="tax-income" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,00,000">
+          </div>
+          <div class="field">
+            <label for="tax-period">Salary is</label>
+            <select id="tax-period">
+              <option value="12" selected>Per month</option>
+              <option value="1">Per year</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tax-bonus">Yearly bonus (Rs.)</label>
+            <input type="text" id="tax-bonus" inputmode="decimal" autocomplete="off" placeholder="0">
+          </div>
+        </div>
+        <p class="tool__note" id="tax-status-note"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Deductions for the year (optional)</legend>
+        <div class="field-row">
+          <div class="field">
+            <label for="tax-ret">SSF, EPF and CIT (Rs.)</label>
+            <input type="text" id="tax-ret" inputmode="decimal" placeholder="0" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="tax-life">Life insurance (Rs.)</label>
+            <input type="text" id="tax-life" inputmode="decimal" placeholder="0" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="tax-health">Health insurance (Rs.)</label>
+            <input type="text" id="tax-health" inputmode="decimal" placeholder="0" autocomplete="off">
+          </div>
+          <div class="field" id="tax-school-field">
+            <label for="tax-school">School fees (Rs.)</label>
+            <input type="text" id="tax-school" inputmode="decimal" placeholder="0" autocomplete="off">
+          </div>
+        </div>
+        <div class="check-list">
+          <label class="check"><input type="checkbox" id="tax-ssf"> I pay into the Social Security Fund (SSF) or Pension Fund</label>
+          <label class="check"><input type="checkbox" id="tax-woman"> I am a woman and salary is my only income</label>
+        </div>
+      </fieldset>
+
+      <p class="tool__error" id="tax-error" role="alert"></p>
+
+      <dl class="stats stats--wide" aria-live="polite">
+        <div class="stat stat--accent">
+          <dt>Tax for the year</dt>
+          <dd id="tax-total">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Tax per month</dt>
+          <dd id="tax-monthly">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Taxable income</dt>
+          <dd id="tax-taxable">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Share of income</dt>
+          <dd id="tax-share">&ndash;</dd>
+        </div>
+      </dl>
+
+      <div class="table-scroll table-scroll--full">
+        <table>
+          <thead>
+            <tr>
+              <th>Income band</th>
+              <th class="num">Rate</th>
+              <th class="num">Your income in band</th>
+              <th class="num">Tax</th>
+            </tr>
+          </thead>
+          <tbody id="tax-bands"></tbody>
+        </table>
+      </div>
+      <p class="tool__note" id="tax-note"></p>
+    </form>
+
+    <h2 id="how-to-use">How to use it</h2>
+    <ul>
+      <li>Choose the fiscal year and whether you are filing as single or married.</li>
+      <li>Enter your salary before tax, per month or per year, and any Dashain or other bonus as a yearly total.</li>
+      <li>Add what you paid for the year into retirement funds and insurance. The calculator
+        applies the legal limits for you, so enter the full amounts.</li>
+    </ul>
+    <p>
+      The calculation runs in your browser. Your salary is not sent or saved anywhere.
+    </p>
+
+    <h2 id="rates-2083">Income tax rates for 2083/84</h2>
+    <p>
+      These rates apply from 1 Shrawan 2083 (17 July 2026). <strong>They are the same for single
+      and married people.</strong>
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Taxable income</th><th>Rate</th><th>Tax on a full band</th></tr></thead>
+        <tbody>
+          <tr><td>First Rs. 10,00,000</td><td>1%</td><td>Rs. 10,000</td></tr>
+          <tr><td>Next Rs. 5,00,000 (up to 15 lakh)</td><td>10%</td><td>Rs. 50,000</td></tr>
+          <tr><td>Next Rs. 10,00,000 (up to 25 lakh)</td><td>20%</td><td>Rs. 2,00,000</td></tr>
+          <tr><td>Next Rs. 15,00,000 (up to 40 lakh)</td><td>27%</td><td>Rs. 4,05,000</td></tr>
+          <tr><td>Above Rs. 40,00,000</td><td>29%</td><td>&ndash;</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Source: <a href="https://ird.gov.np/content/13609/tax-rate-for-natural-persons-for-the/" target="_blank" rel="noopener">Inland
+      Revenue Department, tax rates for natural persons 2083/84</a> (in Nepali), checked on
+      14 December 2026.
+    </p>
+
+    <h2 id="rates-2082">Income tax rates for 2082/83</h2>
+    <p>Last year, married people paid 1% on an extra Rs. 1,00,000:</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Rate</th><th>Single</th><th>Married</th></tr></thead>
+        <tbody>
+          <tr><td>1%</td><td>First Rs. 5,00,000</td><td>First Rs. 6,00,000</td></tr>
+          <tr><td>10%</td><td>Next Rs. 2,00,000</td><td>Next Rs. 2,00,000</td></tr>
+          <tr><td>20%</td><td>Next Rs. 3,00,000</td><td>Next Rs. 3,00,000</td></tr>
+          <tr><td>30%</td><td>Next Rs. 10,00,000</td><td>Next Rs. 9,00,000</td></tr>
+          <tr><td>36%</td><td>Next Rs. 30,00,000</td><td>Next Rs. 30,00,000</td></tr>
+          <tr><td>39%</td><td>Above Rs. 50,00,000</td><td>Above Rs. 50,00,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The 2082/83 figures come from published summaries of that year&rsquo;s Finance Act.
+    </p>
+
+    <h2 id="deductions">What you can deduct</h2>
+    <ul>
+      <li><strong>Retirement funds (SSF, EPF, CIT):</strong> what you paid in, up to Rs. 5,00,000
+        or one third of your income, whichever is lower.</li>
+      <li><strong>Life insurance:</strong> the yearly premium, up to Rs. 40,000.</li>
+      <li><strong>Health insurance:</strong> the yearly premium, up to Rs. 20,000.</li>
+      <li><strong>Children&rsquo;s school fees (2083/84):</strong> a quarter of the fees you paid,
+        up to Rs. 25,000.</li>
+    </ul>
+    <p>
+      Two more things can lower the tax. People who pay into the Social Security Fund or the
+      Pension Fund don&rsquo;t pay the 1% on the first band. A woman whose only income is salary
+      gets 10% off her total tax.
+    </p>
+
+    <h2 id="example">Worked example</h2>
+    <p>
+      Sita earns Rs. 1,50,000 a month in 2083/84, or Rs. 18,00,000 a year, and pays Rs. 1,98,000
+      into SSF. Her taxable income is Rs. 16,02,000. The first 10 lakh is free of the 1% because of
+      SSF. The next 5 lakh at 10% is Rs. 50,000, and the last Rs. 1,02,000 at 20% is Rs. 20,400.
+      That makes Rs. 70,400. With 10% off as a woman with only salary income, she pays
+      <strong>Rs. 63,360</strong> for the year, or Rs. 5,280 a month.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Does being married lower my tax?</strong> Not in 2083/84: the bands are now the same
+      for everyone. In 2082/83 it saved up to Rs. 29,000. If a couple chooses to be taxed
+      together, both incomes are added up and taxed as one, so two earners can end up paying
+      more than if each files alone.
+    </p>
+    <p>
+      <strong>Does a married woman still get the 10% off?</strong> The official notice gives it to
+      women whose only income is salary. Some guides say it isn&rsquo;t given when a couple is
+      taxed together, so ask your employer if you file that way.
+    </p>
+    <p>
+      <strong>Why is my payslip different?</strong> Your employer may spread tax unevenly over the
+      year, include benefits such as a vehicle or housing, or be missing proof of your insurance.
+    </p>
+    <p>
+      <strong>What is not included?</strong> Business income, rent, capital gains, the extra
+      allowances for remote areas, disability and pensions, private house insurance and the
+      medical expense credit.
+    </p>
+    <p>
+      <strong>Is this tax advice?</strong> No. It is an estimate to help you plan. For your own
+      case, check with your employer, a tax adviser or the Inland Revenue Department.
+    </p>

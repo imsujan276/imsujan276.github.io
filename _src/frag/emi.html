@@ -1,0 +1,131 @@
+    <div class="doc__header">
+      <h1>EMI Calculator</h1>
+    </div>
+    <p class="doc__intro">
+      Work out the monthly instalment (EMI) for a home, car, education or personal loan, and see
+      how much of what you repay is interest.
+    </p>
+
+    <form class="tool" id="emi" novalidate onsubmit="return false">
+      <div class="field-row">
+        <div class="field">
+          <label for="emi-amount">Loan amount (Rs.)</label>
+          <input type="text" id="emi-amount" inputmode="decimal" autocomplete="off" placeholder="e.g. 25,00,000">
+        </div>
+        <div class="field">
+          <label for="emi-rate">Yearly interest (%)</label>
+          <input type="number" id="emi-rate" inputmode="decimal" min="0" max="50" step="0.01" placeholder="e.g. 9.5">
+        </div>
+        <div class="field">
+          <label for="emi-years">Tenure (years)</label>
+          <input type="number" id="emi-years" inputmode="numeric" min="0" max="40" step="1" placeholder="e.g. 15">
+        </div>
+        <div class="field">
+          <label for="emi-months">+ months</label>
+          <input type="number" id="emi-months" inputmode="numeric" min="0" max="11" step="1" placeholder="0">
+        </div>
+      </div>
+
+      <p class="tool__error" id="emi-error" role="alert"></p>
+
+      <dl class="stats" aria-live="polite">
+        <div class="stat stat--accent">
+          <dt>Monthly EMI</dt>
+          <dd id="emi-out">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Total interest</dt>
+          <dd id="emi-interest">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Total payment</dt>
+          <dd id="emi-total">&ndash;</dd>
+        </div>
+      </dl>
+
+      <div class="split-bar" aria-hidden="true">
+        <span class="split-bar__a" id="emi-bar-a"></span>
+        <span class="split-bar__b" id="emi-bar-b"></span>
+      </div>
+      <div class="split-legend">
+        <span style="--dot: var(--green-bright)" id="emi-legend-a">Principal</span>
+        <span style="--dot: #f4b860" id="emi-legend-b">Interest</span>
+      </div>
+
+      <h3 class="visually-hidden">Repayment schedule by year</h3>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th class="num">Principal paid</th>
+              <th class="num">Interest paid</th>
+              <th class="num">Balance left</th>
+            </tr>
+          </thead>
+          <tbody id="emi-schedule"></tbody>
+        </table>
+      </div>
+    </form>
+
+    <h2 id="how-to-use">How to use the EMI calculator</h2>
+    <ul>
+      <li>Enter the amount you plan to borrow. You can type it with or without commas, for example
+        <code>2500000</code> or <code>25,00,000</code>.</li>
+      <li>Enter the yearly interest rate your bank quotes. For a floating-rate loan, use today's
+        rate; the real EMI will change when the bank revises it.</li>
+      <li>Enter the tenure in years, and extra months if any. The results and the schedule update
+        as you type.</li>
+    </ul>
+
+    <h2 id="formula">The EMI formula</h2>
+    <p>
+      Banks in Nepal and elsewhere calculate a standard reducing-balance EMI with this formula:
+    </p>
+    <p><code>EMI = P &times; r &times; (1 + r)<sup>n</sup> &divide; ((1 + r)<sup>n</sup> &minus; 1)</code></p>
+    <ul>
+      <li><strong>P</strong> is the loan amount (principal).</li>
+      <li><strong>r</strong> is the monthly interest rate: the yearly rate divided by 12 and by
+        100. A 9.5% yearly rate is 0.0079167 a month.</li>
+      <li><strong>n</strong> is the number of monthly instalments: 15 years is 180.</li>
+    </ul>
+    <p>
+      With Rs. 25,00,000 at 9.5% for 15 years, the EMI comes to about Rs. 26,105. Over 180 months
+      you repay around Rs. 46.99 lakh, so roughly Rs. 21.99 lakh is interest &mdash; almost as much
+      as the loan itself. That is why a shorter tenure or a lower rate makes such a large
+      difference.
+    </p>
+
+    <h2 id="reducing-balance">Why early payments are mostly interest</h2>
+    <p>
+      Each month, interest is charged on the balance still owed. At the start, the balance is high,
+      so most of the EMI goes to interest and only a little reduces the principal. As the balance
+      falls, the interest part shrinks and the principal part grows, even though the EMI stays the
+      same. The schedule in the calculator shows this year by year.
+    </p>
+    <p>
+      This is also why a part-prepayment early in the loan saves far more interest than the same
+      payment made near the end. Many banks in Nepal allow prepayment, sometimes with a small fee;
+      check your loan agreement.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Does this include service charges or insurance?</strong> No. Banks may add a one-time
+      service charge, valuation fees or insurance. Those are paid separately and are not part of
+      the EMI calculated here.
+    </p>
+    <p>
+      <strong>Will my bank's figure match exactly?</strong> It should be within a few rupees. Small
+      differences come from how a bank rounds, or from it counting interest on actual days rather
+      than twelve equal months.
+    </p>
+    <p>
+      <strong>What happens if the interest rate changes?</strong> On a floating-rate loan, the bank
+      either changes the EMI or keeps it and changes the tenure. Enter the new rate and the
+      remaining balance here to see the new EMI.
+    </p>
+    <p>
+      <strong>Is my data saved?</strong> No. The calculation happens in your browser and nothing is
+      sent anywhere.
+    </p>

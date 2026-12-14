@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image Compressor - Shrink up to 10 Pictures at Once</title>
+  <meta name="description" content="Compress JPG, PNG and WebP images in your browser. Set quality and max width, compare sizes, and download. Removes EXIF and GPS data. Nothing is uploaded.">
+  <meta name="author" content="Sujan Gainju">
+  <meta name="theme-color" content="#0a192f">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sujangainju.com.np/tools/image-compressor/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sujangainju.com.np/tools/image-compressor/">
+  <meta property="og:title" content="Image Compressor - Shrink up to 10 Pictures at Once">
+  <meta property="og:description" content="Compress JPG, PNG and WebP images in your browser. Set quality and max width, compare sizes, and download. Removes EXIF and GPS data. Nothing is uploaded.">
+  <meta property="og:image" content="https://sujangainju.com.np/assets/profile.png">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/logo192.png">
+  <link rel="manifest" href="/manifest.json">
+
+  <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/global.css?v=3e797eb1">
+  <link rel="stylesheet" href="/css/page.css?v=3e797eb1">
+  <link rel="stylesheet" href="/css/tools.css?v=3e797eb1">
+
+  <!-- Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-9000154121468885">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9000154121468885"
+    crossorigin="anonymous"></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4YWZT8ERH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-P4YWZT8ERH');
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://sujangainju.com.np/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://sujangainju.com.np/tools/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Image Compressor",
+        "item": "https://sujangainju.com.np/tools/image-compressor/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Image Compressor",
+    "url": "https://sujangainju.com.np/tools/image-compressor/",
+    "description": "Compress JPG, PNG and WebP images in your browser. Set quality and max width, compare sizes, and download. Removes EXIF and GPS data. Nothing is uploaded.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (runs in the browser)",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "NPR"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Sujan Gainju",
+      "url": "https://sujangainju.com.np/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="nav nav--pages" aria-label="Primary">
+    <div class="nav__inner">
+      <a class="nav__brand" href="/">Sujan Gainju</a>
+      <ul class="nav__links">
+        <li><a class="nav__link nav__link--text" href="/tools/" aria-current="true">tools</a></li>
+        <li><a class="nav__link nav__link--text" href="/about/">about</a></li>
+        <li><a class="nav__link nav__link--text" href="/contact/">contact</a></li>
+        <li class="nav__social">
+          <a class="nav__link nav__link--icon" href="mailto:sujangainju01@gmail.com" aria-label="Email Sujan">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://github.com/imsujan276" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://www.linkedin.com/in/sujan-gainju-415147114" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://pub.dev/publishers/sujangainju.com.np/packages" target="_blank" rel="noopener" aria-label="Packages on pub.dev">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="doc doc--wide" id="main">
+    <a class="doc__eyebrow" href="/tools/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      All tools
+    </a>
+
+    <div class="doc__header">
+      <h1>Image Compressor</h1>
+    </div>
+    <p class="doc__intro">
+      Make JPG, PNG and WebP images smaller before you upload, email or publish them. Add one image
+      or a whole batch, pick a quality, and download the results.
+    </p>
+    <div class="ad-spot" data-spot="below-intro" hidden></div>
+
+    <form class="tool" id="image-compressor" novalidate onsubmit="return false">
+      <div class="dropzone" id="ic-drop">
+        <p class="dropzone__text">Drag and drop up to 10 pictures here, paste, or choose files.</p>
+        <label class="visually-hidden" for="ic-file">Choose images to compress</label>
+        <input type="file" id="ic-file" accept="image/jpeg,image/png,image/webp" multiple>
+        <p class="field__hint">JPG, PNG or WebP. Nothing leaves your device.</p>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="ic-format">Output format</label>
+          <select id="ic-format">
+            <option value="image/jpeg" selected>JPEG (best for photos)</option>
+            <option value="image/webp">WebP (smaller, keeps transparency)</option>
+            <option value="image/png">PNG (lossless, may not shrink)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ic-quality">Quality: <span id="ic-quality-val">75</span></label>
+          <input type="range" id="ic-quality" min="10" max="100" step="1" value="75">
+        </div>
+        <div class="field">
+          <label for="ic-maxw">Max width (px, optional)</label>
+          <input type="number" id="ic-maxw" inputmode="numeric" min="16" max="10000" step="1" placeholder="No limit">
+        </div>
+      </div>
+      <p class="tool__note" id="ic-format-note" aria-live="polite"></p>
+
+      <div class="tool__actions">
+        <button class="btn btn--sm btn--ghost" type="button" id="ic-clear">Clear</button>
+      </div>
+
+      <p class="tool__error" id="ic-error" role="alert"></p>
+
+      <dl class="stats" aria-live="polite">
+        <div class="stat">
+          <dt>Images</dt>
+          <dd id="ic-count">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Original total</dt>
+          <dd id="ic-before">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>New total</dt>
+          <dd id="ic-after">&ndash;</dd>
+        </div>
+        <div class="stat stat--accent">
+          <dt>Saved</dt>
+          <dd id="ic-saved">&ndash;</dd>
+        </div>
+      </dl>
+
+      <h3 class="visually-hidden">Compressed images</h3>
+      <div class="tool__actions">
+        <button class="btn btn--sm" type="button" id="ic-zip" hidden>Download all (ZIP)</button>
+      </div>
+      <div class="img-results" id="ic-results"></div>
+    </form>
+    <div class="ad-spot" data-spot="below-tool" hidden></div>
+
+    <h2 id="how-to-use">How to use the image compressor</h2>
+    <ul>
+      <li>Choose up to 10 pictures. Each one is compressed in your browser; nothing is
+        uploaded.</li>
+      <li>Compare before and after. Tap a picture to see it full size. Download them one by one, or
+        all together in a ZIP file.</li>
+      <li>Choose <strong>JPEG</strong> for photos, or <strong>WebP</strong> if the site you are
+        uploading to accepts it and you want a smaller file or need to keep transparency.</li>
+      <li>Move the quality slider and watch the sizes and previews update. Start around 70&ndash;80
+        and go lower only if the preview still looks right to you.</li>
+      <li>If a photo is much larger than it will ever be shown, set a <strong>max width</strong>.
+        This usually saves more than lowering the quality.</li>
+    </ul>
+    <p>
+      Online forms in Nepal and elsewhere, such as job, admission and visa applications, often set a
+      maximum file size for photos and scanned documents. Setting a max width of 1000&ndash;1600
+      pixels and a quality of about 70 often brings a phone photo down to a few hundred kilobytes;
+      check the result against the limit you have been given.
+    </p>
+
+    <h2 id="how-it-works">How the compression works</h2>
+    <p>
+      Your browser decodes the image into pixels, draws it onto a canvas (scaled down if you set a
+      max width) and saves it again with its own JPEG, WebP or PNG encoder. JPEG and lossy WebP
+      make files smaller by throwing away fine detail the eye is least likely to notice. The lower
+      the quality, the more they discard, until you start to see blocky patches, smeared edges or
+      halos around text.
+    </p>
+    <p>
+      Pixel count matters even more than quality. A 4000 &times; 3000 photo has 12 million pixels.
+      Scaled to 1600 pixels wide it becomes 1600 &times; 1200, or 1.92 million pixels: only 16% of
+      the original, so the file shrinks a lot even at the same quality.
+    </p>
+    <p>
+      The saving shown is <code>(1 &minus; new size &divide; original size) &times; 100</code>.
+      For example, a 2,400 KB photo compressed to 380 KB is
+      (1 &minus; 380 &divide; 2400) &times; 100 = 84.2% smaller.
+    </p>
+    <p>
+      PNG is lossless, so the quality slider does not apply to it. Browsers save PNG without the
+      extra optimisation that dedicated PNG tools perform, so a PNG may come out the same size or
+      larger; it is mainly useful together with a max width.
+    </p>
+
+    <div class="ad-spot" data-spot="in-article" hidden></div>
+    <h2 id="metadata">Location and camera data are removed</h2>
+    <p>
+      Photos from phones and cameras usually carry hidden EXIF metadata: the camera model, the date
+      and time, and often the GPS location where the photo was taken. Re-encoding through a canvas
+      saves only the pixels, so the compressed file contains none of that. This is a useful privacy
+      step before you post a photo of your home or share it with strangers. If you need to keep the
+      date taken or location, keep the original file as well.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Why is my compressed file bigger than the original?</strong> The original was
+      probably already well compressed, or you chose PNG or a high quality. The tool tells you when
+      this happens and offers the original for download instead.
+    </p>
+    <p>
+      <strong>Can I compress the same image again to make it smaller?</strong> You can, but each
+      lossy save loses a little more detail. For the best result, always start from the original
+      and lower the quality or the width in one step.
+    </p>
+    <p>
+      <strong>What happens to transparent areas?</strong> JPEG has no transparency, so transparent
+      parts of a PNG or WebP are filled with white. Choose WebP or PNG to keep them.
+    </p>
+    <p>
+      <strong>Is there a size or number limit?</strong> There is no fixed limit, but very large
+      images use a lot of memory once decoded (a 4000 &times; 3000 image needs about 48 MB), so
+      phones may struggle with big batches. Images are processed one at a time to help.
+    </p>
+    <div class="ad-spot" data-spot="page-end" hidden></div>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer__links" aria-label="Footer">
+      <a href="/tools/">Tools</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Use</a>
+    </nav>
+    <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
+  </footer>
+
+  <script src="/js/main.js?v=3e797eb1" defer></script>
+  <script src="/js/zip.js?v=3e797eb1" defer></script>
+  <script src="/js/tools/image-compressor.js?v=3e797eb1" defer></script>
+</body>
+
+</html>

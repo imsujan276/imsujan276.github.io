@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sitemap Generator - Make a sitemap.xml from a List of Pages</title>
+  <meta name="description" content="Make a sitemap.xml from your website address. Finds up to 50 pages by following links, or paste your own list, then download the file.">
+  <meta name="author" content="Sujan Gainju">
+  <meta name="theme-color" content="#0a192f">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sujangainju.com.np/tools/sitemap-generator/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sujangainju.com.np/tools/sitemap-generator/">
+  <meta property="og:title" content="Sitemap Generator - Make a sitemap.xml from a List of Pages">
+  <meta property="og:description" content="Make a sitemap.xml from your website address. Finds up to 50 pages by following links, or paste your own list, then download the file.">
+  <meta property="og:image" content="https://sujangainju.com.np/assets/profile.png">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/logo192.png">
+  <link rel="manifest" href="/manifest.json">
+
+  <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/global.css?v=3e797eb1">
+  <link rel="stylesheet" href="/css/page.css?v=3e797eb1">
+  <link rel="stylesheet" href="/css/tools.css?v=3e797eb1">
+
+  <!-- Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-9000154121468885">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9000154121468885"
+    crossorigin="anonymous"></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4YWZT8ERH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-P4YWZT8ERH');
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://sujangainju.com.np/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://sujangainju.com.np/tools/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Sitemap Generator",
+        "item": "https://sujangainju.com.np/tools/sitemap-generator/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Sitemap Generator",
+    "url": "https://sujangainju.com.np/tools/sitemap-generator/",
+    "description": "Make a sitemap.xml from your website address. Finds up to 50 pages by following links, or paste your own list, then download the file.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (runs in the browser)",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "NPR"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Sujan Gainju",
+      "url": "https://sujangainju.com.np/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="nav nav--pages" aria-label="Primary">
+    <div class="nav__inner">
+      <a class="nav__brand" href="/">Sujan Gainju</a>
+      <ul class="nav__links">
+        <li><a class="nav__link nav__link--text" href="/tools/" aria-current="true">tools</a></li>
+        <li><a class="nav__link nav__link--text" href="/about/">about</a></li>
+        <li><a class="nav__link nav__link--text" href="/contact/">contact</a></li>
+        <li class="nav__social">
+          <a class="nav__link nav__link--icon" href="mailto:sujangainju01@gmail.com" aria-label="Email Sujan">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://github.com/imsujan276" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://www.linkedin.com/in/sujan-gainju-415147114" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://pub.dev/publishers/sujangainju.com.np/packages" target="_blank" rel="noopener" aria-label="Packages on pub.dev">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="doc doc--wide" id="main">
+    <a class="doc__eyebrow" href="/tools/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      All tools
+    </a>
+
+    <div class="doc__header">
+      <h1>Sitemap Generator</h1>
+    </div>
+    <p class="doc__intro">
+      Type your website&rsquo;s address to find its pages, or paste them yourself, and get a ready <code>sitemap.xml</code> file: the list
+      that helps Google and other search engines find every page on your website.
+    </p>
+    <div class="ad-spot" data-spot="below-intro" hidden></div>
+
+    <form class="tool" id="sitemap" novalidate onsubmit="return false">
+      <div class="field">
+        <label for="sm-base">Your website&rsquo;s address</label>
+        <div class="field-go">
+          <input type="text" id="sm-base" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. https://example.com">
+          <button class="btn btn--sm" type="button" id="sm-find">Find pages</button>
+        </div>
+        <span class="field__hint">Follows the links on your site and lists up to 50 pages.</span>
+        <p class="field-go__status" id="sm-status" role="status"></p>
+      </div>
+
+      <div class="field">
+        <label for="sm-urls">Your pages, one per line</label>
+        <textarea id="sm-urls" class="mono" autocapitalize="off" spellcheck="false" placeholder="https://example.com/&#10;https://example.com/about/&#10;/contact/"></textarea>
+        <span class="field__hint">Full addresses always work. Short ones such as
+          <code>/about/</code> work once you fill in the site address.</span>
+      </div>
+
+      <label class="check" for="sm-date"><input type="checkbox" id="sm-date"> Mark every page as last updated today</label>
+
+      <p class="tool__error" id="sm-error" role="alert"></p>
+
+      <dl class="stats" aria-live="polite">
+        <div class="stat stat--accent">
+          <dt>Pages in the file</dt>
+          <dd id="sm-count">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Repeats removed</dt>
+          <dd id="sm-dupes">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Lines to fix</dt>
+          <dd id="sm-bad">&ndash;</dd>
+        </div>
+      </dl>
+
+      <p class="tool__note" id="sm-note" aria-live="polite"></p>
+
+      <div class="field">
+        <label for="sm-out">Your sitemap.xml</label>
+        <textarea id="sm-out" class="mono" readonly spellcheck="false"></textarea>
+      </div>
+      <div class="tool__actions">
+        <button class="btn btn--sm" type="button" id="sm-download" disabled>Download sitemap.xml</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="sm-copy" disabled>Copy</button>
+      </div>
+    </form>
+    <div class="ad-spot" data-spot="below-tool" hidden></div>
+
+    <h2 id="what-is-it">What is a sitemap?</h2>
+    <p>
+      A sitemap is a simple list of the pages on your website, written for search engines instead
+      of visitors. Google mostly finds pages by following links. A sitemap gives it the full list,
+      which helps most when a site is new, large, or has pages that few others link to.
+    </p>
+    <p>
+      It is a suggestion, not a guarantee. Google decides for itself which pages to visit and
+      show, and a sitemap does not push a page higher in the results.
+    </p>
+
+    <h2 id="how-to-use">How to use the sitemap generator</h2>
+    <ul>
+      <li>Type your website&rsquo;s address and press <strong>Find pages</strong>. It starts at that
+        page and follows links to your other pages, leaving out any marked to stay out of search.</li>
+      <li>Check the list. You can also paste your page addresses, one on each line. Leave out pages you do not want in search
+        results, such as a login or thank-you page.</li>
+      <li>If your list has short paths like <code>/about/</code>, type your site address in the
+        first box. It is added to the front of each one, so there is no need to press Find pages.</li>
+      <li>Tick <strong>last updated today</strong> only if you really changed the pages today.
+        Google uses the date only when it has proved accurate.</li>
+      <li>Fix any lines the tool points out, then download the file. A list you paste stays in your
+        browser. When you press Find pages, our server opens those pages for you and keeps no copy.</li>
+    </ul>
+
+    <div class="ad-spot" data-spot="in-article" hidden></div>
+    <h2 id="where-to-put-it">Where to put the file, and how to tell Google</h2>
+    <ul>
+      <li><strong>Upload it</strong> to the main folder of your website, next to your home page.
+        Then open <code>https://yoursite.com/sitemap.xml</code>, using your own domain, to check
+        that it loads.</li>
+      <li><strong>Open Google Search Console</strong>, a free Google service for website owners,
+        and choose your site. If it is not there yet, add it and follow the steps to prove it is
+        yours.</li>
+      <li><strong>Choose Sitemaps</strong> in the menu, enter the address of your file under
+        &ldquo;Add a new sitemap&rdquo; and press <strong>Submit</strong>. The status should change
+        to &ldquo;Success&rdquo; after Google has read it.</li>
+    </ul>
+    <p>
+      You can also add the sitemap&rsquo;s address to your robots.txt file, where other search
+      engines look for it. The <a href="/tools/robots-txt-generator/">robots.txt generator</a> has
+      a box for it.
+    </p>
+
+    <h2 id="example">A worked example</h2>
+    <p>
+      Suppose the site address is <code>https://example.com</code> and you paste four lines:
+      <code>/</code>, <code>/about/</code>, <code>/menu/?type=veg&amp;size=full</code> and
+      <code>/about/</code> again. The file will list three pages, because the repeat is removed. The
+      <code>&amp;</code> in the third address appears as <code>&amp;amp;</code>. That is how the
+      file has to be written, and search engines turn it back.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Why were some of my pages not found?</strong> It stops at 50 pages and only finds pages
+      that another page links to. Websites that build their menus after the page opens may show just
+      one page. Add the missing addresses to the list yourself.
+    </p>
+    <p>
+      <strong>Does my website already have one?</strong> Possibly. Many website builders make a
+      sitemap for you. Try opening <code>/sitemap.xml</code> on your own site before making
+      another.
+    </p>
+    <p>
+      <strong>How many pages can it hold?</strong> Up to 50,000 addresses in one file. A bigger site
+      needs more than one sitemap.
+    </p>
+    <p>
+      <strong>Why are there no &ldquo;priority&rdquo; or &ldquo;change frequency&rdquo;
+      settings?</strong> Google says it ignores both, so they are left out to keep the file short.
+    </p>
+    <p>
+      <strong>Can I list two websites in one file?</strong> Make one file for each. Addresses with
+      and without <code>www</code> count as different sites too, so use the one your visitors see.
+    </p>
+    <p>
+      <strong>When should I update it?</strong> Make a new file when you add or remove pages, and
+      upload it over the old one.
+    </p>
+    <div class="ad-spot" data-spot="page-end" hidden></div>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer__links" aria-label="Footer">
+      <a href="/tools/">Tools</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Use</a>
+    </nav>
+    <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
+  </footer>
+
+  <script src="/js/main.js?v=3e797eb1" defer></script>
+  <script src="/js/open-page.js?v=3e797eb1" defer></script>
+  <script src="/js/tools/sitemap.js?v=3e797eb1" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,119 @@
+    <div class="doc__header">
+      <h1>Slug Generator</h1>
+    </div>
+    <p class="doc__intro">
+      Turn a page title into a clean URL slug, such as <code>ropani-to-square-feet</code>. Put
+      several titles on separate lines to make several slugs at once.
+    </p>
+
+    <form class="tool" id="slug" novalidate onsubmit="return false">
+      <div class="field">
+        <label for="sl-in">Title or text (one per line)</label>
+        <textarea id="sl-in" rows="4" style="min-height: 120px" spellcheck="false" placeholder="e.g. 10 Best Places to Visit in Nepal"></textarea>
+      </div>
+
+      <div class="field-row field-row--tight">
+        <div class="field">
+          <label for="sl-sep">Separator</label>
+          <select id="sl-sep">
+            <option value="-" selected>Hyphen ( - )</option>
+            <option value="_">Underscore ( _ )</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sl-max">Max length (0 = no limit)</label>
+          <input type="number" id="sl-max" inputmode="numeric" min="0" max="500" step="1" value="0">
+        </div>
+        <div class="field">
+          <label for="sl-script">Non-Latin letters (e.g. Nepali)</label>
+          <select id="sl-script">
+            <option value="strip" selected>Remove them</option>
+            <option value="keep">Keep them as they are</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tool__actions">
+        <label class="check" for="sl-lower"><input type="checkbox" id="sl-lower" checked> Lowercase</label>
+        <label class="check" for="sl-stop"><input type="checkbox" id="sl-stop"> Remove common English stop words</label>
+      </div>
+
+      <p class="tool__error" id="sl-error" role="alert"></p>
+
+      <div class="field">
+        <label for="sl-out">Slug</label>
+        <textarea id="sl-out" class="mono" rows="4" style="min-height: 120px" readonly spellcheck="false"></textarea>
+      </div>
+      <div class="tool__actions">
+        <button class="btn btn--sm" type="button" id="sl-copy">Copy</button>
+      </div>
+    </form>
+
+    <h2 id="how-to-use">How to use the slug generator</h2>
+    <ul>
+      <li>Type or paste a title. Each line becomes its own slug, so you can convert a list of
+        post titles in one go.</li>
+      <li>Choose hyphens or underscores, and whether to lowercase the result.</li>
+      <li>Tick <strong>Remove common English stop words</strong> to drop short filler words, and
+        set a maximum length if your CMS or style guide has one.</li>
+      <li>Press <strong>Copy</strong>. Everything runs in your browser; nothing is uploaded.</li>
+    </ul>
+
+    <h2 id="how-it-works">What the generator does</h2>
+    <p>For each line, the steps are:</p>
+    <ul>
+      <li>A few special letters are spelled out: <code>&amp;</code> becomes &ldquo;and&rdquo;,
+        <code>&szlig;</code> becomes <code>ss</code>, <code>&aelig;</code> becomes
+        <code>ae</code>, and <code>&oslash;</code>, <code>&#322;</code> and
+        <code>&#273;</code> become <code>o</code>, <code>l</code> and <code>d</code>.</li>
+      <li>Accented Latin letters are reduced to their base letter. The text is split into base
+        letters and combining accent marks (Unicode normalisation form NFD) and the accent marks
+        are removed, so <code>caf&eacute;</code> becomes <code>cafe</code> and
+        <code>&uuml;ber</code> becomes <code>uber</code>.</li>
+      <li>Apostrophes are dropped so that <code>don&rsquo;t</code> becomes <code>dont</code>
+        rather than <code>don-t</code>.</li>
+      <li>Everything that is not a letter or digit, including spaces and punctuation, splits the
+        text into words, and the words are joined with your separator. There are never two
+        separators in a row, or one at the start or end.</li>
+      <li>If a maximum length is set, whole words are dropped from the end until the slug fits.
+        A single word longer than the limit is cut.</li>
+    </ul>
+    <p>
+      For example, <code>How to Convert Ropani to Square Feet: A Simple Guide (2025)</code>
+      becomes <code>how-to-convert-ropani-to-square-feet-a-simple-guide-2025</code>. With stop
+      words removed it becomes <code>how-convert-ropani-square-feet-simple-guide-2025</code>.
+    </p>
+
+    <h2 id="nepali">What happens to Nepali (Devanagari) text</h2>
+    <p>
+      The tool does not transliterate Devanagari into English letters. Nepali can be written in
+      Roman letters in several different ways, and a guess would often be wrong, so it is better
+      to write the English slug yourself, for example <code>nepali-calendar</code>.
+    </p>
+    <p>
+      By default, <strong>Remove them</strong> deletes any letter that is not a plain Latin
+      letter, so a title written only in Nepali produces no slug and the tool tells you so. Choose
+      <strong>Keep them as they are</strong> to keep Devanagari and other scripts, together with
+      their vowel signs, so <code>नेपाली पात्रो</code> becomes <code>नेपाली-पात्रो</code>.
+      Browsers display such URLs normally, but when the link is copied or sent it is
+      percent-encoded: each Devanagari character takes three bytes in UTF-8 and turns into nine
+      characters such as <code>%E0%A4%A8</code>, so a short Nepali slug becomes a long, unreadable
+      link in many places.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Hyphens or underscores?</strong> Use hyphens. Google&rsquo;s URL guidelines
+      recommend hyphens to separate words, because underscores are not always treated as word
+      separators.
+    </p>
+    <p>
+      <strong>Should I remove stop words?</strong> It is a matter of taste. Removing them makes
+      slugs shorter, but sometimes changes the meaning or reads awkwardly. Check the result and
+      keep words that matter, such as &ldquo;to&rdquo; in &ldquo;how to&rdquo;.
+    </p>
+    <p>
+      <strong>Can I change a slug after publishing?</strong> You can, but the old URL will break
+      unless you set up a permanent (301) redirect from the old address to the new one. It is
+      easiest to choose a good slug before the page goes live.
+    </p>

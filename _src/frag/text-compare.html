@@ -1,0 +1,128 @@
+    <div class="doc__header">
+      <h1>Text Compare</h1>
+    </div>
+    <p class="doc__intro">
+      Paste two versions of a text and see exactly what is different: which lines were added,
+      removed or edited, and which words changed inside them.
+    </p>
+
+    <form class="tool" id="text-compare" novalidate onsubmit="return false">
+      <div class="diff-inputs">
+        <div class="field">
+          <label for="tdiff-a">First text (the older version)</label>
+          <textarea id="tdiff-a" spellcheck="false" placeholder="Paste the first text here"></textarea>
+        </div>
+        <div class="field">
+          <label for="tdiff-b">Second text (the newer version)</label>
+          <textarea id="tdiff-b" spellcheck="false" placeholder="Paste the second text here"></textarea>
+        </div>
+      </div>
+
+      <div class="check-list">
+        <label class="check" for="tdiff-case">
+          <input type="checkbox" id="tdiff-case"> Ignore capital and small letters
+        </label>
+        <label class="check" for="tdiff-space">
+          <input type="checkbox" id="tdiff-space"> Ignore extra spaces
+        </label>
+        <label class="check" for="tdiff-hide">
+          <input type="checkbox" id="tdiff-hide"> Show only the differences
+        </label>
+      </div>
+
+      <div class="tool__actions">
+        <button class="btn btn--sm btn--ghost" type="button" id="tdiff-swap">Swap the two texts</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="tdiff-clear">Clear both</button>
+      </div>
+
+      <p class="tool__error" id="tdiff-error" role="alert"></p>
+
+      <dl class="stats">
+        <div class="stat stat--accent">
+          <dt>Edited lines</dt>
+          <dd id="tdiff-changed">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Added lines</dt>
+          <dd id="tdiff-added">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Removed lines</dt>
+          <dd id="tdiff-removed">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Unchanged lines</dt>
+          <dd id="tdiff-same">&ndash;</dd>
+        </div>
+      </dl>
+      <p class="tool__note" id="tdiff-note" role="status"></p>
+
+      <div class="diff-view" id="tdiff-view" role="region" aria-label="Differences" tabindex="0"></div>
+    </form>
+
+    <h2 id="how-to-use">How to compare two texts</h2>
+    <ul>
+      <li>Paste the older version in the first box and the newer one in the second. The result
+        appears by itself once both boxes have text, and updates as you type.</li>
+      <li>Tick <strong>Ignore capital and small letters</strong> or <strong>Ignore extra
+        spaces</strong> if those differences do not matter to you.</li>
+      <li>For a long text, tick <strong>Show only the differences</strong> to fold away the lines
+        that are the same.</li>
+    </ul>
+    <p>
+      Both texts stay in your browser and are never uploaded, so you can compare private letters or
+      agreements too.
+    </p>
+
+    <h2 id="reading-the-result">How to read the result</h2>
+    <ul>
+      <li>A line with a <strong>+</strong> sign is only in the second text: it was added.</li>
+      <li>A line with a <strong>&minus;</strong> sign is only in the first text: it was removed.</li>
+      <li>An <strong>edited</strong> line is shown twice, the old version with &minus; and the new
+        one with +. The words that went are crossed out, and the new words are underlined.</li>
+      <li>The numbers on the left are the line numbers in the first and second text.</li>
+    </ul>
+    <p>
+      Two lines count as an edit of each other when they share a good part of their words. If a line
+      was completely rewritten, you will see it as one removed line and one added line instead.
+    </p>
+
+    <h2 id="example">A worked example</h2>
+    <p>Suppose a notice was changed from the first version to the second:</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Line</th><th scope="col">First text</th><th scope="col">Second text</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Meeting on Monday at 10 am</td><td>Meeting on Tuesday at 10 am</td></tr>
+          <tr><td>2</td><td>Bring the form</td><td>Bring the form</td></tr>
+          <tr><td>3</td><td>Room 4</td><td>Room 4</td></tr>
+          <tr><td>4</td><td></td><td>Tea will be served</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The result is 1 edited line, 1 added line, 0 removed lines and 2 unchanged lines. In the first
+      line only &ldquo;Monday&rdquo; and &ldquo;Tuesday&rdquo; are marked, because the rest of the
+      line is the same.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Does it work with Nepali?</strong> Yes. Whole Nepali words are compared, so changing
+      राम to हरि marks that one word and nothing else.
+    </p>
+    <p>
+      <strong>How long can the texts be?</strong> Up to 5,000 lines in each box. For anything
+      longer, compare one part at a time.
+    </p>
+    <p>
+      <strong>Can I compare Word or PDF files?</strong> Not directly. Open each file, select all the
+      text, copy it, and paste it here. Only the words are compared, not fonts, colours or pictures.
+    </p>
+    <p>
+      <strong>Why does everything look different?</strong> The lines may be broken in different
+      places. One long paragraph on a single line does not match the same paragraph split over
+      several lines. The <a href="/tools/text-cleaner/">text cleaner</a> can join lines for you.
+    </p>

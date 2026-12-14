@@ -1,0 +1,190 @@
+    <div class="doc__header">
+      <h1>Land Area Converter (Nepal)</h1>
+    </div>
+    <p class="doc__intro">
+      Convert between the hill system (Ropani, Aana, Paisa, Dam), the Terai system (Bigha, Kattha,
+      Dhur) and square feet, square metres, acres or hectares. Pick two units, or type a mixed
+      measurement to see every unit at once.
+    </p>
+
+    <form class="tool" id="land" novalidate onsubmit="return false">
+      <fieldset>
+        <legend>Convert one unit to another</legend>
+        <div class="field-row field-row--tight">
+          <div class="field">
+            <label for="l-amount">Amount</label>
+            <input type="text" id="l-amount" inputmode="decimal" placeholder="e.g. 4" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="l-from">From</label>
+            <select id="l-from">
+              <optgroup label="Hill system">
+                <option value="ropani" selected>Ropani</option>
+                <option value="aana">Aana</option>
+                <option value="paisa">Paisa</option>
+                <option value="dam">Dam</option>
+              </optgroup>
+              <optgroup label="Terai system">
+                <option value="bigha">Bigha</option>
+                <option value="kattha">Kattha</option>
+                <option value="dhur">Dhur</option>
+              </optgroup>
+              <optgroup label="Other">
+                <option value="sqft">Square feet</option>
+                <option value="sqm">Square metres</option>
+                <option value="acre">Acres</option>
+                <option value="hectare">Hectares</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="field">
+            <label for="l-to">To</label>
+            <select id="l-to">
+              <optgroup label="Hill system">
+                <option value="ropani">Ropani</option>
+                <option value="aana" selected>Aana</option>
+                <option value="paisa">Paisa</option>
+                <option value="dam">Dam</option>
+              </optgroup>
+              <optgroup label="Terai system">
+                <option value="bigha">Bigha</option>
+                <option value="kattha">Kattha</option>
+                <option value="dhur">Dhur</option>
+              </optgroup>
+              <optgroup label="Other">
+                <option value="sqft">Square feet</option>
+                <option value="sqm">Square metres</option>
+                <option value="acre">Acres</option>
+                <option value="hectare">Hectares</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+        <p class="tool__error" id="l-error" role="alert"></p>
+        <dl class="stats" aria-live="polite">
+          <div class="stat stat--accent">
+            <dt>Result</dt>
+            <dd id="l-result">&ndash;</dd>
+          </div>
+        </dl>
+        <div class="tool__actions">
+          <button class="btn btn--sm btn--ghost" type="button" id="l-swap">Swap units</button>
+        </div>
+        <p class="tool__note" id="l-rate"></p>
+      </fieldset>
+    </form>
+
+    <form class="tool" id="land-mixed" novalidate onsubmit="return false">
+      <p class="tool__note">Have a mixed measurement, such as 2 Ropani 4 Aana 1 Paisa? Type it below.
+        The other boxes fill in, and you see the area in every unit.</p>
+      <fieldset>
+        <legend>Hill system: Ropani &ndash; Aana &ndash; Paisa &ndash; Dam</legend>
+        <div class="field-row">
+          <div class="field"><label for="l-ropani">Ropani</label>
+            <input type="number" id="l-ropani" data-group="hill" data-unit="ropani" min="0" step="any" inputmode="decimal"></div>
+          <div class="field"><label for="l-aana">Aana</label>
+            <input type="number" id="l-aana" data-group="hill" data-unit="aana" min="0" step="any" inputmode="decimal"></div>
+          <div class="field"><label for="l-paisa">Paisa</label>
+            <input type="number" id="l-paisa" data-group="hill" data-unit="paisa" min="0" step="any" inputmode="decimal"></div>
+          <div class="field"><label for="l-dam">Dam</label>
+            <input type="number" id="l-dam" data-group="hill" data-unit="dam" min="0" step="any" inputmode="decimal"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Terai system: Bigha &ndash; Kattha &ndash; Dhur</legend>
+        <div class="field-row">
+          <div class="field"><label for="l-bigha">Bigha</label>
+            <input type="number" id="l-bigha" data-group="terai" data-unit="bigha" min="0" step="any" inputmode="decimal"></div>
+          <div class="field"><label for="l-kattha">Kattha</label>
+            <input type="number" id="l-kattha" data-group="terai" data-unit="kattha" min="0" step="any" inputmode="decimal"></div>
+          <div class="field"><label for="l-dhur">Dhur</label>
+            <input type="number" id="l-dhur" data-group="terai" data-unit="dhur" min="0" step="any" inputmode="decimal"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Metric and imperial</legend>
+        <div class="field-row">
+          <div class="field"><label for="l-sqft">Square feet</label>
+            <input type="number" id="l-sqft" data-group="sqft" data-unit="sqft" min="0" step="any" inputmode="decimal"></div>
+          <div class="field"><label for="l-sqm">Square metres</label>
+            <input type="number" id="l-sqm" data-group="sqm" data-unit="sqm" min="0" step="any" inputmode="decimal"></div>
+          <div class="field"><label for="l-acre">Acres</label>
+            <input type="number" id="l-acre" data-group="acre" data-unit="acre" min="0" step="any" inputmode="decimal"></div>
+          <div class="field"><label for="l-hectare">Hectares</label>
+            <input type="number" id="l-hectare" data-group="hectare" data-unit="hectare" min="0" step="any" inputmode="decimal"></div>
+        </div>
+      </fieldset>
+
+      <div class="tool__actions">
+        <button class="btn btn--sm btn--ghost" type="button" id="l-clear">Clear</button>
+      </div>
+
+      <h3 class="visually-hidden">The same area in every unit</h3>
+      <dl class="stats" id="l-all" aria-live="polite"></dl>
+    </form>
+
+    <h2 id="units">Conversion values used</h2>
+    <p>
+      Nepal measures land in two traditional systems. The hill system is used in Kathmandu Valley
+      and the hilly districts; the Terai system in the southern plains. These are the standard
+      conversion values in common use, and the ones this converter uses:
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Unit</th><th>Equals</th><th>Square feet</th><th>Square metres</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1 Ropani</td><td>16 Aana</td><td>5,476</td><td>508.74</td></tr>
+          <tr><td>1 Aana</td><td>4 Paisa</td><td>342.25</td><td>31.80</td></tr>
+          <tr><td>1 Paisa</td><td>4 Dam</td><td>85.56</td><td>7.95</td></tr>
+          <tr><td>1 Dam</td><td>&ndash;</td><td>21.39</td><td>1.99</td></tr>
+          <tr><td>1 Bigha</td><td>20 Kattha</td><td>72,900</td><td>6,772.63</td></tr>
+          <tr><td>1 Kattha</td><td>20 Dhur</td><td>3,645</td><td>338.63</td></tr>
+          <tr><td>1 Dhur</td><td>&ndash;</td><td>182.25</td><td>16.93</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Between the two systems, 1 Bigha is about 13.31 Ropani, 1 Kattha is about 10.65 Aana, and
+      1 Ropani is about 1.5 Kattha. One square metre is 10.7639 square feet.
+    </p>
+
+    <h2 id="how-to-use">How to use the converter</h2>
+    <ul>
+      <li><strong>One unit to another.</strong> Type the amount, then choose the units, for example
+        Ropani to Aana or Kattha to Dhur. <strong>Swap units</strong> turns it around.</li>
+      <li><strong>Mixed values.</strong> A plot written as 0-4-2-1 means 0 Ropani, 4 Aana, 2 Paisa
+        and 1 Dam. Type each number into its box: the converter adds them together.</li>
+      <li><strong>Decimals.</strong> You can also enter a decimal, such as 2.5 Ropani, in a single
+        box. The other system is shown as whole units with the remainder in the smallest unit.</li>
+      <li><strong>From square feet.</strong> If a builder or a map gives the area in square feet
+        or square metres, type it there to see the Ropani or Bigha equivalent.</li>
+    </ul>
+
+    <h2 id="example">Worked example</h2>
+    <p>
+      A typical Kathmandu house plot of 4 Aana is 4 &times; 342.25 = 1,369 square feet, or about
+      127.2 square metres. In the Terai system that is 7 Dhur and a little more, since one Dhur is
+      182.25 square feet: 1,369 &divide; 182.25 &asymp; 7.51 Dhur.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Why does my lalpurja show a slightly different figure?</strong> Older documents were
+      sometimes measured with different survey methods, and many now give the area in square
+      metres as well. Where the two disagree, the official figure on the certificate is the one
+      that counts legally.
+    </p>
+    <p>
+      <strong>Is a Bigha the same everywhere?</strong> No. The Nepali Bigha (72,900 sq ft) is much
+      larger than the Bigha used in many states of India, which varies from region to region. This
+      tool uses the Nepali value only.
+    </p>
+    <p>
+      <strong>How precise are the results?</strong> The converter keeps full precision internally
+      and rounds the displayed values to two decimal places for the traditional units and four for
+      acres and hectares.
+    </p>

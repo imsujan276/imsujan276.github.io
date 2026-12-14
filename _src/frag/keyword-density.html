@@ -1,0 +1,145 @@
+    <div class="doc__header">
+      <h1>Keyword Density Checker</h1>
+    </div>
+    <p class="doc__intro">
+      Paste an article or page copy to see its most-used words and phrases, how often each one
+      appears, and how often a keyword you are targeting is used.
+    </p>
+
+    <form class="tool" id="kd" novalidate onsubmit="return false">
+      {{#address}}
+      <div class="field">
+        <label for="kd-page">Address of a page (optional)</label>
+        <div class="field-go">
+          <input type="text" id="kd-page" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. https://example.com/about/">
+          <button class="btn btn--sm" type="button" id="kd-open">Get text</button>
+        </div>
+        <span class="field__hint">Reads the main text of the page, without menus. Or paste your text below.</span>
+        <p class="field-go__status" id="kd-status" role="status"></p>
+      </div>
+      {{/address}}
+      <div class="field">
+        <label for="kd-text">Text to analyse</label>
+        <textarea id="kd-text" spellcheck="false" placeholder="Paste your article or page text here"></textarea>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="kd-keyword">Target keyword (optional)</label>
+          <input type="text" id="kd-keyword" autocomplete="off" placeholder="e.g. steamed momo">
+        </div>
+        <div class="field">
+          <label for="kd-n">Phrase length</label>
+          <select id="kd-n">
+            <option value="1" selected>1 word</option>
+            <option value="2">2 words</option>
+            <option value="3">3 words</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tool__actions">
+        <label class="check" for="kd-stop"><input type="checkbox" id="kd-stop" checked> Exclude common English stop words</label>
+        <button class="btn btn--sm btn--ghost" type="button" id="kd-clear">Clear text</button>
+      </div>
+
+      <p class="tool__error" id="kd-error" role="alert"></p>
+
+      <dl class="stats" aria-live="polite">
+        <div class="stat stat--accent">
+          <dt>Total words</dt>
+          <dd id="kd-total">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Unique words</dt>
+          <dd id="kd-unique">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Keyword count</dt>
+          <dd id="kd-kcount">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Keyword density</dt>
+          <dd id="kd-kdensity">&ndash;</dd>
+        </div>
+      </dl>
+
+      <h3 class="visually-hidden">Most frequent phrases</h3>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th class="num">#</th>
+              <th>Phrase</th>
+              <th class="num">Count</th>
+              <th class="num">Density</th>
+            </tr>
+          </thead>
+          <tbody id="kd-rows"></tbody>
+        </table>
+      </div>
+      <p class="tool__note" id="kd-note"></p>
+    </form>
+
+    <h2 id="how-to-use">How to use the keyword density checker</h2>
+    <ul>
+      <li>Type the address of a page, or paste your text into the box. The counts update as you type.
+        The counting runs in your browser. If you use an address, our server opens that page for
+        you and keeps no copy.</li>
+      <li>Choose whether to list single words, two-word phrases or three-word phrases. The table
+        shows the 25 most frequent; two- and three-word phrases are listed only if they appear
+        at least twice.</li>
+      <li>Leave <strong>Exclude common English stop words</strong> ticked to hide filler words
+        such as &ldquo;the&rdquo;, &ldquo;and&rdquo; and &ldquo;is&rdquo;, which would otherwise
+        fill the top of the list.</li>
+      <li>Type the keyword or phrase you are writing about to see how many times it is used.</li>
+    </ul>
+
+    <h2 id="how-it-works">How the numbers are calculated</h2>
+    <p>
+      The text is split into words at spaces and punctuation, and every word is lowercased, so
+      &ldquo;Momo&rdquo; and &ldquo;momo&rdquo; count as the same word. Numbers such as
+      <code>2.5</code> or <code>1,000</code> stay as one word. Letters from other scripts,
+      including Nepali in Devanagari, are counted too, though the stop-word list is English only.
+    </p>
+    <p>
+      Phrases are counted within a sentence or clause, so a two-word phrase never joins the last
+      word of one sentence to the first word of the next. With stop words excluded, a phrase is
+      left out if it starts or ends with a stop word, which keeps phrases such as &ldquo;cost of
+      living&rdquo; but drops ones such as &ldquo;of the&rdquo;.
+    </p>
+    <p>Density is the share of all the words in the text that the phrase takes up:</p>
+    <p><code>density = count &times; words in phrase &divide; total words &times; 100</code></p>
+    <p>
+      For example, take a text of 74 words. If &ldquo;momo&rdquo; appears 7 times, its density
+      is 7 &times; 1 &divide; 74 &times; 100 = 9.46%. If &ldquo;steamed momo&rdquo; appears
+      twice, its density is 2 &times; 2 &divide; 74 &times; 100 = 5.41%. Other tools may divide by
+      the number of phrases instead of the number of words, so their percentages can differ
+      slightly.
+    </p>
+
+    <h2 id="ideal-density">Is there an ideal keyword density?</h2>
+    <p>
+      No. There is no percentage that search engines reward, and Google does not publish
+      one. What Google does warn against is <em>keyword stuffing</em>:
+      repeating words unnaturally to try to rank. A page written that way reads badly and can be
+      treated as spam.
+    </p>
+    <p>
+      Use this tool as a writing check, not a target. It is good at spotting a word you have
+      repeated so often that the text sounds clumsy, or showing that the main topic of a page
+      barely appears in it. Write for the person reading: cover the topic clearly, use the words
+      they would use, and vary your phrasing naturally.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Why does my word count differ from my word processor?</strong> Tools split words
+      differently, for example around hyphens, apostrophes, numbers and symbols. Here
+      &ldquo;street-food&rdquo; counts as two words and &ldquo;don&rsquo;t&rdquo; as one.
+    </p>
+    <p>
+      <strong>Does the keyword match plurals?</strong> No. The match is exact apart from case,
+      so &ldquo;momo&rdquo; does not count &ldquo;momos&rdquo;. Check the variants separately if
+      they matter to you.
+    </p>

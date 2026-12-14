@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hash Generator - SHA-256, SHA-1, SHA-512 and MD5 of Text or Files</title>
+  <meta name="description" content="Calculate SHA-256, SHA-1, SHA-384, SHA-512 and MD5 hashes of text or a file in your browser, and compare a download with its checksum. Nothing is uploaded.">
+  <meta name="author" content="Sujan Gainju">
+  <meta name="theme-color" content="#0a192f">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sujangainju.com.np/tools/hash-generator/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sujangainju.com.np/tools/hash-generator/">
+  <meta property="og:title" content="Hash Generator - SHA-256, SHA-1, SHA-512 and MD5 of Text or Files">
+  <meta property="og:description" content="Calculate SHA-256, SHA-1, SHA-384, SHA-512 and MD5 hashes of text or a file in your browser, and compare a download with its checksum. Nothing is uploaded.">
+  <meta property="og:image" content="https://sujangainju.com.np/assets/profile.png">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/logo192.png">
+  <link rel="manifest" href="/manifest.json">
+
+  <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/global.css?v=3e797eb1">
+  <link rel="stylesheet" href="/css/page.css?v=3e797eb1">
+  <link rel="stylesheet" href="/css/tools.css?v=3e797eb1">
+
+  <!-- Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-9000154121468885">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9000154121468885"
+    crossorigin="anonymous"></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4YWZT8ERH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-P4YWZT8ERH');
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://sujangainju.com.np/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://sujangainju.com.np/tools/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Hash Generator",
+        "item": "https://sujangainju.com.np/tools/hash-generator/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Hash Generator",
+    "url": "https://sujangainju.com.np/tools/hash-generator/",
+    "description": "Calculate SHA-256, SHA-1, SHA-384, SHA-512 and MD5 hashes of text or a file in your browser, and compare a download with its checksum. Nothing is uploaded.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (runs in the browser)",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "NPR"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Sujan Gainju",
+      "url": "https://sujangainju.com.np/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="nav nav--pages" aria-label="Primary">
+    <div class="nav__inner">
+      <a class="nav__brand" href="/">Sujan Gainju</a>
+      <ul class="nav__links">
+        <li><a class="nav__link nav__link--text" href="/tools/" aria-current="true">tools</a></li>
+        <li><a class="nav__link nav__link--text" href="/about/">about</a></li>
+        <li><a class="nav__link nav__link--text" href="/contact/">contact</a></li>
+        <li class="nav__social">
+          <a class="nav__link nav__link--icon" href="mailto:sujangainju01@gmail.com" aria-label="Email Sujan">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://github.com/imsujan276" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://www.linkedin.com/in/sujan-gainju-415147114" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://pub.dev/publishers/sujangainju.com.np/packages" target="_blank" rel="noopener" aria-label="Packages on pub.dev">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="doc doc--wide" id="main">
+    <a class="doc__eyebrow" href="/tools/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      All tools
+    </a>
+
+    <div class="doc__header">
+      <h1>Hash Generator</h1>
+    </div>
+    <p class="doc__intro">
+      Calculate SHA-256, SHA-1, SHA-384, SHA-512 and MD5 hashes of text or a file, and check a
+      download against its published checksum.
+    </p>
+    <div class="ad-spot" data-spot="below-intro" hidden></div>
+
+    <form class="tool" id="hash" novalidate onsubmit="return false">
+      <div class="field">
+        <label for="h-text">Text to hash</label>
+        <textarea id="h-text" class="mono" spellcheck="false" autocomplete="off" placeholder="Type or paste your text here"></textarea>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="h-file">Or choose a file</label>
+          <input type="file" id="h-file">
+        </div>
+        <div class="field">
+          <label for="h-compare">Compare with a hash (optional)</label>
+          <input type="text" id="h-compare" class="mono" spellcheck="false" autocomplete="off" placeholder="Paste a checksum">
+        </div>
+      </div>
+
+      <div class="tool__actions">
+        <button class="btn btn--sm btn--ghost" type="button" id="h-use-text">Hash the text instead</button>
+        <label class="check" for="h-md5"><input type="checkbox" id="h-md5" checked> Include MD5</label>
+        <label class="check" for="h-upper"><input type="checkbox" id="h-upper"> Upper-case hex</label>
+      </div>
+
+      <p class="tool__error" id="h-error" role="alert"></p>
+      <p class="tool__note" id="h-source" aria-live="polite"></p>
+
+      <h3 class="visually-hidden">Hashes</h3>
+      <ul class="copy-list" id="h-out"></ul>
+      <p class="tool__note" id="h-match" aria-live="polite"></p>
+    </form>
+    <div class="ad-spot" data-spot="below-tool" hidden></div>
+
+    <h2 id="how-to-use">How to use the hash generator</h2>
+    <ul>
+      <li>Type or paste text and the hashes update as you type. Text is encoded as UTF-8 first, so
+        Nepali and other non-English text gives the same result as most programming languages and
+        command-line tools.</li>
+      <li>Or choose a file to hash its exact bytes. The file is read by your browser and never
+        leaves your computer: nothing is uploaded. Files up to 512&nbsp;MB are supported.</li>
+      <li>To verify a download, paste the checksum the publisher gives into <strong>Compare with a
+        hash</strong>. The tool tells you which algorithm, if any, matches.</li>
+      <li>The SHA hashes use your browser's Web Crypto API, which browsers only make available on
+        secure pages (HTTPS or <code>localhost</code>). MD5 is calculated by this page's own
+        code.</li>
+    </ul>
+
+    <h2 id="what-is-a-hash">What a hash is</h2>
+    <p>
+      A cryptographic hash function turns input of any size into a short, fixed-size fingerprint.
+      SHA-256 always produces 256 bits, shown as 64 hexadecimal characters, whether the input is
+      one letter or a 4&nbsp;GB file. The same input always gives the same hash, and changing a
+      single bit of the input changes the output completely.
+    </p>
+    <p>
+      For example, the SHA-256 hash of <code>abc</code> is
+      <code>ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad</code>, and its MD5
+      hash is <code>900150983cd24fb0d6963f7d28e17f72</code>. These are standard test values, so
+      you can use them to confirm any hashing tool is working correctly.
+    </p>
+    <p>
+      <strong>Hashing is not encryption.</strong> Encryption is reversible with the right key;
+      a hash has no key and cannot be turned back into the input. The only way to &ldquo;reverse&rdquo;
+      a hash is to guess inputs and compare, which is quick for short or common inputs. That is why
+      a plain hash of a password is not safe storage.
+    </p>
+
+    <div class="ad-spot" data-spot="in-article" hidden></div>
+    <h2 id="which-algorithm">Which algorithm to use</h2>
+    <ul>
+      <li><strong>SHA-256</strong> is the usual choice today for checksums, signatures and data
+        integrity. SHA-384 and SHA-512 are in the same SHA-2 family with longer outputs.</li>
+      <li><strong>SHA-1</strong> is broken for collision resistance: researchers have produced
+        two different files with the same SHA-1 hash. Do not rely on it for signatures or
+        security, though you will still see it in older systems and Git.</li>
+      <li><strong>MD5</strong> is broken in the same way, and collisions are cheap to produce. It
+        is still fine for spotting accidental corruption, which is why some sites publish MD5
+        checksums, but not for anything where someone might tamper with the file on purpose.</li>
+    </ul>
+    <p>
+      <strong>For passwords, use none of these directly.</strong> General-purpose hashes are
+      designed to be fast, which helps an attacker try billions of guesses. Store passwords with a
+      dedicated password-hashing function such as Argon2, scrypt or bcrypt, which are deliberately
+      slow and use a unique salt for each password.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Why does my hash differ from the command line?</strong> Usually a hidden newline.
+      <code>echo hello | sha256sum</code> hashes <code>hello</code> plus a line break. Use
+      <code>printf 'hello' | sha256sum</code> or <code>echo -n</code> to hash the text alone.
+      Different line endings (Windows CRLF versus LF) or a trailing space also change the result.
+    </p>
+    <p>
+      <strong>How do I check a file I downloaded?</strong> Choose the file above and paste the
+      checksum from the official download page into the compare box. If it says
+      &ldquo;Match&rdquo;, the file is byte-for-byte what the publisher hashed. Make sure the
+      checksum itself comes from the official site, not a mirror.
+    </p>
+    <p>
+      <strong>Can two different inputs have the same hash?</strong> In theory, yes, because there
+      are more possible inputs than outputs. For SHA-256 nobody has ever found such a pair, while
+      for MD5 and SHA-1 they can be created deliberately.
+    </p>
+    <div class="ad-spot" data-spot="page-end" hidden></div>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer__links" aria-label="Footer">
+      <a href="/tools/">Tools</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Use</a>
+    </nav>
+    <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
+  </footer>
+
+  <script src="/js/main.js?v=3e797eb1" defer></script>
+  <script src="/js/tools/hash.js?v=3e797eb1" defer></script>
+</body>
+
+</html>

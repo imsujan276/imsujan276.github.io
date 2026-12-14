@@ -1,0 +1,142 @@
+    <div class="doc__header">
+      <h1>Robots.txt Generator</h1>
+    </div>
+    <p class="doc__intro">
+      Build a <code>robots.txt</code> file for your site: allow or block crawlers, list folders
+      to keep them out of, set rules for search and AI crawlers, and add your sitemap.
+    </p>
+
+    <form class="tool" id="robots" novalidate onsubmit="return false">
+      <div class="field-row">
+        <div class="field">
+          <label for="rb-default">Default for all crawlers</label>
+          <select id="rb-default">
+            <option value="allow" selected>Allow crawling</option>
+            <option value="disallow">Block all crawling</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rb-sitemap">Sitemap URL (optional)</label>
+          <input type="text" id="rb-sitemap" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com/sitemap.xml">
+        </div>
+        <div class="field">
+          <label for="rb-delay">Crawl-delay in seconds (optional)</label>
+          <input type="number" id="rb-delay" inputmode="decimal" min="0" max="60" step="any" value="">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="rb-paths">Disallowed paths, one per line</label>
+        <textarea id="rb-paths" class="mono" rows="5" style="min-height: 130px" spellcheck="false" placeholder="/admin/"></textarea>
+        <span class="field__hint">Start each path with <code>/</code>. Paths are case-sensitive and
+          match by prefix, so <code>/search</code> also blocks <code>/search?q=momo</code>.</span>
+      </div>
+
+      <fieldset>
+        <legend>Rules for specific crawlers</legend>
+        <div class="field-row" id="rb-bots"></div>
+        <label class="check" for="rb-adsense"><input type="checkbox" id="rb-adsense" checked>
+          Add an Allow group for the AdSense crawler (<code>Mediapartners-Google</code>)</label>
+      </fieldset>
+
+      <p class="tool__error" id="rb-error" role="alert"></p>
+
+      <div class="field">
+        <label for="rb-out">robots.txt</label>
+        <textarea id="rb-out" class="mono" readonly spellcheck="false" style="min-height: 260px"></textarea>
+      </div>
+      <div class="tool__actions">
+        <button class="btn btn--sm" type="button" id="rb-copy">Copy</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="rb-download">Download robots.txt</button>
+      </div>
+      <p class="tool__note" id="rb-note" aria-live="polite"></p>
+    </form>
+
+    <h2 id="how-to-use">How to use the generator</h2>
+    <ul>
+      <li>Leave the default on <strong>Allow crawling</strong> for a normal public site, and list
+        any folders that crawlers do not need, such as an admin area, cart or internal search
+        results.</li>
+      <li>For each named crawler, keep <strong>Follow the default</strong>, or choose
+        <strong>Block</strong> or <strong>Allow everything</strong> to give it its own rules.</li>
+      <li>Add the full URL of your XML sitemap if you have one.</li>
+      <li>Copy or download the file and upload it so that it is reachable at
+        <code>https://yourdomain/robots.txt</code>. It only works at the root of the host: a file
+        at <code>/blog/robots.txt</code> is ignored, and each subdomain needs its own file. On
+        GitHub Pages, put it in the root of the repository that serves your domain.</li>
+    </ul>
+    <p>The file is generated in your browser; nothing you enter is uploaded.</p>
+
+    <h2 id="how-it-works">How crawlers read the file</h2>
+    <p>
+      A <code>robots.txt</code> file is made of groups. Each group starts with one or more
+      <code>User-agent</code> lines naming a crawler, followed by <code>Disallow</code> and
+      <code>Allow</code> rules. <code>User-agent: *</code> is the group for every crawler that is
+      not named elsewhere. An empty <code>Disallow:</code> line means nothing is blocked, and
+      <code>Disallow: /</code> blocks the whole site.
+    </p>
+    <p>
+      A crawler obeys only <strong>one</strong> group: the one that names it most specifically. If
+      you add a group for <code>GPTBot</code>, GPTBot ignores the <code>*</code> group entirely,
+      including its disallowed paths. This generator does not copy your disallowed paths into
+      named groups, so a crawler set to <strong>Allow everything</strong> really can crawl
+      everything, and one set to <strong>Block</strong> is blocked from the whole site.
+    </p>
+    <p>
+      Paths are matched from the start of the URL path, and are case-sensitive. Major crawlers,
+      including Googlebot and Bingbot, also understand <code>*</code> for &ldquo;any
+      characters&rdquo; and <code>$</code> for &ldquo;end of the URL&rdquo;, so
+      <code>Disallow: /*.pdf$</code> blocks every URL ending in <code>.pdf</code>.
+    </p>
+
+    <h2 id="not-indexing">Crawling is not indexing, and it is not security</h2>
+    <p>
+      <code>robots.txt</code> controls which URLs a crawler may <em>fetch</em>. It does not
+      control whether a URL appears in search results. If other pages link to a blocked URL,
+      Google can still list it, usually without a description, because it never saw the page.
+      To keep a page out of results, let it be crawled and add a <code>noindex</code> robots meta
+      tag or <code>X-Robots-Tag</code> header instead; a crawler that is blocked cannot see the
+      <code>noindex</code>.
+    </p>
+    <p>
+      It is also not a security measure. Anyone can open your <code>robots.txt</code>, so listing
+      a private folder there points people straight to it, and badly behaved bots simply ignore
+      the file. Protect private areas with a login or server-side access rules.
+    </p>
+
+    <h2 id="adsense-ai">AdSense, AI crawlers and crawl-delay</h2>
+    <p>
+      If your site shows Google AdSense ads, do not block the AdSense crawler, whose user-agent is
+      <code>Mediapartners-Google</code>. It visits your pages to understand their content so that
+      relevant ads can be shown. The tick box above adds a group that allows it everywhere, which
+      also keeps it working if you block other crawlers.
+    </p>
+    <p>
+      <code>GPTBot</code> (OpenAI), <code>ClaudeBot</code> (Anthropic), <code>CCBot</code>
+      (Common Crawl) and <code>PerplexityBot</code> are crawlers you can block by name.
+      <code>Google-Extended</code> and <code>Applebot-Extended</code> are not separate crawlers but
+      tokens that control whether content fetched by Google&rsquo;s and Apple&rsquo;s crawlers may
+      be used for their AI models; Google says blocking <code>Google-Extended</code> does not
+      affect your site in Google Search. Only well-behaved crawlers follow these rules.
+    </p>
+    <p>
+      <code>Crawl-delay</code> asks a crawler to wait between requests. Google ignores it; some
+      other crawlers, such as Bingbot, honour it. Leave it empty unless crawling is genuinely
+      straining your server.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Do I need a robots.txt file at all?</strong> No. Without one, crawlers assume
+      everything may be crawled. Add one when you want to block something or point crawlers to
+      your sitemap.
+    </p>
+    <p>
+      <strong>How quickly do changes take effect?</strong> Not instantly. Google generally caches
+      the file for up to a day, and other crawlers re-check it on their own schedule.
+    </p>
+    <p>
+      <strong>Should I block CSS and JavaScript files?</strong> No. Search engines need them to
+      render your pages the way visitors see them, and blocking them can hurt how your pages are
+      understood.
+    </p>

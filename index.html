@@ -28,8 +28,8 @@
   <link rel="manifest" href="/manifest.json">
 
   <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/global.css">
-  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/global.css?v=3e797eb1">
+  <link rel="stylesheet" href="/css/home.css?v=3e797eb1">
 
   <script>
     // The old build used hash routing (#/privacy-policy). Send any surviving
@@ -45,6 +45,12 @@
     })();
   </script>
 
+  <!-- site:header -->
+  <!-- Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-9000154121468885">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9000154121468885"
+    crossorigin="anonymous"></script>
+
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4YWZT8ERH"></script>
   <script>
@@ -53,6 +59,7 @@
     gtag('js', new Date());
     gtag('config', 'G-P4YWZT8ERH');
   </script>
+  <!-- /site:header -->
 
   <!-- Clarity tracking code -->
   <script type="text/javascript">
@@ -84,6 +91,8 @@
 </head>
 
 <body>
+  <!-- site:body-top -->
+  <!-- /site:body-top -->
   <a class="skip-link" href="#main">Skip to content</a>
 
   <nav class="nav" aria-label="Primary">
@@ -93,6 +102,7 @@
         <li><a class="nav__link nav__link--text" href="#about" data-spy="about">about</a></li>
         <li><a class="nav__link nav__link--text" href="#experience" data-spy="experience">experience</a></li>
         <li><a class="nav__link nav__link--text" href="#projects" data-spy="projects">projects</a></li>
+        <li><a class="nav__link nav__link--text nav__link--keep" href="/tools/">tools</a></li>
         <li class="nav__social">
           <a class="nav__link nav__link--icon" href="mailto:sujangainju01@gmail.com" aria-label="Email Sujan">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
@@ -406,18 +416,66 @@
         </li>
       </ul>
     </section>
+
+    <!-- ad:home -->
+    <div class="ad-spot" data-spot="home" hidden></div>
+    <!-- /ad:home -->
+
+    <!-- Tools ---------------------------------------------------------- -->
+    <section class="section reveal" id="tools" aria-labelledby="tools-title">
+      <div class="section-header">
+        <h2 class="section-title" id="tools-title">/ free tools</h2>
+      </div>
+      <div class="about__text">
+        <p>
+          Small utilities I built for my own work and for everyday questions in Nepal. They run in
+          your browser, so your photos and files are not uploaded.
+          <a href="/tools/">See all tools &rarr;</a>
+        </p>
+      </div>
+      <ul class="projects-grid" data-reveal-stagger="100">
+        <li class="reveal">
+          <a class="project-card" href="/tools/qr-code-generator/">
+            <div class="project-card__title">QR Code Generator</div>
+            <p class="project-card__desc">Links, Wi-Fi, contact cards and WhatsApp, with your colours, logo and a frame.</p>
+            <div class="project-card__tech">Everyday</div>
+          </a>
+        </li>
+        <li class="reveal">
+          <a class="project-card" href="/tools/emi-calculator/">
+            <div class="project-card__title">EMI Calculator</div>
+            <p class="project-card__desc">Monthly instalment, total interest and a repayment schedule for any loan.</p>
+            <div class="project-card__tech">Finance</div>
+          </a>
+        </li>
+        <li class="reveal">
+          <a class="project-card" href="/tools/land-area-converter/">
+            <div class="project-card__title">Land Area Converter</div>
+            <p class="project-card__desc">Ropani, Aana, Bigha and Kattha to square feet, square metres and back.</p>
+            <div class="project-card__tech">Nepal</div>
+          </a>
+        </li>
+
+      </ul>
+    </section>
   </main>
 
   <footer class="footer reveal">
-    <div class="footer__links">
+    <nav class="footer__links" aria-label="Footer">
+      <a href="/tools/">Tools</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
       <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Use</a>
       <a href="https://play.google.com/store/apps/dev?id=6505221814874321222" target="_blank" rel="noopener">Google Play</a>
       <a href="https://pub.dev/publishers/sujangainju.com.np/packages" target="_blank" rel="noopener">pub.dev</a>
-    </div>
+    </nav>
     <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
   </footer>
 
-  <script src="/js/main.js" defer></script>
+  <script src="/js/main.js?v=3e797eb1" defer></script>
+  <!-- site:footer -->
+  <!-- /site:footer -->
 </body>
 
 </html>

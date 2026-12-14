@@ -1,0 +1,77 @@
+    <div class="doc__header">
+      <h1>Word Counter</h1>
+    </div>
+    <p class="doc__intro">
+      Paste or type your text to count words, characters, sentences and paragraphs, and see how
+      long it takes to read aloud or silently. Works with English and Nepali, and nothing you type
+      leaves your browser.
+    </p>
+
+    <form class="tool" id="words" novalidate onsubmit="return false">
+      <dl class="stats" aria-live="polite">
+        <div class="stat stat--accent"><dt>Words</dt><dd id="w-words">0</dd></div>
+        <div class="stat"><dt>Characters</dt><dd id="w-chars">0</dd></div>
+        <div class="stat"><dt>Without spaces</dt><dd id="w-nospace">0</dd></div>
+        <div class="stat"><dt>Sentences</dt><dd id="w-sentences">0</dd></div>
+        <div class="stat"><dt>Paragraphs</dt><dd id="w-paras">0</dd></div>
+        <div class="stat"><dt>Reading time</dt><dd id="w-read">0 sec</dd></div>
+        <div class="stat"><dt>Speaking time</dt><dd id="w-speak">0 sec</dd></div>
+      </dl>
+
+      <div class="field">
+        <label for="w-in">Your text</label>
+        <textarea id="w-in" spellcheck="true" style="min-height: 280px" placeholder="Start typing, or paste your text here..."></textarea>
+      </div>
+
+      <div class="tool__actions">
+        <button class="btn btn--sm btn--ghost" type="button" id="w-clear">Clear</button>
+      </div>
+
+      <h3 style="color: var(--lightest-slate); font-size: 19px; margin: 8px 0 10px">Most used words</h3>
+      <p class="tool__note" id="w-top">Common short words like &ldquo;the&rdquo; and &ldquo;and&rdquo; are left out.</p>
+    </form>
+
+    <h2 id="how-counted">How things are counted</h2>
+    <ul>
+      <li><strong>Words</strong> are runs of letters or numbers separated by spaces or
+        punctuation. &ldquo;Don't&rdquo; and &ldquo;well-known&rdquo; count as one word each, and
+        a Devanagari word with its vowel signs and conjuncts counts as one word.</li>
+      <li><strong>Characters</strong> are counted as you see them on screen, so an emoji or a
+        Devanagari syllable with a vowel sign is counted as one character, not as several code
+        units.</li>
+      <li><strong>Sentences</strong> end with <code>.</code>, <code>!</code>, <code>?</code> or the
+        Nepali purna viram <code>।</code>.</li>
+      <li><strong>Paragraphs</strong> are blocks of text separated by one or more blank lines.</li>
+    </ul>
+
+    <h2 id="times">Reading and speaking time</h2>
+    <p>
+      Reading time assumes an average silent reading speed of 238 words per minute, a figure from
+      a large 2019 review of reading-rate studies of adults reading English non-fiction. Speaking
+      time assumes 130 words per minute, a comfortable pace for a talk or presentation. Your own
+      speed may be quite different, especially for technical text or a language you read less
+      often, so treat both as a guide.
+    </p>
+
+    <h2 id="limits">Common length limits</h2>
+    <p>
+      A word counter is most useful when you are writing to a limit. A few you may meet:
+    </p>
+    <ul>
+      <li>Google Play allows an app title of 30 characters, a short description of 80 characters
+        and a full description of 4,000 characters.</li>
+      <li>On X (Twitter), a standard post is limited to 280 characters.</li>
+      <li>A search result title is usually cut off at around 50&ndash;60 characters, and a meta
+        description at around 150&ndash;160, though the real limit is measured in pixels.</li>
+    </ul>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Why does my word processor show a slightly different count?</strong> Programs differ
+      in how they treat hyphenated words, numbers, URLs and symbols. Differences of a few words in
+      a long document are normal.
+    </p>
+    <p>
+      <strong>Is my text saved or sent anywhere?</strong> No. The counting happens in your browser
+      as you type. If you refresh the page, the text is gone.
+    </p>

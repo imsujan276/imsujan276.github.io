@@ -1,0 +1,123 @@
+    <div class="doc__header">
+      <h1>Case Converter</h1>
+    </div>
+    <p class="doc__intro">
+      Paste or type text, then change it to UPPER CASE, lower case, Title Case, Sentence case, or
+      a programming style such as camelCase, snake_case or kebab-case.
+    </p>
+
+    <form class="tool" id="case" novalidate onsubmit="return false">
+      <div class="field">
+        <label for="case-text">Text</label>
+        <textarea id="case-text" spellcheck="false" placeholder="Type or paste your text here"></textarea>
+      </div>
+
+      <div class="tool__actions" role="group" aria-label="Convert to">
+        <button class="btn btn--sm" type="button" data-case="upper">UPPER CASE</button>
+        <button class="btn btn--sm" type="button" data-case="lower">lower case</button>
+        <button class="btn btn--sm" type="button" data-case="title">Title Case</button>
+        <button class="btn btn--sm" type="button" data-case="sentence">Sentence case</button>
+        <button class="btn btn--sm" type="button" data-case="camel">camelCase</button>
+        <button class="btn btn--sm" type="button" data-case="pascal">PascalCase</button>
+        <button class="btn btn--sm" type="button" data-case="snake">snake_case</button>
+        <button class="btn btn--sm" type="button" data-case="kebab">kebab-case</button>
+        <button class="btn btn--sm" type="button" data-case="constant">CONSTANT_CASE</button>
+        <button class="btn btn--sm" type="button" data-case="alternating">aLtErNaTiNg</button>
+      </div>
+
+      <div class="tool__actions">
+        <button class="btn btn--sm btn--ghost" type="button" id="case-copy">Copy</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="case-undo" disabled>Undo</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="case-clear">Clear</button>
+      </div>
+
+      <p class="tool__error" id="case-error" role="alert"></p>
+
+      <dl class="stats" aria-live="polite">
+        <div class="stat stat--accent">
+          <dt>Characters</dt>
+          <dd id="case-chars">0</dd>
+        </div>
+        <div class="stat">
+          <dt>Without spaces</dt>
+          <dd id="case-nospace">0</dd>
+        </div>
+        <div class="stat">
+          <dt>Words</dt>
+          <dd id="case-words">0</dd>
+        </div>
+        <div class="stat">
+          <dt>Lines</dt>
+          <dd id="case-lines">0</dd>
+        </div>
+      </dl>
+    </form>
+
+    <h2 id="how-to-use">How to use the case converter</h2>
+    <ul>
+      <li>Type or paste your text into the box. The character, word and line counts update as you
+        type.</li>
+      <li>Press a button to convert the text in place. Press <strong>Undo</strong> to go back a
+        step, or try another style.</li>
+      <li>Press <strong>Copy</strong> to copy the result. The text never leaves your browser;
+        nothing is uploaded.</li>
+    </ul>
+    <p>
+      The programming styles (camelCase, PascalCase, snake_case, kebab-case and CONSTANT_CASE)
+      convert each line separately, so you can paste a list of names and convert them all at
+      once. They split words at spaces, punctuation and existing case changes, so
+      <code>userProfile</code>, <code>user_profile</code> and <code>User Profile</code> all
+      become <code>user-profile</code> in kebab-case. Apostrophes inside words are dropped,
+      so &ldquo;don't&rdquo; becomes <code>dont</code>.
+    </p>
+
+    <h2 id="cases">The cases and where they are used</h2>
+    <ul>
+      <li><strong>UPPER CASE</strong> for short labels, acronyms and warnings. Long passages in
+        capitals are harder to read and can come across as shouting.</li>
+      <li><strong>lower case</strong> for tidying text that was typed with Caps Lock on, or for
+        email addresses and tags.</li>
+      <li><strong>Title Case</strong> capitalises the main words of a heading. This tool keeps
+        short words such as &ldquo;a&rdquo;, &ldquo;and&rdquo;, &ldquo;of&rdquo; and
+        &ldquo;the&rdquo; in lower case unless they start or end the line. Style guides disagree
+        on the exact list, so check the one you follow.</li>
+      <li><strong>Sentence case</strong> capitalises only the first word of each sentence, and
+        the word &ldquo;I&rdquo;. It is common for headings on websites and in apps. Names and
+        acronyms are lowered too, so fix those by hand afterwards.</li>
+      <li><strong>camelCase</strong> (lower camel case) is the standard for variables and
+        functions in JavaScript and Java, and in Dart for variables, functions, parameters and
+        constants.</li>
+      <li><strong>PascalCase</strong> (upper camel case) is used for class names in Dart,
+        JavaScript, Python, Java and C#, and for Flutter widgets and React components.</li>
+      <li><strong>snake_case</strong> is the Python convention for variables, functions and
+        modules (PEP 8), and Dart uses it for file, package and library names, such as
+        <code>home_screen.dart</code>. It is also common for database column names.</li>
+      <li><strong>kebab-case</strong> is used in URLs, CSS class names and HTML attributes.
+        Google recommends hyphens rather than underscores to separate words in URLs, which is why
+        this page lives at <code>/tools/case-converter/</code>.</li>
+      <li><strong>CONSTANT_CASE</strong> (screaming snake case) marks constants in Python, Java
+        and C, environment variables such as <code>API_BASE_URL</code>, and, by common
+        convention, top-level constants in JavaScript. Dart is the exception: its style guide
+        prefers lowerCamelCase for constants.</li>
+      <li><strong>aLtErNaTiNg case</strong> is mainly used for jokes and memes. Avoid it for
+        anything that matters: it is hard to read and screen readers may struggle with it.</li>
+    </ul>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Why did Title Case lower my acronym?</strong> To handle text typed entirely in
+      capitals, Title Case and Sentence case first lower every letter. Acronyms such as
+      &ldquo;NASA&rdquo; need fixing by hand afterwards.
+    </p>
+    <p>
+      <strong>Does it work with Nepali?</strong> Devanagari has no capital letters, so the case
+      buttons leave Nepali words unchanged. The programming styles still join or separate the
+      words, and the counts work as usual.
+    </p>
+    <p>
+      <strong>How are characters counted?</strong> Each Unicode code point counts once, including
+      spaces and line breaks. Some letters are built from more than one code point: in Nepali,
+      a vowel sign such as the one in &ldquo;कि&rdquo; and the parts of a conjunct such as
+      &ldquo;क्ष&rdquo; are each counted, so the total can be higher than the letters you
+      see.
+    </p>

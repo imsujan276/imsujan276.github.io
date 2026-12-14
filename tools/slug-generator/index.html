@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slug Generator - Turn Titles into Clean URL Slugs</title>
+  <meta name="description" content="Convert a title into a clean URL slug. Strips accents, removes stop words if you like, limits length, and explains what happens to Nepali text.">
+  <meta name="author" content="Sujan Gainju">
+  <meta name="theme-color" content="#0a192f">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sujangainju.com.np/tools/slug-generator/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sujangainju.com.np/tools/slug-generator/">
+  <meta property="og:title" content="Slug Generator - Turn Titles into Clean URL Slugs">
+  <meta property="og:description" content="Convert a title into a clean URL slug. Strips accents, removes stop words if you like, limits length, and explains what happens to Nepali text.">
+  <meta property="og:image" content="https://sujangainju.com.np/assets/profile.png">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/logo192.png">
+  <link rel="manifest" href="/manifest.json">
+
+  <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/global.css?v=3e797eb1">
+  <link rel="stylesheet" href="/css/page.css?v=3e797eb1">
+  <link rel="stylesheet" href="/css/tools.css?v=3e797eb1">
+
+  <!-- Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-9000154121468885">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9000154121468885"
+    crossorigin="anonymous"></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4YWZT8ERH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-P4YWZT8ERH');
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://sujangainju.com.np/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://sujangainju.com.np/tools/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Slug Generator",
+        "item": "https://sujangainju.com.np/tools/slug-generator/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Slug Generator",
+    "url": "https://sujangainju.com.np/tools/slug-generator/",
+    "description": "Convert a title into a clean URL slug. Strips accents, removes stop words if you like, limits length, and explains what happens to Nepali text.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (runs in the browser)",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "NPR"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Sujan Gainju",
+      "url": "https://sujangainju.com.np/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="nav nav--pages" aria-label="Primary">
+    <div class="nav__inner">
+      <a class="nav__brand" href="/">Sujan Gainju</a>
+      <ul class="nav__links">
+        <li><a class="nav__link nav__link--text" href="/tools/" aria-current="true">tools</a></li>
+        <li><a class="nav__link nav__link--text" href="/about/">about</a></li>
+        <li><a class="nav__link nav__link--text" href="/contact/">contact</a></li>
+        <li class="nav__social">
+          <a class="nav__link nav__link--icon" href="mailto:sujangainju01@gmail.com" aria-label="Email Sujan">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://github.com/imsujan276" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://www.linkedin.com/in/sujan-gainju-415147114" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://pub.dev/publishers/sujangainju.com.np/packages" target="_blank" rel="noopener" aria-label="Packages on pub.dev">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="doc" id="main">
+    <a class="doc__eyebrow" href="/tools/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      All tools
+    </a>
+
+    <div class="doc__header">
+      <h1>Slug Generator</h1>
+    </div>
+    <p class="doc__intro">
+      Turn a page title into a clean URL slug, such as <code>ropani-to-square-feet</code>. Put
+      several titles on separate lines to make several slugs at once.
+    </p>
+    <div class="ad-spot" data-spot="below-intro" hidden></div>
+
+    <form class="tool" id="slug" novalidate onsubmit="return false">
+      <div class="field">
+        <label for="sl-in">Title or text (one per line)</label>
+        <textarea id="sl-in" rows="4" style="min-height: 120px" spellcheck="false" placeholder="e.g. 10 Best Places to Visit in Nepal"></textarea>
+      </div>
+
+      <div class="field-row field-row--tight">
+        <div class="field">
+          <label for="sl-sep">Separator</label>
+          <select id="sl-sep">
+            <option value="-" selected>Hyphen ( - )</option>
+            <option value="_">Underscore ( _ )</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sl-max">Max length (0 = no limit)</label>
+          <input type="number" id="sl-max" inputmode="numeric" min="0" max="500" step="1" value="0">
+        </div>
+        <div class="field">
+          <label for="sl-script">Non-Latin letters (e.g. Nepali)</label>
+          <select id="sl-script">
+            <option value="strip" selected>Remove them</option>
+            <option value="keep">Keep them as they are</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tool__actions">
+        <label class="check" for="sl-lower"><input type="checkbox" id="sl-lower" checked> Lowercase</label>
+        <label class="check" for="sl-stop"><input type="checkbox" id="sl-stop"> Remove common English stop words</label>
+      </div>
+
+      <p class="tool__error" id="sl-error" role="alert"></p>
+
+      <div class="field">
+        <label for="sl-out">Slug</label>
+        <textarea id="sl-out" class="mono" rows="4" style="min-height: 120px" readonly spellcheck="false"></textarea>
+      </div>
+      <div class="tool__actions">
+        <button class="btn btn--sm" type="button" id="sl-copy">Copy</button>
+      </div>
+    </form>
+    <div class="ad-spot" data-spot="below-tool" hidden></div>
+
+    <h2 id="how-to-use">How to use the slug generator</h2>
+    <ul>
+      <li>Type or paste a title. Each line becomes its own slug, so you can convert a list of
+        post titles in one go.</li>
+      <li>Choose hyphens or underscores, and whether to lowercase the result.</li>
+      <li>Tick <strong>Remove common English stop words</strong> to drop short filler words, and
+        set a maximum length if your CMS or style guide has one.</li>
+      <li>Press <strong>Copy</strong>. Everything runs in your browser; nothing is uploaded.</li>
+    </ul>
+
+    <h2 id="how-it-works">What the generator does</h2>
+    <p>For each line, the steps are:</p>
+    <ul>
+      <li>A few special letters are spelled out: <code>&amp;</code> becomes &ldquo;and&rdquo;,
+        <code>&szlig;</code> becomes <code>ss</code>, <code>&aelig;</code> becomes
+        <code>ae</code>, and <code>&oslash;</code>, <code>&#322;</code> and
+        <code>&#273;</code> become <code>o</code>, <code>l</code> and <code>d</code>.</li>
+      <li>Accented Latin letters are reduced to their base letter. The text is split into base
+        letters and combining accent marks (Unicode normalisation form NFD) and the accent marks
+        are removed, so <code>caf&eacute;</code> becomes <code>cafe</code> and
+        <code>&uuml;ber</code> becomes <code>uber</code>.</li>
+      <li>Apostrophes are dropped so that <code>don&rsquo;t</code> becomes <code>dont</code>
+        rather than <code>don-t</code>.</li>
+      <li>Everything that is not a letter or digit, including spaces and punctuation, splits the
+        text into words, and the words are joined with your separator. There are never two
+        separators in a row, or one at the start or end.</li>
+      <li>If a maximum length is set, whole words are dropped from the end until the slug fits.
+        A single word longer than the limit is cut.</li>
+    </ul>
+    <p>
+      For example, <code>How to Convert Ropani to Square Feet: A Simple Guide (2025)</code>
+      becomes <code>how-to-convert-ropani-to-square-feet-a-simple-guide-2025</code>. With stop
+      words removed it becomes <code>how-convert-ropani-square-feet-simple-guide-2025</code>.
+    </p>
+
+    <div class="ad-spot" data-spot="in-article" hidden></div>
+    <h2 id="nepali">What happens to Nepali (Devanagari) text</h2>
+    <p>
+      The tool does not transliterate Devanagari into English letters. Nepali can be written in
+      Roman letters in several different ways, and a guess would often be wrong, so it is better
+      to write the English slug yourself, for example <code>nepali-calendar</code>.
+    </p>
+    <p>
+      By default, <strong>Remove them</strong> deletes any letter that is not a plain Latin
+      letter, so a title written only in Nepali produces no slug and the tool tells you so. Choose
+      <strong>Keep them as they are</strong> to keep Devanagari and other scripts, together with
+      their vowel signs, so <code>नेपाली पात्रो</code> becomes <code>नेपाली-पात्रो</code>.
+      Browsers display such URLs normally, but when the link is copied or sent it is
+      percent-encoded: each Devanagari character takes three bytes in UTF-8 and turns into nine
+      characters such as <code>%E0%A4%A8</code>, so a short Nepali slug becomes a long, unreadable
+      link in many places.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Hyphens or underscores?</strong> Use hyphens. Google&rsquo;s URL guidelines
+      recommend hyphens to separate words, because underscores are not always treated as word
+      separators.
+    </p>
+    <p>
+      <strong>Should I remove stop words?</strong> It is a matter of taste. Removing them makes
+      slugs shorter, but sometimes changes the meaning or reads awkwardly. Check the result and
+      keep words that matter, such as &ldquo;to&rdquo; in &ldquo;how to&rdquo;.
+    </p>
+    <p>
+      <strong>Can I change a slug after publishing?</strong> You can, but the old URL will break
+      unless you set up a permanent (301) redirect from the old address to the new one. It is
+      easiest to choose a good slug before the page goes live.
+    </p>
+    <div class="ad-spot" data-spot="page-end" hidden></div>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer__links" aria-label="Footer">
+      <a href="/tools/">Tools</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Use</a>
+    </nav>
+    <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
+  </footer>
+
+  <script src="/js/main.js?v=3e797eb1" defer></script>
+  <script src="/js/tools/slug.js?v=3e797eb1" defer></script>
+</body>
+
+</html>

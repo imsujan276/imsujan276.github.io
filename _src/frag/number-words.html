@@ -1,0 +1,67 @@
+    <div class="doc__header">
+      <h1>Number to Words (Rupees)</h1>
+    </div>
+    <p class="doc__intro">
+      Write an amount in words for a cheque, voucher or bill, in English and Nepali, with lakh and
+      crore.
+    </p>
+
+    <form class="tool" id="nw" novalidate onsubmit="return false">
+      <div class="field-row">
+        <div class="field">
+          <label for="nw-in">Number or amount</label>
+          <input type="text" id="nw-in" inputmode="decimal" placeholder="e.g. 1,25,000.50" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="nw-kind">Write it as</label>
+          <select id="nw-kind">
+            <option value="money" selected>Rupees and paisa</option>
+            <option value="number">A plain number</option>
+          </select>
+        </div>
+      </div>
+      <p class="tool__error" id="nw-error" role="alert"></p>
+      <ul class="copy-list" id="nw-out" aria-live="polite"></ul>
+    </form>
+
+    <h2 id="how-to-use">How to use it</h2>
+    <ul>
+      <li>Type the amount. Commas are fine, and so are Nepali digits such as &#2407;&#2408;&#2409;.</li>
+      <li>For paisa, add a point and two digits, for example <code>1250.75</code>.</li>
+      <li>Press <strong>Copy</strong> next to the line you need.</li>
+    </ul>
+    <p>Everything is worked out in your browser, and the amount is not sent anywhere.</p>
+
+    <h2 id="cheque">Writing an amount on a cheque</h2>
+    <p>
+      The words should match the figures exactly. End with &ldquo;Only&rdquo;, or
+      &ldquo;&#2350;&#2366;&#2340;&#2381;&#2352;&rdquo; in Nepali, so nothing can be added after the
+      amount. Start close to the left edge and leave no wide gaps. Check both before you sign.
+    </p>
+
+    <h2 id="names">Lakh and crore, million and billion</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Figure</th><th>In Nepal</th><th>International</th></tr></thead>
+        <tbody>
+          <tr><td>1,00,000</td><td>1 lakh</td><td>100 thousand</td></tr>
+          <tr><td>10,00,000</td><td>10 lakh</td><td>1 million</td></tr>
+          <tr><td>1,00,00,000</td><td>1 crore</td><td>10 million</td></tr>
+          <tr><td>1,00,00,00,000</td><td>1 arab</td><td>1 billion</td></tr>
+          <tr><td>1,00,00,00,00,000</td><td>1 kharab</td><td>100 billion</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Why does my office spell a Nepali number differently?</strong> Some Nepali number words
+      have more than one accepted spelling. If your bank or office uses another form, follow theirs.
+    </p>
+    <p>
+      <strong>What is the largest amount?</strong> Just under 100 kharab (10 trillion).
+    </p>
+    <p>
+      <strong>Does it round the paisa?</strong> No. It accepts two digits after the point and tells
+      you if there are more.
+    </p>

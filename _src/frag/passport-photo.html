@@ -1,0 +1,157 @@
+    <div class="doc__header">
+      <h1>Passport Photo Maker</h1>
+    </div>
+    <p class="doc__intro">
+      Turn a photo into a passport size or auto size picture, then download one copy or a full
+      4 &times; 6 inch sheet ready to print and cut.
+    </p>
+
+    <form class="tool" id="passport-photo" novalidate onsubmit="return false">
+      <div class="dropzone" id="photo-drop">
+        <p class="dropzone__text">Drag and drop a photo here, paste one, or choose a file.</p>
+        <label class="visually-hidden" for="photo-file">Choose a photo of yourself</label>
+        <input type="file" id="photo-file" accept="image/*">
+        <p class="field__hint" id="photo-info">JPG, PNG or WebP. Nothing leaves your device.</p>
+      </div>
+
+      <fieldset>
+        <legend>Photo size</legend>
+        <div class="field-row">
+          <div class="field">
+            <label for="photo-size">Size (width &times; height)</label>
+            <select id="photo-size">
+              <option value="35x45" selected>35 &times; 45 mm (passport size)</option>
+              <option value="25x30">25 &times; 30 mm (auto size)</option>
+              <option value="50.8x50.8">2 &times; 2 inch</option>
+              <option value="custom">My own size</option>
+            </select>
+          </div>
+        </div>
+        <div id="photo-custom" hidden>
+          <div class="field-row">
+            <div class="field">
+              <label for="photo-w">Width (mm)</label>
+              <input type="number" id="photo-w" inputmode="decimal" min="10" max="100" step="any" placeholder="e.g. 30">
+            </div>
+            <div class="field">
+              <label for="photo-h">Height (mm)</label>
+              <input type="number" id="photo-h" inputmode="decimal" min="10" max="150" step="any" placeholder="e.g. 40">
+            </div>
+          </div>
+        </div>
+        <label class="check" for="photo-edge">
+          <input type="checkbox" id="photo-edge"> Leave a 3 mm white edge around the print sheet
+        </label>
+      </fieldset>
+
+      <p class="tool__error" id="photo-error" role="alert"></p>
+
+      <fieldset id="photo-edit" hidden>
+        <legend>Position the photo</legend>
+        <div class="photo-layout">
+          <div>
+            <div class="photo-frame" id="photo-frame" tabindex="0" role="application" aria-label="Photo frame" aria-describedby="photo-keys">
+              <canvas id="photo-canvas" role="img" aria-label="Your photo in the frame"></canvas>
+            </div>
+            <div class="field">
+              <label for="photo-zoom">Zoom: <span id="photo-zoom-val">1.0</span>&times;</label>
+              <input type="range" id="photo-zoom" min="100" max="500" step="1" value="100">
+            </div>
+            <p class="tool__note" id="photo-keys">Drag the photo to move it. On a keyboard, select the
+              frame, then use the arrow keys to move and + or &minus; to zoom. The dashed line helps
+              you centre the face and is not printed.</p>
+          </div>
+          <div>
+            <canvas class="photo-sheet" id="photo-sheet" role="img" aria-label="Preview of the print sheet"></canvas>
+          </div>
+        </div>
+      </fieldset>
+
+      <dl class="stats" aria-live="polite">
+        <div class="stat stat--accent">
+          <dt>Copies on the sheet</dt>
+          <dd id="photo-copies">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>One photo (px)</dt>
+          <dd id="photo-px">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Print sheet (px)</dt>
+          <dd id="photo-sheet-px">&ndash;</dd>
+        </div>
+      </dl>
+      <p class="tool__note" id="photo-note" role="status"></p>
+
+      <div class="tool__actions">
+        <button class="btn btn--sm" type="button" id="photo-dl-sheet" disabled>Download print sheet</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="photo-dl-one" disabled>Download one photo</button>
+      </div>
+    </form>
+
+    <h2 id="how-to-use">How to make passport size photos</h2>
+    <ul>
+      <li>Choose a clear photo taken from the front. It is edited in your browser and never
+        uploaded.</li>
+      <li>Pick the size your form asks for, or choose <strong>My own size</strong> and type it in
+        millimetres.</li>
+      <li>Drag the photo and use the zoom slider until the face sits where you want it.</li>
+      <li>Press <strong>Download print sheet</strong> for a page of copies to print and cut, or
+        <strong>Download one photo</strong> for an online form.</li>
+    </ul>
+    <p>
+      The background stays exactly as it is in your photo. If you need a plain white background,
+      stand in front of a plain white wall when you take the picture.
+    </p>
+
+    <h2 id="check-the-rules">Check the rules first</h2>
+    <p>
+      This tool sets the size only. It cannot tell you whether a photo will be accepted. Offices have
+      their own rules about size, background, face position, clothing and how recent the photo must
+      be, so check the requirements of the office you are applying to before you print.
+    </p>
+
+    <h2 id="copies">Sizes and copies on one sheet</h2>
+    <p>
+      Photos are made at 300 dots per inch, a common setting for sharp prints. One inch is 25.4 mm,
+      so 35 mm becomes 35 &divide; 25.4 &times; 300 = 413 dots. A 4 &times; 6 inch sheet is
+      1200 &times; 1800 dots, and the tool turns the sheet whichever way fits more copies.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Photo size</th><th scope="col" class="num">Pixels</th><th scope="col" class="num">Copies</th><th scope="col" class="num">With 3 mm edge</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>35 &times; 45 mm</td><td class="num">413 &times; 531</td><td class="num">8</td><td class="num">8</td></tr>
+          <tr><td>25 &times; 30 mm</td><td class="num">295 &times; 354</td><td class="num">20</td><td class="num">15</td></tr>
+          <tr><td>2 &times; 2 inch</td><td class="num">600 &times; 600</td><td class="num">6</td><td class="num">2</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="printing">How to print the sheet</h2>
+    <p>
+      Print on 4 &times; 6 inch photo paper at 100% or &ldquo;actual size&rdquo;. If the printer is
+      set to &ldquo;fit to page&rdquo;, the photos can come out slightly too big or too small. Measure
+      one photo with a ruler before cutting along the thin grey lines.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>When do I need the white edge?</strong> When your printer or photo shop trims the
+      border of the paper. With 25 &times; 30 mm and 2 &times; 2 inch photos the copies run right up
+      to the edge, so tick the box if the outer photos get cut.
+    </p>
+    <p>
+      <strong>What is auto size?</strong> In Nepal it is the name used for a small photo of
+      25 &times; 30 mm. If your form says auto size, check whether it also gives the measurements.
+    </p>
+    <p>
+      <strong>My form has a file size limit. What can I do?</strong> Download one photo, then make
+      the file smaller with the <a href="/tools/image-compressor/">image compressor</a>.
+    </p>
+    <p>
+      <strong>My photo is sideways.</strong> Turn it with the
+      <a href="/tools/image-cropper/">image cropper</a> first, then open it here.
+    </p>

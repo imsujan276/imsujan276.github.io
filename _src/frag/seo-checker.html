@@ -1,0 +1,118 @@
+    <div class="doc__header">
+      <h1>On-Page SEO Checker</h1>
+    </div>
+    <p class="doc__intro">
+      Type the address of a web page and get a plain checklist of what is good, what could be better
+      and what is missing, from the title to picture descriptions.
+    </p>
+
+    <form class="tool" id="seo-checker" novalidate onsubmit="return false">
+      {{#address}}
+      <div class="field">
+        <label for="se-page">Address of the page</label>
+        <div class="field-go">
+          <input type="text" id="se-page" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. https://example.com/about/">
+          <button class="btn btn--sm" type="button" id="se-open">Check page</button>
+        </div>
+        <span class="field__hint">Works with any page that opens without a login.</span>
+        <p class="field-go__status" id="se-status" role="status"></p>
+      </div>
+      {{/address}}
+      <div class="field">
+        <label for="se-html">Or paste the page&rsquo;s code</label>
+        <textarea id="se-html" class="mono" autocapitalize="off" spellcheck="false" placeholder="Paste the whole page source here. It usually starts with &lt;!DOCTYPE html&gt;"></textarea>
+        <span class="field__hint">Useful for pages behind a login or not online yet. The
+          <a href="#get-the-code">steps below</a> show how to copy the code.</span>
+      </div>
+      <div class="tool__actions">
+        <button class="btn btn--sm btn--ghost" type="button" id="se-clear">Clear</button>
+      </div>
+
+      <p class="tool__error" id="se-error" role="alert"></p>
+
+      <dl class="stats" aria-live="polite">
+        <div class="stat stat--accent">
+          <dt>Good</dt>
+          <dd id="se-good">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>To improve</dt>
+          <dd id="se-improve">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Missing</dt>
+          <dd id="se-missing">&ndash;</dd>
+        </div>
+      </dl>
+      <p class="tool__note" id="se-note"></p>
+
+      <ul class="copy-list" id="se-list" aria-label="Checklist"></ul>
+    </form>
+
+    <h2 id="get-the-code">How to copy a page&rsquo;s code</h2>
+    <ul>
+      <li>On a computer, open the page in Chrome, Edge or Firefox.</li>
+      <li>Right-click an empty part of the page and choose <strong>View page source</strong>. A new
+        tab opens, full of code. You do not need to understand it.</li>
+      <li>Select everything with <strong>Ctrl + A</strong> and copy it with
+        <strong>Ctrl + C</strong>. On a Mac, use <strong>Cmd</strong> instead of Ctrl.</li>
+      <li>Come back here, click in the box and paste.</li>
+    </ul>
+    <p>
+      Code you paste is read inside your browser and is not uploaded. If you type an address, our server
+      opens that page, passes the code to your browser and keeps no copy. Nothing in the code is run.
+    </p>
+
+    <h2 id="what-it-checks">What the checklist looks at</h2>
+    <ul>
+      <li><strong>How you appear in search:</strong> the title, the description, the preferred
+        address of the page, and any tag asking search engines to stay away.</li>
+      <li><strong>How the page reads:</strong> one main heading, sub-headings in order, number of
+        words, links with no text, and pictures with no description.</li>
+      <li><strong>How it behaves elsewhere:</strong> the language setting, the phone screen setting,
+        the title and picture used when someone shares it, and labels for search engines known as
+        structured data.</li>
+    </ul>
+    <p>
+      The length advice is a rule of thumb: about 30 to 60 characters for a title and 70 to 160 for
+      a description. Google sets no limit, but it cuts off long text to fit the screen.
+    </p>
+
+    <h2 id="example">A worked example</h2>
+    <p>
+      Say a page is titled <code>Home</code>. That is 4 characters, so the title is marked
+      <strong>Improve</strong>: it tells a searcher nothing. <code>Himal Momo House - Fresh Momo in
+      Lakeside, Pokhara</code> is 50 characters, says who and where, and is marked
+      <strong>Good</strong>.
+    </p>
+
+    <h2 id="limits">What it cannot tell you</h2>
+    <p>
+      These are the basics only. A page with every line marked Good can still rank low, and fixing
+      everything does not guarantee a better position. Useful content, other sites linking to you
+      and the competition all matter, and no checklist of code can measure them. That is why there
+      is a simple count here and no score out of 100.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Why will my page not open by its address?</strong> Some websites block automatic
+      visitors, and pages behind a login or on your own computer cannot be reached. Open the page
+      yourself and paste its code instead.
+    </p>
+    <p>
+      <strong>Why does it find so few words on my page?</strong> Some websites add their text after
+      the page opens, so it is not in the page source. The checker sees only the source, whether you
+      type the address or paste the code.
+    </p>
+    <p>
+      <strong>Must I fix every line?</strong> No. Start with a warning that the page is hidden from
+      search, then the title, description and main heading. Structured data and a preferred address
+      are useful extras.
+    </p>
+    <p>
+      <strong>How do I fix the title, description and share tags?</strong> Fill in the
+      <a href="/tools/meta-tag-generator/">meta tag generator</a> and paste the result into your
+      page. The <a href="/tools/schema-markup-generator/">schema markup generator</a> does the same
+      for structured data.
+    </p>

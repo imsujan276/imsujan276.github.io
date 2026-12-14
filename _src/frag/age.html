@@ -1,0 +1,119 @@
+    <div class="doc__header">
+      <h1>Age Calculator</h1>
+    </div>
+    <p class="doc__intro">
+      Find your exact age in years, months and days, the total number of months, weeks and days
+      you have lived, and how long it is until your next birthday.
+    </p>
+
+    <form class="tool" id="age" novalidate onsubmit="return false">
+      <div class="field-row">
+        <div class="field">
+          <label for="age-dob">Date of birth (AD)</label>
+          <input type="date" id="age-dob" min="0001-01-01" max="9999-12-31">
+        </div>
+        <div class="field">
+          <label for="age-asof">Age as of (AD)</label>
+          <input type="date" id="age-asof" min="0001-01-01" max="9999-12-31">
+        </div>
+      </div>
+
+      <div class="tool__actions">
+        <button class="btn btn--sm btn--ghost" type="button" id="age-today">Use today's date</button>
+      </div>
+
+      <p class="tool__error" id="age-error" role="alert"></p>
+
+      <dl class="stats stats--wide" aria-live="polite">
+        <div class="stat stat--accent stat--full">
+          <dt>Exact age</dt>
+          <dd id="age-out">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Total months</dt>
+          <dd id="age-months">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Total weeks</dt>
+          <dd id="age-weeks">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Total days</dt>
+          <dd id="age-days">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Next birthday</dt>
+          <dd id="age-next">&ndash;</dd>
+        </div>
+      </dl>
+      <p class="tool__note" id="age-note"></p>
+    </form>
+
+    <h2 id="how-to-use">How to use the age calculator</h2>
+    <ul>
+      <li>Enter the date of birth.</li>
+      <li>The &ldquo;as of&rdquo; date starts as today. Change it to find someone's age on a
+        particular day, such as the closing date of a job application or an exam form.</li>
+      <li>The results update as you type. Everything is worked out in your browser and nothing is
+        uploaded or saved.</li>
+    </ul>
+    <p>
+      <strong>Dates must be in the Gregorian calendar (AD).</strong> This calculator does not
+      accept Bikram Sambat (BS) dates. If your date of birth is written in BS, as it is on many
+      Nepali documents, convert it to AD first and then enter it here. Typing a BS date such as
+      2052-05-01 straight into the box would be read as the year 2052 AD and give a wrong answer.
+    </p>
+
+    <h2 id="method">How the age is worked out</h2>
+    <p>
+      The calculator first counts the number of whole months between the two dates, then the days
+      left over. A month is complete when the calendar reaches the same day of the month as the
+      date of birth. Twelve whole months make a year.
+    </p>
+    <p>
+      Some months are too short to have that day. If you were born on the 31st, there is no
+      31 April, so the calculator uses the <strong>last day of the month</strong> instead: the
+      month is complete on 30 April. The same rule handles a birthday on <strong>29
+      February</strong>. In a year that is not a leap year, the birthday is taken to be 28
+      February, so someone born on 29 February 2004 turns 23 on 28 February 2027. Conventions do
+      differ: some people and some legal systems use 1 March instead. If that matters for your
+      purpose, check the rule that applies to you.
+    </p>
+    <p>
+      The leftover days are counted from the last completed month. Total days are the exact number
+      of calendar days between the two dates, and total weeks are those days divided by seven,
+      with any spare days shown separately.
+    </p>
+
+    <h2 id="example">Worked example</h2>
+    <p>
+      Someone born on 15 August 1995 is, on 14 December 2026, <strong>31 years, 3 months and 29
+      days</strong> old. They have lived 375 whole months, or 11,444 days, which is 1,634 weeks
+      and 6 days. Their next birthday, 15 August 2027, is 244 days away and falls on a Sunday.
+    </p>
+    <p>
+      For a month-end case, take a birth date of 31 January 2000. On 29 February 2000 that child
+      is exactly 1 month old, because February 2000 has no 31st and its last day counts. On
+      1 March 2000 the age is 1 month and 1 day.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Does the age include the date of birth and the end date?</strong> The day you are
+      born counts as age zero, the way ages are normally given. So on your first birthday you are
+      exactly 1 year, 0 months and 0 days old, not one day older.
+    </p>
+    <p>
+      <strong>Why does another calculator give a different number of days?</strong> The years and
+      whole months should match. The leftover days can differ by one or two around month ends,
+      because there is more than one way to count from a day like the 31st. The rule this page
+      uses is explained above.
+    </p>
+    <p>
+      <strong>Can I convert a BS date of birth here?</strong> No. This page works only with AD
+      dates. Use a BS to AD date converter first, then enter the AD date.
+    </p>
+    <p>
+      <strong>How far back can I go?</strong> Any date from year 1 AD onwards. Dates before the
+      Gregorian calendar was adopted are treated as if it had always been in use.
+    </p>

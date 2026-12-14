@@ -1,0 +1,108 @@
+    <div class="doc__header">
+      <h1>VAT Calculator (Nepal)</h1>
+    </div>
+    <p class="doc__intro">
+      Add 13% VAT to a price, or take the VAT out of a price that already includes it. See the
+      amount before VAT, the VAT itself and the total.
+    </p>
+
+    <form class="tool" id="vat" novalidate onsubmit="return false">
+      <div class="field-row field-row--tight">
+        <div class="field">
+          <label for="vat-mode">Calculation</label>
+          <select id="vat-mode">
+            <option value="add" selected>Add VAT to a price</option>
+            <option value="extract">Extract VAT from a VAT-inclusive price</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="vat-amount" id="vat-amount-label">Price before VAT (Rs.)</label>
+          <input type="text" id="vat-amount" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,000">
+        </div>
+        <div class="field">
+          <label for="vat-rate">VAT rate (%)</label>
+          <input type="number" id="vat-rate" inputmode="decimal" min="0" max="100" step="any" value="13">
+        </div>
+      </div>
+
+      <p class="tool__error" id="vat-error" role="alert"></p>
+
+      <dl class="stats" aria-live="polite">
+        <div class="stat">
+          <dt>Amount before VAT</dt>
+          <dd id="vat-net">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>VAT</dt>
+          <dd id="vat-tax">&ndash;</dd>
+        </div>
+        <div class="stat stat--accent">
+          <dt>Total with VAT</dt>
+          <dd id="vat-total">&ndash;</dd>
+        </div>
+      </dl>
+      <p class="tool__note mono" id="vat-formula"></p>
+    </form>
+
+    <h2 id="how-to-use">How to use the VAT calculator</h2>
+    <ul>
+      <li>Choose <strong>Add VAT</strong> when you have a price without VAT, for example a
+        quotation that says &ldquo;plus VAT&rdquo;, and want the amount the customer pays.</li>
+      <li>Choose <strong>Extract VAT</strong> when you have a total that already includes VAT,
+        such as a shop price or the grand total on a bill, and want to split it into the price
+        and the tax.</li>
+      <li>The rate starts at Nepal's standard 13%. You can change it if the rate changes or if you
+        need a different rate for another country.</li>
+    </ul>
+    <p>
+      Amounts are rounded to the nearest paisa (two decimal places). The calculation happens in
+      your browser and nothing is uploaded.
+    </p>
+
+    <h2 id="formulas">VAT formulas</h2>
+    <p><strong>Adding VAT</strong> to a price before VAT:</p>
+    <ul>
+      <li>VAT = price &times; rate &divide; 100</li>
+      <li>Total = price + VAT = price &times; (1 + rate &divide; 100). At 13% this is price
+        &times; 1.13.</li>
+    </ul>
+    <p><strong>Extracting VAT</strong> from a VAT-inclusive total:</p>
+    <ul>
+      <li>Price before VAT = total &divide; (1 + rate &divide; 100). At 13% this is total
+        &divide; 1.13.</li>
+      <li>VAT = total &minus; price before VAT. At 13% this is the same as total &times; 13
+        &divide; 113.</li>
+    </ul>
+
+    <h2 id="examples">Worked examples</h2>
+    <p>
+      <strong>Adding VAT.</strong> A service is quoted at Rs. 2,500 plus VAT. The VAT is
+      2,500 &times; 13 &divide; 100 = Rs. 325, so the bill comes to Rs. 2,825.
+    </p>
+    <p>
+      <strong>Extracting VAT.</strong> A phone costs Rs. 5,000 including VAT. The price before
+      VAT is 5,000 &divide; 1.13 = Rs. 4,424.78, and the VAT is 5,000 &minus; 4,424.78 =
+      Rs. 575.22.
+    </p>
+    <p>
+      <strong>A common mistake.</strong> Taking 13% of the inclusive price, 5,000 &times; 0.13 =
+      Rs. 650, overstates the VAT. The 13% applies to the price before VAT, not to a total that
+      already contains the tax. You can check: Rs. 1,000 plus 13% is Rs. 1,130, but 13% of
+      Rs. 1,130 is Rs. 146.90, not Rs. 130.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>What is the VAT rate in Nepal?</strong> The standard rate is 13%. Some goods and
+      services are exempt from VAT, so not every bill will include it.
+    </p>
+    <p>
+      <strong>Is this tax advice?</strong> No. It is a calculator for the arithmetic only.
+      Whether VAT applies to a particular sale, and how to file it, depends on your situation;
+      check with the Inland Revenue Department or a tax adviser.
+    </p>
+    <p>
+      <strong>Why is my bill a paisa or two different?</strong> Businesses may round each line
+      item before adding them up, while this calculator rounds only the final figures. Small
+      differences from rounding are normal.
+    </p>

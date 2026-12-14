@@ -1,0 +1,95 @@
+    <div class="doc__header">
+      <h1>PDF to JPG</h1>
+    </div>
+    <p class="doc__intro">
+      Turn the pages of a PDF into pictures you can send on WhatsApp, post online or add to a
+      document. The file stays on your device.
+    </p>
+
+    <form class="tool" id="pj" novalidate onsubmit="return false">
+      <div class="dropzone" id="pj-drop">
+        <p class="dropzone__text">Drag and drop a PDF here, or</p>
+        <label class="btn btn--sm" for="pj-file">Choose a PDF</label>
+        <input type="file" id="pj-file" class="visually-hidden" accept="application/pdf,.pdf">
+      </div>
+
+      <div id="pj-view"></div>
+
+      <div class="field-row field-row--tight">
+        <div class="field">
+          <label for="pj-type">Picture type</label>
+          <select id="pj-type">
+            <option value="image/jpeg" selected>JPG</option>
+            <option value="image/png">PNG</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pj-dpi">Quality</label>
+          <select id="pj-dpi">
+            <option value="96">Small file</option>
+            <option value="150" selected>Good</option>
+            <option value="300">Best for print</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pj-range">Pages</label>
+          <input type="text" id="pj-range" autocomplete="off" spellcheck="false" placeholder="All, or 1-3, 5">
+        </div>
+      </div>
+
+      <p class="tool__error" id="pj-error" role="alert"></p>
+
+      <div class="tool__actions">
+        <button class="btn btn--sm" type="button" id="pj-run" disabled>Convert</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="pj-zip" hidden>Download all (ZIP)</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="pj-clear" disabled>Choose another file</button>
+      </div>
+      <p class="tool__note" id="pj-status" role="status"></p>
+      <ul class="pj-list" id="pj-list"></ul>
+    </form>
+
+    <h2 id="how-to-use">How to turn a PDF into pictures</h2>
+    <ul>
+      <li>Open your PDF and look through the pages.</li>
+      <li>If you only need some pages, type them, for example <code>1-3, 5</code>, or press the
+        button under the page you are looking at. Leave the box empty for all pages.</li>
+      <li>Press <strong>Convert</strong>, then download the pictures one by one or all together in a
+        ZIP file.</li>
+    </ul>
+
+    <h2 id="which">Which settings should I choose?</h2>
+    <ul>
+      <li><strong>JPG</strong> makes smaller files and opens everywhere. It is the right choice for
+        most pages and for anything with photos.</li>
+      <li><strong>PNG</strong> keeps small letters and thin lines a little sharper, but the files are
+        usually bigger.</li>
+      <li><strong>Good</strong> is clear on any phone or computer. Pick <strong>Best for print</strong>
+        if you will print the picture, or <strong>Small file</strong> if a website limits the size.</li>
+    </ul>
+    <p>
+      For an A4 page, Small file gives a picture about 794 &times; 1123 dots, Good about
+      1240 &times; 1754, and Best for print about 2480 &times; 3508.
+    </p>
+
+    <h2 id="privacy">Useful for hiding private details</h2>
+    <p>
+      If you cover a number in a PDF, the number can still be there underneath. A picture of the
+      page only contains what you can see. Cover the detail with the
+      <a href="/tools/pdf-editor/">PDF Editor</a>, save, then convert the saved file here. Check the
+      picture before you send it.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Can I copy the words from the picture?</strong> Not directly. The page becomes a
+      photo. Keep the PDF if you need the words.
+    </p>
+    <p>
+      <strong>How many pages can it handle?</strong> That depends on your device. If it slows down,
+      convert a few pages at a time or choose a smaller quality.
+    </p>
+    <p>
+      <strong>Can I go back to a PDF?</strong> Yes, <a href="/tools/jpg-to-pdf/">JPG to PDF</a> puts
+      pictures into one file. Make big pictures smaller first with the
+      <a href="/tools/image-compressor/">Image Compressor</a>.
+    </p>

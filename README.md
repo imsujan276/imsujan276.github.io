@@ -21,11 +21,24 @@ Every directory with an `index.html` is a URL. The repo root **is** the site.
 /privacy-policy/adbloom/     index.html    .../privacy-policy/adbloom/
 /404.html                    served by GitHub Pages for unknown paths
                              (also redirects a handful of legacy URLs)
+/about/ /contact/ /terms/    site pages (generated, see below)
+/tools/                      free tools index and one folder per tool (generated)
 
 /css/global.css              design tokens, nav, footer, scroll-reveal
 /css/home.css                home page only
 /css/page.css                document pages (privacy policies, 404)
 /js/main.js                  typewriter, reveal, tabs, carousel, nav
+/js/tools/<tool>.js          one script per tool page
+/js/vendor/pdf-lib.min.js    pdf-lib 1.17.1 (MIT), used by the PDF tools
+/js/vendor/qr-code-styling…  qr-code-styling 1.9.2 (MIT, bundles qrcode-generator, MIT)
+/js/vendor/pdfjs/            pdf.js 4.10.38 (Apache 2.0), draws PDF pages
+/js/pdf-viewer.js            page viewer shared by the PDF tools
+/js/image-preview.js         shows the picture a person has just chosen
+/js/zip.js                   "Download all" for several files
+/js/open-page.js             opens a web page by its address for the SEO tools
+/css/tools.css               tool page controls
+/ads.txt, /app-ads.txt       AdSense / AdMob seller declaration
+/_src/                       generator for the tool and info pages
 
 /_template/privacy-policy.html   copy this to add a new app policy
 /assets/                     images
@@ -66,6 +79,76 @@ git add -A && git commit -m "..." && git push
 5. Add a `<url>` entry to `sitemap.xml`.
 
 The published URL is `https://sujangainju.com.np/privacy-policy/<app-slug>/`.
+
+## 🧰 tools and generated pages
+
+`/about/`, `/contact/`, `/terms/` and everything under `/tools/` are produced by
+`_src/build.py`, which wraps a content fragment in the shared head (AdSense,
+analytics, JSON-LD), nav and footer, rebuilds the tools index and rewrites
+`sitemap.xml`. It only needs Python 3.
+
+- page list: `_src/pages/*.json` (title, description, fragment, script, card)
+- page bodies: `_src/frag/<name>.html`
+- tool logic: `js/tools/<name>.js`
+- shared scripts a page needs: `"uses": ["pdf-viewer"]` in its entry
+- order and featured cards on `/tools/`: `FIRST` and `FEATURED` in `_src/build.py`
+
+To add a tool: write the fragment and script, add an entry to a
+`_src/pages/*.json` file, then run
+
+```sh
+python3 _src/build.py .
+```
+
+and commit the generated files. CSS and JS links get a new version automatically
+when those files change.
+
+Rules the tools follow: everything runs in the browser, they open empty (no
+example values), and they show no error until there is a real mistake.
+
+## 💰 ads and global code
+
+Paste code into the files in `_src/custom/`, then run `python3 _src/build.py .`
+and push. Each file starts with a note saying what it is for.
+
+| File | Where it appears |
+| --- | --- |
+| `header.html` | inside `<head>` on every page (AdSense and Google Analytics are here) |
+| `body-top.html` | straight after `<body>` on every page |
+| `footer.html` | just before `</body>` on every page |
+| `ads/below-intro.html` | above the tool, on every tool page |
+| `ads/below-tool.html` | under the tool and its result |
+| `ads/in-article.html` | in the middle of the explanation |
+| `ads/page-end.html` | after the last paragraph (tool pages and About) |
+| `ads/tools-list.html` | between the groups on `/tools/` |
+| `ads/home.html` | home page, above "free tools" |
+
+- An empty file means no ad and no gap.
+- To see where the spaces are, run the site locally and add `?ads=preview` to an
+  address, e.g. <http://localhost:8000/tools/vat-calculator-nepal/?ads=preview>.
+- To put an ad somewhere else, create `ads/<name>.html` and write
+  `{{AD:<name>}}` on its own line in any `_src/frag/*.html` file.
+- `settings.json` sets the label above ads, pages that never show ads
+  (`no_ads_on`) and spaces to turn off on one page (`turn_off`).
+- The build prints a warning if pasted code looks incomplete or uses another
+  publisher ID. `404.html` has no global code, because AdSense does not allow
+  ads on error pages.
+- These files are public on the website: never put passwords or secret keys there.
+
+`ads.txt` declares the publisher ID. Turn on Google's consent message for
+visitors from the EEA, the UK and Switzerland under *Privacy & messaging* in
+AdSense; the privacy policy already describes it.
+
+## 🔎 opening pages by address
+
+The SEO checker, sitemap generator, keyword checker and meta tag generator can
+open a web page by its address. A browser may not read other websites, so this
+needs one small free Cloudflare Worker: see `_src/worker/README.md`. Until it is
+set up, put `"open_by_address": false` in `_src/custom/settings.json` and build;
+the address boxes disappear and pasting still works.
+
+To try it on your computer, run `node _src/serve.mjs 8000` instead of
+`python3 -m http.server`.
 
 ## 🎨 color codes
 

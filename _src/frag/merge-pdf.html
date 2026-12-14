@@ -1,0 +1,109 @@
+    <div class="doc__header">
+      <h1>Merge PDF Files</h1>
+    </div>
+    <p class="doc__intro">
+      Combine several PDF files into one, in the order you choose. The files are read and joined
+      in your browser; nothing is uploaded.
+    </p>
+
+    <form class="tool" id="merge" novalidate onsubmit="return false">
+      <div class="dropzone" id="m-drop">
+        <p>Drag and drop PDF files here, or</p>
+        <label class="btn btn--sm" for="m-file">Choose PDF files</label>
+        <input type="file" id="m-file" class="visually-hidden" accept="application/pdf,.pdf" multiple>
+      </div>
+
+      <p class="tool__error" id="m-error" role="alert"></p>
+
+      <h3 class="visually-hidden">Files to merge, in order</h3>
+      <ol class="file-list" id="m-list"></ol>
+
+      <div id="m-view"></div>
+
+      <dl class="stats" aria-live="polite">
+        <div class="stat">
+          <dt>Files</dt>
+          <dd id="m-count">0</dd>
+        </div>
+        <div class="stat">
+          <dt>Total pages</dt>
+          <dd id="m-pages">0</dd>
+        </div>
+        <div class="stat stat--accent">
+          <dt>Merged file</dt>
+          <dd id="m-size">&ndash;</dd>
+        </div>
+      </dl>
+
+      <div class="tool__actions">
+        <button class="btn btn--sm" type="button" id="m-merge" disabled>Merge PDFs</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="m-clear">Clear list</button>
+      </div>
+
+      <div id="m-result" hidden>
+        <div class="tool__actions">
+          <a class="btn btn--sm" id="m-download" href="#" download="merged.pdf">Download merged.pdf</a>
+        </div>
+      </div>
+      <p class="tool__note" id="m-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <h2 id="how-to-use">How to merge PDFs</h2>
+    <ul>
+      <li>Drop your PDF files on the box above, or press <strong>Choose PDF files</strong> and
+        select them. You can add more files later; they join the end of the list.</li>
+      <li>Each file is listed with its page count and size. Use the up and down arrows to change
+        the order, and the cross to take a file out. The first file in the list becomes the
+        first pages of the merged PDF.</li>
+      <li>Press <strong>Merge PDFs</strong>. The merged file downloads as
+        <code>merged.pdf</code>; if your browser blocks the download, use the link that
+        appears.</li>
+    </ul>
+
+    <h2 id="how-it-works">What happens to your files</h2>
+    <p>
+      The tool uses <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener">pdf-lib</a>,
+      an open-source PDF library, running inside this page. It opens each file, copies every page
+      with the text, images and fonts that page uses, and writes the pages into a new document in
+      the order of your list. The pages themselves are not redrawn or re-compressed, so text stays
+      selectable and images keep their original quality. Pages of different sizes, such as A4 and
+      Letter, or portrait and landscape, are kept exactly as they were.
+    </p>
+    <p>
+      Because the work happens on your own device, large files depend on its memory and speed.
+      A few hundred pages is usually fine on a laptop; a very large batch on an older phone can
+      be slow, or the browser may run out of memory. If that happens, merge in smaller groups and
+      then merge the results.
+    </p>
+
+    <h2 id="limits">What it does not do</h2>
+    <ul>
+      <li>It cannot open password-protected or encrypted PDFs, and it cannot remove a password.
+        If a file is protected, it is rejected with a message and the others are kept.</li>
+      <li>It does not compress. The merged file is roughly the size of the inputs combined,
+        sometimes a little smaller or larger.</li>
+      <li>Bookmarks (the outline panel in a PDF reader) are not copied into the merged file, and
+        fillable form fields may stop working. The visible page content is unaffected.</li>
+      <li>It cannot show page previews. You see each file's name, size and page count, so check
+        the merged file before you send it.</li>
+    </ul>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Can I merge only some pages of a file?</strong> Not here. Use the
+      <a href="/tools/split-pdf/">Split PDF</a> tool to extract the pages you want first, then
+      merge the extracted file.
+    </p>
+    <p>
+      <strong>Can I add the same file twice?</strong> Yes. Each copy appears in the list and is
+      merged as many times as it is listed.
+    </p>
+    <p>
+      <strong>Why was my file rejected as damaged?</strong> The file could not be read as a PDF.
+      It may be incomplete (for example, a download that stopped early) or not really a PDF.
+      Opening it in a PDF reader and saving a fresh copy sometimes fixes it.
+    </p>
+    <p>
+      <strong>Is there a limit on the number of files?</strong> There is no fixed limit; the
+      practical limit is your device's memory.
+    </p>

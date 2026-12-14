@@ -7,7 +7,7 @@
 .doc {
   max-width: 760px;
   margin: 0 auto;
-  padding: calc(var(--nav-height) + 60px) clamp(20px, 5vw, 32px) 40px;
+  padding: calc(var(--nav-height) + 22px) clamp(20px, 5vw, 32px) 40px;
 }
 
 .doc__eyebrow {
@@ -16,7 +16,7 @@
   gap: 8px;
   font-size: 16px;
   color: var(--green-bright);
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
 .doc__eyebrow svg {
@@ -141,6 +141,9 @@
   font-size: 0.9em;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color: var(--lightest-slate);
+  /* Long tokens (URLs, Wi-Fi strings, Dart calls) must wrap on phones
+     rather than push the page sideways. */
+  overflow-wrap: anywhere;
 }
 
 /* Tables ---------------------------------------------------------------- */

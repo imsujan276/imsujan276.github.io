@@ -1,0 +1,177 @@
+    <div class="doc__header">
+      <h1>Image Resizer</h1>
+    </div>
+    <p class="doc__intro">
+      Change an image's width and height in pixels or by percentage, or pick a common size, then
+      download it as JPEG, PNG or WebP.
+    </p>
+
+    <form class="tool" id="image-resizer" novalidate onsubmit="return false">
+      <div class="dropzone" id="ir-drop">
+        <p class="dropzone__text">Drag and drop up to 10 pictures here, paste, or choose files.</p>
+        <label class="visually-hidden" for="ir-file">Choose pictures to resize</label>
+        <input type="file" id="ir-file" accept="image/*" multiple>
+        <p class="field__hint" id="ir-info">JPG, PNG, WebP, GIF or BMP. Nothing leaves your device.</p>
+      </div>
+
+      <fieldset>
+        <legend>New size</legend>
+        <div class="tool__actions">
+          <label class="check" for="ir-mode-px">
+            <input type="radio" name="ir-mode" id="ir-mode-px" value="px" checked> Width and height
+          </label>
+          <label class="check" for="ir-mode-pct">
+            <input type="radio" name="ir-mode" id="ir-mode-pct" value="pct"> Percentage
+          </label>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="ir-w">Width (px)</label>
+            <input type="number" id="ir-w" inputmode="numeric" min="1" max="10000" step="1">
+          </div>
+          <div class="field">
+            <label for="ir-h">Height (px)</label>
+            <input type="number" id="ir-h" inputmode="numeric" min="1" max="10000" step="1">
+          </div>
+          <div class="field">
+            <label for="ir-pct">Percentage (%)</label>
+            <input type="number" id="ir-pct" inputmode="decimal" min="1" max="1000" step="any" placeholder="e.g. 50" disabled>
+          </div>
+        </div>
+        <div class="tool__actions">
+          <label class="check" for="ir-lock">
+            <input type="checkbox" id="ir-lock" checked> Keep aspect ratio
+          </label>
+        </div>
+
+        <p class="tool__note">Common sizes (these turn off the aspect-ratio lock):</p>
+        <div class="tool__actions" id="ir-presets">
+          <button class="btn btn--sm btn--ghost" type="button" data-w="1080" data-h="1080">1080 &times; 1080 square</button>
+          <button class="btn btn--sm btn--ghost" type="button" data-w="1200" data-h="630">1200 &times; 630 link preview</button>
+          <button class="btn btn--sm btn--ghost" type="button" data-w="1280" data-h="720">1280 &times; 720 HD</button>
+          <button class="btn btn--sm btn--ghost" type="button" data-w="1920" data-h="1080">1920 &times; 1080 Full HD</button>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ir-fit">If the shape changes</label>
+            <select id="ir-fit">
+              <option value="crop" selected>Crop to fill (keep the centre)</option>
+              <option value="pad">Fit inside, fill gaps with background</option>
+              <option value="stretch">Stretch to fit (distorts)</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Output</legend>
+        <div class="field-row">
+          <div class="field">
+            <label for="ir-format">Format</label>
+            <select id="ir-format">
+              <option value="same" selected>Same as original</option>
+              <option value="image/jpeg">JPEG</option>
+              <option value="image/png">PNG</option>
+              <option value="image/webp">WebP</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ir-q">Quality: <span id="ir-q-val">85</span></label>
+            <input type="range" id="ir-q" min="10" max="100" step="1" value="85">
+          </div>
+          <div class="field">
+            <label for="ir-bg">Background (JPEG and padding)</label>
+            <input type="color" id="ir-bg" value="#ffffff">
+          </div>
+        </div>
+      </fieldset>
+
+      <p class="tool__error" id="ir-error" role="alert"></p>
+
+      <dl class="stats" aria-live="polite">
+        <div class="stat">
+          <dt>Pictures</dt>
+          <dd id="ir-count">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Before</dt>
+          <dd id="ir-before">&ndash;</dd>
+        </div>
+        <div class="stat stat--accent">
+          <dt>After</dt>
+          <dd id="ir-after">&ndash;</dd>
+        </div>
+      </dl>
+      <p class="tool__note" id="ir-note" aria-live="polite"></p>
+
+      <div class="tool__actions">
+        <button class="btn btn--sm" type="button" id="ir-zip" hidden>Download all (ZIP)</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="ir-clear" disabled>Clear</button>
+      </div>
+      <div class="img-results" id="ir-list"></div>
+    </form>
+
+    <h2 id="how-to-use">How to use the image resizer</h2>
+    <ul>
+      <li>Choose up to 10 pictures. They are resized in your browser and never uploaded.</li>
+      <li>Type a new width or height. With <strong>Keep aspect ratio</strong> ticked, the other side
+        is worked out for each picture, so nothing gets squashed, even if your pictures have
+        different shapes.</li>
+      <li>Or choose <strong>Percentage</strong>, for example 50% to halve both sides.</li>
+      <li>Compare before and after, then download one picture, or all of them together in a ZIP
+        file.</li>
+    </ul>
+
+    <h2 id="aspect-ratio">How the aspect ratio is kept</h2>
+    <p>
+      The aspect ratio is the width divided by the height. To keep it, the new height is
+      <code>new width &times; original height &divide; original width</code>, rounded to whole
+      pixels. A 12-megapixel phone photo of 4032 &times; 3024 resized to 1080 pixels wide becomes
+      1080 &times; 3024 &divide; 4032 = 810 pixels high.
+    </p>
+    <p>
+      Percentages work on both sides at once. At 50%, 4032 &times; 3024 becomes 2016 &times; 1512.
+      Note that this leaves only a quarter of the pixels, because both the width and the height are
+      halved.
+    </p>
+
+    <h2 id="exact-size">Exact sizes: crop, fit or stretch</h2>
+    <p>
+      When you need an exact width and height with a different shape from the original, something
+      has to give. Take that 4032 &times; 3024 photo (a 4:3 shape) and the 1200 &times; 630 preset:
+    </p>
+    <ul>
+      <li><strong>Crop to fill</strong> scales the photo to 1200 &times; 900 and trims 135 pixels
+        from the top and the bottom, keeping the centre.</li>
+      <li><strong>Fit inside</strong> scales it to 840 &times; 630 so the whole photo shows, and
+        fills the 180-pixel gaps on each side with the background colour.</li>
+      <li><strong>Stretch</strong> forces it to 1200 &times; 630, which makes people and objects
+        look wider than they are.</li>
+    </ul>
+    <p>
+      The presets are simply common sizes, not rules: 1080 &times; 1080 is a popular square,
+      1200 &times; 630 is widely used for link preview images, and 1280 &times; 720 and
+      1920 &times; 1080 are the HD and Full HD screen sizes. Check the current guidance of the site
+      you are posting to.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Does making an image bigger improve it?</strong> No. Enlarging spreads the same detail
+      over more pixels, so it looks softer. Resize down from the largest original you have.
+    </p>
+    <p>
+      <strong>Will a smaller image have a smaller file?</strong> Almost always. To shrink many
+      images at once, use the <a href="/tools/image-compressor/">image compressor</a> with a max
+      width.
+    </p>
+    <p>
+      <strong>What about DPI for printing?</strong> This tool changes pixels only. To print at a
+      given size, divide pixels by the DPI: 1800 pixels at 300 DPI prints 6 inches (15.24 cm)
+      wide.
+    </p>
+    <p>
+      <strong>Is the photo's EXIF data kept?</strong> No. Saving through the browser keeps only the
+      pixels, so camera details and GPS location are removed.
+    </p>

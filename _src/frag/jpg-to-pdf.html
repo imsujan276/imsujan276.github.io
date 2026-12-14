@@ -1,0 +1,125 @@
+    <div class="doc__header">
+      <h1>JPG to PDF</h1>
+    </div>
+    <p class="doc__intro">
+      Turn photos, scans and screenshots into a single PDF, one image per page, on A4, Letter or
+      pages the size of each image. The images are processed in your browser and never uploaded.
+    </p>
+
+    <form class="tool" id="img2pdf" novalidate onsubmit="return false">
+      <div class="dropzone" id="i-drop">
+        <p>Drag and drop images here (JPG, PNG, WebP and other formats your browser can open), or</p>
+        <label class="btn btn--sm" for="i-file">Choose images</label>
+        <input type="file" id="i-file" class="visually-hidden" accept="image/*" multiple>
+      </div>
+
+      <p class="tool__error" id="i-error" role="alert"></p>
+
+      <h3 class="visually-hidden">Images, in page order</h3>
+      <ol class="file-list" id="i-list"></ol>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="i-size">Page size</label>
+          <select id="i-size">
+            <option value="a4" selected>A4 (210 &times; 297 mm)</option>
+            <option value="letter">Letter (8.5 &times; 11 in)</option>
+            <option value="fit">Fit to image</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="i-orient">Orientation</label>
+          <select id="i-orient">
+            <option value="auto" selected>Auto (per image)</option>
+            <option value="portrait">Portrait</option>
+            <option value="landscape">Landscape</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="i-margin">Margin</label>
+          <select id="i-margin">
+            <option value="0">None</option>
+            <option value="5">Small (5 mm)</option>
+            <option value="10" selected>Medium (10 mm)</option>
+            <option value="20">Large (20 mm)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tool__actions">
+        <button class="btn btn--sm" type="button" id="i-run" disabled>Create PDF</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="i-clear" disabled>Clear list</button>
+      </div>
+
+      <div id="i-view"></div>
+      <div id="i-result" hidden>
+        <div class="tool__actions">
+          <a class="btn btn--sm" id="i-download" href="#" download="images.pdf">Download images.pdf</a>
+        </div>
+      </div>
+      <p class="tool__note" id="i-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <h2 id="how-to-use">How to convert images to PDF</h2>
+    <ul>
+      <li>Drop your images on the box, or press <strong>Choose images</strong>. On a phone you can
+        usually pick from your photo library or take a new photo.</li>
+      <li>Put them in order with the up and down arrows; the first image becomes page 1. Remove
+        any you do not want with the cross.</li>
+      <li>Pick a page size, orientation and margin, then press <strong>Create PDF</strong>. The file
+        downloads as <code>images.pdf</code>.</li>
+    </ul>
+    <p>
+      A common use is putting the photos of a document into one file, for example the front and
+      back of a citizenship certificate for an online application in Nepal. Take each photo flat
+      and in good light, crop it in your phone's photo editor if needed, then combine them here.
+    </p>
+
+    <h2 id="layout">How the pages are laid out</h2>
+    <ul>
+      <li><strong>A4 or Letter:</strong> each image is scaled to fit inside the margins without
+        being cropped or stretched, and centred on the page. Images that already fit are not
+        enlarged.</li>
+      <li><strong>Auto orientation</strong> gives a landscape page to an image that is wider than
+        it is tall and a portrait page to the rest. Portrait or Landscape forces every page the
+        same way.</li>
+      <li><strong>Fit to image</strong> makes each page exactly the size of its image, plus the
+        margin, counting one pixel as one point (1/72 inch). Orientation does not apply here.</li>
+    </ul>
+    <p>
+      For example, a 4032 &times; 3024 pixel phone photo on A4 with Auto orientation and a 10 mm
+      margin goes on a landscape page. The space inside the margins is 277 &times; 190 mm. The
+      photo is limited by the height, so it is printed 190 mm tall and about 253 mm wide, with
+      roughly 12 mm of extra space on the left and right.
+    </p>
+
+    <h2 id="formats">Image formats and file size</h2>
+    <p>
+      JPG files are placed in the PDF as they are, with no re-compression, so there is no loss of
+      quality and the PDF is about as large as the photos combined. The one exception is a photo
+      that a phone saved sideways with a note telling viewers to rotate it; that photo is redrawn
+      upright and saved again as a high-quality JPG. PNG files keep their full quality and any
+      transparency. Other formats your browser can open, such as WebP or GIF (first frame only),
+      are first converted to PNG, which can make the PDF noticeably larger than the original
+      files.
+    </p>
+    <p>
+      This tool does not compress images, so a dozen full-size phone photos can make a PDF of
+      tens of megabytes. If a form has a size limit, resize or compress the photos before adding
+      them. Everything runs on your device, so large batches depend on its memory and speed.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Can I convert HEIC photos from an iPhone?</strong> Only if your browser can open
+      HEIC, which most browsers outside Safari cannot. If an image is rejected, export it as JPG
+      first, or change the iPhone camera setting to "Most Compatible".
+    </p>
+    <p>
+      <strong>Will the text in a photographed document be searchable?</strong> No. Each page is a
+      picture; the tool does not recognise text (OCR).
+    </p>
+    <p>
+      <strong>Can I put two images on one page?</strong> Not with this tool. Each image gets its
+      own page.
+    </p>

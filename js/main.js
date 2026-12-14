@@ -404,4 +404,17 @@
   } else {
     boot();
   }
+
+  /* --- Ad space preview -------------------------------------------------
+     On your own computer, add ?ads=preview to any address to see where the
+     empty ad spaces are. Does nothing on the live site. */
+
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]ads=preview\b/.test(location.search)) {
+    Array.prototype.forEach.call(document.querySelectorAll(".ad-spot[hidden]"), function (el) {
+      el.hidden = false;
+      // A neutral class name, so an ad blocker does not hide the preview.
+      el.className = "space-preview";
+      el.textContent = "Space for an ad: " + el.getAttribute("data-spot");
+    });
+  }
 })();

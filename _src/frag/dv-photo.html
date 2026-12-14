@@ -1,0 +1,159 @@
+    <div class="doc__header">
+      <h1>DV Lottery Photo Checker and Maker</h1>
+    </div>
+    <p class="doc__intro">
+      Check a photo against the US Diversity Visa (EDV) photo rules, then crop it to the right size.
+      Your photo stays on your device.
+    </p>
+
+    <form class="tool" id="dv" novalidate onsubmit="return false">
+      <div class="dropzone" id="dv-drop">
+        <p class="dropzone__text">Drag and drop a photo here, paste one, or choose a file.</p>
+        <label class="visually-hidden" for="dv-file">Choose a photo</label>
+        <input type="file" id="dv-file" accept="image/*">
+        <p class="tool__note" id="dv-info">JPG, PNG or WebP. Use the original from your phone or camera.</p>
+      </div>
+      <p class="tool__error" id="dv-error" role="alert"></p>
+
+      <div id="dv-work" hidden>
+        <h2 class="tool__subhead" id="dv-h-file">1. Your file as it is</h2>
+        <ul class="copy-list" id="dv-file-list" aria-labelledby="dv-h-file"></ul>
+        <p class="tool__note" id="dv-file-note"></p>
+
+        <h2 class="tool__subhead" id="dv-h-head">2. Set the head size</h2>
+        <div class="dv-layout">
+          <div class="dv-frame" id="dv-frame" tabindex="0" role="group" aria-label="Your photo. Use the arrow keys to move it.">
+            <canvas id="dv-canvas" width="600" height="600"></canvas>
+            <div class="dv-line" id="dv-top" data-mark="top" tabindex="0" role="slider" aria-label="Top of the head" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20"><span>Top of head</span></div>
+            <div class="dv-line" id="dv-chin" data-mark="chin" tabindex="0" role="slider" aria-label="Bottom of the chin" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"><span>Chin</span></div>
+          </div>
+          <div class="dv-side">
+            <ol class="dv-steps">
+              <li>Drag the upper line to the top of the head, including the hair.</li>
+              <li>Drag the lower line to the bottom of the chin.</li>
+              <li>Press <strong>Fit the head</strong>, then drag the photo so the face is in the middle.</li>
+            </ol>
+            <div class="tool__actions">
+              <button class="btn btn--sm" type="button" id="dv-fit">Fit the head</button>
+            </div>
+            <p class="tool__note" id="dv-fit-note" role="status"></p>
+            <div class="field">
+              <label for="dv-zoom">Zoom: <span id="dv-zoom-val">1.0×</span></label>
+              <input type="range" id="dv-zoom" min="100" max="400" value="100">
+            </div>
+            <dl class="stats" aria-live="polite">
+              <div class="stat">
+                <dt>Head height (50&ndash;69%)</dt>
+                <dd id="dv-head">&ndash;</dd>
+              </div>
+              <div class="stat stat--accent">
+                <dt>New photo</dt>
+                <dd id="dv-result">&ndash;</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <h2 class="tool__subhead" id="dv-h-new">3. Check the new photo</h2>
+        <ul class="copy-list" id="dv-new-list" aria-labelledby="dv-h-new"></ul>
+
+        <div class="dv-confirm">
+          <h3 id="dv-h-self">The tool cannot check these, so look for yourself. The photo must be:</h3>
+          <ul aria-labelledby="dv-h-self">
+            <li>Taken in the last six months</li>
+            <li>Not used in an earlier year&rsquo;s entry</li>
+            <li>Without glasses</li>
+            <li>Facing the camera, with both eyes open and a neutral face</li>
+            <li>Without a hat or head covering, unless worn daily for religion</li>
+            <li>In everyday clothes, not a uniform</li>
+            <li>In focus, with no shadows on the face</li>
+            <li>Free of filters, retouching or a changed background</li>
+          </ul>
+        </div>
+
+        <div class="tool__actions">
+          <button class="btn btn--sm" type="button" id="dv-download" disabled>Download photo</button>
+        </div>
+      </div>
+    </form>
+
+    <p>
+      This is an independent tool. It is not connected to the US government, and a photo that passes
+      here can still be refused.
+    </p>
+
+    <h2 id="rules">DV photo rules</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Rule</th><th>What is needed</th></tr></thead>
+        <tbody>
+          <tr><td>File type</td><td>JPG (JPEG)</td></tr>
+          <tr><td>Size</td><td>600 &times; 600 pixels, square</td></tr>
+          <tr><td>File size</td><td>240 kB or less</td></tr>
+          <tr><td>Colour</td><td>In colour</td></tr>
+          <tr><td>Head</td><td>50% to 69% of the height, from chin to top of head</td></tr>
+          <tr><td>Background</td><td>Plain white or off-white</td></tr>
+          <tr><td>Age of photo</td><td>Six months or less</td></tr>
+          <tr><td>Glasses</td><td>Not allowed</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      These come from the
+      <a href="https://www.govinfo.gov/content/pkg/FR-2024-10-01/html/2024-22482.htm" target="_blank" rel="noopener">DV-2026
+      instructions</a> and the
+      <a href="https://www.govinfo.gov/content/pkg/FR-2026-03-11/html/2026-04737.htm" target="_blank" rel="noopener">rule
+      updated in March 2026</a>. New instructions are published for each year&rsquo;s program, so read
+      the current ones before you enter. This page was last checked on 14 December 2026.
+    </p>
+
+    <h2 id="no-editing">Why this tool does not change the background</h2>
+    <p>
+      The instructions say a photo that has been manipulated may make you ineligible. So this tool
+      only crops the photo, changes its size and saves it as a JPG. It does not whiten the background,
+      smooth skin or remove glasses. If something is wrong in the picture, take a new one.
+    </p>
+
+    <h2 id="taking">Taking a good photo at home</h2>
+    <ul>
+      <li>Stand in front of a plain white wall, a step away from it, so your shadow does not fall on
+        it.</li>
+      <li>Face a window, so the light is even on both sides of your face.</li>
+      <li>Ask someone else to take it, with the camera at eye level and space all around your head.</li>
+      <li>For a baby, lay them on a plain white sheet. No other person may be in the picture.</li>
+    </ul>
+
+    <h2 id="family">Who needs a photo</h2>
+    <p>
+      You, your husband or wife, and every unmarried child under 21 each need a separate photo. A
+      spouse or child who is already a US citizen or green card holder does not need one. A group or
+      family photo cannot be used.
+    </p>
+
+    <h2 id="passport">The passport scan is a separate file</h2>
+    <p>
+      Since the rule changed in April 2026, most people must also upload a scan of their passport&rsquo;s
+      photo and signature page. It must be a JPG of 5 MB or less, not a PDF. If yours is a PDF, the
+      <a href="/tools/pdf-to-jpg/">PDF to JPG</a> tool can convert it, and the
+      <a href="/tools/image-compressor/">image compressor</a> can make it smaller.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Where do I enter the DV program?</strong> Only on the official website,
+      <a href="https://dvprogram.state.gov/" target="_blank" rel="noopener">dvprogram.state.gov</a>,
+      during the entry period announced there. The government charges a US$1 fee for each entry.
+    </p>
+    <p>
+      <strong>Can I use last year&rsquo;s photo?</strong> No. The instructions say that sending the
+      same photo as an earlier entry makes you ineligible.
+    </p>
+    <p>
+      <strong>Can I scan a printed photo?</strong> Yes, if the print is 2 &times; 2 inches, was taken
+      in the last six months and is scanned at 300 dots per inch. Do not scan the photo in your
+      passport or licence.
+    </p>
+    <p>
+      <strong>Is the background check exact?</strong> No. It only measures how light and even the edges
+      are. Look at the photo yourself too.
+    </p>

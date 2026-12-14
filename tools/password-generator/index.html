@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Password Generator - Strong, Random and Secure Passwords</title>
+  <meta name="description" content="Generate strong random passwords in your browser with a secure random generator. Choose length and character types and see the entropy in bits.">
+  <meta name="author" content="Sujan Gainju">
+  <meta name="theme-color" content="#0a192f">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sujangainju.com.np/tools/password-generator/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sujangainju.com.np/tools/password-generator/">
+  <meta property="og:title" content="Password Generator - Strong, Random and Secure Passwords">
+  <meta property="og:description" content="Generate strong random passwords in your browser with a secure random generator. Choose length and character types and see the entropy in bits.">
+  <meta property="og:image" content="https://sujangainju.com.np/assets/profile.png">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/logo192.png">
+  <link rel="manifest" href="/manifest.json">
+
+  <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/global.css?v=3e797eb1">
+  <link rel="stylesheet" href="/css/page.css?v=3e797eb1">
+  <link rel="stylesheet" href="/css/tools.css?v=3e797eb1">
+
+  <!-- Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-9000154121468885">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9000154121468885"
+    crossorigin="anonymous"></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4YWZT8ERH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-P4YWZT8ERH');
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://sujangainju.com.np/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://sujangainju.com.np/tools/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Password Generator",
+        "item": "https://sujangainju.com.np/tools/password-generator/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Password Generator",
+    "url": "https://sujangainju.com.np/tools/password-generator/",
+    "description": "Generate strong random passwords in your browser with a secure random generator. Choose length and character types and see the entropy in bits.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (runs in the browser)",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "NPR"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Sujan Gainju",
+      "url": "https://sujangainju.com.np/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="nav nav--pages" aria-label="Primary">
+    <div class="nav__inner">
+      <a class="nav__brand" href="/">Sujan Gainju</a>
+      <ul class="nav__links">
+        <li><a class="nav__link nav__link--text" href="/tools/" aria-current="true">tools</a></li>
+        <li><a class="nav__link nav__link--text" href="/about/">about</a></li>
+        <li><a class="nav__link nav__link--text" href="/contact/">contact</a></li>
+        <li class="nav__social">
+          <a class="nav__link nav__link--icon" href="mailto:sujangainju01@gmail.com" aria-label="Email Sujan">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://github.com/imsujan276" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://www.linkedin.com/in/sujan-gainju-415147114" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+          <a class="nav__link nav__link--icon" href="https://pub.dev/publishers/sujangainju.com.np/packages" target="_blank" rel="noopener" aria-label="Packages on pub.dev">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="doc" id="main">
+    <a class="doc__eyebrow" href="/tools/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      All tools
+    </a>
+
+    <div class="doc__header">
+      <h1>Password Generator</h1>
+    </div>
+    <p class="doc__intro">
+      Create strong, random passwords using your browser's cryptographic random number generator.
+      Choose the length and character types, and see how much entropy each password has.
+    </p>
+    <div class="ad-spot" data-spot="below-intro" hidden></div>
+
+    <form class="tool" id="pw" novalidate onsubmit="return false">
+      <div class="field-row">
+        <div class="field">
+          <label for="pw-length">Length: <span id="pw-length-val">20</span> characters</label>
+          <input type="range" id="pw-length" min="8" max="128" step="1" value="20">
+        </div>
+        <div class="field">
+          <label for="pw-count">How many passwords</label>
+          <input type="number" id="pw-count" inputmode="numeric" min="1" max="50" step="1" value="5">
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>Characters to use</legend>
+        <div class="field-row">
+          <label class="check" for="pw-upper"><input type="checkbox" id="pw-upper" checked> Upper case (A&ndash;Z)</label>
+          <label class="check" for="pw-lower"><input type="checkbox" id="pw-lower" checked> Lower case (a&ndash;z)</label>
+          <label class="check" for="pw-digits"><input type="checkbox" id="pw-digits" checked> Digits (0&ndash;9)</label>
+          <label class="check" for="pw-symbols"><input type="checkbox" id="pw-symbols" checked> Symbols (!@#$&hellip;)</label>
+        </div>
+        <label class="check" for="pw-similar"><input type="checkbox" id="pw-similar"> Leave out look-alike characters (0 O 1 l I)</label>
+      </fieldset>
+
+      <div class="tool__actions">
+        <button class="btn btn--sm" type="button" id="pw-generate">Generate new passwords</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="pw-copy-all">Copy all</button>
+      </div>
+
+      <p class="tool__error" id="pw-error" role="alert"></p>
+
+      <dl class="stats" aria-live="polite">
+        <div class="stat stat--accent">
+          <dt>Estimated entropy</dt>
+          <dd id="pw-bits">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Character pool</dt>
+          <dd id="pw-pool">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Length</dt>
+          <dd id="pw-len-out">&ndash;</dd>
+        </div>
+      </dl>
+
+      <h3 class="visually-hidden">Generated passwords</h3>
+      <ul class="copy-list" id="pw-out"></ul>
+    </form>
+    <div class="ad-spot" data-spot="below-tool" hidden></div>
+
+    <h2 id="how-to-use">How to use the password generator</h2>
+    <ul>
+      <li>Drag the slider to choose a length between 8 and 128 characters. For most accounts, 16
+        or more is a good choice.</li>
+      <li>Tick the character types you want. Some sites reject certain symbols; if one does,
+        untick symbols and add a few characters to the length instead.</li>
+      <li>Tick <strong>Leave out look-alike characters</strong> if you will ever read the password
+        aloud or type it from paper, so that zero and capital O, or one, lower-case L and capital I,
+        cannot be confused.</li>
+      <li>Press <strong>Copy</strong> next to a password, or <strong>Generate</strong> for a fresh
+        set. Passwords are created in your browser and nothing is uploaded or stored.</li>
+    </ul>
+
+    <h2 id="how-it-works">How the passwords are generated</h2>
+    <p>
+      Each character is chosen with <code>crypto.getRandomValues</code>, the browser's
+      cryptographically secure random number generator, not the predictable
+      <code>Math.random</code>.
+    </p>
+    <p>
+      Picking a character from a pool of, say, 94 using a random 32-bit number needs care. The
+      quick way, taking the remainder after dividing by 94, makes some characters very slightly
+      more likely than others, because 2<sup>32</sup> does not divide evenly by 94. This tool uses
+      rejection sampling instead: random numbers that fall in the uneven top end of the range are
+      thrown away and drawn again, so every character in the pool is exactly as likely.
+    </p>
+    <p>
+      To make sure every type you ticked actually appears, the generator first picks one character
+      from each chosen set, fills the rest from the whole pool, and then shuffles the result with
+      a Fisher&ndash;Yates shuffle driven by the same secure random source. That way the
+      guaranteed characters do not always sit at the start.
+    </p>
+
+    <div class="ad-spot" data-spot="in-article" hidden></div>
+    <h2 id="entropy">What the entropy figure means</h2>
+    <p>
+      Entropy, in bits, measures how many guesses an attacker would need if they knew exactly how
+      the password was made but not the random choices. It is worked out as
+      <code>length &times; log<sub>2</sub>(pool size)</code>. Each extra bit doubles the number of
+      possible passwords.
+    </p>
+    <p>
+      With all four types ticked the pool has 94 characters (26 + 26 + 10 + 32 symbols), and
+      log<sub>2</sub>(94) is about 6.55 bits per character. A 20-character password therefore has
+      about 131 bits. A 16-character password of only lower-case letters has
+      16 &times; 4.70 &asymp; 75 bits. The figure is a slight over-estimate when several types are
+      ticked, because guaranteeing one of each rules out a small share of the possibilities, but
+      the difference is well under one bit at normal lengths.
+    </p>
+    <p>
+      The figure only holds for passwords that really are random. A password you invent yourself,
+      such as a name plus a year, has far less entropy than its length suggests, because attackers
+      try common patterns first.
+    </p>
+
+    <h2 id="good-habits">Password managers, unique passwords and passphrases</h2>
+    <p>
+      The most useful habit is a <strong>different password for every site</strong>. When one
+      site is breached, attackers try the leaked email and password on other services; a unique
+      password stops that from spreading to your email, bank or social media accounts.
+    </p>
+    <p>
+      Nobody can remember dozens of random passwords, which is what a <strong>password
+      manager</strong> is for. It stores them encrypted behind one strong master password, fills
+      them in for you, and many can generate passwords like these. Turn on two-step verification
+      as well wherever it is offered, especially for email and banking.
+    </p>
+    <p>
+      For the few passwords you must remember, such as the master password or a computer login, a
+      <strong>passphrase</strong> of several random words is easier to type and recall. If each
+      word is picked at random from a list of 7,776 words (the size of the Diceware lists), every
+      word adds about 12.9 bits, so six random words give roughly 77.5 bits. The words must be
+      chosen at random, not picked because they sound good together.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Is it safe to use an online password generator?</strong> This one runs entirely in
+      your browser: the passwords are never sent anywhere or saved. You can even load the page,
+      disconnect from the internet and it still works.
+    </p>
+    <p>
+      <strong>How long should my password be?</strong> For random passwords stored in a password
+      manager, 16 to 20 characters with all character types is plenty for everyday accounts.
+      Longer does no harm if the site accepts it.
+    </p>
+    <div class="ad-spot" data-spot="page-end" hidden></div>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer__links" aria-label="Footer">
+      <a href="/tools/">Tools</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Use</a>
+    </nav>
+    <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
+  </footer>
+
+  <script src="/js/main.js?v=3e797eb1" defer></script>
+  <script src="/js/tools/password.js?v=3e797eb1" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,18 @@
+name = "page-opener"
+main = "page-opener.js"
+compatibility_date = "2026-06-01"
+workers_dev = false
+
+# Only this one address is handled here. Everything else stays on GitHub Pages.
+[[routes]]
+pattern = "sujangainju.com.np/api/page"
+zone_name = "sujangainju.com.np"
+
+# Each visitor may open about 60 pages a minute.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 60
+  period = 60

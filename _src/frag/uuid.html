@@ -1,0 +1,132 @@
+    <div class="doc__header">
+      <h1>UUID Generator</h1>
+    </div>
+    <p class="doc__intro">
+      Generate random version 4 UUIDs or time-ordered version 7 UUIDs, in bulk and in the format
+      you need, and check the version of any UUID you paste.
+    </p>
+
+    <form class="tool" id="uuid" novalidate onsubmit="return false">
+      <div class="field-row">
+        <div class="field">
+          <label for="uu-version">Version</label>
+          <select id="uu-version">
+            <option value="4" selected>Version 4 (random)</option>
+            <option value="7">Version 7 (time-ordered)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="uu-count">How many (1&ndash;1000)</label>
+          <input type="number" id="uu-count" inputmode="numeric" min="1" max="1000" step="1" value="5">
+        </div>
+      </div>
+
+      <div class="tool__actions">
+        <label class="check" for="uu-upper"><input type="checkbox" id="uu-upper"> Upper case</label>
+        <label class="check" for="uu-nohyphen"><input type="checkbox" id="uu-nohyphen"> No hyphens</label>
+        <label class="check" for="uu-braces"><input type="checkbox" id="uu-braces"> Braces { }</label>
+      </div>
+
+      <div class="tool__actions">
+        <button class="btn btn--sm" type="button" id="uu-generate">Generate</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="uu-copy">Copy all</button>
+      </div>
+
+      <p class="tool__error" id="uu-error" role="alert"></p>
+
+      <div class="field">
+        <label for="uu-out">Generated UUIDs (one per line)</label>
+        <textarea id="uu-out" class="mono" readonly spellcheck="false"></textarea>
+      </div>
+    </form>
+
+    <form class="tool" id="uuid-check" novalidate onsubmit="return false">
+      <div class="field">
+        <label for="uv-in">Check a UUID</label>
+        <input type="text" id="uv-in" class="mono" spellcheck="false" autocomplete="off"
+          placeholder="e.g. 0193b4c2-7d1e-7a3f-9c1b-2f8e4d6a0b5c">
+      </div>
+      <p class="tool__error" id="uv-error" role="alert"></p>
+      <dl class="stats" id="uv-stats" aria-live="polite">
+        <div class="stat stat--accent">
+          <dt>Version</dt>
+          <dd id="uv-version">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Variant</dt>
+          <dd id="uv-variant">&ndash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Embedded time (UTC)</dt>
+          <dd id="uv-time">&ndash;</dd>
+        </div>
+      </dl>
+      <p class="tool__note" id="uv-note"></p>
+    </form>
+
+    <h2 id="how-to-use">How to use the UUID generator</h2>
+    <ul>
+      <li>Choose version 4 or version 7 and how many UUIDs you want, then press
+        <strong>Generate</strong>. The list is ready to paste, one per line.</li>
+      <li>Tick <strong>Upper case</strong>, <strong>No hyphens</strong> or <strong>Braces</strong>
+        to match the format your code, database or registry expects.</li>
+      <li>Paste any UUID into <strong>Check a UUID</strong> to see its version and variant, and,
+        for time-based versions, when it was created.</li>
+      <li>UUIDs are generated in your browser with its cryptographic random number generator.
+        Nothing is uploaded or logged.</li>
+    </ul>
+
+    <h2 id="format">What a UUID looks like</h2>
+    <p>
+      A UUID (universally unique identifier, also called a GUID on Windows) is a 128-bit number,
+      normally written as 32 hexadecimal digits in five groups: 8-4-4-4-12, for example
+      <code>f47ac10b-58cc-4372-a567-0e02b2c3d479</code>. The first digit of the third group is
+      the <strong>version</strong>; here it is <code>4</code>. The first digit of the fourth group
+      shows the <strong>variant</strong>; for standard UUIDs it is <code>8</code>, <code>9</code>,
+      <code>a</code> or <code>b</code>. Those fixed bits are why a valid v4 UUID always has a 4 in
+      the same place.
+    </p>
+    <p>
+      The format is defined in RFC 9562, published in 2024, which replaced the older RFC 4122 and
+      added versions 6, 7 and 8. It also defines two special values: the Nil UUID (all zeros) and
+      the Max UUID (all <code>f</code>).
+    </p>
+
+    <h2 id="v4-vs-v7">Version 4 or version 7?</h2>
+    <p>
+      <strong>Version 4</strong> is random. Apart from the 6 version and variant bits, all
+      122 bits come from a random number generator. It reveals nothing about when or where it was
+      made. Duplicates are not impossible, but extraordinarily unlikely: by the birthday
+      approximation, even after generating one billion v4 UUIDs, the chance that any two match is
+      about 1 in 10<sup>19</sup>.
+    </p>
+    <p>
+      <strong>Version 7</strong> starts with a 48-bit Unix timestamp in milliseconds, followed by
+      the version and variant bits and 74 random bits. Because the time comes first, v7 UUIDs sort
+      in the order they were created. That suits database primary keys: new rows go to the end of
+      the index instead of random places in it, which tends to keep indexes compact and inserts
+      fast. The trade-off is that anyone who sees a v7 UUID can read the time it was created, so
+      use v4 where that would leak something you would rather keep private.
+    </p>
+    <p>
+      When this tool makes several v7 UUIDs in the same millisecond, it adds one to the random
+      part for each new UUID, so the list stays in creation order.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Is a GUID the same as a UUID?</strong> Yes. GUID is Microsoft's name for the same
+      128-bit format. Windows tools often show GUIDs in upper case and inside braces, which is what
+      the formatting options are for.
+    </p>
+    <p>
+      <strong>Can I use a UUID as a secret token?</strong> A v4 UUID from a secure generator is
+      hard to guess, but it was designed to be unique, not secret. For password-reset links or API
+      keys, use a token generator meant for the purpose; never use a v7 UUID, since part of it is
+      a predictable timestamp.
+    </p>
+    <p>
+      <strong>How do I make one in code?</strong> In modern browsers and Node.js,
+      <code>crypto.randomUUID()</code> returns a v4 UUID. In Dart and Flutter, the popular
+      <code>uuid</code> package provides <code>Uuid().v4()</code> and <code>Uuid().v7()</code>.
+    </p>

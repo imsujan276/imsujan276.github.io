@@ -43,8 +43,14 @@
   <link rel="apple-touch-icon" href="/logo192.png">
 
   <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/global.css">
-  <link rel="stylesheet" href="/css/page.css">
+  <link rel="stylesheet" href="/css/global.css?v=3e797eb1">
+  <link rel="stylesheet" href="/css/page.css?v=3e797eb1">
+
+  <!-- site:header -->
+  <!-- Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-9000154121468885">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9000154121468885"
+    crossorigin="anonymous"></script>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4YWZT8ERH"></script>
@@ -54,15 +60,21 @@
     gtag('js', new Date());
     gtag('config', 'G-P4YWZT8ERH');
   </script>
+  <!-- /site:header -->
 </head>
 
 <body>
+  <!-- site:body-top -->
+  <!-- /site:body-top -->
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <nav class="nav" aria-label="Primary">
+  <nav class="nav nav--pages" aria-label="Primary">
     <div class="nav__inner">
       <a class="nav__brand" href="/">Sujan Gainju</a>
       <ul class="nav__links">
+        <li><a class="nav__link nav__link--text" href="/tools/">tools</a></li>
+        <li><a class="nav__link nav__link--text" href="/about/">about</a></li>
+        <li><a class="nav__link nav__link--text" href="/contact/">contact</a></li>
         <li class="nav__social">
           <a class="nav__link nav__link--icon" href="mailto:sujangainju01@gmail.com" aria-label="Email Sujan">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
@@ -148,14 +160,19 @@
   </main>
 
   <footer class="footer">
-    <div class="footer__links">
-      <a href="/">Home</a>
-      <a href="/privacy-policy/">All privacy policies</a>
-    </div>
+    <nav class="footer__links" aria-label="Footer">
+      <a href="/tools/">Tools</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Use</a>
+    </nav>
     <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
   </footer>
 
-  <script src="/js/main.js" defer></script>
+  <script src="/js/main.js?v=3e797eb1" defer></script>
+  <!-- site:footer -->
+  <!-- /site:footer -->
 </body>
 
 </html>

@@ -1,0 +1,101 @@
+    <div class="doc__header">
+      <h1>Schema Markup Generator</h1>
+    </div>
+    <p class="doc__intro">
+      Fill in a short form about your business, article, product or event and get a block of code
+      that describes it to search engines in a way they can read without guessing.
+    </p>
+
+    <form class="tool" id="schema" novalidate onsubmit="return false">
+      <div class="field">
+        <label for="sc-type">What is the page about?</label>
+        <select id="sc-type">
+          <option value="business" selected>Local business</option>
+          <option value="article">Article or blog post</option>
+          <option value="faq">Questions and answers (FAQ)</option>
+          <option value="product">Product</option>
+          <option value="event">Event</option>
+          <option value="person">Person</option>
+          <option value="breadcrumb">Breadcrumb (path to the page)</option>
+        </select>
+      </div>
+
+      <p class="tool__error" id="sc-error" role="alert"></p>
+      <p class="tool__note" id="sc-missing" aria-live="polite"></p>
+
+      <div class="field">
+        <label for="sc-out">Code for your page</label>
+        <textarea id="sc-out" class="mono" readonly spellcheck="false" style="min-height: 300px"></textarea>
+      </div>
+      <div class="tool__actions">
+        <button class="btn btn--sm" type="button" id="sc-copy" disabled>Copy code</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="sc-clear">Clear this form</button>
+      </div>
+    </form>
+
+    <h2 id="how-to-use">How to use the schema markup generator</h2>
+    <ul>
+      <li>Choose what the page is about and fill in what you know. Boxes you leave empty are left
+        out of the code.</li>
+      <li>Look at the line under the form. <strong>Still needed</strong> lists details the code
+        should not go without. <strong>Worth adding</strong> lists useful extras.</li>
+      <li>Copy the code and paste it into your page&rsquo;s HTML, anywhere inside
+        <code>&lt;head&gt;</code> or <code>&lt;body&gt;</code>. In a website builder, look for a
+        &ldquo;custom code&rdquo; or &ldquo;custom HTML&rdquo; box.</li>
+      <li>Publish the page, then test it with Google&rsquo;s
+        <a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener">Rich
+        Results Test</a> or the
+        <a href="https://validator.schema.org/" target="_blank" rel="noopener">Schema.org
+        validator</a>.</li>
+    </ul>
+    <p>The code is written in your browser, and nothing you fill in is uploaded.</p>
+
+    <h2 id="how-it-works">What is schema markup?</h2>
+    <p>
+      A visitor can see that &ldquo;Rs. 450&rdquo; is a price and &ldquo;Lakeside, Pokhara&rdquo; is
+      an address. A search engine has to work it out. Schema markup is a set of labels, agreed by
+      the large search engines, that says so directly. Visitors never see it on the page.
+    </p>
+    <p>
+      Only describe what is really on the page. Google&rsquo;s rules do not allow markup for hidden or
+      made-up details, and that includes ratings nobody gave.
+    </p>
+
+    <h2 id="example">A worked example</h2>
+    <p>
+      Choose <strong>Breadcrumb</strong> and enter two steps: <code>Home</code> with the address
+      <code>https://example.com/</code>, then <code>Menu</code> with no address. The code lists
+      Home as position 1 and Menu as position 2. The last step may go without an address because it
+      is the page the visitor is already on.
+    </p>
+
+    <h2 id="what-to-expect">What it can and cannot do</h2>
+    <p>
+      For some page types Google may show extra details in its results, such as a price or an event
+      date. That is never guaranteed, even when the code is perfect, and the markup will not lift a
+      page up the results by itself.
+    </p>
+    <p>
+      <strong>About FAQ markup:</strong> Google stopped showing questions and answers from this
+      markup in its search results in May 2026. The code is still valid and other services may read
+      it, but do not expect an FAQ box on Google.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Which type should I choose?</strong> The one that matches the main subject of that page.
+      Use Local business on your home or contact page, and Product on a page that sells one item.
+    </p>
+    <p>
+      <strong>Can I put two blocks on one page?</strong> Yes. A product page can have a Product block
+      and a Breadcrumb block. Make each one here and paste both.
+    </p>
+    <p>
+      <strong>Why does some of my text look odd in the code?</strong> The sign <code>&lt;</code> is
+      written as <code><</code>, so that nothing you type can break your page. Search engines
+      read it as the normal sign.
+    </p>
+    <p>
+      <strong>Do I need to update it?</strong> Yes, whenever the page changes. An old price or wrong
+      opening time in the code can mislead people.
+    </p>

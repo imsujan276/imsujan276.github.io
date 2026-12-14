@@ -10,8 +10,8 @@
 
   <link rel="icon" href="/favicon.ico">
   <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/global.css">
-  <link rel="stylesheet" href="/css/page.css">
+  <link rel="stylesheet" href="/css/global.css?v=3e797eb1">
+  <link rel="stylesheet" href="/css/page.css?v=3e797eb1">
 
   <script>
     // Links from the old hash-routed build (sujangainju.com.np/#/privacy-policy)
@@ -34,9 +34,14 @@
 </head>
 
 <body>
-  <nav class="nav" aria-label="Primary">
+  <nav class="nav nav--pages" aria-label="Primary">
     <div class="nav__inner">
       <a class="nav__brand" href="/">Sujan Gainju</a>
+      <ul class="nav__links">
+        <li><a class="nav__link nav__link--text" href="/tools/">tools</a></li>
+        <li><a class="nav__link nav__link--text" href="/about/">about</a></li>
+        <li><a class="nav__link nav__link--text" href="/contact/">contact</a></li>
+      </ul>
     </div>
   </nav>
 
@@ -45,9 +50,10 @@
     <h1>This page doesn't exist.</h1>
     <p>The link may be out of date, or the page may have moved.</p>
     <a class="btn" href="/">Back to the portfolio</a>
+    <p style="margin-top: 22px">Or try one of the <a href="/tools/">free tools</a>.</p>
   </main>
 
-  <script src="/js/main.js" defer></script>
+  <script src="/js/main.js?v=3e797eb1" defer></script>
 </body>
 
 </html>

@@ -216,7 +216,7 @@ img {
 }
 
 .nav__link:hover,
-.nav__link[aria-current="page"] {
+.nav__link[aria-current] {
   color: var(--green-bright);
 }
 
@@ -235,7 +235,7 @@ img {
 }
 
 .nav__link--text:hover::after,
-.nav__link--text[aria-current="page"]::after {
+.nav__link--text[aria-current]::after {
   transform: scaleX(1);
 }
 
@@ -395,4 +395,59 @@ img {
     padding-left: 0;
     margin-left: 0;
   }
+
+  /* Links to other pages (not in-page anchors) stay visible: on the home
+     page that is just "tools"; on inner pages the page links win over the
+     social icons, which are repeated on /contact/ anyway. */
+  .nav__link--text.nav__link--keep,
+  .nav--pages .nav__link--text {
+    display: flex;
+  }
+
+  .nav--pages .nav__social {
+    display: none;
+  }
+}
+
+/* Ad spaces ----------------------------------------------------------------
+   Code for them goes in _src/custom/ads/. Room above and below keeps ads away
+   from buttons, which AdSense requires. */
+.ad-spot {
+  clear: both;
+  max-width: 100%;
+  margin: 34px 0;
+  text-align: center;
+  overflow: hidden;
+}
+
+.ad-spot[hidden] {
+  display: none;
+}
+
+.doc .ad-spot__label,
+.ad-spot__label {
+  margin: 0 0 8px;
+  color: var(--slate);
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+/* Google had no ad to show: close the gap. */
+.ad-spot:has(ins[data-ad-status="unfilled"]) {
+  display: none;
+}
+
+.hub.is-filtered .ad-spot {
+  display: none;
+}
+
+.space-preview {
+  display: grid;
+  margin: 34px 0;
+  place-items: center;
+  min-height: 120px;
+  border: 2px dashed #f4b860;
+  border-radius: 10px;
+  color: #f4b860;
+  font-size: 17px;
 }
