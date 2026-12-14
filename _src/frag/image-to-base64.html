@@ -18,19 +18,19 @@
       <dl class="stats" aria-live="polite">
         <div class="stat">
           <dt>Original file</dt>
-          <dd id="b64-orig">&ndash;</dd>
+          <dd id="b64-orig">-</dd>
         </div>
         <div class="stat">
           <dt>Base64 length</dt>
-          <dd id="b64-len">&ndash;</dd>
+          <dd id="b64-len">-</dd>
         </div>
         <div class="stat stat--accent">
           <dt>Size increase</dt>
-          <dd id="b64-inc">&ndash;</dd>
+          <dd id="b64-inc">-</dd>
         </div>
         <div class="stat">
           <dt>Pixels</dt>
-          <dd id="b64-dims">&ndash;</dd>
+          <dd id="b64-dims">-</dd>
         </div>
       </dl>
 
@@ -57,8 +57,8 @@
 
     <h2 id="size">Why Base64 is about a third bigger</h2>
     <p>
-      Base64 writes binary data using only 64 safe text characters (A&ndash;Z, a&ndash;z,
-      0&ndash;9, <code>+</code> and <code>/</code>). Each character carries 6 bits, so every 3 bytes
+      Base64 writes binary data using only 64 safe text characters (A-Z, a-z,
+      0-9, <code>+</code> and <code>/</code>). Each character carries 6 bits, so every 3 bytes
       of the file become 4 characters, padded with <code>=</code> at the end. The encoded length is
       <code>4 &times; ceil(bytes &divide; 3)</code>.
     </p>

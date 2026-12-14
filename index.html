@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Free Online Tools for Nepal, Photos, PDFs and More</title>
-  <meta name="description" content="Free tools that run in your browser: Nepal income tax, land units, EMI, QR codes, a PDF editor, image tools and more. No sign-up, and your files stay with you.">
+  <title>Free Online PDF, Image and QR Code Tools - Sujan’s Tools</title>
+  <meta name="description" content="Free online tools to edit PDFs, resize and compress images, make QR codes, convert units, check SEO and work out tax or loans. No sign-up, works on phones.">
   <meta name="author" content="Sujan Gainju">
   <meta name="theme-color" content="#0a192f">
   <meta name="robots" content="index, follow">
@@ -23,24 +23,35 @@
   </script>
 
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Sujan Gainju">
+  <meta property="og:site_name" content="Sujan’s Tools">
   <meta property="og:url" content="https://sujangainju.com.np/">
-  <meta property="og:title" content="Free Online Tools for Nepal, Photos, PDFs and More">
-  <meta property="og:description" content="Free tools that run in your browser: Nepal income tax, land units, EMI, QR codes, a PDF editor, image tools and more. No sign-up, and your files stay with you.">
+  <meta property="og:title" content="Free Online PDF, Image and QR Code Tools - Sujan’s Tools">
+  <meta property="og:description" content="Free online tools to edit PDFs, resize and compress images, make QR codes, convert units, check SEO and work out tax or loans. No sign-up, works on phones.">
   <meta property="og:image" content="https://sujangainju.com.np/assets/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/logo192.png">
   <link rel="manifest" href="/manifest.json">
 
   <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/global.css?v=f2da7ff6">
-  <link rel="stylesheet" href="/css/page.css?v=f2da7ff6">
-  <link rel="stylesheet" href="/css/tools.css?v=f2da7ff6">
+  <link rel="stylesheet" href="/css/global.css?v=7f0aaf6c">
+  <link rel="stylesheet" href="/css/page.css?v=7f0aaf6c">
+  <link rel="stylesheet" href="/css/tools.css?v=7f0aaf6c">
 
+  <script>
+    (function () {
+      var t = "";
+      try { t = localStorage.getItem("theme"); } catch (e) { /* storage is off */ }
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.content = t === "light" ? "#f4f7fb" : "#0a192f";
+    })();
+  </script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-9000154121468885">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9000154121468885"
@@ -63,8 +74,8 @@
         "@type": "CollectionPage",
         "@id": "https://sujangainju.com.np/",
         "url": "https://sujangainju.com.np/",
-        "name": "Free Online Tools for Nepal, Photos, PDFs and More",
-        "description": "Free tools that run in your browser: Nepal income tax, land units, EMI, QR codes, a PDF editor, image tools and more. No sign-up, and your files stay with you.",
+        "name": "Free Online PDF, Image and QR Code Tools - Sujan’s Tools",
+        "description": "Free online tools to edit PDFs, resize and compress images, make QR codes, convert units, check SEO and work out tax or loans. No sign-up, works on phones.",
         "inLanguage": "en",
         "dateModified": "2026-12-14",
         "isPartOf": {
@@ -353,8 +364,11 @@
         "@type": "WebSite",
         "@id": "https://sujangainju.com.np/#website",
         "url": "https://sujangainju.com.np/",
-        "name": "Sujan Gainju",
-        "alternateName": "Free Online Tools by Sujan Gainju",
+        "name": "Sujan’s Tools",
+        "alternateName": [
+          "Sujan Gainju",
+          "sujangainju.com.np"
+        ],
         "inLanguage": "en",
         "publisher": {
           "@id": "https://sujangainju.com.np/#sujan"
@@ -365,6 +379,7 @@
         "@id": "https://sujangainju.com.np/#sujan",
         "name": "Sujan Gainju",
         "url": "https://sujangainju.com.np/me/",
+        "jobTitle": "Senior Software Engineer",
         "image": "https://sujangainju.com.np/assets/profile.png",
         "sameAs": [
           "https://github.com/imsujan276",
@@ -382,12 +397,16 @@
 
   <nav class="nav nav--pages" aria-label="Primary">
     <div class="nav__inner">
-      <a class="nav__brand" href="/">Sujan Gainju</a>
+      <a class="nav__brand" href="/" aria-label="Sujan’s Tools, home"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="4" fill="#12b59a"/><rect x="17" y="2" width="13" height="13" rx="4" fill="#ff7d95"/><rect x="2" y="17" width="13" height="13" rx="4" fill="#ffb84d"/><circle cx="23.5" cy="23.5" r="6.5" fill="#7c8cff"/></svg><span>Sujan’s Tools</span></a>
       <ul class="nav__links">
         <li><a class="nav__link nav__link--text" href="/" aria-current="page">tools</a></li>
         <li><a class="nav__link nav__link--text" href="/me/">portfolio</a></li>
         <li><a class="nav__link nav__link--text" href="/about/">about</a></li>
         <li><a class="nav__link nav__link--text" href="/contact/">contact</a></li>
+        <li><button class="theme-btn" type="button" data-theme-switch aria-label="Use light theme">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+        </button></li>
       </ul>
     </div>
   </nav>
@@ -396,22 +415,22 @@
     <div class="hub">
       <header class="hub-hero">
         <h1>Free online tools</h1>
-        <p>45 simple tools for Nepali tax and land, photos, PDFs and everyday jobs. No sign-up,
-          and your files never leave your device.</p>
+        <p>45 simple tools for PDFs, photos, QR codes, text and everyday jobs. No sign-up, and
+          your files never leave your device.</p>
         <div class="hub-search" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l5 5"/></svg>
           <label class="visually-hidden" for="hub-q">Search tools</label>
-          <input type="search" id="hub-q" placeholder="Search, e.g. ropani, loan or pdf" autocomplete="off" spellcheck="false">
+          <input type="search" id="hub-q" placeholder="Search, e.g. pdf, resize or loan" autocomplete="off" spellcheck="false">
           <kbd aria-hidden="true">/</kbd>
         </div>
       </header>
 
       <nav class="hub-chips" aria-label="Tool categories">
         <a class="hub-chip is-on" href="#all" data-cat="all">All <span>45</span></a>
-        <a class="hub-chip" href="#nepal" data-cat="nepal">Nepal <span>5</span></a>
         <a class="hub-chip" href="#everyday" data-cat="everyday">Everyday <span>6</span></a>
         <a class="hub-chip" href="#image" data-cat="image">Images <span>7</span></a>
         <a class="hub-chip" href="#pdf" data-cat="pdf">PDF <span>7</span></a>
+        <a class="hub-chip" href="#nepal" data-cat="nepal">Nepal <span>5</span></a>
         <a class="hub-chip" href="#text" data-cat="text">Text <span>5</span></a>
         <a class="hub-chip" href="#seo" data-cat="seo">SEO <span>8</span></a>
         <a class="hub-chip" href="#developer" data-cat="developer">Developer <span>7</span></a>
@@ -423,26 +442,13 @@
         <h2 class="visually-hidden" id="h-start">Start here</h2>
         <ul class="hub-features">
           <li><a class="hub-feature cat-everyday" href="/tools/qr-code-generator/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/></svg></span><strong>QR Code Generator</strong><span class="hub-feature__desc">For links, Wi-Fi, contacts and WhatsApp</span><span class="hub-feature__line">Add your colours, logo and a “Scan me” frame</span></a></li>
-          <li><a class="hub-feature cat-nepal" href="/tools/income-tax-calculator-nepal/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3zM9 8h6M9 12h6"/></svg></span><strong>Income Tax Calculator</strong><span class="hub-feature__desc">Tax on your salary, single or married</span><span class="hub-feature__line">Rates for fiscal year 2083/84</span></a></li>
-          <li><a class="hub-feature cat-nepal" href="/tools/land-area-converter/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span><strong>Land Area Converter</strong><span class="hub-feature__desc">Ropani, Aana, Bigha, Kattha and square feet</span><span class="hub-feature__line">4 Ropani = 64 Aana = 21,904 sq ft</span></a></li>
           <li><a class="hub-feature cat-image" href="/tools/image-resizer/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><strong>Image Resizer</strong><span class="hub-feature__desc">Change the size of up to 10 pictures</span><span class="hub-feature__line">With common sizes like 1080 × 1080 built in</span></a></li>
+          <li><a class="hub-feature cat-pdf" href="/tools/pdf-editor/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h6M14 3l4 4v3M14 3v4h4M14 20.5l.6-2.6 5-5 2 2-5 5-2.6.6z"/></svg></span><strong>PDF Editor</strong><span class="hub-feature__desc">Add text, sign, highlight and fix words</span><span class="hub-feature__line">Write, sign, highlight and reorder pages</span></a></li>
+          <li><a class="hub-feature cat-nepal" href="/tools/income-tax-calculator-nepal/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3zM9 8h6M9 12h6"/></svg></span><strong>Income Tax Calculator</strong><span class="hub-feature__desc">Tax on your salary, single or married</span><span class="hub-feature__line">Rates for fiscal year 2083/84</span></a></li>
         </ul>
       </section>
 
       <p class="hub-status" id="hub-status" role="status"></p>
-      <section class="hub-group cat-nepal" id="nepal" aria-labelledby="h-nepal">
-        <div class="hub-group__head"><h2 id="h-nepal">Nepal</h2><p>Tax, land and money, with the local units and rules</p></div>
-        <ul class="hub-list">
-          <li data-words="income tax calculator tax on your salary, single or married kar aaykar salary talab tds ssf cit कर आयकर तलब nepal"><a class="hub-card" href="/tools/income-tax-calculator-nepal/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3zM9 8h6M9 12h6"/></svg></span><span class="hub-card__text"><strong>Income Tax Calculator</strong><span>Tax on your salary, single or married</span></span></a></li>
-          <li data-words="land area converter ropani, aana, bigha, kattha and square feet jagga jamin naap dhur paisa dam land malpot जग्गा रोपनी आना कठ्ठा nepal"><a class="hub-card" href="/tools/land-area-converter/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span><span class="hub-card__text"><strong>Land Area Converter</strong><span>Ropani, Aana, Bigha, Kattha and square feet</span></span></a></li>
-          <li data-words="emi calculator monthly loan payment and total interest kista loan rin bank home car byaj ऋण किस्ता ब्याज nepal"><a class="hub-card" href="/tools/emi-calculator/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg></span><span class="hub-card__text"><strong>EMI Calculator</strong><span>Monthly loan payment and total interest</span></span></a></li>
-          <li class="hub-ad">
-    <div class="ad-spot" data-spot="tools-list" hidden></div>
-          </li>
-          <li data-words="vat calculator add or remove 13% vat from a price bill tax 13 bhansar भ्याट मूल्य nepal"><a class="hub-card" href="/tools/vat-calculator-nepal/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11V4h7l11 11-7 7L3 11zM7.5 8.5h.01"/></svg></span><span class="hub-card__text"><strong>VAT Calculator</strong><span>Add or remove 13% VAT from a price</span></span></a></li>
-          <li data-words="number to words amounts for cheques, english and nepali cheque check rupees lakh crore akshar ankalai bank voucher अक्षर अंक चेक रुपैयाँ nepal"><a class="hub-card" href="/tools/number-to-words/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM6 10h7M6 14h4M14 15c1-2 2-2 2 0s1 1 2-1"/></svg></span><span class="hub-card__text"><strong>Number to Words</strong><span>Amounts for cheques, English and Nepali</span></span></a></li>
-        </ul>
-      </section>
       <section class="hub-group cat-everyday" id="everyday" aria-labelledby="h-everyday">
         <div class="hub-group__head"><h2 id="h-everyday">Everyday</h2><p>Quick answers and handy generators</p></div>
         <ul class="hub-list">
@@ -485,6 +491,19 @@
           <li data-words="pdf to jpg turn each page into a picture pdf to image png photo picture convert whatsapp pdf"><a class="hub-card" href="/tools/pdf-to-jpg/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 10V4H4v14h5M7 8h4M7 11.5h2M12 13h8v7h-8zM12 18.5l2.5-2.5 1.8 1.6 1.2-1.1L20 18.5"/></svg></span><span class="hub-card__text"><strong>PDF to JPG</strong><span>Turn each page into a picture</span></span></a></li>
           <li data-words="pdf viewer read a pdf page by page pdf reader open read view padhne document pdf"><a class="hub-card" href="/tools/pdf-viewer/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12C5 7.5 8.3 5.5 12 5.5s7 2 9.5 6.5c-2.5 4.5-5.8 6.5-9.5 6.5S5 16.5 2.5 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span><span class="hub-card__text"><strong>PDF Viewer</strong><span>Read a PDF page by page</span></span></a></li>
           <li data-words="rotate pdf turn pages the right way up turn sideways upside down pages pdf"><a class="hub-card" href="/tools/rotate-pdf/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6M20 4v7h-7"/></svg></span><span class="hub-card__text"><strong>Rotate PDF</strong><span>Turn pages the right way up</span></span></a></li>
+        </ul>
+      </section>
+      <section class="hub-group cat-nepal" id="nepal" aria-labelledby="h-nepal">
+        <div class="hub-group__head"><h2 id="h-nepal">Nepal</h2><p>Tax, land and money, with the local units and rules</p></div>
+        <ul class="hub-list">
+          <li data-words="income tax calculator tax on your salary, single or married kar aaykar salary talab tds ssf cit कर आयकर तलब nepal"><a class="hub-card" href="/tools/income-tax-calculator-nepal/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3zM9 8h6M9 12h6"/></svg></span><span class="hub-card__text"><strong>Income Tax Calculator</strong><span>Tax on your salary, single or married</span></span></a></li>
+          <li data-words="land area converter ropani, aana, bigha, kattha and square feet jagga jamin naap dhur paisa dam land malpot जग्गा रोपनी आना कठ्ठा nepal"><a class="hub-card" href="/tools/land-area-converter/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span><span class="hub-card__text"><strong>Land Area Converter</strong><span>Ropani, Aana, Bigha, Kattha and square feet</span></span></a></li>
+          <li data-words="emi calculator monthly loan payment and total interest kista loan rin bank home car byaj ऋण किस्ता ब्याज nepal"><a class="hub-card" href="/tools/emi-calculator/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg></span><span class="hub-card__text"><strong>EMI Calculator</strong><span>Monthly loan payment and total interest</span></span></a></li>
+          <li class="hub-ad">
+    <div class="ad-spot" data-spot="tools-list" hidden></div>
+          </li>
+          <li data-words="vat calculator add or remove 13% vat from a price bill tax 13 bhansar भ्याट मूल्य nepal"><a class="hub-card" href="/tools/vat-calculator-nepal/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11V4h7l11 11-7 7L3 11zM7.5 8.5h.01"/></svg></span><span class="hub-card__text"><strong>VAT Calculator</strong><span>Add or remove 13% VAT from a price</span></span></a></li>
+          <li data-words="number to words amounts for cheques, english and nepali cheque check rupees lakh crore akshar ankalai bank voucher अक्षर अंक चेक रुपैयाँ nepal"><a class="hub-card" href="/tools/number-to-words/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM6 10h7M6 14h4M14 15c1-2 2-2 2 0s1 1 2-1"/></svg></span><span class="hub-card__text"><strong>Number to Words</strong><span>Amounts for cheques, English and Nepali</span></span></a></li>
         </ul>
       </section>
       <section class="hub-group cat-text" id="text" aria-labelledby="h-text">
@@ -572,8 +591,8 @@
     <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
   </footer>
 
-  <script src="/js/main.js?v=f2da7ff6" defer></script>
-  <script src="/js/tools/hub.js?v=f2da7ff6" defer></script>
+  <script src="/js/main.js?v=7f0aaf6c" defer></script>
+  <script src="/js/tools/hub.js?v=7f0aaf6c" defer></script>
 </body>
 
 </html>

@@ -93,7 +93,7 @@
     if (url) { URL.revokeObjectURL(url); url = null; }
     result.hidden = true;
     link.setAttribute("href", "#");
-    $("m-size").textContent = "–";
+    $("m-size").textContent = "-";
   }
 
   function iconButton(label, text, action, id, disabled) {

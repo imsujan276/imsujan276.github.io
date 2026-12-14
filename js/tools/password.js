@@ -129,7 +129,7 @@
   }
 
   function clearStats() {
-    ["pw-bits", "pw-pool", "pw-len-out"].forEach(function (id) { $(id).textContent = "–"; });
+    ["pw-bits", "pw-pool", "pw-len-out"].forEach(function (id) { $(id).textContent = "-"; });
   }
 
   function generate() {

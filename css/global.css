@@ -3,7 +3,11 @@
    (font face, nav bar, footer, scroll-reveal animation, section headers).
    ========================================================================== */
 
+/* Two themes share these names. The names come from the dark theme, which came
+   first: --navy is the page, --light-navy a panel, --lightest-navy a line,
+   --slate to --white text from faint to strong, --green-bright the accent. */
 :root {
+  color-scheme: dark;
   --dark-navy: #020c1b;
   --navy: #0a192f;
   --light-navy: #112240;
@@ -15,6 +19,16 @@
   --white: #e6f1ff;
   --green-bright: #64ffda;
   --green-tint: rgba(100, 255, 218, 0.1);
+  --accent-hover: #8affe6;
+  --on-accent: #0a192f;
+  --raised: #16294a;
+  --line-strong: #34507f;
+  --warn: #f4b860;
+  --bad: #ff8a8a;
+  --panel-shadow: none;
+
+  --text: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --display: "NTR", var(--text);
 
   --nav-height: 62px;
   --content-pad: 70px;
@@ -22,6 +36,28 @@
   /* One easing curve for the whole site keeps motion feeling of a piece. */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --lift: cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --dark-navy: #dfe6f1;
+  --navy: #f4f7fb;
+  --light-navy: #ffffff;
+  --lightest-navy: #d5deeb;
+  --navy-shadow: rgba(30, 50, 90, 0.16);
+  --slate: #566480;
+  --light-slate: #3b4963;
+  --lightest-slate: #1b2942;
+  --white: #0d1b33;
+  --green-bright: #08705f;
+  --green-tint: rgba(8, 112, 95, 0.09);
+  --accent-hover: #0a5b4e;
+  --on-accent: #ffffff;
+  --raised: #eaf0f8;
+  --line-strong: #a9b8cf;
+  --warn: #8f5a00;
+  --bad: #b3261e;
+  --panel-shadow: 0 1px 2px rgba(30, 50, 90, 0.05), 0 8px 24px -14px rgba(30, 50, 90, 0.2);
 }
 
 @font-face {
@@ -52,8 +88,7 @@ body {
   margin: 0;
   background-color: var(--navy);
   color: var(--slate);
-  font-family: "NTR", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -121,27 +156,44 @@ img {
 
 /* Button ---------------------------------------------------------------- */
 
+/* The main action is filled. Add .btn--ghost for everything less important. */
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 9px;
-  font-size: 20px;
-  font-weight: bold;
-  padding: 12px 32px;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 12px 28px;
   border: 1px solid var(--green-bright);
-  border-radius: 4px;
+  border-radius: 9px;
   cursor: pointer;
-  background-image: linear-gradient(var(--green-tint), var(--green-tint));
-  background-repeat: no-repeat;
-  background-size: 0% 100%;
-  transition: background-size 0.4s var(--ease-out), transform 0.25s var(--lift),
-    box-shadow 0.3s var(--ease-out);
+  background-color: var(--green-bright);
+  color: var(--on-accent);
+  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out), transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
 }
 
 .btn:hover {
-  background-size: 100% 100%;
-  transform: translateY(-3px);
-  box-shadow: 0 12px 24px -14px var(--green-bright);
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--on-accent);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -12px var(--green-bright);
+}
+
+.btn--ghost {
+  background-color: transparent;
+  border-color: var(--line-strong);
+  color: var(--lightest-slate);
+}
+
+.btn--ghost:hover {
+  background-color: var(--green-tint);
+  border-color: var(--green-bright);
+  color: var(--green-bright);
+  box-shadow: none;
 }
 
 /* Nav bar --------------------------------------------------------------- */
@@ -153,7 +205,7 @@ img {
   height: var(--nav-height);
   display: flex;
   align-items: center;
-  background-color: rgba(10, 25, 47, 0.85);
+  background-color: color-mix(in srgb, var(--navy) 86%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid transparent;
@@ -184,11 +236,65 @@ img {
 }
 
 .nav__brand {
-  color: var(--lightest-slate);
-  font-size: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--white);
+  font-family: var(--display);
+  font-size: 22px;
   font-weight: bold;
-  letter-spacing: 0.01em;
   white-space: nowrap;
+}
+
+.logo {
+  flex: none;
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+/* Light and dark switch */
+.theme-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--lightest-slate);
+  cursor: pointer;
+  transition: color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+}
+
+.theme-btn:hover {
+  border-color: var(--green-bright);
+  color: var(--green-bright);
+}
+
+.theme-btn:focus-visible {
+  border-radius: 50%;
+}
+
+.theme-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Shows what a press will give: a sun in the dark, a moon in the light. */
+.theme-btn .moon,
+[data-theme="light"] .theme-btn .sun {
+  display: none;
+}
+
+[data-theme="light"] .theme-btn .moon {
+  display: block;
 }
 
 .nav__brand:hover {
@@ -210,8 +316,8 @@ img {
   align-items: center;
   padding: 8px 10px;
   color: var(--lightest-slate);
-  font-size: 17px;
-  font-weight: bold;
+  font-size: 16px;
+  font-weight: 500;
   border-radius: 6px;
 }
 
@@ -269,6 +375,7 @@ img {
 }
 
 .section-title {
+  font-family: var(--display);
   color: var(--lightest-slate);
   font-size: clamp(30px, 5vw, 46px);
   font-weight: bold;
@@ -313,7 +420,9 @@ img {
 /* Footer ---------------------------------------------------------------- */
 
 .footer {
-  padding: 90px 0 44px;
+  margin-top: 70px;
+  padding: 34px 24px 40px;
+  border-top: 1px solid var(--lightest-navy);
   text-align: center;
   color: var(--slate);
   font-size: 16px;
@@ -324,17 +433,21 @@ img {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 6px 18px;
-  margin-bottom: 12px;
+  gap: 6px 22px;
+  margin-bottom: 14px;
+}
+
+.footer__links a {
+  padding: 4px 0;
+  color: var(--light-slate);
 }
 
 .footer__links a:hover {
-  color: var(--white);
+  color: var(--green-bright);
 }
 
 .footer__meta {
   color: var(--slate);
-  opacity: 0.85;
 }
 
 /* Reduced motion -------------------------------------------------------- */
@@ -446,16 +559,20 @@ img {
   margin: 34px 0;
   place-items: center;
   min-height: 120px;
-  border: 2px dashed #f4b860;
+  border: 2px dashed var(--warn);
   border-radius: 10px;
-  color: #f4b860;
+  color: var(--warn);
   font-size: 17px;
 }
 
-/* Four menu words on the smallest phones. */
-@media only screen and (max-width: 380px) {
-  .nav--pages .nav__inner { padding-left: 12px; padding-right: 12px; }
-  .nav--pages .nav__brand { font-size: 15px; }
+/* Phones: the logo stands for the name, so the four menu words fit. */
+@media only screen and (max-width: 560px) {
+  .nav--pages .nav__brand span { display: none; }
+  .nav--pages .nav__inner { padding-left: 14px; padding-right: 14px; gap: 8px; }
   .nav--pages .nav__links { gap: 0; }
-  .nav--pages .nav__link--text { padding-left: 6px; padding-right: 6px; font-size: 14px; }
+}
+
+@media only screen and (max-width: 350px) {
+  .nav--pages .nav__link--text { padding-left: 5px; padding-right: 5px; font-size: 14px; }
+  .theme-btn { width: 34px; height: 34px; }
 }

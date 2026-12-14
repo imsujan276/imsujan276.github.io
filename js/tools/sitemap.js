@@ -181,9 +181,9 @@
 
     showLines($("sm-error"), errors);
     showLines($("sm-note"), notes);
-    $("sm-count").textContent = any ? fmt.format(urls.length) : "–";
-    $("sm-dupes").textContent = any ? fmt.format(dupes) : "–";
-    $("sm-bad").textContent = any ? fmt.format(problems.length) : "–";
+    $("sm-count").textContent = any ? fmt.format(urls.length) : "-";
+    $("sm-dupes").textContent = any ? fmt.format(dupes) : "-";
+    $("sm-bad").textContent = any ? fmt.format(problems.length) : "-";
     outEl.value = out;
     copyEl.disabled = downloadEl.disabled = !out;
   }

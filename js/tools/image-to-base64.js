@@ -68,10 +68,10 @@
   }
 
   function setStats(orig, len, inc, dims) {
-    $("b64-orig").textContent = orig || "–";
-    $("b64-len").textContent = len || "–";
-    $("b64-inc").textContent = inc || "–";
-    $("b64-dims").textContent = dims || "–";
+    $("b64-orig").textContent = orig || "-";
+    $("b64-len").textContent = len || "-";
+    $("b64-inc").textContent = inc || "-";
+    $("b64-dims").textContent = dims || "-";
   }
 
   function clear() {

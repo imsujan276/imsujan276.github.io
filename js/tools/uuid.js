@@ -167,22 +167,22 @@
   }
 
   function isoOrDash(ms) {
-    if (!(Math.abs(ms) <= 8.64e15)) return "–";
+    if (!(Math.abs(ms) <= 8.64e15)) return "-";
     return new Date(ms).toISOString().replace("T", " ").replace(".000Z", "").replace("Z", "");
   }
 
   function check() {
     var s = $("uv-in").value.trim();
-    if (!s) { setCheck("–", "–", "–", "", ""); return; }
+    if (!s) { setCheck("-", "-", "-", "", ""); return; }
     var m = /^(?:urn:uuid:)?\{?([0-9a-f]{8})-?([0-9a-f]{4})-?([0-9a-f]{4})-?([0-9a-f]{4})-?([0-9a-f]{12})\}?$/i.exec(s);
     var bracesOk = (s.indexOf("{") === -1) === (s.indexOf("}") === -1);
     if (!m || !bracesOk) {
-      setCheck("–", "–", "–", "", "Not a valid UUID. A UUID has 32 hexadecimal digits, usually grouped 8-4-4-4-12 with hyphens.");
+      setCheck("-", "-", "-", "", "Not a valid UUID. A UUID has 32 hexadecimal digits, usually grouped 8-4-4-4-12 with hyphens.");
       return;
     }
     var hex = (m[1] + m[2] + m[3] + m[4] + m[5]).toLowerCase();
-    if (/^0+$/.test(hex)) { setCheck("Nil UUID", "–", "–", "All 128 bits are zero. RFC 9562 calls this the Nil UUID, often used to mean “no value”.", ""); return; }
-    if (/^f+$/.test(hex)) { setCheck("Max UUID", "–", "–", "All 128 bits are one. RFC 9562 calls this the Max UUID.", ""); return; }
+    if (/^0+$/.test(hex)) { setCheck("Nil UUID", "-", "-", "All 128 bits are zero. RFC 9562 calls this the Nil UUID, often used to mean “no value”.", ""); return; }
+    if (/^f+$/.test(hex)) { setCheck("Max UUID", "-", "-", "All 128 bits are one. RFC 9562 calls this the Max UUID.", ""); return; }
 
     var v = parseInt(hex.charAt(12), 16);
     var varNibble = parseInt(hex.charAt(16), 16);
@@ -193,11 +193,11 @@
     else variant = "Reserved (future)";
 
     if (variant !== "RFC 9562") {
-      setCheck("–", variant, "–", "This UUID does not use the standard variant, so its version digit has no defined meaning.", "");
+      setCheck("-", variant, "-", "This UUID does not use the standard variant, so its version digit has no defined meaning.", "");
       return;
     }
 
-    var time = "–";
+    var time = "-";
     var note = "";
     if (v === 7) {
       time = isoOrDash(parseInt(hex.slice(0, 12), 16));
@@ -216,7 +216,7 @@
     } else if (v === 4) {
       note = "Random UUID: it contains no time or machine information.";
     } else if (v < 1 || v > 8) {
-      setCheck("Unknown (" + v + ")", variant, "–", "The version digit " + hex.charAt(12) + " is not defined in RFC 9562.", "");
+      setCheck("Unknown (" + v + ")", variant, "-", "The version digit " + hex.charAt(12) + " is not defined in RFC 9562.", "");
       return;
     }
     setCheck(VERSIONS[v], variant, time, note, "");

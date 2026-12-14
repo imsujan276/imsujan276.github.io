@@ -104,10 +104,10 @@
   function totals() {
     var done = items.filter(function (it) { return it.out; });
     var sum = function (f) { return items.reduce(function (t, it) { return t + f(it); }, 0); };
-    $("ir-count").textContent = items.length || "–";
-    $("ir-before").textContent = items.length ? fmtBytes(sum(function (it) { return it.blob.size; })) : "–";
+    $("ir-count").textContent = items.length || "-";
+    $("ir-before").textContent = items.length ? fmtBytes(sum(function (it) { return it.blob.size; })) : "-";
     $("ir-after").textContent = items.length && done.length === items.length
-      ? fmtBytes(sum(function (it) { return it.out.size; })) : "–";
+      ? fmtBytes(sum(function (it) { return it.out.size; })) : "-";
     $("ir-zip").hidden = done.length < 2;
   }
 

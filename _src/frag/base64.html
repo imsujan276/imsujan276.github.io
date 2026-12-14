@@ -46,8 +46,8 @@
 
     <h2 id="how-it-works">How Base64 works</h2>
     <p>
-      Base64 represents binary data using 64 safe characters: <code>A&ndash;Z</code>,
-      <code>a&ndash;z</code>, <code>0&ndash;9</code>, <code>+</code> and <code>/</code>. It takes
+      Base64 represents binary data using 64 safe characters: <code>A-Z</code>,
+      <code>a-z</code>, <code>0-9</code>, <code>+</code> and <code>/</code>. It takes
       the input three bytes (24 bits) at a time and splits them into four groups of 6 bits; each
       group becomes one character. When the input length is not a multiple of three, the output is
       padded with one or two <code>=</code> signs.
@@ -67,7 +67,7 @@
     <h2 id="uses">Where you will see it</h2>
     <ul>
       <li><strong>JWTs</strong> (JSON Web Tokens) are three URL-safe Base64 parts separated by
-        dots. Decoding the middle part shows the token's claims &mdash; but decoding is not
+        dots. Decoding the middle part shows the token's claims - but decoding is not
         verifying, and the signature still needs checking on the server.</li>
       <li><strong>Data URIs</strong> embed small images in HTML or CSS as
         <code>data:image/png;base64,...</code>.</li>

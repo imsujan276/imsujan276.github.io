@@ -1,7 +1,7 @@
 {
-  "short_name": "Tools",
-  "name": "Free Online Tools - Sujan Gainju",
-  "description": "Free tools for Nepal, photos, PDFs and everyday jobs.",
+  "short_name": "Sujan’s Tools",
+  "name": "Sujan’s Tools - Free Online Tools",
+  "description": "Free tools for PDFs, photos, QR codes and everyday jobs.",
   "icons": [
     {
       "src": "/logo192.png",

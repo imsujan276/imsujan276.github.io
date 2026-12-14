@@ -208,7 +208,7 @@
   }
 
   function failed() {
-    $("crop-bytes").textContent = "–";
+    $("crop-bytes").textContent = "-";
     errorEl.textContent = "Your browser could not save a picture this large. Make the box smaller, or shrink the photo first.";
   }
 
@@ -366,7 +366,7 @@
       }
       $("crop-edit").hidden = false;
       $("crop-save").hidden = false;
-      $("crop-bytes").textContent = "–";
+      $("crop-bytes").textContent = "-";
       syncFormat();
       startOver();
     }, function () {

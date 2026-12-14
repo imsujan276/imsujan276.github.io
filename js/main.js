@@ -139,7 +139,7 @@
       var y = window.pageYOffset;
       nav.classList.toggle("is-stuck", y > 24);
 
-      // Hide on the way down, reveal on the way up — but never while a menu
+      // Hide on the way down, reveal on the way up - but never while a menu
       // has focus inside it, and never near the top of the page.
       var goingDown = y > lastY && y > 220;
       if (!nav.contains(document.activeElement)) {
@@ -239,6 +239,10 @@
       });
       moveMarker(tabs[index]);
       if (focus) tabs[index].focus();
+      // On phones the tabs scroll sideways: show the whole chosen one.
+      if (horizontal.matches && tablist) {
+        tablist.scrollLeft = tabs[index].offsetLeft - (tablist.clientWidth - tabs[index].offsetWidth) / 2;
+      }
     }
 
     tabs.forEach(function (tab, i) {
@@ -404,6 +408,44 @@
   } else {
     boot();
   }
+
+  /* --- Light and dark ---------------------------------------------------
+     The page picks a theme before it is drawn (see THEME in _src/build.py).
+     Until someone presses the button, it follows the device. */
+
+  function initTheme() {
+    var root = document.documentElement;
+    var button = document.querySelector("[data-theme-switch]");
+    var meta = document.querySelector('meta[name="theme-color"]');
+
+    function apply(theme) {
+      root.setAttribute("data-theme", theme);
+      if (meta) meta.content = theme === "light" ? "#f4f7fb" : "#0a192f";
+      if (button) button.setAttribute("aria-label", theme === "light" ? "Use dark theme" : "Use light theme");
+    }
+
+    function saved() {
+      try { return localStorage.getItem("theme"); } catch (e) { return null; }
+    }
+
+    apply(root.getAttribute("data-theme") === "light" ? "light" : "dark");
+    if (button) {
+      button.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+        try { localStorage.setItem("theme", next); } catch (e) { /* works until the page closes */ }
+        apply(next);
+      });
+    }
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
+      if (!saved()) apply(e.matches ? "dark" : "light");
+    });
+    // Another open tab of the site changed it.
+    window.addEventListener("storage", function (e) {
+      if (e.key === "theme" && (e.newValue === "light" || e.newValue === "dark")) apply(e.newValue);
+    });
+  }
+
+  initTheme();
 
   /* --- Ad space preview -------------------------------------------------
      On your own computer, add ?ads=preview to any address to see where the

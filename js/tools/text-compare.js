@@ -236,10 +236,10 @@
   }
 
   function setStats(r) {
-    $("tdiff-changed").textContent = r ? fmt.format(r.changed) : "–";
-    $("tdiff-added").textContent = r ? fmt.format(r.added) : "–";
-    $("tdiff-removed").textContent = r ? fmt.format(r.removed) : "–";
-    $("tdiff-same").textContent = r ? fmt.format(r.same) : "–";
+    $("tdiff-changed").textContent = r ? fmt.format(r.changed) : "-";
+    $("tdiff-added").textContent = r ? fmt.format(r.added) : "-";
+    $("tdiff-removed").textContent = r ? fmt.format(r.removed) : "-";
+    $("tdiff-same").textContent = r ? fmt.format(r.same) : "-";
   }
 
   function rowEl(r) {

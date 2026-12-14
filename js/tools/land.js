@@ -123,7 +123,7 @@
     var text = amount.value.replace(/[,\s]/g, "");
     var ok = /^\d*\.?\d+$|^\d+\.$/.test(text);
     $("l-error").textContent = text && !ok ? "Enter a number, such as 4 or 2.5." : "";
-    $("l-result").textContent = ok ? show(parseFloat(text) * rate) + " " + NAMES[to.value] : "–";
+    $("l-result").textContent = ok ? show(parseFloat(text) * rate) + " " + NAMES[to.value] : "-";
   }
 
   amount.addEventListener("input", convert);

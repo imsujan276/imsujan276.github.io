@@ -25,7 +25,7 @@
   }
 
   function clearOut() {
-    ["bmi-out", "bmi-cat", "bmi-range"].forEach(function (id) { $(id).textContent = "–"; });
+    ["bmi-out", "bmi-cat", "bmi-range"].forEach(function (id) { $(id).textContent = "-"; });
     $("bmi-note").textContent = "";
   }
 
@@ -69,8 +69,8 @@
     $("bmi-out").textContent = fmt1.format(shown);
     $("bmi-cat").textContent = category(shown);
     $("bmi-range").textContent = imperial
-      ? fmt1.format(lo / LB) + "–" + fmt1.format(hi / LB) + " lb"
-      : fmt1.format(lo) + "–" + fmt1.format(hi) + " kg";
+      ? fmt1.format(lo / LB) + "-" + fmt1.format(hi / LB) + " lb"
+      : fmt1.format(lo) + "-" + fmt1.format(hi) + " kg";
 
     var asian = shown >= 27.5
       ? "at or above 27.5, the point the 2004 WHO expert consultation suggested as high risk for Asian populations."

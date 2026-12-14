@@ -126,14 +126,14 @@
   }
 
   function setTotals(count, before, after) {
-    $("ic-count").textContent = count ? String(count) : "–";
-    $("ic-before").textContent = count ? fmtBytes(before) : "–";
-    $("ic-after").textContent = count ? fmtBytes(after) : "–";
+    $("ic-count").textContent = count ? String(count) : "-";
+    $("ic-before").textContent = count ? fmtBytes(before) : "-";
+    $("ic-after").textContent = count ? fmtBytes(after) : "-";
     if (count && before > 0) {
       var pct = (1 - after / before) * 100;
       $("ic-saved").textContent = pct >= 0 ? pct.toFixed(1) + "%" : "none";
     } else {
-      $("ic-saved").textContent = "–";
+      $("ic-saved").textContent = "-";
     }
   }
 

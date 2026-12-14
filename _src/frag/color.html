@@ -49,7 +49,7 @@
     <p>
       So the design colour <code>#2196F3</code> becomes <code>Color(0xFF2196F3)</code>: the
       <code>FF</code> prefix means fully opaque. If you write <code>Color(0x2196F3)</code> without
-      it, the alpha is <code>00</code> and the colour is completely transparent &mdash; your widget
+      it, the alpha is <code>00</code> and the colour is completely transparent - your widget
       seems to disappear. This converter always adds the alpha for you.
     </p>
 
@@ -57,11 +57,11 @@
     <ul>
       <li><code>Color(0xFF2196F3)</code> is the shortest and works as a <code>const</code>, which
         is ideal for a theme or a colour constants file.</li>
-      <li><code>Color.fromARGB(255, 33, 150, 243)</code> is clearer when you have separate 0&ndash;255
+      <li><code>Color.fromARGB(255, 33, 150, 243)</code> is clearer when you have separate 0-255
         values, for example from a colour picker.</li>
       <li><code>Color.fromRGBO(33, 150, 243, 1.0)</code> mirrors CSS <code>rgba()</code>, with
         opacity from 0.0 to 1.0.</li>
-      <li><code>Color.from(alpha: ..., red: ..., ...)</code> takes each channel as a 0.0&ndash;1.0
+      <li><code>Color.from(alpha: ..., red: ..., ...)</code> takes each channel as a 0.0-1.0
         value. It was added in Flutter 3.27 alongside wide-gamut colour support, and the old
         <code>withOpacity()</code> is deprecated in favour of
         <code>withValues(alpha: ...)</code>.</li>

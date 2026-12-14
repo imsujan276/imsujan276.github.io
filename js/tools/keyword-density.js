@@ -92,7 +92,7 @@
     if (!total) {
       err = textEl.value.trim() ? "No words found in this text." : "";
       ["kd-total", "kd-unique", "kd-kcount", "kd-kdensity"].forEach(function (id) {
-        $(id).textContent = "–";
+        $(id).textContent = "-";
       });
       $("kd-note").textContent = textEl.value.trim() ? "" : "Paste some text to analyse it.";
       $("kd-error").textContent = err;
@@ -119,8 +119,8 @@
       $("kd-kcount").textContent = fmt.format(kc);
       $("kd-kdensity").textContent = pct(kc, kw.length, total);
     } else {
-      $("kd-kcount").textContent = "–";
-      $("kd-kdensity").textContent = "–";
+      $("kd-kcount").textContent = "-";
+      $("kd-kdensity").textContent = "-";
       if (keywordEl.value.trim()) err = "The target keyword has no letters or digits.";
     }
     $("kd-error").textContent = err;

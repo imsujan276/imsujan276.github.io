@@ -68,7 +68,7 @@
     else if (v.some(function (n) { return n > 1e12; })) err = "One of the amounts is too large.";
     $("tax-error").textContent = err;
     if (err) {
-      ["tax-total", "tax-monthly", "tax-taxable", "tax-share"].forEach(function (id) { $(id).textContent = "–"; });
+      ["tax-total", "tax-monthly", "tax-taxable", "tax-share"].forEach(function (id) { $(id).textContent = "-"; });
       $("tax-bands").textContent = "";
       $("tax-note").textContent = "";
       $("tax-status-note").textContent = "";
@@ -91,11 +91,11 @@
     var rebate = woman ? res.total * 0.1 : 0;
     var tax = res.total - rebate;
 
-    var amount = function (n) { return blank ? "–" : rs(n); };
+    var amount = function (n) { return blank ? "-" : rs(n); };
     $("tax-total").textContent = amount(tax);
     $("tax-monthly").textContent = amount(tax / 12);
     $("tax-taxable").textContent = amount(taxable);
-    $("tax-share").textContent = blank ? "–" : (tax / gross * 100).toFixed(1) + "%";
+    $("tax-share").textContent = blank ? "-" : (tax / gross * 100).toFixed(1) + "%";
 
     var body = $("tax-bands");
     body.textContent = "";

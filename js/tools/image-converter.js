@@ -88,10 +88,10 @@
   }
 
   function setOut(inp, out, dims, alpha) {
-    $("cv-in").textContent = inp || "–";
-    $("cv-out").textContent = out || "–";
-    $("cv-dims").textContent = dims || "–";
-    $("cv-alpha").textContent = alpha || "–";
+    $("cv-in").textContent = inp || "-";
+    $("cv-out").textContent = out || "-";
+    $("cv-dims").textContent = dims || "-";
+    $("cv-alpha").textContent = alpha || "-";
   }
 
   function clearOutput() {

@@ -64,6 +64,8 @@ for page, t in sorted(pages.items()):
             bad(page, f"{tag} is missing")
     if re.search(r"<img(?![^>]*\balt=)", t):
         bad(page, "a picture has no alt text")
+    if re.search("[\u2013\u2014]|&[mn]dash;", t):
+        bad(page, "has a long dash. Use a normal one: -")
     if "{{" in t:
         bad(page, "has an unfilled {{...}} mark")
     ids = re.findall(r'\sid="([^"]+)"', t)

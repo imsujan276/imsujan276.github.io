@@ -67,7 +67,7 @@
 
   function clearOut() {
     ["age-out", "age-months", "age-weeks", "age-days", "age-next"].forEach(function (id) {
-      $(id).textContent = "–";
+      $(id).textContent = "-";
     });
     $("age-note").textContent = "";
   }
@@ -109,7 +109,7 @@
     var wd = weekday(nb.y, nb.m, nb.d);
 
     if (until === 0) {
-      $("age-next").textContent = turning > 0 ? "Today" : "–";
+      $("age-next").textContent = turning > 0 ? "Today" : "-";
       $("age-note").textContent = turning > 0
         ? "Happy birthday: " + plural(turning, "year") + " old today, a " + wd + "."
         : "That is the date of birth itself.";

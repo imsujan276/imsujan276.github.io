@@ -26,7 +26,7 @@
 
   function clearOut() {
     ["emi-out", "emi-interest", "emi-total"].forEach(function (id) {
-      $(id).textContent = "–";
+      $(id).textContent = "-";
     });
     $("emi-schedule").textContent = "";
     $("emi-bar-a").style.flex = "1";

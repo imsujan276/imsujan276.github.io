@@ -173,7 +173,7 @@
       lines[k].setAttribute("aria-valuenow", Math.round(Math.max(0, Math.min(100, at))));
     });
     var head = headPercent(marks.top, marks.chin, box.side);
-    $("dv-head").textContent = marked ? Math.round(head) + "%" : "–";
+    $("dv-head").textContent = marked ? Math.round(head) + "%" : "-";
     frame.classList.toggle("is-good", marked && head >= HEAD_MIN && head <= HEAD_MAX);
     zoomEl.value = Math.round(Math.min(src.w, src.h) / box.side * 100);
     $("dv-zoom-val").textContent = (zoomEl.value / 100).toFixed(1) + "×";

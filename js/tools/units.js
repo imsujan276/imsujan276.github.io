@@ -66,7 +66,7 @@
     $("un-error").textContent = err;
     ok = ok && !err;
 
-    $("un-result").textContent = ok ? show(convert(v, a, b)) + " " + units[b][0] : "–";
+    $("un-result").textContent = ok ? show(convert(v, a, b)) + " " + units[b][0] : "-";
     $("un-rate").textContent = k === "temperature"
       ? "Fahrenheit = Celsius × 9 ÷ 5 + 32. Kelvin = Celsius + 273.15."
       : a === b ? "" : "To turn " + units[a][0] + " into " + units[b][0] + ", multiply by " + show(convert(1, a, b)) + ".";

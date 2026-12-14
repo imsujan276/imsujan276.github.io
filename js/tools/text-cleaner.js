@@ -94,10 +94,10 @@
   }
 
   function showNow() {
-    $("tc-now").textContent = text.value === "" ? "–" : fmt.format(lineCount(text.value));
+    $("tc-now").textContent = text.value === "" ? "-" : fmt.format(lineCount(text.value));
   }
   function showBefore(s) {
-    $("tc-before").textContent = s === null ? "–" : fmt.format(lineCount(s));
+    $("tc-before").textContent = s === null ? "-" : fmt.format(lineCount(s));
   }
 
   function apply(next, message) {

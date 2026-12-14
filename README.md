@@ -101,8 +101,9 @@ Rebuild after any of these, then deploy.
 | Text on a tool page | `_src/frag/<name>.html` |
 | How a tool works | `js/tools/<name>.js` |
 | Title, description or card of a tool | its entry in `_src/pages/*.json` |
-| Menu and footer of generated pages | `nav()` and `FOOTER` in `_src/build.py` |
-| Menu and footer of the portfolio, policy and 404 pages | the HTML files themselves |
+| Menu and footer of every page | `nav()` and `FOOTER` in `_src/build.py` |
+| Menu and footer of the portfolio | `me/index.html` |
+| Name and logo | see [Name and logo](#name-and-logo) |
 | Colours and shared styles | `css/global.css` |
 | Tool page styles | `css/tools.css` |
 | Portfolio styles | `css/portfolio.css` |
@@ -351,23 +352,40 @@ assets/  fonts/              images and the NTR font
 
 ## Colours
 
-Defined once as CSS custom properties in `css/global.css`.
+There is a light and a dark theme. Visitors get the one their device uses, and the
+button in the menu changes it. Their choice is kept in their own browser.
 
-| Color          | Hex       |
-| -------------- | --------- |
-| Dark Navy      | `#020c1b` |
-| Navy           | `#0a192f` |
-| Light Navy     | `#112240` |
-| Lightest Navy  | `#233554` |
-| Slate          | `#8892b0` |
-| Light Slate    | `#a8b2d1` |
-| Lightest Slate | `#ccd6f6` |
-| White          | `#e6f1ff` |
-| Green          | `#64ffda` |
+Every colour is a variable at the top of `css/global.css`: `:root` is the dark theme
+and `[data-theme="light"]` the light one. Change both. In other styles use the
+variables, never a fixed colour, or it will look wrong in one theme.
+
+| Variable | Used for | Dark | Light |
+| --- | --- | --- | --- |
+| `--navy` | page, input boxes | `#0a192f` | `#f4f7fb` |
+| `--light-navy` | panels and cards | `#112240` | `#ffffff` |
+| `--lightest-navy` | lines | `#233554` | `#d5deeb` |
+| `--slate` | faint text | `#8892b0` | `#566480` |
+| `--light-slate` | text | `#a8b2d1` | `#3b4963` |
+| `--lightest-slate` | strong text | `#ccd6f6` | `#1b2942` |
+| `--white` | headings | `#e6f1ff` | `#0d1b33` |
+| `--green-bright` | accent, main buttons | `#64ffda` | `#08705f` |
+| `--on-accent` | text on the accent | `#0a192f` | `#ffffff` |
+| `--warn`, `--bad` | warnings, errors | `#f4b860`, `#ff8a8a` | `#8f5a00`, `#b3261e` |
+
+Buttons: `btn` is the filled main button, `btn btn--ghost` is for everything else.
+
+## Name and logo
+
+The name "Sujan's Tools" is `NAME` in `_src/build.py`, and the logo in the header is
+`LOGO` just below it. The same logo is in `assets/logo.svg`, `favicon.ico`,
+`logo192.png`, `logo512.png` and `assets/share.png`. The portfolio keeps the name
+"Sujan Gainju". If you change the name, also change `manifest.json` and the share
+picture.
 
 ## Fonts
 
-The site uses **NTR** only. `fonts/ntr-latin.woff2` is a 7 KB Latin subset used
+Text uses the visitor's own system font, which is easy to read and also covers
+Nepali. Headings use **NTR**. `fonts/ntr-latin.woff2` is a 7 KB Latin subset used
 by `@font-face`; `fonts/NTR-Regular.ttf` is the full original, kept as a
 fallback for browsers without woff2.
 

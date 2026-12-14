@@ -30,7 +30,7 @@
   function show(prefix, err, outs, formula) {
     $(prefix + "-error").textContent = err && !unfinished(prefix) ? err : "";
     Object.keys(outs).forEach(function (id) {
-      $(id).textContent = err ? "–" : outs[id];
+      $(id).textContent = err ? "-" : outs[id];
     });
     $(prefix + "-formula").textContent = err ? "" : formula;
   }

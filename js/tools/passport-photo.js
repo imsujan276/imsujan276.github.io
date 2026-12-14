@@ -208,9 +208,9 @@
   function updateSize(done) {
     showError(readSize(done));
     plan = size ? layout(size.w, size.h, edgeEl.checked ? EDGE_PX : 0) : null;
-    $("photo-copies").textContent = plan ? String(plan.n) : "–";
-    $("photo-px").textContent = size ? size.w + " × " + size.h : "–";
-    $("photo-sheet-px").textContent = plan && plan.n ? plan.W + " × " + plan.H : "–";
+    $("photo-copies").textContent = plan ? String(plan.n) : "-";
+    $("photo-px").textContent = size ? size.w + " × " + size.h : "-";
+    $("photo-sheet-px").textContent = plan && plan.n ? plan.W + " × " + plan.H : "-";
     oneBtn.disabled = !(src && size);
     sheetBtn.disabled = !(src && plan && plan.n);
     sheetEl.hidden = !(plan && plan.n);

@@ -45,7 +45,7 @@
 .intro__photo:hover {
   transform: translateY(-6px) scale(1.03);
   border-color: var(--green-bright);
-  box-shadow: 0 26px 50px -20px rgba(100, 255, 218, 0.35);
+  box-shadow: 0 26px 50px -20px color-mix(in srgb, var(--green-bright) 35%, transparent);
 }
 
 @keyframes intro-photo-in {
@@ -192,41 +192,6 @@
 
 .about__text p {
   margin: 0 0 18px;
-}
-
-.tech-stack {
-  padding: 14px 0 0;
-  margin: 0;
-  list-style: none;
-  display: grid;
-  /* Fits three across the 600px text column, and folds to two on a phone. */
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 4px 10px;
-}
-
-/* Breathing room before the heading that introduces the next list. */
-.about__text .tech-stack + p {
-  margin-top: 24px;
-}
-
-.tech-stack li {
-  position: relative;
-  padding-left: 22px;
-  font-size: 18px;
-  color: var(--slate);
-  transition: color 0.2s var(--ease-out), transform 0.25s var(--lift);
-}
-
-.tech-stack li::before {
-  content: "\25B9";
-  color: var(--green-bright);
-  position: absolute;
-  left: 0;
-}
-
-.tech-stack li:hover {
-  color: var(--lightest-slate);
-  transform: translateX(4px);
 }
 
 .about__image {
@@ -589,7 +554,7 @@
 .project-card:hover {
   transform: translateY(-7px);
   background-color: var(--lightest-navy);
-  border-color: rgba(100, 255, 218, 0.25);
+  border-color: color-mix(in srgb, var(--green-bright) 25%, transparent);
   box-shadow: 0 20px 30px -18px var(--dark-navy);
 }
 
@@ -785,7 +750,89 @@
 /* Keep the paragraph centred however long the line above it is. */
 .intro__desc { margin-left: auto; margin-right: auto; }
 
-@media only screen and (max-width: 340px) {
-  .nav__inner { padding-left: 12px; padding-right: 12px; }
-  .nav__link { padding-left: 5px; padding-right: 5px; }
+/* Name, one link, four icons and the theme button on one line. */
+@media only screen and (max-width: 480px) {
+  .nav__inner { padding-left: 12px; padding-right: 12px; gap: 6px; }
+  .nav__brand { font-size: 16px; }
+  .nav__links { gap: 0; }
+  .nav__link { padding: 8px 5px; }
+  .nav__link svg { width: 19px; height: 19px; }
+  .theme-btn { width: 34px; height: 34px; margin-left: 4px; }
 }
+
+@media only screen and (max-width: 350px) {
+  .nav__brand { font-size: 14px; }
+  .nav__link { padding: 8px 3px; }
+}
+
+/* Headings keep the original font. */
+.intro__title,
+.intro__subtitle,
+.project-card__title { font-family: var(--display); }
+
+/* App pictures sit on a dark panel in both themes, so their text stays light. */
+[data-theme="light"] .carousel__viewport,
+[data-theme="light"] .carousel__btn {
+  --navy: #0a192f;
+  --light-navy: #112240;
+  --lightest-navy: #233554;
+  --slate: #8892b0;
+  --light-slate: #a8b2d1;
+  --lightest-slate: #ccd6f6;
+  --white: #e6f1ff;
+  --green-bright: #64ffda;
+  --green-tint: rgba(100, 255, 218, 0.1);
+}
+
+/* Skills ---------------------------------------------------------------- */
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: 16px;
+}
+
+.skill {
+  padding: 20px 20px 22px;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 14px;
+  background: var(--light-navy);
+  box-shadow: var(--panel-shadow);
+}
+
+.skill__name {
+  margin: 0 0 14px;
+  color: var(--lightest-slate);
+  font-family: var(--display);
+  font-size: 21px;
+  line-height: 1.2;
+}
+
+.skill__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill__list li {
+  padding: 5px 11px;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--light-slate);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* Readable prose: left aligned, stronger colour, sizes for the text font. */
+.about__text { color: var(--light-slate); font-size: 18px; line-height: 1.65; text-align: left; }
+.about__text strong { color: var(--lightest-slate); font-weight: 600; }
+.job__title { font-family: var(--display); }
+.job__title--next { margin-top: 18px; }
+.job__duration { font-size: 15px; letter-spacing: 0.03em; }
+.job__part { margin: 22px 0 -10px; color: var(--lightest-slate); font-size: 17px; font-weight: 600; }
+.job__desc li { color: var(--light-slate); font-size: 17px; }
+.jobs__when { display: block; margin-top: 2px; color: var(--slate); font-size: 14px; }

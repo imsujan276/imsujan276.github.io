@@ -38,6 +38,36 @@ ICONS = {
 }
 
 
+# The name in the header and footer, and in search results. The portfolio keeps its own.
+NAME = "Sujan\u2019s Tools"
+
+# Four tiles, one of them round: a small box of tools.
+LOGO = ('<svg class="logo" viewBox="0 0 32 32" aria-hidden="true">'
+        '<rect x="2" y="2" width="13" height="13" rx="4" fill="#12b59a"/>'
+        '<rect x="17" y="2" width="13" height="13" rx="4" fill="#ff7d95"/>'
+        '<rect x="2" y="17" width="13" height="13" rx="4" fill="#ffb84d"/>'
+        '<circle cx="23.5" cy="23.5" r="6.5" fill="#7c8cff"/></svg>')
+
+THEME_BUTTON = '''        <li><button class="theme-btn" type="button" data-theme-switch aria-label="Use light theme">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+        </button></li>
+'''
+
+# Runs before anything is drawn, so the page never flashes the wrong theme.
+THEME = '''  <script>
+    (function () {
+      var t = "";
+      try { t = localStorage.getItem("theme"); } catch (e) { /* storage is off */ }
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.content = t === "light" ? "#f4f7fb" : "#0a192f";
+    })();
+  </script>
+'''
+
+
 def nav(active):
     def link(href, label, key):
         cur = ' aria-current="page"' if active == key else (
@@ -47,12 +77,13 @@ def nav(active):
     return (
         '  <nav class="nav nav--pages" aria-label="Primary">\n'
         '    <div class="nav__inner">\n'
-        '      <a class="nav__brand" href="/">Sujan Gainju</a>\n'
+        f'      <a class="nav__brand" href="/" aria-label="{NAME}, home">{LOGO}<span>{NAME}</span></a>\n'
         '      <ul class="nav__links">\n'
         + link("/", "tools", "tools")
         + link("/me/", "portfolio", "portfolio")
         + link("/about/", "about", "about")
         + link("/contact/", "contact", "contact")
+        + THEME_BUTTON
         + '      </ul>\n'
         '    </div>\n'
         '  </nav>\n'
@@ -275,7 +306,7 @@ def page(path, title, desc, frag, active, tool=None, back=None, wide=False, scri
   <link rel="canonical" href="{url}">
 {HOME_HEAD if path == "/" else ""}
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Sujan Gainju">
+  <meta property="og:site_name" content="{NAME}">
   <meta property="og:url" content="{url}">
   <meta property="og:title" content="{t}">
   <meta property="og:description" content="{d}">
@@ -284,13 +315,14 @@ def page(path, title, desc, frag, active, tool=None, back=None, wide=False, scri
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/logo192.png">
   <link rel="manifest" href="/manifest.json">
 
   <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
 {css}
-{snippet("header", path)}
+{THEME}{snippet("header", path)}
 {ld_html}</head>
 
 <body>
@@ -313,10 +345,10 @@ def page(path, title, desc, frag, active, tool=None, back=None, wide=False, scri
 
 # key, heading, one line about it
 CATEGORIES = [
-    ("nepal", "Nepal", "Tax, land and money, with the local units and rules"),
     ("everyday", "Everyday", "Quick answers and handy generators"),
     ("image", "Images", "Shrink, resize and convert photos"),
     ("pdf", "PDF", "Join, split and fix documents"),
+    ("nepal", "Nepal", "Tax, land and money, with the local units and rules"),
     ("text", "Text", "Count, tidy and fill"),
     ("seo", "SEO", "Help people find your website"),
     ("developer", "Developer", "Small helpers for daily coding"),
@@ -331,17 +363,18 @@ FIRST = ["income-tax-calculator-nepal", "land-area-converter", "qr-code-generato
 # The larger cards at the top of /tools/: path, and a line showing what it does.
 FEATURED = [
     ("/tools/qr-code-generator/", "Add your colours, logo and a \u201cScan me\u201d frame"),
-    ("/tools/income-tax-calculator-nepal/", "Rates for fiscal year 2083/84"),
-    ("/tools/land-area-converter/", "4 Ropani = 64 Aana = 21,904 sq ft"),
     ("/tools/image-resizer/", "With common sizes like 1080 \u00d7 1080 built in"),
+    ("/tools/pdf-editor/", "Write, sign, highlight and reorder pages"),
+    ("/tools/income-tax-calculator-nepal/", "Rates for fiscal year 2083/84"),
 ]
 
 PERSON = {"@type": "Person", "@id": SITE + "/#sujan", "name": "Sujan Gainju", "url": SITE + "/me/",
+          "jobTitle": "Senior Software Engineer",
           "image": SITE + "/assets/profile.png",
           "sameAs": ["https://github.com/imsujan276", "https://www.linkedin.com/in/sujan-gainju-415147114",
                      "https://pub.dev/publishers/sujangainju.com.np/packages"]}
-WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Sujan Gainju",
-           "alternateName": "Free Online Tools by Sujan Gainju", "inLanguage": "en", "publisher": {"@id": SITE + "/#sujan"}}
+WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": NAME,
+           "alternateName": ["Sujan Gainju", "sujangainju.com.np"], "inLanguage": "en", "publisher": {"@id": SITE + "/#sujan"}}
 
 # Only on the home page: Search Console's proof of ownership, and old addresses.
 HOME_HEAD = '''  <meta name="google-site-verification" content="4d2B-Z0NwFqyLajVUxebaKxkyXPQUnT3HdA-ErAOg9w">
@@ -499,7 +532,7 @@ def fill(text, mark, content, f):
     """Replace what is between <!-- mark --> and <!-- /mark -->."""
     pattern = re.compile(r"([ \t]*<!-- " + re.escape(mark) + r" -->\n).*?([ \t]*<!-- /" + re.escape(mark) + r" -->)", re.S)
     if not pattern.search(text):
-        if f != "404.html":
+        if f != "404.html" or mark in ("site:theme", "site:nav", "site:page-footer"):
             warnings.append(f"{f} has no <!-- {mark} --> section.")
         return text
     return pattern.sub(lambda m: m.group(1) + content + m.group(2), text, count=1)
@@ -513,6 +546,12 @@ for f in ["404.html", "_template/privacy-policy.html"] + HAND_WRITTEN:
         # The template counts as a privacy policy.
         path = "/privacy-policy/" if f.startswith("_template") else "/" + f[:-len("index.html")]
         new = fill(new, mark, snippet(key, path), f)
+    new = fill(new, "site:theme", THEME, f)
+    if f == "me/index.html":
+        new = fill(new, "site:theme-button", THEME_BUTTON, f)
+    else:
+        new = fill(new, "site:nav", nav(""), f)
+        new = fill(new, "site:page-footer", FOOTER, f)
     if new != text:
         open(fp, "w").write(new)
 

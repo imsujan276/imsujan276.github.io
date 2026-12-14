@@ -22,7 +22,7 @@
   }
 
   function clearOut() {
-    ["vat-net", "vat-tax", "vat-total"].forEach(function (id) { $(id).textContent = "–"; });
+    ["vat-net", "vat-tax", "vat-total"].forEach(function (id) { $(id).textContent = "-"; });
     $("vat-formula").textContent = "";
   }
 

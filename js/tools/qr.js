@@ -498,7 +498,7 @@
 
     score = Math.max(5, Math.min(100, Math.round(score)));
     var label = score >= 80 ? "Excellent" : score >= 60 ? "Good" : score >= 40 ? "Fair: test it first" : "Poor: hard to scan";
-    var colour = score >= 80 ? "var(--green-bright)" : score >= 60 ? "#a3e635" : score >= 40 ? "#f4b860" : "#ff8a8a";
+    var colour = score >= 80 ? "var(--green-bright)" : score >= 60 ? "#84b81a" : score >= 40 ? "var(--warn)" : "var(--bad)";
     $("qr-meter-fill").style.width = score + "%";
     $("qr-meter-fill").style.background = colour;
     $("qr-meter-label").textContent = label;

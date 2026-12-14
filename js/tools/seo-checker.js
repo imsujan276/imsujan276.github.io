@@ -308,7 +308,7 @@
     $("se-error").textContent = error;
     $("se-note").textContent = "";
     listEl.textContent = "";
-    ["se-good", "se-improve", "se-missing"].forEach(function (id) { $(id).textContent = "–"; });
+    ["se-good", "se-improve", "se-missing"].forEach(function (id) { $(id).textContent = "-"; });
   }
 
   function update(stillTyping) {
