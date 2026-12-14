@@ -481,7 +481,8 @@
   pointer-events: none;
 }
 
-.hub svg {
+.hub svg,
+.hub-icon svg {
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -702,6 +703,47 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr));
   gap: 12px;
+}
+
+/* An ad among the cards: same grid, but clearly not a tool. */
+.hub-list .hub-ad {
+  display: grid;
+  min-width: 0;
+}
+
+.hub-list .hub-ad[hidden] {
+  display: none;
+}
+
+.hub-ad > * {
+  min-width: 0;
+  padding: 8px;
+  border: 1px dashed var(--slate);
+  border-radius: 4px;
+}
+
+.hub-ad:not(:has(> aside, > .space-preview)),
+.hub-ad:has(ins[data-ad-status="unfilled"]) {
+  display: none;
+}
+
+/* Still loading, or blocked: no empty frame. */
+.hub-ad > *:has(ins.adsbygoogle:empty) {
+  border-color: transparent;
+}
+
+.hub-ad .ad-spot,
+.hub-ad .space-preview {
+  margin: 0;
+}
+
+.hub-ad .space-preview {
+  min-height: 52px;
+  font-size: 15px;
+}
+
+.hub-ad .ad-spot__label {
+  margin-bottom: 4px;
 }
 
 .doc .hub-card {
@@ -2660,3 +2702,10 @@ p.pv-title {
 .doc .tool .dv-confirm li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 6px; height: 6px; border: 0; border-radius: 50%; background: var(--slate); transform: none; }
 .doc .tool h2.tool__subhead { margin: 26px 0 12px; padding: 0; border: 0; font-size: 19px; line-height: 1.3; }
 @media only screen and (max-width: 760px) { .dv-layout { grid-template-columns: minmax(0, 1fr); } .dv-frame { max-width: 420px; margin: 0 auto; } }
+
+/* Related tools and the line about who made the page --------------------- */
+
+.doc ul.related { margin: 18px 0 0; padding: 0; list-style: none; }
+.doc ul.related li { margin: 0; padding: 0; }
+.doc ul.related li::before { content: none; }
+.doc .doc__byline { margin: 34px 0 0; padding-top: 18px; border-top: 1px solid var(--lightest-navy); color: var(--slate); font-size: 15px; }

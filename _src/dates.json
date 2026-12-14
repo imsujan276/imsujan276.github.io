@@ -1,0 +1,214 @@
+{
+ "/": {
+  "date": "2026-12-14",
+  "mark": "cb7295c23914"
+ },
+ "/about/": {
+  "date": "2026-12-14",
+  "mark": "5c0adf3c92bf"
+ },
+ "/contact/": {
+  "date": "2026-12-14",
+  "mark": "c1ef04696006"
+ },
+ "/portfolio/": {
+  "date": "2026-12-14",
+  "mark": "14de84a97d81"
+ },
+ "/privacy-policy/": {
+  "date": "2026-12-14",
+  "mark": "ef8d01b48edf"
+ },
+ "/privacy-policy/adbloom/": {
+  "date": "2026-11-13",
+  "mark": "af03a478e5c4"
+ },
+ "/privacy-policy/nudge/": {
+  "date": "2026-08-14",
+  "mark": "8dedba8b13a0"
+ },
+ "/terms/": {
+  "date": "2026-12-14",
+  "mark": "17b8d5858cbd"
+ },
+ "/tools/age-calculator/": {
+  "date": "2026-12-14",
+  "mark": "8f9257777af2"
+ },
+ "/tools/base64/": {
+  "date": "2026-12-14",
+  "mark": "75736a5e5893"
+ },
+ "/tools/bmi-calculator/": {
+  "date": "2026-12-14",
+  "mark": "908646e08baa"
+ },
+ "/tools/case-converter/": {
+  "date": "2026-12-14",
+  "mark": "7f88ede2f2da"
+ },
+ "/tools/dv-photo-checker/": {
+  "date": "2026-12-14",
+  "mark": "772916589e63"
+ },
+ "/tools/emi-calculator/": {
+  "date": "2026-12-14",
+  "mark": "4aa0afed318b"
+ },
+ "/tools/flutter-color-converter/": {
+  "date": "2026-12-14",
+  "mark": "b8a6a1dd7a27"
+ },
+ "/tools/hash-generator/": {
+  "date": "2026-12-14",
+  "mark": "9c38952147f7"
+ },
+ "/tools/image-compressor/": {
+  "date": "2026-12-14",
+  "mark": "a855fb1d2c43"
+ },
+ "/tools/image-converter/": {
+  "date": "2026-12-14",
+  "mark": "875eb69dc95c"
+ },
+ "/tools/image-cropper/": {
+  "date": "2026-12-14",
+  "mark": "ad4010d3746d"
+ },
+ "/tools/image-resizer/": {
+  "date": "2026-12-14",
+  "mark": "e62d5e84316d"
+ },
+ "/tools/image-to-base64/": {
+  "date": "2026-12-14",
+  "mark": "f523a0438782"
+ },
+ "/tools/income-tax-calculator-nepal/": {
+  "date": "2026-12-14",
+  "mark": "a79f39b3534f"
+ },
+ "/tools/jpg-to-pdf/": {
+  "date": "2026-12-14",
+  "mark": "c64ab97519d9"
+ },
+ "/tools/json-formatter/": {
+  "date": "2026-12-14",
+  "mark": "15758f495811"
+ },
+ "/tools/keyword-density-checker/": {
+  "date": "2026-12-14",
+  "mark": "db49e816a72a"
+ },
+ "/tools/land-area-converter/": {
+  "date": "2026-12-14",
+  "mark": "34da08a32147"
+ },
+ "/tools/lorem-ipsum-generator/": {
+  "date": "2026-12-14",
+  "mark": "4ae944f4061b"
+ },
+ "/tools/merge-pdf/": {
+  "date": "2026-12-14",
+  "mark": "0e0bcccd97e7"
+ },
+ "/tools/meta-tag-generator/": {
+  "date": "2026-12-14",
+  "mark": "09baeb1a5698"
+ },
+ "/tools/number-to-words/": {
+  "date": "2026-12-14",
+  "mark": "641305231487"
+ },
+ "/tools/passport-photo-maker/": {
+  "date": "2026-12-14",
+  "mark": "1a45179afad0"
+ },
+ "/tools/password-generator/": {
+  "date": "2026-12-14",
+  "mark": "6714ed66dc87"
+ },
+ "/tools/pdf-editor/": {
+  "date": "2026-12-14",
+  "mark": "6aa6fd865386"
+ },
+ "/tools/pdf-to-jpg/": {
+  "date": "2026-12-14",
+  "mark": "07369bfe43f9"
+ },
+ "/tools/pdf-viewer/": {
+  "date": "2026-12-14",
+  "mark": "c734101159bf"
+ },
+ "/tools/percentage-calculator/": {
+  "date": "2026-12-14",
+  "mark": "e6975fdac865"
+ },
+ "/tools/qr-code-generator/": {
+  "date": "2026-12-14",
+  "mark": "04ac55f3e4ee"
+ },
+ "/tools/robots-txt-generator/": {
+  "date": "2026-12-14",
+  "mark": "0c918f82e9b2"
+ },
+ "/tools/rotate-pdf/": {
+  "date": "2026-12-14",
+  "mark": "45a9adf535dc"
+ },
+ "/tools/schema-markup-generator/": {
+  "date": "2026-12-14",
+  "mark": "21a99d83f1ee"
+ },
+ "/tools/seo-checker/": {
+  "date": "2026-12-14",
+  "mark": "fee3eaf4b27b"
+ },
+ "/tools/sitemap-generator/": {
+  "date": "2026-12-14",
+  "mark": "f5905d8c25f2"
+ },
+ "/tools/slug-generator/": {
+  "date": "2026-12-14",
+  "mark": "6a7484796932"
+ },
+ "/tools/split-pdf/": {
+  "date": "2026-12-14",
+  "mark": "9c9fcd8756d7"
+ },
+ "/tools/text-cleaner/": {
+  "date": "2026-12-14",
+  "mark": "0f571707a217"
+ },
+ "/tools/text-compare/": {
+  "date": "2026-12-14",
+  "mark": "a8add2def640"
+ },
+ "/tools/unit-converter/": {
+  "date": "2026-12-14",
+  "mark": "ab2195615e99"
+ },
+ "/tools/unix-timestamp-converter/": {
+  "date": "2026-12-14",
+  "mark": "1ef168873519"
+ },
+ "/tools/url-encoder-decoder/": {
+  "date": "2026-12-14",
+  "mark": "776c6352d8e8"
+ },
+ "/tools/utm-link-builder/": {
+  "date": "2026-12-14",
+  "mark": "9970101d23ba"
+ },
+ "/tools/uuid-generator/": {
+  "date": "2026-12-14",
+  "mark": "3da9e636c19b"
+ },
+ "/tools/vat-calculator-nepal/": {
+  "date": "2026-12-14",
+  "mark": "e68268c0f212"
+ },
+ "/tools/word-counter/": {
+  "date": "2026-12-14",
+  "mark": "87a29edab8ed"
+ }
+}

@@ -5,7 +5,7 @@
 <h1 align="center">sujangainju.com.np</h1>
 
 <p align="center">
-  Portfolio, app privacy policies and free online tools. Plain HTML, CSS and JavaScript.
+  Free online tools, my portfolio and app privacy policies. Plain HTML, CSS and JavaScript.
 </p>
 
 ---
@@ -17,6 +17,7 @@
 [Update the site](#update-the-site) ·
 [Add a tool](#add-a-tool) ·
 [Add a privacy policy](#add-a-privacy-policy) ·
+[Search and AI answers](#search-and-ai-answers) ·
 [Ads](#ads) ·
 [Header and footer code](#header-and-footer-code) ·
 [Open pages by address](#open-pages-by-address) ·
@@ -27,78 +28,61 @@
 ## Quick reference
 
 You need Git and Python 3. Node.js is needed only for the SEO tools' address
-boxes and the Cloudflare Worker.
+boxes, the code check and the Cloudflare Worker. Type `make` to see this list.
 
-| I want to | Do this |
+| I want to | Command |
 | --- | --- |
-| See the site on my computer | `python3 -m http.server 8000` |
-| Rebuild after a change | `python3 _src/build.py .` |
-| Put it live | commit, then `git push origin main` |
-| Add or change an ad | paste into `_src/custom/ads/`, rebuild, push |
-| Add a tracking or verification code | paste into `_src/custom/header.html`, rebuild, push |
-| Update the Cloudflare Worker | `cd _src/worker && npx wrangler@4 deploy` |
+| See the site on my computer | `make serve` |
+| Rebuild after a change | `make build` |
+| Look for broken links and SEO mistakes | `make check` |
+| See what is not live yet | `make status` |
+| Save my changes | `make commit m="What changed"` |
+| Put it live | `make deploy` |
+| Check the live site | `make live` |
+| Reverse the last commit | `make undo` |
+| Start a privacy policy for an app | `make policy app=my-app` |
+| Update the Cloudflare Worker | `make worker-login`, `make worker-deploy`, `make worker-check` |
 
-**The one rule:** `/tools/`, `/about/`, `/contact/`, `/terms/` and `sitemap.xml`
-are generated. Change the files in `_src/` and rebuild. Anything you edit
-directly in those folders is lost at the next build.
+**The one rule:** `index.html`, `/tools/`, `/about/`, `/contact/`, `/terms/` and
+`sitemap.xml` are generated. Change the files in `_src/` and rebuild. Anything you
+edit directly in those files is lost at the next build.
 
 ## Run it locally
 
 ```sh
-python3 -m http.server 8000
+make serve
 ```
 
-Open <http://localhost:8000>. Opening the files directly does not work, because
-the pages use addresses that start at the site root.
+Open <http://localhost:8000>. For another port: `make serve PORT=4000`. Opening the
+files directly does not work, because the pages use addresses that start at the
+site root.
 
-To try the SEO tools' address boxes as well, use this instead:
-
-```sh
-node _src/serve.mjs 8000
-```
+Without `make`: `python3 _src/build.py .` builds, and `python3 -m http.server 8000`
+or `node _src/serve.mjs 8000` shows the site.
 
 ## Deploy
 
 GitHub Pages serves the root of the `main` branch. **Whatever is pushed to `main`
-goes live**, usually within a few minutes. GitHub does not build anything, so
-rebuild first and commit the generated files too.
+goes live**, usually within a few minutes. GitHub does not build anything, so the
+generated files are saved in Git too.
 
 ```sh
-python3 _src/build.py .
+make commit m="Describe the change"
 ```
 
 ```sh
-git status
+make deploy
 ```
 
 ```sh
-git add -A && git commit -m "Describe the change"
+make live
 ```
 
-```sh
-git push origin main
-```
+`make deploy` checks the site, shows which commits will go live and asks before
+sending them. It works from any branch and puts that branch's commits on `main`.
 
-If the work is on another branch, bring it into `main` first:
-
-```sh
-git switch main && git merge add-tools
-```
-
-**After a deploy**, check:
-
-- <https://sujangainju.com.np/tools/> opens and one or two tools work
-- <https://sujangainju.com.np/ads.txt> shows the publisher line
-- <https://sujangainju.com.np/sitemap.xml> lists any new page
-
-**To undo a deploy**, reverse the last commit and push again:
-
-```sh
-git revert --no-edit HEAD && git push origin main
-```
-
-If the last commit is a merge, use `git revert --no-edit -m 1 HEAD` instead.
-If the deploy had several commits, use `git revert --no-edit <last good commit>..HEAD`
+**To undo a deploy**, run `make undo`, then `make deploy`. If the deploy had several
+commits, use `git revert --no-edit <last good commit>..HEAD` instead of `make undo`
 (`git log --oneline` lists them).
 
 The domain is set in `CNAME`, DNS and HTTPS are in Cloudflare, and `.nojekyll`
@@ -110,22 +94,26 @@ Rebuild after any of these, then deploy.
 
 | To change | Edit |
 | --- | --- |
-| Home page | `index.html` |
+| Home page (the tools) | `_src/frag/tools.src.html` |
+| Portfolio | `portfolio/index.html` |
 | About, Contact, Terms | `_src/frag/about.html`, `contact.html`, `terms.html` |
 | Website privacy policy | `privacy-policy/index.html` (change "Last updated" too) |
 | Text on a tool page | `_src/frag/<name>.html` |
 | How a tool works | `js/tools/<name>.js` |
 | Title, description or card of a tool | its entry in `_src/pages/*.json` |
 | Menu and footer of generated pages | `nav()` and `FOOTER` in `_src/build.py` |
-| Menu and footer of the home, policy and 404 pages | the HTML files themselves |
+| Menu and footer of the portfolio, policy and 404 pages | the HTML files themselves |
 | Colours and shared styles | `css/global.css` |
 | Tool page styles | `css/tools.css` |
-| Large cards at the top of `/tools/` | `FEATURED` in `_src/build.py` |
+| Portfolio styles | `css/portfolio.css` |
+| Large cards at the top of the home page | `FEATURED` in `_src/build.py` |
 | Order of tools in a group | `FIRST` in `_src/build.py` |
-| Date shown in the sitemap | `TODAY` in `_src/build.py` |
+| Picture shown when a link is shared | `assets/share.png` (1200 × 630) |
 
 Links to CSS and JS files get a new version number at each build when those files
-change, so visitors do not see old copies.
+change, so visitors do not see old copies. "Last updated" dates and the sitemap also
+update themselves: a page gets a new date only when its own text, code or details
+change. They are kept in `_src/dates.json`.
 
 **Things that go out of date**
 
@@ -154,7 +142,7 @@ change, so visitors do not see old copies.
      "script": "my-tool",
      "active": "tools-sub",
      "tool": "My Tool",
-     "back": ["/tools/", "All tools"],
+     "back": ["/", "All tools"],
      "card": {
        "category": "everyday",
        "title": "My Tool",
@@ -170,7 +158,8 @@ change, so visitors do not see old copies.
    - optional: `"wide": true` or `"full": true` for the page width, `"uses"` for
      shared scripts in `js/` such as `["pdf-viewer"]`, `"vendor"` for libraries in
      `js/vendor/`
-4. Rebuild. The tools page, its count, the search and the sitemap update themselves.
+4. Run `make check`. The home page, its count, the search, the related tools and the
+   sitemap update themselves.
 
 Every tool follows the same rules: it runs in the browser, opens empty with no
 example values filled in, shows no error until there is a real mistake, works on a
@@ -181,21 +170,44 @@ rebuild. Also remove it from `FEATURED` if it is there.
 
 ## Add a privacy policy
 
-1. Copy the template:
-
-   ```sh
-   mkdir -p privacy-policy/<app-slug> && cp _template/privacy-policy.html privacy-policy/<app-slug>/index.html
-   ```
-2. Replace every `{{APP_NAME}}` and `{{APP_SLUG}}`, write the real content and set
-   `robots` to `index, follow`.
+1. Run `make policy app=my-app`.
+2. In the new `privacy-policy/my-app/index.html`, replace every `{{APP_NAME}}`, write
+   the real content and set `robots` to `index, follow`.
 3. Add it to `<ul class="policy-index">` in `privacy-policy/index.html`.
-4. Add a line to the `fixed` list in `_src/build.py`. Do not edit `sitemap.xml`
-   itself, because the build writes it again.
-5. Rebuild and deploy.
+4. Run `make check`, then commit and deploy. The sitemap updates itself.
+
+## Search and AI answers
+
+Google says that showing up in AI answers needs the same work as ordinary search:
+clear, correct and useful pages it can read. There is no special file or code for it
+([Google's guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)).
+
+The build adds to every page: title and description, preferred address, share
+picture, related tools, who made it and when it changed, and structured data
+(page, breadcrumb, tool, author and questions).
+
+What to do by hand:
+
+- **Answer real questions.** Under "Common questions" write
+  `<p><strong>The question?</strong> The answer.</p>`. Answer in the first sentence.
+  The build copies it into the structured data.
+- **Keep facts current and say where they come from.** Old tax rates do more harm
+  than no page.
+- **Write from experience.** Pages that repeat what every other site says rarely do well.
+- **Title** 20 to 60 characters, **description** 70 to 160, each used once. `make check`
+  tells you.
+- **Search Console:** submit the sitemap, then look at which searches bring people and
+  improve those pages first.
+- Do not block AI or search crawlers in `robots.txt` or in Cloudflare if you want to
+  appear in their answers.
 
 ## Ads
 
-The AdSense code and publisher ID are already on every page except `404.html`.
+Ads appear only on the home page and the tool pages. The portfolio, About, Contact,
+Terms and the privacy policies have none: they are listed under `no_ads_on` in
+`_src/custom/settings.json`, and the build leaves Google's ad script out of them, so
+Auto ads cannot appear there either.
+
 There are two ways to show ads, and they can be used together.
 
 **Auto ads:** turn them on for the site in AdSense, under *Ads*. Google chooses
@@ -204,16 +216,17 @@ the places, and nothing needs to change here.
 **Your own ad units:** you choose the places.
 
 1. In AdSense, open *Ads > By ad unit*, create a *Display* unit and copy its code.
+   For `tools-list.html` create an *In-feed* unit instead.
 2. Paste it under the note in one of these files:
 
    | File in `_src/custom/ads/` | Where it appears |
    | --- | --- |
-   | `below-intro.html` | above the tool, on every tool page |
+   | `below-intro.html` | above the tool, on every tool page (first screen) |
    | `below-tool.html` | under the tool and its result (a good first choice) |
    | `in-article.html` | in the middle of the explanation |
-   | `page-end.html` | at the end of tool pages and About |
-   | `tools-list.html` | between the groups on `/tools/` |
-   | `home.html` | home page, above "free tools" |
+   | `page-end.html` | at the end of tool pages |
+   | `tools-top.html` | home page, under the search box (first screen) |
+   | `tools-list.html` | home page, as one item among the cards of each group |
 
 3. Rebuild and read the last lines. A `WARNING` means the code is incomplete or
    belongs to another publisher ID.
@@ -233,11 +246,11 @@ the note, then rebuild.
 
 | Setting | Meaning |
 | --- | --- |
-| `ad_label` | the small word above each ad |
-| `no_ads_on` | pages that never show your ad units |
+| `ad_label` | the word above each ad. Google allows only `Advertisements` or `Sponsored links` |
+| `no_ads_on` | pages with no ads at all, Auto ads included. `"/privacy-policy/*"` covers every page in that folder |
 | `turn_off` | spaces to leave out on one page, e.g. `{"/tools/bmi-calculator/": ["below-intro"]}` |
 
-These settings do not affect Auto ads. Exclude pages from those in AdSense.
+`ad_label` and `turn_off` affect only your own ad units, not Auto ads.
 
 Never click your own ads, and do not place ads so close to buttons that people
 press them by mistake. Both break AdSense rules.
@@ -265,18 +278,9 @@ a page from its address. Browsers may not read other websites, so a small
 Cloudflare Worker at `/api/page` does it. It is already deployed. It is separate
 from GitHub Pages, so pushing the site does not update it.
 
-After changing `_src/worker/page-opener.js` or `wrangler.toml`:
-
-```sh
-cd _src/worker && npx wrangler@4 login
-```
-
-```sh
-cd _src/worker && npx wrangler@4 deploy
-```
-
-Check it at <https://sujangainju.com.np/api/page>: `{"error":"method"}` means it
-works. Limits, safety rules and how to turn it off are in
+After changing `_src/worker/page-opener.js` or `wrangler.toml`, run
+`make worker-deploy`, then `make worker-check`. If it asks you to log in, run
+`make worker-login` first. Limits, safety rules and how to turn it off are in
 [`_src/worker/README.md`](_src/worker/README.md).
 
 ## AdSense checklist
@@ -293,12 +297,12 @@ works. Limits, safety rules and how to turn it off are in
 
 | Problem | Try |
 | --- | --- |
-| My change is not on the live site | Did you rebuild, commit the generated files and push to `main`? Wait a few minutes, then reload with Cmd/Ctrl + Shift + R. |
+| My change is not on the live site | Run `make status` and `make live`. Wait a few minutes after a deploy, then reload with Cmd/Ctrl + Shift + R. |
 | My change disappeared | It was made in a generated file. Make it in `_src/` instead. |
 | Ads do not show | Turn off your ad blocker, check the build for a `WARNING`, and check that AdSense has approved the site. |
 | `ads.txt` "not found" in AdSense | Open `/ads.txt` on the live site. If it loads, AdSense needs time to check again. |
 | The page has no styling | Open it through the local server, not as a file. |
-| Address boxes say it is "not working right now" | Locally, use `node _src/serve.mjs`. Live, check `/api/page` and deploy the Worker again. |
+| Address boxes say it is "not working right now" | Locally, use `make serve` with Node.js installed. Live, run `make worker-check`. |
 | Build stops with a JSON error | There is a missing or extra comma in the `_src/pages/*.json` or `settings.json` file you changed. |
 
 ## Structure
@@ -306,17 +310,20 @@ works. Limits, safety rules and how to turn it off are in
 Every folder with an `index.html` is an address on the site.
 
 ```
-index.html                   home page
+Makefile                     commands (type "make")
+index.html                   generated: the home page with all tools
+portfolio/                   portfolio
 404.html                     unknown addresses (also redirects some old ones)
 privacy-policy/              website policy, and one folder per app
 about/ contact/ terms/       generated
-tools/                       generated: the tools page and one folder per tool
+tools/                       generated: one folder per tool (/tools/ itself sends
+                             visitors to the home page)
 sitemap.xml                  generated
 ads.txt  app-ads.txt         AdSense and AdMob seller lines
 robots.txt  CNAME  .nojekyll
 
 css/global.css               colours, menu, footer
-css/home.css                 home page
+css/portfolio.css            portfolio
 css/page.css                 text pages
 css/tools.css                tools
 
@@ -330,6 +337,8 @@ js/vendor/                   pdf-lib 1.17.1 (MIT), qr-code-styling 1.9.2 (MIT),
                              pdf.js 4.10.38 (Apache 2.0)
 
 _src/build.py                the generator
+_src/check.py                looks for mistakes (make check)
+_src/dates.json              when each page last changed (written by the build)
 _src/pages/*.json            list of generated pages
 _src/frag/*.html             their content
 _src/custom/                 ads, header and footer code, settings
@@ -373,3 +382,6 @@ Until August 2026 this was a Create React App site (React 16, Material-UI,
 Bootstrap, rsuite) built to a `gh-pages` branch, using hash routing
 (`/#/privacy-policy`). It was rewritten as plain HTML so that sub-pages are real
 URLs. The React source is in the git history at commit `654785c`.
+
+In December 2026 the tools became the home page and the portfolio moved from `/` to
+`/portfolio/`. Old links such as `/#projects` and `/#/privacy-policy` are sent on.

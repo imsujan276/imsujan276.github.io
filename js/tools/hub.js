@@ -20,7 +20,7 @@
     var shown = 0;
     groups.forEach(function (g) {
       var inCat = cat === "all" || g.id === cat, any = 0;
-      Array.prototype.forEach.call(g.querySelectorAll("li"), function (li) {
+      Array.prototype.forEach.call(g.querySelectorAll("li[data-words]"), function (li) {
         // Every word typed must start, or be inside, one of the tool's words.
         var hit = inCat && words.every(function (w) { return li.dataset.words.indexOf(w) !== -1; });
         li.hidden = !hit;
@@ -61,7 +61,7 @@
   });
   q.addEventListener("keydown", function (e) {
     if (e.key === "Enter") {
-      var first = all(".hub-group:not([hidden]) li:not([hidden]) a")[0];
+      var first = all(".hub-group:not([hidden]) li:not([hidden]) a.hub-card")[0];
       if (first && q.value.trim()) { e.preventDefault(); first.click(); }
     } else if (e.key === "Escape") {
       q.value = "";
@@ -79,6 +79,15 @@
     q.focus();
   });
   window.addEventListener("hashchange", function () { setCat(location.hash.slice(1)); });
+
+  // An ad blocker hides the ad itself; take its empty place out of the list too.
+  window.addEventListener("load", function () {
+    setTimeout(function () {
+      all(".hub-ad > .ad-spot:not([hidden])").forEach(function (a) {
+        if (getComputedStyle(a).display === "none" && !document.querySelector(".hub.is-filtered")) a.parentNode.hidden = true;
+      });
+    }, 500);
+  });
 
   document.querySelector(".hub-search").hidden = false;
   setCat(location.hash.slice(1));

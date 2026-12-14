@@ -3,6 +3,8 @@
 Run: python3 build.py <repo root>
 Fragments live next to this script in frag/<name>.html.
 """
+import datetime
+import fnmatch
 import glob
 import hashlib
 import html
@@ -32,10 +34,6 @@ def asset_version():
 V = asset_version()
 
 ICONS = {
-    "email": '<path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>',
-    "github": '<path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>',
-    "linkedin": '<path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>',
-    "pub": '<path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/>',
     "back": '<path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>',
 }
 
@@ -51,16 +49,11 @@ def nav(active):
         '    <div class="nav__inner">\n'
         '      <a class="nav__brand" href="/">Sujan Gainju</a>\n'
         '      <ul class="nav__links">\n'
-        + link("/tools/", "tools", "tools")
+        + link("/", "tools", "tools")
+        + link("/portfolio/", "portfolio", "portfolio")
         + link("/about/", "about", "about")
         + link("/contact/", "contact", "contact")
-        + '        <li class="nav__social">\n'
-        f'          <a class="nav__link nav__link--icon" href="mailto:sujangainju01@gmail.com" aria-label="Email Sujan">\n            <svg viewBox="0 0 24 24" aria-hidden="true">{ICONS["email"]}</svg>\n          </a>\n'
-        f'          <a class="nav__link nav__link--icon" href="https://github.com/imsujan276" target="_blank" rel="noopener" aria-label="GitHub">\n            <svg viewBox="0 0 24 24" aria-hidden="true">{ICONS["github"]}</svg>\n          </a>\n'
-        f'          <a class="nav__link nav__link--icon" href="https://www.linkedin.com/in/sujan-gainju-415147114" target="_blank" rel="noopener" aria-label="LinkedIn">\n            <svg viewBox="0 0 24 24" aria-hidden="true">{ICONS["linkedin"]}</svg>\n          </a>\n'
-        f'          <a class="nav__link nav__link--icon" href="https://pub.dev/publishers/sujangainju.com.np/packages" target="_blank" rel="noopener" aria-label="Packages on pub.dev">\n            <svg viewBox="0 0 24 24" aria-hidden="true">{ICONS["pub"]}</svg>\n          </a>\n'
-        '        </li>\n'
-        '      </ul>\n'
+        + '      </ul>\n'
         '    </div>\n'
         '  </nav>\n'
     )
@@ -68,7 +61,8 @@ def nav(active):
 
 FOOTER = '''  <footer class="footer">
     <nav class="footer__links" aria-label="Footer">
-      <a href="/tools/">Tools</a>
+      <a href="/">Tools</a>
+      <a href="/portfolio/">Portfolio</a>
       <a href="/about/">About</a>
       <a href="/contact/">Contact</a>
       <a href="/privacy-policy/">Privacy Policy</a>
@@ -101,6 +95,18 @@ def indent(text):
 
 
 SNIPPET = {k: indent(custom(k + ".html")) for k in ("header", "body-top", "footer")}
+LOADER = r"<script[^>]*adsbygoogle\.js[^>]*>\s*</script>[ \t]*\n*"
+
+
+def no_ads(path):
+    """Pages listed under no_ads_on in settings.json. "/a/*" covers everything in /a/."""
+    return any(fnmatch.fnmatchcase(path, p) for p in SETTINGS.get("no_ads_on", []))
+
+
+def snippet(key, path):
+    """Global code for one page. Pages without ads do not load the ad script either,
+    so Auto ads cannot appear there."""
+    return re.sub(r"[ \t]*" + LOADER, "", SNIPPET[key]) if no_ads(path) else SNIPPET[key]
 
 
 def load_ads():
@@ -109,7 +115,7 @@ def load_ads():
         name = os.path.basename(fp)[:-5]
         code = custom(f"ads/{name}.html")
         # The header already loads AdSense once; a second copy is not needed.
-        code = re.sub(r"<script[^>]*adsbygoogle\.js[^>]*>\s*</script>\s*", "", code).strip()
+        code = re.sub(LOADER, "", code).strip()
         for pub in set(re.findall(r"ca-pub-\d+", code)):
             if pub != PUB:
                 warnings.append(f"ads/{name}.html uses {pub}, but the site is set up for {PUB}.")
@@ -124,12 +130,12 @@ ADS = load_ads()
 
 def ad(name, path):
     """Markup for one ad space. Empty spaces stay hidden and take no room."""
-    if path in SETTINGS.get("no_ads_on", []) or name in SETTINGS.get("turn_off", {}).get(path, []):
+    if no_ads(path) or name in SETTINGS.get("turn_off", {}).get(path, []):
         return ""
     code = ADS.get(name, "")
     if not code:
         return f'    <div class="ad-spot" data-spot="{name}" hidden></div>\n'
-    label = html.escape(SETTINGS.get("ad_label", "Advertisement"))
+    label = html.escape(SETTINGS.get("ad_label", "Advertisements"))
     return (f'    <aside class="ad-spot" data-spot="{name}" aria-label="{label}">\n'
             f'      <p class="ad-spot__label">{label}</p>\n' + indent(indent(code)) + '    </aside>\n')
 
@@ -149,9 +155,34 @@ def place_ads(body, path, is_tool):
         if len(heads) > 2:
             article = article[:heads[2]] + ad("in-article", path) + article[heads[2]:]
         body = body[:end] + ad("below-tool", path) + article
-    if is_tool or path == "/about/":
-        body += ad("page-end", path)
+    if is_tool:
+        body += related(path) + ad("page-end", path) + byline(path)
     return body
+
+
+def questions(body):
+    """The "Common questions" of a page, as plain text, for search engines."""
+    at = body.find('id="faq"')
+    plain = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s))).strip()
+    found = re.findall(r"<p>\s*<strong>(.*?)</strong>(.*?)</p>", body[at:], re.S) if at >= 0 else []
+    return [(plain(q), plain(a)) for q, a in found if plain(q).endswith("?") and plain(a)]
+
+
+def related(path):
+    """Links to the next four tools of the same group, so every tool is linked from several pages."""
+    tools = grouped()
+    key = next(k for k, v in tools.items() if any(d["path"] == path for d in v))
+    items = tools[key]
+    at = next(i for i, d in enumerate(items) if d["path"] == path)
+    picks = [items[(at + n) % len(items)] for n in range(1, min(5, len(items)))]
+    return (f'\n    <h2 id="related">Related tools</h2>\n    <ul class="hub-list related cat-{key}">\n'
+            + "".join(f'      <li>{card(d["path"], d["card"])}</li>\n' for d in picks) + '    </ul>\n')
+
+
+def byline(path):
+    day = datetime.date.fromisoformat(DATES[path]["date"])
+    return (f'    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. '
+            f'Last updated <time datetime="{day}">{day.day} {day:%B %Y}</time>.</p>\n')
 
 
 def page(path, title, desc, frag, active, tool=None, back=None, wide=False, script=None, vendor=None, full=False, uses=None):
@@ -159,49 +190,58 @@ def page(path, title, desc, frag, active, tool=None, back=None, wide=False, scri
     t = html.escape(title, quote=True)
     d = html.escape(desc, quote=True)
     css = f'  <link rel="stylesheet" href="/css/global.css?v={V}">\n  <link rel="stylesheet" href="/css/page.css?v={V}">\n'
-    if path.startswith("/tools/"):
+    if path == "/" or path.startswith("/tools/"):
         css += f'  <link rel="stylesheet" href="/css/tools.css?v={V}">\n'
 
-    crumbs = [("Home", SITE + "/")]
-    if path.startswith("/tools/") and path != "/tools/":
-        crumbs.append(("Tools", SITE + "/tools/"))
-    crumbs.append((title.split(" - ")[0].split(" | ")[0], url))
-    ld = [{
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {"@type": "ListItem", "position": i + 1, "name": n, "item": u}
-            for i, (n, u) in enumerate(crumbs)
-        ],
-    }]
+    updated = DATES[path]["date"]
+    name = tool or re.split(r" - | \| ", title)[0]
+    kind = {"/about/": "AboutPage", "/contact/": "ContactPage", "/": "CollectionPage"}.get(path, "WebPage")
+    graph = [
+        {"@type": kind, "@id": url, "url": url, "name": title, "description": desc, "inLanguage": "en",
+         "dateModified": updated, "isPartOf": {"@id": SITE + "/#website"}, "author": {"@id": SITE + "/#sujan"}},
+        WEBSITE, PERSON,
+    ]
+    if path != "/":
+        graph.append({
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 2, "name": name, "item": url},
+            ],
+        })
     if tool:
-        ld.append({
-            "@context": "https://schema.org",
+        graph[0]["mainEntity"] = {"@id": url + "#tool"}
+        graph.append({
             "@type": "WebApplication",
+            "@id": url + "#tool",
             "name": tool,
             "url": url,
             "description": desc,
             "applicationCategory": "UtilitiesApplication",
-            "operatingSystem": "Any (runs in the browser)",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
             "isAccessibleForFree": True,
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "NPR"},
-            "author": {"@type": "Person", "name": "Sujan Gainju", "url": SITE + "/"},
+            "author": {"@id": SITE + "/#sujan"},
         })
-    if path == "/tools/":
-        ld.append({
-            "@context": "https://schema.org",
+    if path == "/":
+        graph[0]["mainEntity"] = {
             "@type": "ItemList",
             "itemListElement": [
                 {"@type": "ListItem", "position": i + 1, "name": x["card"]["title"], "url": SITE + x["path"]}
                 for i, x in enumerate(x for x in defs if x.get("card"))
             ],
-        })
-    ld_html = "".join(
-        '  <script type="application/ld+json">\n  '
-        + json.dumps(x, indent=2).replace("\n", "\n  ")
-        + "\n  </script>\n" for x in ld)
+        }
 
     body = open(os.path.join(HERE, "frag", frag + ".html")).read().rstrip() + "\n"
+    faq = questions(body)
+    if faq:
+        graph.append({"@type": "FAQPage", "@id": url + "#faq", "isPartOf": {"@id": url}, "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
+    # "<" is escaped so that text in an answer can never close the script.
+    ld_html = ('  <script type="application/ld+json">\n  '
+               + json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False)
+               .replace("<", "\\u003c").replace("\n", "\n  ") + "\n  </script>\n")
     if back:
         href, label = back
         body = (f'    <a class="doc__eyebrow" href="{href}">\n'
@@ -233,13 +273,16 @@ def page(path, title, desc, frag, active, tool=None, back=None, wide=False, scri
   <meta name="theme-color" content="#0a192f">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="{url}">
-
-  <meta property="og:type" content="{'website' if tool or path == '/tools/' else 'article'}">
+{HOME_HEAD if path == "/" else ""}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sujan Gainju">
   <meta property="og:url" content="{url}">
   <meta property="og:title" content="{t}">
   <meta property="og:description" content="{d}">
-  <meta property="og:image" content="{SITE}/assets/profile.png">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="{SITE}/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="/favicon.ico">
   <link rel="apple-touch-icon" href="/logo192.png">
@@ -247,25 +290,24 @@ def page(path, title, desc, frag, active, tool=None, back=None, wide=False, scri
 
   <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
 {css}
-{SNIPPET["header"]}
+{snippet("header", path)}
 {ld_html}</head>
 
 <body>
-{SNIPPET["body-top"]}  <a class="skip-link" href="#main">Skip to content</a>
+{snippet("body-top", path)}  <a class="skip-link" href="#main">Skip to content</a>
 
 {nav(active)}
   <main class="doc{' doc--full' if full else ' doc--wide' if wide else ''}" id="main">
 {body}  </main>
 
 {FOOTER}
-{scripts}{SNIPPET["footer"]}</body>
+{scripts}{snippet("footer", path)}</body>
 
 </html>
 '''
     dest = os.path.join(ROOT, path.strip("/"), "index.html")
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     open(dest, "w").write(out)
-    print("wrote", dest)
 
 
 
@@ -294,41 +336,74 @@ FEATURED = [
     ("/tools/image-resizer/", "With common sizes like 1080 \u00d7 1080 built in"),
 ]
 
+PERSON = {"@type": "Person", "@id": SITE + "/#sujan", "name": "Sujan Gainju", "url": SITE + "/portfolio/",
+          "image": SITE + "/assets/profile.png",
+          "sameAs": ["https://github.com/imsujan276", "https://www.linkedin.com/in/sujan-gainju-415147114",
+                     "https://pub.dev/publishers/sujangainju.com.np/packages"]}
+WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Sujan Gainju",
+           "alternateName": "Free Online Tools by Sujan Gainju", "inLanguage": "en", "publisher": {"@id": SITE + "/#sujan"}}
+
+# Only on the home page: Search Console's proof of ownership, and old addresses.
+HOME_HEAD = '''  <meta name="google-site-verification" content="4d2B-Z0NwFqyLajVUxebaKxkyXPQUnT3HdA-ErAOg9w">
+  <script>
+    // Old links: #/privacy-policy from the first version of the site, and the
+    // sections of the portfolio from when it was the home page.
+    (function () {
+      var h = location.hash;
+      // Only paths on this site: "#//other.com" must not send anyone away.
+      if (/^#\\/[\\w-]+(\\/[\\w-]+)*\\/?$/.test(h)) location.replace(h.slice(1).replace(/\\/$/, "") + "/");
+      else if (/^#(about|experience|projects)$/.test(h)) location.replace("/portfolio/" + h);
+    })();
+  </script>
+'''
+
 defs = []
 for f in sorted(glob.glob(os.path.join(HERE, "pages", "*.json"))):
     defs.extend(json.load(open(f)))
-
-TOOLS_BACK = ("/tools/", "All tools")
-
 
 def icon_svg(path):
     return f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{path}"/></svg>'
 
 
+def esc(text):
+    return html.escape(text, quote=True)
+
+
+def grouped():
+    """{category: its tools, in the order they are shown}"""
+    out = {}
+    for key, _, _ in CATEGORIES:
+        items = [d for d in defs if d.get("card") and d["card"]["category"] == key]
+        out[key] = sorted(items, key=lambda d: FIRST.index(d["path"][7:-1]) if d["path"][7:-1] in FIRST else 99)
+    return out
+
+
+def card(path, c):
+    return (f'<a class="hub-card" href="{path}"><span class="hub-icon">{icon_svg(c["icon"])}</span>'
+            f'<span class="hub-card__text"><strong>{esc(c["title"])}</strong><span>{esc(c["desc"])}</span></span></a>')
+
+
 def cards_html():
-    """The tools hub: featured row, filter buttons and one section per category."""
+    """The home page: featured row, filter buttons and one section per category."""
     tools = [d for d in defs if d.get("card")]
     by_path = {d["path"]: d for d in tools}
-    esc = lambda t: html.escape(t, quote=True)
 
     chips = [f'        <a class="hub-chip is-on" href="#all" data-cat="all">All <span>{len(tools)}</span></a>\n']
     sections = []
-    for n, (key, heading, about) in enumerate(CATEGORIES):
-        if n == 3:
-            sections.append("{{AD:tools-list}}\n")
-        items = [d for d in tools if d["card"]["category"] == key]
-        items.sort(key=lambda d: FIRST.index(d["path"][7:-1]) if d["path"][7:-1] in FIRST else 99)
+    groups = grouped()
+    for key, heading, about in CATEGORIES:
+        items = groups[key]
         chips.append(f'        <a class="hub-chip" href="#{key}" data-cat="{key}">{heading} <span>{len(items)}</span></a>\n')
         sections.append(f'      <section class="hub-group cat-{key}" id="{key}" aria-labelledby="h-{key}">\n'
                         f'        <div class="hub-group__head"><h2 id="h-{key}">{heading}</h2><p>{about}</p></div>\n'
                         f'        <ul class="hub-list">\n')
-        for d in items:
+        for i, d in enumerate(items):
+            # One ad per group, after the third card. Google asks for three items between ads.
+            if i == 3:
+                sections.append('          <li class="hub-ad">\n{{AD:tools-list}}\n          </li>\n')
             c = d["card"]
             words = esc(" ".join([c["title"], c["desc"], c["words"], heading]).lower())
-            sections.append(
-                f'          <li data-words="{words}"><a class="hub-card" href="{d["path"]}">'
-                f'<span class="hub-icon">{icon_svg(c["icon"])}</span>'
-                f'<span class="hub-card__text"><strong>{esc(c["title"])}</strong><span>{esc(c["desc"])}</span></span></a></li>\n')
+            sections.append(f'          <li data-words="{words}">{card(d["path"], c)}</li>\n')
         sections.append('        </ul>\n      </section>\n')
 
     feat = []
@@ -347,33 +422,70 @@ for mark, part in cards_html().items():
     src = src.replace("{{" + mark + "}}" + ("\n" if part.endswith("\n") else ""), part)
 open(os.path.join(HERE, "frag", "tools.html"), "w").write(src)
 
+# The date each page last really changed. Kept in dates.json: a page gets today's date
+# only when its own text, code or details are different from the last build.
+DATES_FILE = os.path.join(HERE, "dates.json")
+DATES = json.load(open(DATES_FILE)) if os.path.exists(DATES_FILE) else {}
+
+
+def note_change(path, *content):
+    mark = hashlib.md5("\n".join(content).encode()).hexdigest()[:12]
+    if DATES.get(path, {}).get("mark") != mark:
+        DATES[path] = {"date": datetime.date.today().isoformat(), "mark": mark}
+
+
+def read(*parts):
+    return open(os.path.join(*parts)).read()
+
+
+HAND_WRITTEN = ["portfolio/index.html"] + sorted(
+    os.path.relpath(x, ROOT) for x in glob.glob(os.path.join(ROOT, "privacy-policy", "**", "index.html"), recursive=True))
+
+for d in defs:
+    code = read(ROOT, "js/tools", d["script"] + ".js") if d.get("script") else ""
+    note_change(d["path"], d["title"], d["desc"], read(HERE, "frag", d["frag"] + ".html"), code)
+for f in HAND_WRITTEN:
+    main = re.search(r"<main.*?</main>", read(ROOT, f), re.S).group(0)
+    note_change("/" + f[:-len("index.html")], re.search(r"<title>.*?</title>", read(ROOT, f)).group(0), main)
+live = {d["path"] for d in defs} | {"/" + f[:-len("index.html")] for f in HAND_WRITTEN}
+DATES = {k: v for k, v in sorted(DATES.items()) if k in live}
+json.dump(DATES, open(DATES_FILE, "w"), indent=1)
+open(DATES_FILE, "a").write("\n")
+
 for d in defs:
     page(d["path"], d["title"], d["desc"], d["frag"], d.get("active"),
          tool=d.get("tool"), back=tuple(d["back"]) if d.get("back") else None,
          wide=d.get("wide", False), script=d.get("script"), vendor=d.get("vendor"), full=d.get("full", False), uses=d.get("uses"))
 
 
-# sitemap.xml: fixed pages first, then every generated page.
-TODAY = "2026-12-14"
-fixed = [
-    ("/", TODAY, "monthly", "1.0"),
-    ("/privacy-policy/", TODAY, "yearly", "0.4"),
-    ("/privacy-policy/nudge/", "2026-08-14", "yearly", "0.3"),
-    ("/privacy-policy/adbloom/", "2026-11-13", "yearly", "0.3"),
-]
-entries = fixed + [
-    (d["path"], TODAY, "monthly",
-     "0.9" if d["path"] == "/tools/" else "0.8" if d.get("tool") else "0.5")
-    for d in defs
-]
+# The tools list used to be at /tools/. Send visitors on, and tell search engines it moved.
+open(os.path.join(ROOT, "tools", "index.html"), "w").write(f'''<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Free Online Tools - Sujan Gainju</title>
+  <link rel="canonical" href="{SITE}/">
+  <script>location.replace("/" + location.search + location.hash);</script>
+  <meta http-equiv="refresh" content="0; url=/">
+</head>
+
+<body>
+  <p>The tools are now on the <a href="/">home page</a>.</p>
+</body>
+
+</html>
+''')
+
+# sitemap.xml: every page search engines should know, with the date it last changed.
 xml = ['<?xml version="1.0" encoding="UTF-8"?>',
        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-for path, mod, freq, prio in entries:
-    xml += ["  <url>", f"    <loc>{SITE}{path}</loc>", f"    <lastmod>{mod}</lastmod>",
-            f"    <changefreq>{freq}</changefreq>", f"    <priority>{prio}</priority>", "  </url>"]
+paths = [d["path"] for d in defs] + [p for p in DATES if p not in {d["path"] for d in defs}]
+for path in sorted(paths, key=lambda p: p != "/"):
+    xml += ["  <url>", f"    <loc>{SITE}{path}</loc>", f"    <lastmod>{DATES[path]['date']}</lastmod>", "  </url>"]
 xml.append("</urlset>")
 open(os.path.join(ROOT, "sitemap.xml"), "w").write("\n".join(xml) + "\n")
-print("wrote sitemap.xml with", len(entries), "urls")
+print("wrote sitemap.xml with", len(paths), "urls")
 
 # The hand-written pages: fill the marked sections and keep the CSS/JS version in step.
 def fill(text, mark, content, f):
@@ -386,15 +498,14 @@ def fill(text, mark, content, f):
     return pattern.sub(lambda m: m.group(1) + content + m.group(2), text, count=1)
 
 
-for f in ["index.html", "404.html", "_template/privacy-policy.html"] + sorted(
-        os.path.relpath(x, ROOT) for x in glob.glob(os.path.join(ROOT, "privacy-policy", "**", "index.html"), recursive=True)):
+for f in ["404.html", "_template/privacy-policy.html"] + HAND_WRITTEN:
     fp = os.path.join(ROOT, f)
     text = open(fp).read()
     new = re.sub(r'((?:href|src)="/(?:css|js)/[\w./-]+\.(?:css|js))(?:\?v=\w+)?"', r'\1?v=' + V + '"', text)
     for mark, key in (("site:header", "header"), ("site:body-top", "body-top"), ("site:footer", "footer")):
-        new = fill(new, mark, SNIPPET[key], f)
-    if f == "index.html":
-        new = fill(new, "ad:home", ad("home", "/"), f)
+        # The template counts as a privacy policy.
+        path = "/privacy-policy/" if f.startswith("_template") else "/" + f[:-len("index.html")]
+        new = fill(new, mark, snippet(key, path), f)
     if new != text:
         open(fp, "w").write(new)
 

@@ -26,7 +26,7 @@
 
       <p class="tool__error" id="c-error" role="alert"></p>
 
-      <h3 class="visually-hidden">Converted values</h3>
+      <h2 class="visually-hidden">Converted values</h2>
       <ul class="copy-list" id="c-out"></ul>
     </form>
 
@@ -68,6 +68,11 @@
     </ul>
 
     <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>How do I use a hex colour in Flutter?</strong> Put <code>0xFF</code> in front of the
+      six digits. The colour <code>#64FFDA</code> becomes <code>Color(0xFF64FFDA)</code>. The
+      <code>FF</code> means fully solid.
+    </p>
     <p>
       <strong>How do I get the hex value back from a Flutter Color?</strong> On recent Flutter
       versions, use <code>color.toARGB32().toRadixString(16)</code>. On older versions,

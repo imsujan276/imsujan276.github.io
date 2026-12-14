@@ -396,16 +396,10 @@ img {
     margin-left: 0;
   }
 
-  /* Links to other pages (not in-page anchors) stay visible: on the home
-     page that is just "tools"; on inner pages the page links win over the
-     social icons, which are repeated on /contact/ anyway. */
+  /* Links to other pages (not in-page anchors) stay visible. */
   .nav__link--text.nav__link--keep,
   .nav--pages .nav__link--text {
     display: flex;
-  }
-
-  .nav--pages .nav__social {
-    display: none;
   }
 }
 
@@ -437,7 +431,13 @@ img {
   display: none;
 }
 
-.hub.is-filtered .ad-spot {
+/* While an ad is loading, or an ad blocker stops it, show no empty label. */
+.ad-spot:has(ins.adsbygoogle:empty) .ad-spot__label {
+  display: none;
+}
+
+/* When searching or filtering, only the ad at the top stays. */
+.hub.is-filtered .hub-ad {
   display: none;
 }
 
@@ -450,4 +450,12 @@ img {
   border-radius: 10px;
   color: #f4b860;
   font-size: 17px;
+}
+
+/* Four menu words on the smallest phones. */
+@media only screen and (max-width: 380px) {
+  .nav--pages .nav__inner { padding-left: 12px; padding-right: 12px; }
+  .nav--pages .nav__brand { font-size: 15px; }
+  .nav--pages .nav__links { gap: 0; }
+  .nav--pages .nav__link--text { padding-left: 6px; padding-right: 6px; font-size: 14px; }
 }
