@@ -376,7 +376,7 @@ PERSON = {"@type": "Person", "@id": SITE + "/#sujan", "name": "Sujan Gainju", "u
           "sameAs": ["https://github.com/imsujan276", "https://www.linkedin.com/in/sujan-gainju-415147114",
                      "https://pub.dev/publishers/sujangainju.com.np/packages"]}
 WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": NAME,
-           "alternateName": ["Sujan Gainju", "sujangainju.com.np"], "inLanguage": "en", "publisher": {"@id": SITE + "/#sujan"}}
+           "alternateName": ["sujangainju.com.np"], "inLanguage": "en", "publisher": {"@id": SITE + "/#sujan"}}
 
 # Only on the home page: Search Console's proof of ownership, and old addresses.
 HOME_HEAD = '''  <meta name="google-site-verification" content="4d2B-Z0NwFqyLajVUxebaKxkyXPQUnT3HdA-ErAOg9w">
@@ -496,7 +496,7 @@ for d in defs:
 # Old addresses: {old: (new, title)}. Visitors are sent on, and search engines are told
 # the page moved. GitHub Pages cannot do a server redirect, so each one is a small page.
 MOVED = {
-    "/tools/": ("/", "Free Online Tools - Sujan Gainju"),
+    "/tools/": ("/", "Free Online Tools - Sujan’s Tools"),
     "/portfolio/": ("/me/", "Portfolio - Sujan Gainju"),
 }
 for old, (new, title) in MOVED.items():
