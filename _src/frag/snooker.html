@@ -1,0 +1,161 @@
+    <div class="doc__header">
+      <h1>Snooker (स्नुकर)</h1>
+    </div>
+    <p class="doc__intro">
+      Pot a red, then a colour, and build the biggest break. Play snooker against the computer on
+      easy, medium or hard, or with a friend on one device. Pick a short frame with 6 reds for a
+      quicker game on a phone.
+    </p>
+
+    <form class="tool cue cue--snooker" id="cue-game" novalidate onsubmit="return false">
+      <div class="cue-setup">
+        <fieldset class="cue-seats">
+          <legend>Who plays?</legend>
+          <div class="cue-seat">
+            <label class="cue-seat__label" for="cue-seat-0">Seat 1</label>
+            <select id="cue-seat-0">
+              <option value="human" selected>Player</option>
+              <option value="cpu">Computer</option>
+            </select>
+            <span class="cue-seat__name"></span>
+          </div>
+          <div class="cue-seat">
+            <label class="cue-seat__label" for="cue-seat-1">Seat 2</label>
+            <select id="cue-seat-1">
+              <option value="human">Player</option>
+              <option value="cpu" selected>Computer</option>
+            </select>
+            <span class="cue-seat__name"></span>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="cue-level">Level</label>
+          <select id="cue-level">
+            <option value="0">Easy</option>
+            <option value="1" selected>Medium</option>
+            <option value="2">Hard</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cue-opt">Frame</label>
+          <select id="cue-opt">
+            <option value="15" selected>Full frame, 15 reds</option>
+            <option value="6">Short frame, 6 reds</option>
+          </select>
+        </div>
+        <div class="cue-timer" id="cue-timer"></div>
+      </div>
+
+      <div class="cue-play" id="cue-play" data-fs-root data-fs-landscape>
+        <div class="cue-bar">
+          <div class="g-players cue-players" id="cue-players"></div>
+          <div class="g-actions cue-actions">
+            <button class="btn btn--sm" type="button" id="cue-new">New game</button>
+            <button class="btn btn--sm btn--ghost" type="button" id="cue-concede" hidden>Concede</button>
+            <button type="button" class="btn btn--sm btn--ghost" data-sfx-toggle aria-pressed="true">🔊</button>
+            <button type="button" class="btn btn--sm btn--ghost" data-vibrate-toggle aria-pressed="true">📳</button>
+            <button type="button" class="btn btn--sm btn--ghost" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+          </div>
+        </div>
+        <p class="cue-extra" id="cue-extra"></p>
+        <p class="g-status cue-status" id="cue-status" role="status" aria-live="polite"></p>
+        <div class="cue-main">
+          <div class="cue-stage" id="cue-stage">
+            <canvas class="cue-canvas" id="cue-canvas" tabindex="0" role="application"
+              aria-label="Snooker table. Drag to aim around the cue ball, or tap a ball to aim at it. Left and right arrows aim, Shift for small steps. Hold Space to build power and let go to shoot."
+              aria-describedby="cue-status"></canvas>
+            <div class="cue-panel" id="cue-panel" role="dialog" aria-labelledby="cue-panel-title" hidden>
+              <p class="cue-panel__title" id="cue-panel-title"></p>
+              <p class="cue-panel__text" id="cue-panel-text"></p>
+              <button class="btn btn--sm" type="button" id="cue-panel-btn">Play again</button>
+            </div>
+          </div>
+          <div class="cue-side">
+            <div class="cue-spin" id="cue-spin" tabindex="0" role="slider" aria-label="Spin: tap a point on the cue ball" aria-valuetext="Centre, no spin">
+              <span class="cue-spin__dot" id="cue-spin-dot"></span>
+            </div>
+            <span class="cue-side__label" aria-hidden="true">Spin</span>
+            <div class="cue-power" id="cue-power" tabindex="0" role="slider" aria-label="Power: pull down and let go to shoot" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="cue-power__fill" id="cue-power-fill"></span>
+              <span class="cue-power__grip" aria-hidden="true"></span>
+            </div>
+            <span class="cue-side__label" aria-hidden="true">Power</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cue-results" id="cue-results"></div>
+    </form>
+
+    <h2 id="how-to-play">How to play</h2>
+    <ul>
+      <li>Make each seat a player or the computer. Friends take turns on the same device.</li>
+      <li><strong>Aim:</strong> drag anywhere on the table and the cue turns around the cue ball.
+        Drag far from the ball for fine control, or tap a ball to aim straight at it.</li>
+      <li><strong>Shoot:</strong> pull the power bar beside the table down and let go. You can also
+        drag back from the cue ball itself. Let go near the top to cancel.</li>
+      <li><strong>Guide:</strong> the dotted line shows where the cue ball goes, the ring shows where
+        it meets the first ball, and short lines show where both balls go next. They are shorter on
+        Hard.</li>
+      <li><strong>Spin:</strong> tap the small cue ball. Low on the ball draws the cue ball back
+        after the hit, high makes it follow, and left or right changes how it comes off a cushion.</li>
+      <li><strong>From the D:</strong> at the break off, or after the cue ball goes in, drag the cue ball to a spot inside the D, then aim.</li>
+      <li>On a keyboard, click the table, aim with the arrow keys (hold Shift for small steps), hold
+        Space to build power and let go to shoot. With the cue ball in the D, Alt and the arrows move it. Tap the table while the balls roll to speed them up.</li>
+    </ul>
+
+    <h2 id="rules">Rules</h2>
+    <ul>
+      <li><strong>Balls and points:</strong> reds are worth 1, then yellow 2, green 3, brown 4, blue 5,
+        pink 6 and black 7. The frame starts with the cue ball in the D, the half circle at the
+        breaking end, and the first shot must hit a red.</li>
+      <li><strong>Red, then colour:</strong> when you are on a red, pot one or more reds. Then you are
+        on a colour: the first colour the cue ball hits is the one you nominate, and potting it scores
+        its value. Colours come back to their spots while reds are left. Keep going, red then colour,
+        for as long as you pot. Your points in one visit are your break.</li>
+      <li><strong>The colours in order:</strong> after the last red and its colour, pot the colours
+        from yellow to black. They stay down now.</li>
+      <li><strong>Fouls:</strong> hitting nothing, hitting a ball you are not on first, potting a ball
+        you are not on, or the cue ball going in. The other player gets the value of the ball on or
+        the ball involved, whichever is more, at least 4 and at most 7. Colours potted on a foul go
+        back on their spots; reds stay down. After the cue ball goes in, the next player plays from
+        the D.</li>
+      <li><strong>End of the frame:</strong> the frame ends when the black is potted last, or when
+        only the black is left and someone fouls. The higher score wins. If the scores are level, the
+        black goes back on its spot and the first to score wins.</li>
+      <li><strong>Conceding:</strong> when you are behind by more points than are left on the table,
+        a Concede button appears. The computer concedes in that spot once the reds are gone.</li>
+      <li><strong>House rules:</strong> there is no free ball and no miss rule: after a foul the other
+        player simply plays on from where the cue ball stopped. Break off alternates between
+        frames.</li>
+    </ul>
+
+    <h2 id="tips">Tips</h2>
+    <ul>
+      <li>Think about the colour before you pot the red: the black and pink score most, but only if the
+        cue ball stops near them.</li>
+      <li>Soft pots keep the cue ball under control. Use a little draw to stop it on the black side
+        of the reds.</li>
+      <li>If there is no safe pot, roll the cue ball back to the baulk end, far from the reds.</li>
+      <li>Watch the points left on the line above the table. Once you need snookers, play safe and
+        hope for fouls.</li>
+    </ul>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>How do I choose a colour?</strong> Just aim at it. The first colour the cue ball hits
+      is your nomination, so there is nothing to call.
+    </p>
+    <p>
+      <strong>How strong is the computer?</strong> Easy misses often. Medium pots most easy balls and
+      plays safe when nothing is on. Hard tries many shots ahead on a copy of the table and makes
+      bigger breaks.
+    </p>
+    <p>
+      <strong>A full frame takes too long. What can I do?</strong> Choose the short frame with 6
+      reds. It plays the same way and lasts about a third as long.
+    </p>
+    <p>
+      <strong>Does the game save if I close the page?</strong> No. The results stay only while the
+      page is open, and nothing is sent anywhere.
+    </p>

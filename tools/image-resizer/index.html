@@ -20,6 +20,8 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Image Resizer - Resize up to 10 Pictures at Once">
+  <meta name="twitter:description" content="Resize an image to an exact width and height or by percentage, keep the aspect ratio, crop or pad to common sizes, and download as JPG, PNG or WebP.">
 
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
@@ -27,9 +29,9 @@
   <link rel="manifest" href="/manifest.json">
 
   <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/global.css?v=6c845eca">
-  <link rel="stylesheet" href="/css/page.css?v=6c845eca">
-  <link rel="stylesheet" href="/css/tools.css?v=6c845eca">
+  <link rel="stylesheet" href="/css/global.css?v=c4eaab60">
+  <link rel="stylesheet" href="/css/page.css?v=c4eaab60">
+  <link rel="stylesheet" href="/css/tools.css?v=c4eaab60">
 
   <script>
     (function () {
@@ -68,7 +70,7 @@
         "name": "Image Resizer - Resize up to 10 Pictures at Once",
         "description": "Resize an image to an exact width and height or by percentage, keep the aspect ratio, crop or pad to common sizes, and download as JPG, PNG or WebP.",
         "inLanguage": "en",
-        "dateModified": "2026-12-14",
+        "dateModified": "2026-12-16",
         "isPartOf": {
           "@id": "https://sujangainju.com.np/#website"
         },
@@ -194,10 +196,9 @@
     <div class="nav__inner">
       <a class="nav__brand" href="/" aria-label="Sujan’s Tools, home"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="4" fill="#12b59a"/><rect x="17" y="2" width="13" height="13" rx="4" fill="#ff7d95"/><rect x="2" y="17" width="13" height="13" rx="4" fill="#ffb84d"/><circle cx="23.5" cy="23.5" r="6.5" fill="#7c8cff"/></svg><span>Sujan’s Tools</span></a>
       <ul class="nav__links">
-        <li><a class="nav__link nav__link--text" href="/" aria-current="true">tools</a></li>
-        <li><a class="nav__link nav__link--text" href="/me/">portfolio</a></li>
-        <li><a class="nav__link nav__link--text" href="/about/">about</a></li>
-        <li><a class="nav__link nav__link--text" href="/contact/">contact</a></li>
+        <li><a class="nav__link nav__link--text" href="/" aria-current="true">Tools</a></li>
+        <li><a class="nav__link nav__link--text" href="/games/">Games</a></li>
+        <li><a class="nav__link nav__link--text" href="/contact/">Contact</a></li>
         <li><button class="theme-btn" type="button" data-theme-switch aria-label="Use light theme">
           <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
           <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
@@ -206,8 +207,8 @@
     </div>
   </nav>
 
-  <main class="doc doc--wide" id="main">
-    <a class="doc__eyebrow" href="/">
+  <main class="doc doc--tool" id="main">
+    <a class="doc__eyebrow" href="/tools/">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
       All tools
     </a>
@@ -224,8 +225,8 @@
     <form class="tool" id="image-resizer" novalidate onsubmit="return false">
       <div class="dropzone" id="ir-drop">
         <p class="dropzone__text">Drag and drop up to 10 pictures here, paste, or choose files.</p>
-        <label class="visually-hidden" for="ir-file">Choose pictures to resize</label>
-        <input type="file" id="ir-file" accept="image/*" multiple>
+        <label class="btn btn--sm" for="ir-file">Choose pictures</label>
+        <input type="file" id="ir-file" class="visually-hidden" aria-label="Choose pictures to resize" accept="image/*" multiple>
         <p class="field__hint" id="ir-info">JPG, PNG, WebP, GIF or BMP. Nothing leaves your device.</p>
       </div>
 
@@ -304,7 +305,7 @@
 
       <p class="tool__error" id="ir-error" role="alert"></p>
 
-      <dl class="stats" aria-live="polite">
+      <dl id="ir-stats" class="stats" aria-live="polite">
         <div class="stat">
           <dt>Pictures</dt>
           <dd id="ir-count">-</dd>
@@ -327,86 +328,115 @@
       <div class="img-results" id="ir-list"></div>
     </form>
     <div class="ad-spot" data-spot="below-tool" hidden></div>
+    <div class="doc__body">
+      <div class="doc__article">
 
-    <h2 id="how-to-use">How to use the image resizer</h2>
-    <ul>
-      <li>Choose up to 10 pictures. They are resized in your browser and never uploaded.</li>
-      <li>Type a new width or height. With <strong>Keep aspect ratio</strong> ticked, the other side
-        is worked out for each picture, so nothing gets squashed, even if your pictures have
-        different shapes.</li>
-      <li>Or choose <strong>Percentage</strong>, for example 50% to halve both sides.</li>
-      <li>Compare before and after, then download one picture, or all of them together in a ZIP
-        file.</li>
-    </ul>
+      <h2 id="how-to-use">How to use the image resizer</h2>
+      <ul>
+        <li>Choose up to 10 pictures. They are resized in your browser and never uploaded.</li>
+        <li>Type a new width or height. With <strong>Keep aspect ratio</strong> ticked, the other side
+          is worked out for each picture, so nothing gets squashed, even if your pictures have
+          different shapes.</li>
+        <li>Or choose <strong>Percentage</strong>, for example 50% to halve both sides.</li>
+        <li>Compare before and after, then download one picture, or all of them together in a ZIP
+          file.</li>
+      </ul>
 
-    <h2 id="aspect-ratio">How the aspect ratio is kept</h2>
-    <p>
-      The aspect ratio is the width divided by the height. To keep it, the new height is
-      <code>new width &times; original height &divide; original width</code>, rounded to whole
-      pixels. A 12-megapixel phone photo of 4032 &times; 3024 resized to 1080 pixels wide becomes
-      1080 &times; 3024 &divide; 4032 = 810 pixels high.
-    </p>
-    <p>
-      Percentages work on both sides at once. At 50%, 4032 &times; 3024 becomes 2016 &times; 1512.
-      Note that this leaves only a quarter of the pixels, because both the width and the height are
-      halved.
-    </p>
+      <h2 id="aspect-ratio">How the aspect ratio is kept</h2>
+      <p>
+        The aspect ratio is the width divided by the height. To keep it, the new height is
+        <code>new width &times; original height &divide; original width</code>, rounded to whole
+        pixels. A 12-megapixel phone photo of 4032 &times; 3024 resized to 1080 pixels wide becomes
+        1080 &times; 3024 &divide; 4032 = 810 pixels high.
+      </p>
+      <p>
+        Percentages work on both sides at once. At 50%, 4032 &times; 3024 becomes 2016 &times; 1512.
+        Note that this leaves only a quarter of the pixels, because both the width and the height are
+        halved.
+      </p>
 
-    <div class="ad-spot" data-spot="in-article" hidden></div>
-    <h2 id="exact-size">Exact sizes: crop, fit or stretch</h2>
-    <p>
-      When you need an exact width and height with a different shape from the original, something
-      has to give. Take that 4032 &times; 3024 photo (a 4:3 shape) and the 1200 &times; 630 preset:
-    </p>
-    <ul>
-      <li><strong>Crop to fill</strong> scales the photo to 1200 &times; 900 and trims 135 pixels
-        from the top and the bottom, keeping the centre.</li>
-      <li><strong>Fit inside</strong> scales it to 840 &times; 630 so the whole photo shows, and
-        fills the 180-pixel gaps on each side with the background colour.</li>
-      <li><strong>Stretch</strong> forces it to 1200 &times; 630, which makes people and objects
-        look wider than they are.</li>
-    </ul>
-    <p>
-      The presets are simply common sizes, not rules: 1080 &times; 1080 is a popular square,
-      1200 &times; 630 is widely used for link preview images, and 1280 &times; 720 and
-      1920 &times; 1080 are the HD and Full HD screen sizes. Check the current guidance of the site
-      you are posting to.
-    </p>
+      <div class="ad-spot" data-spot="in-article" hidden></div>
+      <h2 id="exact-size">Exact sizes: crop, fit or stretch</h2>
+      <p>
+        When you need an exact width and height with a different shape from the original, something
+        has to give. Take that 4032 &times; 3024 photo (a 4:3 shape) and the 1200 &times; 630 preset:
+      </p>
+      <ul>
+        <li><strong>Crop to fill</strong> scales the photo to 1200 &times; 900 and trims 135 pixels
+          from the top and the bottom, keeping the centre.</li>
+        <li><strong>Fit inside</strong> scales it to 840 &times; 630 so the whole photo shows, and
+          fills the 180-pixel gaps on each side with the background colour.</li>
+        <li><strong>Stretch</strong> forces it to 1200 &times; 630, which makes people and objects
+          look wider than they are.</li>
+      </ul>
+      <p>
+        The presets are simply common sizes, not rules: 1080 &times; 1080 is a popular square,
+        1200 &times; 630 is widely used for link preview images, and 1280 &times; 720 and
+        1920 &times; 1080 are the HD and Full HD screen sizes. Check the current guidance of the site
+        you are posting to.
+      </p>
 
-    <h2 id="faq">Common questions</h2>
-    <p>
-      <strong>Does making an image bigger improve it?</strong> No. Enlarging spreads the same detail
-      over more pixels, so it looks softer. Resize down from the largest original you have.
-    </p>
-    <p>
-      <strong>Will a smaller image have a smaller file?</strong> Almost always. To shrink many
-      images at once, use the <a href="/tools/image-compressor/">image compressor</a> with a max
-      width.
-    </p>
-    <p>
-      <strong>What about DPI for printing?</strong> This tool changes pixels only. To print at a
-      given size, divide pixels by the DPI: 1800 pixels at 300 DPI prints 6 inches (15.24 cm)
-      wide.
-    </p>
-    <p>
-      <strong>Is the photo's EXIF data kept?</strong> No. Saving through the browser keeps only the
-      pixels, so camera details and GPS location are removed.
-    </p>
+      <h2 id="faq">Common questions</h2>
+      <p>
+        <strong>Does making an image bigger improve it?</strong> No. Enlarging spreads the same detail
+        over more pixels, so it looks softer. Resize down from the largest original you have.
+      </p>
+      <p>
+        <strong>Will a smaller image have a smaller file?</strong> Almost always. To shrink many
+        images at once, use the <a href="/tools/image-compressor/">image compressor</a> with a max
+        width.
+      </p>
+      <p>
+        <strong>What about DPI for printing?</strong> This tool changes pixels only. To print at a
+        given size, divide pixels by the DPI: 1800 pixels at 300 DPI prints 6 inches (15.24 cm)
+        wide.
+      </p>
+      <p>
+        <strong>Is the photo's EXIF data kept?</strong> No. Saving through the browser keeps only the
+        pixels, so camera details and GPS location are removed.
+      </p>
+      </div>
+      <nav class="doc__toc" aria-label="On this page">
+        <p class="doc__toc-title">On this page</p>
+        <ol>
+          <li><a href="#how-to-use">How to use the image resizer</a></li>
+          <li><a href="#aspect-ratio">How the aspect ratio is kept</a></li>
+          <li><a href="#exact-size">Exact sizes: crop, fit or stretch</a></li>
+          <li><a href="#faq">Common questions</a></li>
+        </ol>
+      </nav>
+    </div>
+
+    <aside class="share-bar" aria-labelledby="share-bar-title" data-share>
+      <p class="share-bar__label" id="share-bar-title">Share this tool</p>
+      <div class="share-bar__list">
+        <button class="share-bar__btn share-bar__btn--text" type="button" data-share-native hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M5 12v8h14v-8"/></svg><span>Share</span></button>
+        <a class="share-bar__btn share-bar__btn--facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fsujangainju.com.np%2Ftools%2Fimage-resizer%2F" target="_blank" rel="noopener" aria-label="Share on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.5H14a4 4 0 0 0-4 4v13M6.5 11h8"/></svg></a>
+        <a class="share-bar__btn share-bar__btn--x" href="https://x.com/intent/tweet?text=Image%20Resizer%20-%20Resize%20up%20to%2010%20Pictures%20at%20Once%0AResize%20an%20image%20to%20an%20exact%20width%20and%20height%20or%20by%20percentage%2C%20keep%20the%20aspect%20ratio%2C%20crop%20or%20pad%20to%20common%20sizes%2C%20and%20download%20as%20JPG%2C%20PNG%20or%20WebP.&amp;url=https%3A%2F%2Fsujangainju.com.np%2Ftools%2Fimage-resizer%2F" target="_blank" rel="noopener" aria-label="Share on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 16M19 4L5 20"/></svg></a>
+        <a class="share-bar__btn share-bar__btn--whatsapp" href="https://wa.me/?text=Image%20Resizer%20-%20Resize%20up%20to%2010%20Pictures%20at%20Once%0AResize%20an%20image%20to%20an%20exact%20width%20and%20height%20or%20by%20percentage%2C%20keep%20the%20aspect%20ratio%2C%20crop%20or%20pad%20to%20common%20sizes%2C%20and%20download%20as%20JPG%2C%20PNG%20or%20WebP.%0Ahttps%3A%2F%2Fsujangainju.com.np%2Ftools%2Fimage-resizer%2F" target="_blank" rel="noopener" aria-label="Share on WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5zM9 8.5c0 3.5 3 6.5 6.5 6.5"/></svg></a>
+        <a class="share-bar__btn share-bar__btn--viber" href="viber://forward?text=Image%20Resizer%20-%20Resize%20up%20to%2010%20Pictures%20at%20Once%0AResize%20an%20image%20to%20an%20exact%20width%20and%20height%20or%20by%20percentage%2C%20keep%20the%20aspect%20ratio%2C%20crop%20or%20pad%20to%20common%20sizes%2C%20and%20download%20as%20JPG%2C%20PNG%20or%20WebP.%0Ahttps%3A%2F%2Fsujangainju.com.np%2Ftools%2Fimage-resizer%2F" aria-label="Share on Viber" title="Viber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10a3.5 3.5 0 0 1 3.5 3.5v6a3.5 3.5 0 0 1-3.5 3.5h-5l-4.5 4v-4H7A3.5 3.5 0 0 1 3.5 13V7A3.5 3.5 0 0 1 7 3.5zM13 7a3 3 0 0 1 3 3M9.5 7.5c0 2.5 2 4.5 4.5 4.5"/></svg></a>
+        <a class="share-bar__btn share-bar__btn--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsujangainju.com.np%2Ftools%2Fimage-resizer%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10v9M6 5.5v.01M10.5 19v-9M10.5 13.5a3.5 3.5 0 0 1 7 0V19"/></svg></a>
+        <a class="share-bar__btn share-bar__btn--reddit" href="https://www.reddit.com/submit?url=https%3A%2F%2Fsujangainju.com.np%2Ftools%2Fimage-resizer%2F&amp;title=Image%20Resizer%20-%20Resize%20up%20to%2010%20Pictures%20at%20Once" target="_blank" rel="noopener" aria-label="Share on Reddit" title="Reddit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9c-4.4 0-8 2.4-8 5.3S7.6 19.5 12 19.5s8-2.3 8-5.2S16.4 9 12 9zM12 9l1.3-5 4.2 1.2M18.5 5.5h.01M9 13.5h.01M15 13.5h.01M9.5 16.3c1.5.9 3.5.9 5 0"/></svg></a>
+        <a class="share-bar__btn share-bar__btn--email" href="mailto:?subject=Image%20Resizer%20-%20Resize%20up%20to%2010%20Pictures%20at%20Once&amp;body=Resize%20an%20image%20to%20an%20exact%20width%20and%20height%20or%20by%20percentage%2C%20keep%20the%20aspect%20ratio%2C%20crop%20or%20pad%20to%20common%20sizes%2C%20and%20download%20as%20JPG%2C%20PNG%20or%20WebP.%0A%0Ahttps%3A%2F%2Fsujangainju.com.np%2Ftools%2Fimage-resizer%2F" aria-label="Share by email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h17v13h-17zM3.5 6l8.5 7 8.5-7"/></svg></a>
+        <button class="share-bar__btn share-bar__btn--text" type="button" data-share-copy><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span aria-live="polite">Copy link</span></button>
+      </div>
+    </aside>
 
     <h2 id="related">Related tools</h2>
-    <ul class="hub-list related cat-image">
-      <li><a class="hub-card" href="/tools/image-compressor/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7"/></svg></span><span class="hub-card__text"><strong>Image Compressor</strong><span>Make up to 10 pictures smaller</span></span></a></li>
-      <li><a class="hub-card" href="/tools/image-cropper/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.5v14.5h14.5M2.5 7H17v14.5"/></svg></span><span class="hub-card__text"><strong>Image Cropper</strong><span>Cut, turn and flip a photo</span></span></a></li>
-      <li><a class="hub-card" href="/tools/passport-photo-maker/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM12 12.5a2.75 2.75 0 1 0 0-5.5 2.75 2.75 0 0 0 0 5.5zM7.5 18c.4-2 2-3.2 4.5-3.2s4.1 1.2 4.5 3.2"/></svg></span><span class="hub-card__text"><strong>Passport Photo Maker</strong><span>Passport and auto size, ready to print</span></span></a></li>
-      <li><a class="hub-card" href="/tools/dv-photo-checker/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4zM12 11a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM8 16.5l2.8 2.5L16 14"/></svg></span><span class="hub-card__text"><strong>DV Photo Checker</strong><span>Check and crop a photo for the DV form</span></span></a></li>
+    <ul class="hub-list related">
+      <li class="cat-image"><a class="hub-feature cat-image" href="/tools/image-compressor/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7"/></svg></span><strong>Image Compressor</strong><span class="hub-feature__desc">Make up to 10 pictures smaller</span><span class="hub-feature__line">Up to 10 at once, nothing uploaded</span></a></li>
+      <li class="cat-image"><a class="hub-feature cat-image" href="/tools/image-cropper/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.5v14.5h14.5M2.5 7H17v14.5"/></svg></span><strong>Image Cropper</strong><span class="hub-feature__desc">Cut, turn and flip a photo</span><span class="hub-feature__line hub-feature__line--group">Images</span></a></li>
+      <li class="cat-image"><a class="hub-feature cat-image" href="/tools/passport-photo-maker/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM12 12.5a2.75 2.75 0 1 0 0-5.5 2.75 2.75 0 0 0 0 5.5zM7.5 18c.4-2 2-3.2 4.5-3.2s4.1 1.2 4.5 3.2"/></svg></span><strong>Passport Photo Maker</strong><span class="hub-feature__desc">Passport and auto size, ready to print</span><span class="hub-feature__line">35 × 45 mm, with a print sheet</span></a></li>
+      <li class="cat-image"><a class="hub-feature cat-image" href="/tools/dv-photo-checker/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4zM12 11a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM8 16.5l2.8 2.5L16 14"/></svg></span><strong>DV Photo Checker</strong><span class="hub-feature__desc">Check and crop a photo for the DV form</span><span class="hub-feature__line hub-feature__line--group">Images</span></a></li>
     </ul>
     <div class="ad-spot" data-spot="page-end" hidden></div>
-    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-14">14 December 2026</time>.</p>
+    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-16">16 December 2026</time>.</p>
   </main>
 
   <footer class="footer">
     <nav class="footer__links" aria-label="Footer">
       <a href="/">Tools</a>
+      <a href="/games/">Games</a>
       <a href="/me/">Portfolio</a>
       <a href="/about/">About</a>
       <a href="/contact/">Contact</a>
@@ -416,9 +446,10 @@
     <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
   </footer>
 
-  <script src="/js/main.js?v=6c845eca" defer></script>
-  <script src="/js/zip.js?v=6c845eca" defer></script>
-  <script src="/js/tools/image-resizer.js?v=6c845eca" defer></script>
+  <script src="/js/main.js?v=c4eaab60" defer></script>
+  <script src="/js/zip.js?v=c4eaab60" defer></script>
+  <script src="/js/picked-list.js?v=c4eaab60" defer></script>
+  <script src="/js/tools/image-resizer.js?v=c4eaab60" defer></script>
 </body>
 
 </html>

@@ -1,0 +1,125 @@
+    <div class="doc__header">
+      <h1>Nepali Date Converter (BS to AD and AD to BS)</h1>
+    </div>
+    <p class="doc__intro">
+      Change a Bikram Sambat (BS) date into an English (AD) date, or the other way round. See the
+      day of the week and the date in Nepali digits, ready to copy into a form.
+    </p>
+
+    <form class="tool tool--split" id="nepali-date" novalidate onsubmit="return false">
+      <div class="tool__in">
+        <p class="tool__note" id="nd-today"></p>
+
+        <div class="field-row field-row--top">
+          <div class="field">
+            <label for="nd-bs">BS date (बि.सं.)</label>
+            <input type="text" id="nd-bs" inputmode="numeric" autocomplete="off" maxlength="10"
+              placeholder="YYYY-MM-DD" aria-describedby="nd-bs-hint">
+            <p class="field__hint" id="nd-bs-hint">For example 2052-04-30. Nepali digits work too.</p>
+          </div>
+          <div class="field">
+            <label for="nd-ad">AD date (English)</label>
+            <input type="date" id="nd-ad" min="1913-04-13" max="2034-04-13" aria-describedby="nd-ad-hint">
+            <p class="field__hint" id="nd-ad-hint">Type in either box and the other one fills in.</p>
+          </div>
+        </div>
+
+        <div class="tool__actions">
+          <button class="btn btn--sm btn--ghost" type="button" id="nd-today-btn">Use today's date</button>
+          <button class="btn btn--sm btn--ghost" type="button" id="nd-copy" disabled>Copy result</button>
+        </div>
+
+        <p class="tool__error" id="nd-error" role="alert"></p>
+
+      </div>
+      <div class="tool__out" aria-live="polite">
+        <dl class="stats stats--wide" aria-live="polite">
+          <div class="stat stat--accent stat--full">
+            <dt>BS date</dt>
+            <dd id="nd-out-bs">-</dd>
+          </div>
+          <div class="stat stat--full">
+            <dt>AD date</dt>
+            <dd id="nd-out-ad">-</dd>
+          </div>
+          <div class="stat">
+            <dt>In Nepali</dt>
+            <dd id="nd-out-ne">-</dd>
+          </div>
+          <div class="stat">
+            <dt>Day of the week</dt>
+            <dd id="nd-out-day">-</dd>
+          </div>
+        </dl>
+      </div>
+    </form>
+
+    <h2 id="how-to-use">How to use the date converter</h2>
+    <ul>
+      <li><strong>BS to AD:</strong> type the Nepali date in the BS box as year, month and day,
+        such as 2052-04-30 for 30 Shrawan 2052. The dashes appear as you type. You can also type
+        Nepali digits (२०५२-०४-३०) or use slashes.</li>
+      <li><strong>AD to BS:</strong> pick the English date in the AD box.</li>
+      <li>The result shows both dates in words, the BS date in Nepali, and the day of the week.
+        Everything is worked out in your browser.</li>
+    </ul>
+
+    <h2 id="months">BS months in order</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th class="num">No.</th><th>Month</th><th>In Nepali</th><th>Starts around (AD)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">1</td><td>Baisakh</td><td>बैशाख</td><td>mid April</td></tr>
+          <tr><td class="num">2</td><td>Jestha</td><td>जेठ</td><td>mid May</td></tr>
+          <tr><td class="num">3</td><td>Asar</td><td>असार</td><td>mid June</td></tr>
+          <tr><td class="num">4</td><td>Shrawan</td><td>साउन</td><td>mid July</td></tr>
+          <tr><td class="num">5</td><td>Bhadra</td><td>भदौ</td><td>mid August</td></tr>
+          <tr><td class="num">6</td><td>Asoj</td><td>असोज</td><td>mid September</td></tr>
+          <tr><td class="num">7</td><td>Kartik</td><td>कात्तिक</td><td>mid October</td></tr>
+          <tr><td class="num">8</td><td>Mangsir</td><td>मंसिर</td><td>mid November</td></tr>
+          <tr><td class="num">9</td><td>Poush</td><td>पुस</td><td>mid December</td></tr>
+          <tr><td class="num">10</td><td>Magh</td><td>माघ</td><td>mid January</td></tr>
+          <tr><td class="num">11</td><td>Falgun</td><td>फागुन</td><td>mid February</td></tr>
+          <tr><td class="num">12</td><td>Chaitra</td><td>चैत</td><td>mid March</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="how-it-works">How the conversion works</h2>
+    <p>
+      BS is about 56 years and 8 months ahead of AD, but there is no simple formula between them.
+      BS months are 29 to 32 days long, and the length of each month changes from year to year,
+      because it follows the sun's movement through the zodiac. So the converter uses a table of
+      month lengths for every BS year and counts days from a known starting point: 1 Baisakh 1970
+      BS was 13 April 1913 AD.
+    </p>
+    <p>
+      The month lengths up to Chaitra 2083 match the published Nepali calendar, and three
+      independent tables agree on them. For later years the calendar has not been officially
+      published yet, so the dates follow the usual projection and may move by a day once it is.
+    </p>
+
+    <h2 id="example">Worked example</h2>
+    <p>
+      2052-04-30 BS is 30 Shrawan 2052, which was <strong>Tuesday, 15 August 1995 AD</strong>. In
+      Nepali it is written २०५२ साउन ३०. Going the other way, 14 April 2026 AD was 1 Baisakh 2083 BS,
+      Nepali New Year's Day.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Which years can I convert?</strong> BS 1970 to 2090, which is 13 April 1913 to
+      13 April 2034 in AD.
+    </p>
+    <p>
+      <strong>Why does my document show a date one day different?</strong> Check that it was
+      converted correctly in the first place: older conversions were often done by hand. For dates
+      after Chaitra 2083, the official calendar may differ by a day from the projection used here.
+    </p>
+    <p>
+      <strong>How do I find my age from a BS date of birth?</strong> Use the
+      <a href="/tools/age-calculator/">age calculator</a> and choose BS. It gives your age in years,
+      months and days and your next BS birthday.
+    </p>

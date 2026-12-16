@@ -1,0 +1,104 @@
+    <div class="doc__header">
+      <h1>Bagh-Chal: Nepal&rsquo;s Tigers and Goats Game</h1>
+    </div>
+    <p class="doc__intro">
+      Play Nepal's traditional board game in your browser. Lead the goats and trap the tigers, or
+      play the tigers and hunt the goats. Play against the computer or with a friend on one device.
+    </p>
+
+    <form class="tool bc" id="baghchal" novalidate onsubmit="return false">
+      <div class="field-row">
+        <div class="field">
+          <label for="bc-mode">Player 1 plays</label>
+          <select id="bc-mode">
+            <option value="goat" selected>Goats vs Computer 1</option>
+            <option value="tiger">Tigers vs Computer 1</option>
+            <option value="two">Goats vs Player 2 (Tigers)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bc-level">Computer level</label>
+          <select id="bc-level">
+            <option value="0">Easy</option>
+            <option value="1" selected>Medium</option>
+            <option value="2">Hard</option>
+          </select>
+        </div>
+      </div>
+      <div class="g-speed bc-speed" id="bc-speed"></div>
+
+      <div class="g-players bc-players" id="bc-players"></div>
+      <p class="g-status bc-status" id="bc-status" role="status" aria-live="polite"></p>
+      <div class="bc-board" id="bc-board" role="group" aria-label="Bagh-Chal board"></div>
+
+      <dl class="stats bc-stats">
+        <div class="stat"><dt>Goats to place</dt><dd id="bc-left">20</dd></div>
+        <div class="stat stat--accent"><dt>Goats taken</dt><dd id="bc-taken">0 of 5</dd></div>
+        <div class="stat"><dt>Tiger moves</dt><dd id="bc-free">-</dd></div>
+      </dl>
+
+      <div class="g-actions bc-actions" id="bc-actions">
+        <button class="btn btn--sm" type="button" id="bc-new">New game</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="bc-undo" disabled>Take back</button>
+        <button type="button" class="btn btn--sm btn--ghost" data-sfx-toggle aria-pressed="true">🔊</button>
+        <button type="button" class="btn btn--sm btn--ghost" data-vibrate-toggle aria-pressed="true">📳</button>
+        <button type="button" class="btn btn--sm btn--ghost" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+      </div>
+      <div id="bc-results"></div>
+    </form>
+
+    <h2 id="rules">How to play</h2>
+    <ul>
+      <li><strong>The board:</strong> 25 points joined by lines. Pieces move along the lines,
+        including the diagonals where they are drawn.</li>
+      <li><strong>Start:</strong> the four tigers stand on the corners. The goats wait off the
+        board, 20 of them. Goats play first.</li>
+      <li><strong>Goats:</strong> on each turn, put one goat on any empty point. Only after all 20
+        are on the board can a goat move, one step along a line to an empty point. Goats cannot
+        jump.</li>
+      <li><strong>Tigers:</strong> move one step along a line to an empty point, or jump over a
+        goat next to them onto the empty point straight behind it. The jumped goat is taken.
+        Only one goat can be taken per turn.</li>
+      <li><strong>Winning:</strong> the tigers win by taking 5 goats. The goats win when no tiger
+        can move.</li>
+    </ul>
+
+    <h2 id="tips">Tips</h2>
+    <ul>
+      <li><strong>As the goats,</strong> fill the edges and corners first and keep goats in pairs
+        or lines, so there is never an empty point behind a goat that stands next to a tiger. Be
+        patient while placing: most goats are lost in the first twenty moves.</li>
+      <li><strong>As the tigers,</strong> stay in the middle where you have the most lines, keep
+        the tigers apart, and look for two goats you can threaten at once.</li>
+      <li>&ldquo;Tiger moves&rdquo; shows how close the goats are to winning: they need to bring
+        it to zero. Green dots on the board show where the piece you picked can go, and a red ring
+        marks a jump that takes a goat.</li>
+    </ul>
+
+    <h2 id="history">About the game</h2>
+    <p>
+      Bagh-Chal (बाघचाल, &ldquo;the moves of the tiger&rdquo;) has been played in Nepal for
+      centuries. Boards are often scratched into stone steps and temple courtyards, and played
+      with pebbles or brass pieces. It is a hunt game: one side has a few strong pieces, the other
+      many weak ones that must work together. With the best play from both sides, the game is a
+      draw, so a careful goat player can always hold out.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>How strong is the computer?</strong> On Easy it often makes careless moves. On Hard it
+      looks five moves ahead and is a real challenge for most players.
+    </p>
+    <p>
+      <strong>Can I take back a move?</strong> Yes. Press Take back. Against the computer it also
+      takes back the computer's reply, so it is your turn again.
+    </p>
+    <p>
+      <strong>Can I play with a friend?</strong> Yes. Under Player 1 plays, choose Goats vs Player 2
+      (Tigers) and pass the phone or share the screen. The results list counts each player's wins until you
+      close the page.
+    </p>
+    <p>
+      <strong>Does it work on a phone?</strong> Yes. Tap a piece, then tap where it should go. It
+      also works offline once the page has loaded.
+    </p>

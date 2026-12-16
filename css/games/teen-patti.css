@@ -1,0 +1,126 @@
+/* Teen Patti: the pot in the middle, each player's three cards in front of
+   their seat, and the action buttons under your hand. Uses css/games/cards.css. */
+
+.tp-mid { position: absolute; inset: 0; pointer-events: none; }
+.tp .ct-seat.is-packed { opacity: 0.55; }
+.tp .ct-seat.is-winner { background: rgba(255, 214, 102, 0.3); box-shadow: 0 0 0 2px #ffd666; }
+
+/* Other players' cards. */
+.tp-spot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  --cw: 44px;
+  --ch: 62px;
+  transition: opacity 0.25s;
+}
+.tp-fan { display: flex; }
+.tp-fan > .card + .card { margin-left: calc(var(--cw) * -0.45); }
+.tp .card.is-flip { animation: tp-flip 0.3s var(--ease-out); }
+.tp-spot.is-packed { opacity: 0.4; }
+.tp-spot.is-row { grid-auto-flow: column; align-items: center; gap: 4px; }
+.tp-spot.is-winner .card { box-shadow: 0 0 0 2px #ffd666, 0 4px 10px rgba(0, 0, 0, 0.35); }
+.tp-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.4);
+  color: #eaf6ef;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.tp-spot.is-winner .tp-tag { background: #ffd666; color: #3a2a00; font-weight: 700; }
+.tp-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ffd666;
+  box-shadow: inset 0 0 0 2px #c9971c;
+}
+@keyframes tp-flip { from { transform: rotateY(90deg); } }
+
+/* The pot. */
+.tp-pot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.28);
+  color: #eaf6ef;
+  text-align: center;
+  pointer-events: none;
+}
+.tp-pot b { font-size: 16px; font-variant-numeric: tabular-nums; }
+.tp-pot__stake { color: rgba(234, 246, 239, 0.85); font-size: 13px; white-space: nowrap; }
+.tp-stack { display: flex; flex-direction: column-reverse; align-items: center; min-height: 12px; margin-bottom: 2px; }
+.tp-stack i, .tp-fly {
+  display: block;
+  width: 30px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e0b234;
+  box-shadow: inset 0 -2px 0 #9c7414, 0 1px 1px rgba(0, 0, 0, 0.35);
+}
+.tp-stack i + i { margin-bottom: -4px; }
+.tp-stack i:nth-child(even) { background: #d2453d; box-shadow: inset 0 -2px 0 #8c231d, 0 1px 1px rgba(0, 0, 0, 0.35); }
+.tp-fly { position: absolute; z-index: 3; width: 20px; height: 20px; transform: translate(-50%, -50%); box-shadow: inset 0 0 0 3px #9c7414; pointer-events: none; }
+
+/* Your cards and the buttons. */
+.tp-bottom {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "hand mine" "hand actions";
+  align-items: center;
+  gap: 6px 16px;
+  min-width: 0;
+}
+.tp .tp-hand { grid-area: hand; width: auto; min-height: calc(var(--ch) + 6px); padding: 4px 0 0; justify-content: flex-start; }
+.tp .tp-hand > .card + .card { margin-left: 6px; }
+.tp .tp-hand.is-packed { opacity: 0.45; }
+.doc .tool .tp-mine { grid-area: mine; align-self: end; margin: 0; color: var(--light-slate); font-size: 14px; }
+.tp-actions { grid-area: actions; display: grid; grid-template-columns: repeat(6, minmax(0, auto)); justify-content: start; gap: 6px; }
+.tp-actions .btn { justify-content: center; min-height: 38px; white-space: nowrap; }
+.tp-actions .btn:disabled { opacity: 0.45; cursor: default; }
+.tp-ask__buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tp-ask__buttons .btn { justify-content: center; min-height: 40px; }
+.tp #tp-summary .ct-panel__note { margin-bottom: 6px; }
+
+@media only screen and (max-width: 860px) {
+  .tp-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media only screen and (max-width: 560px) {
+  .tp-spot { --cw: 32px; --ch: 46px; }
+  .tp-spot.is-under { transform: translate(-50%, 0); grid-auto-flow: column; align-items: center; gap: 4px; }
+  .tp .is-crowded .tp-spot { --cw: 28px; --ch: 40px; }
+  .tp-pot__limit { display: none; }
+  .tp-tag { padding: 0 5px; }
+  .tp-pot { padding: 4px 8px; }
+  .tp-pot b { font-size: 15px; }
+  .tp-bottom { grid-template-areas: "hand mine" "actions actions"; gap: 6px 10px; }
+  .tp .tp-hand > .card + .card { margin-left: 4px; }
+  .doc .tool .tp-mine { align-self: center; font-size: 13px; }
+  .tp-actions { gap: 5px; }
+  .tp-actions .btn { min-height: 36px; padding: 4px 6px; font-size: 13px; }
+}
+/* A phone turned sideways: hand and all six buttons on one row. */
+@media only screen and (orientation: landscape) and (max-height: 520px) {
+  .tp-spot { --cw: 30px; --ch: 42px; }
+  .tp-bottom { grid-template-areas: "hand mine" "hand actions"; gap: 2px 12px; }
+  .tp-actions { grid-template-columns: repeat(6, minmax(0, auto)); }
+  .tp-actions .btn { min-height: 34px; padding: 4px 9px; font-size: 13px; }
+  .tp-pot { padding: 3px 8px; }
+  .tp-stack { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tp .card.is-flip { animation: none; }
+}

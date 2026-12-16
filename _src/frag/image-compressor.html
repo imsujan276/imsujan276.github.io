@@ -9,8 +9,8 @@
     <form class="tool" id="image-compressor" novalidate onsubmit="return false">
       <div class="dropzone" id="ic-drop">
         <p class="dropzone__text">Drag and drop up to 10 pictures here, paste, or choose files.</p>
-        <label class="visually-hidden" for="ic-file">Choose images to compress</label>
-        <input type="file" id="ic-file" accept="image/jpeg,image/png,image/webp" multiple>
+        <label class="btn btn--sm" for="ic-file">Choose pictures</label>
+        <input type="file" id="ic-file" class="visually-hidden" aria-label="Choose images to compress" accept="image/jpeg,image/png,image/webp" multiple>
         <p class="field__hint">JPG, PNG or WebP. Nothing leaves your device.</p>
       </div>
 
@@ -40,7 +40,7 @@
 
       <p class="tool__error" id="ic-error" role="alert"></p>
 
-      <dl class="stats" aria-live="polite">
+      <dl id="ic-stats" class="stats" aria-live="polite">
         <div class="stat">
           <dt>Images</dt>
           <dd id="ic-count">-</dd>

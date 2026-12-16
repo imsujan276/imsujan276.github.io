@@ -14,6 +14,14 @@
   var resultsEl = $("ic-results");
   var errorEl = $("ic-error");
   var noteEl = $("ic-format-note");
+  var picked = window.PickedList(drop, {
+    results: $("ic-stats"),
+    max: 10,
+    onRemove: function (item) {
+      items = items.filter(function (x) { return x !== item; });
+      run();
+    }
+  });
 
   var EXT = { "image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp" };
   var NAME = { "image/jpeg": "JPEG", "image/png": "PNG", "image/webp": "WebP" };
@@ -241,6 +249,7 @@
   }
 
   function run() {
+    picked.render(items);
     var id = ++runId;
     var s = settings();
     errorEl.textContent = s.err;
@@ -352,6 +361,7 @@
     resultsEl.textContent = "";
     errorEl.textContent = "";
     setTotals(0, 0, 0);
+    picked.render(items);
   });
 
   formatEl.addEventListener("change", schedule);

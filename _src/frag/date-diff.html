@@ -1,0 +1,136 @@
+    <div class="doc__header">
+      <h1>Days Between Dates Calculator</h1>
+    </div>
+    <p class="doc__intro">
+      Count the days between two dates, with the weeks, months and working days, or add and take
+      away days from a date to find a deadline.
+    </p>
+
+    <form class="tool" id="date-diff" novalidate onsubmit="return false">
+      <h2 class="tool__subhead">Days between two dates</h2>
+      <div class="field-row">
+        <div class="field">
+          <label for="dd-from">Start date</label>
+          <input type="date" id="dd-from" min="0001-01-01" max="9999-12-31">
+        </div>
+        <div class="field">
+          <label for="dd-to">End date</label>
+          <input type="date" id="dd-to" min="0001-01-01" max="9999-12-31">
+        </div>
+        <div class="field">
+          <label for="dd-weekend">Weekly holiday</label>
+          <select id="dd-weekend">
+            <option value="6" selected>Saturday (Nepal)</option>
+            <option value="0,6">Saturday and Sunday</option>
+            <option value="5">Friday</option>
+            <option value="5,6">Friday and Saturday</option>
+          </select>
+        </div>
+      </div>
+      <div class="tool__actions">
+        <label class="check"><input type="checkbox" id="dd-incl"> Count the end date too</label>
+        <button class="btn btn--sm btn--ghost" type="button" id="dd-today">Start from today</button>
+      </div>
+
+      <p class="tool__error" id="dd-error" role="alert"></p>
+
+      <dl class="stats stats--wide" aria-live="polite">
+        <div class="stat stat--accent stat--full">
+          <dt>Difference</dt>
+          <dd id="dd-days">-</dd>
+        </div>
+        <div class="stat">
+          <dt>In years, months, days</dt>
+          <dd id="dd-ymd">-</dd>
+        </div>
+        <div class="stat">
+          <dt>In weeks</dt>
+          <dd id="dd-weeks">-</dd>
+        </div>
+        <div class="stat">
+          <dt>Working days</dt>
+          <dd id="dd-work">-</dd>
+        </div>
+        <div class="stat">
+          <dt>Holidays in between</dt>
+          <dd id="dd-off">-</dd>
+        </div>
+      </dl>
+      <p class="tool__note" id="dd-note"></p>
+
+      <h2 class="tool__subhead">Add or take away days</h2>
+      <div class="field-row">
+        <div class="field">
+          <label for="dd-base">Date</label>
+          <input type="date" id="dd-base" min="0001-01-01" max="9999-12-31">
+        </div>
+        <div class="field">
+          <label for="dd-n">Number of days</label>
+          <input type="number" id="dd-n" inputmode="numeric" step="1" placeholder="e.g. 90 or -30">
+        </div>
+        <div class="field">
+          <label for="dd-kind">Count</label>
+          <select id="dd-kind">
+            <option value="all" selected>Every day</option>
+            <option value="work">Working days only</option>
+          </select>
+        </div>
+      </div>
+      <p class="tool__error" id="dd-add-error" role="alert"></p>
+      <dl class="stats stats--wide" aria-live="polite">
+        <div class="stat stat--accent stat--full">
+          <dt>Result</dt>
+          <dd id="dd-result">-</dd>
+        </div>
+      </dl>
+    </form>
+
+    <h2 id="how-to-use">How to use the days calculator</h2>
+    <ul>
+      <li>Pick a start date and an end date. The number of days between them appears at once, with
+        the same span in years, months and days and in weeks.</li>
+      <li>Tick <strong>Count the end date too</strong> when both days should be counted, such as
+        for a leave application from Sunday to Friday (6 days, not 5).</li>
+      <li><strong>Working days</strong> leave out the weekly holiday you choose. Saturday is the
+        weekly holiday in Nepal; choose Saturday and Sunday for most other countries. Public
+        holidays are not known to the calculator, so take them away yourself.</li>
+      <li>To find a deadline, use <strong>Add or take away days</strong>: for example 90 days
+        from a visa date, or 35 days before an exam. Type a minus sign to go back in time.</li>
+    </ul>
+
+    <h2 id="how-counted">How the days are counted</h2>
+    <p>
+      The difference is the number of midnights between the two dates, which is how ages, loan
+      periods and notice periods are usually counted: from Monday to Tuesday is 1 day. Ticking
+      &ldquo;count the end date too&rdquo; adds one, so a single day counts as 1. Working days
+      follow the same rule.
+    </p>
+    <p>
+      The years, months and days are counted from the start date the same way as an age: a month
+      is complete when the calendar reaches the same day of the month again, and if that day does
+      not exist (31 April, for example) the last day of the month is used.
+    </p>
+
+    <h2 id="example">Worked example</h2>
+    <p>
+      From 1 January 2026 to 15 April 2026 is <strong>104 days</strong>, which is 3 months and 14
+      days, or 14 weeks and 6 days. With Saturday as the weekly holiday there are 89 working days
+      and 15 Saturdays in between. Counting the end date too makes it 105 days.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Does it handle leap years?</strong> Yes. Every date is turned into a day number on the
+      calendar, so 29 February is counted whenever it falls between the two dates.
+    </p>
+    <p>
+      <strong>Can I use Nepali (BS) dates?</strong> Convert them first with the
+      <a href="/tools/nepali-date-converter/">Nepali date converter</a>, then enter the AD dates
+      here. For an age from a BS date of birth, the <a href="/tools/age-calculator/">age
+      calculator</a> takes BS dates directly.
+    </p>
+    <p>
+      <strong>Why are public holidays not taken out?</strong> They change every year and differ
+      between countries and offices, so the calculator only knows the weekly holiday. Take your
+      public holidays away from the working days yourself.
+    </p>

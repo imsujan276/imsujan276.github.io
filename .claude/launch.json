@@ -9,6 +9,14 @@
         "4173"
       ],
       "port": 4173
+    },
+    {
+      "name": "rooms",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "_src/rooms/dev-server.mjs"
+      ],
+      "port": 8788
     }
   ]
 }

@@ -1,0 +1,262 @@
+/* Online play for the games (js/online.js): the "how to play" cards, the room lobby,
+   the room code and share buttons, and the connection label. Loaded with
+   "styles": ["online"] on a game page. Uses the colours from css/global.css, so it
+   follows the light and dark themes. */
+
+/* How to play: three big cards ------------------------------------------------------ */
+
+.ol-modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  gap: 10px;
+  margin: 0 0 14px;
+}
+.ol-mode {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 14px;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 12px;
+  background: var(--navy);
+  color: var(--light-slate);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+.ol-mode:hover { border-color: var(--line-strong); }
+.ol-mode:focus-visible { outline: 3px solid var(--green-bright); outline-offset: 2px; }
+.ol-mode[aria-pressed="true"] {
+  border-color: var(--green-bright);
+  background: var(--green-tint);
+  box-shadow: 0 0 0 1px var(--green-bright);
+}
+.ol-mode__icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: var(--slate);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ol-mode[aria-pressed="true"] .ol-mode__icon { stroke: var(--green-bright); }
+.ol-mode__text { display: grid; gap: 2px; min-width: 0; line-height: 1.3; }
+.ol-mode__text strong { color: var(--lightest-slate); font-size: 16px; }
+.ol-mode__text span { color: var(--slate); font-size: 13px; }
+
+/* Lobby ------------------------------------------------------------------------------ */
+
+.ol-lobby {
+  display: grid;
+  gap: 14px;
+  width: min(100%, 560px);
+  margin: 0 auto 8px;
+}
+.ol-lobby[hidden] { display: none; }
+.ol-start {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 18px 14px;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 14px;
+  background: var(--navy);
+}
+.ol-create { min-width: 200px; }
+.doc .tool .ol-or { margin: 0; color: var(--slate); font-size: 14px; }
+.ol-join { display: flex; gap: 8px; width: min(100%, 300px); }
+.tool .ol-code-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--light-navy);
+  color: var(--lightest-slate);
+  font: 600 22px/1 var(--text);
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.tool .ol-code-input::placeholder { color: var(--slate); opacity: 0.6; }
+.tool .ol-code-input:focus { outline: 2px solid var(--green-bright); outline-offset: 1px; border-color: var(--green-bright); }
+.ol-join__go { flex: none; min-width: 84px; }
+.doc .tool .ol-note { margin: 0; color: var(--slate); font-size: 13px; text-align: center; }
+
+.ol-msg {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 12px;
+  background: var(--raised);
+  text-align: center;
+}
+.ol-msg.is-bad { border-color: var(--bad); }
+.doc .tool .ol-msg p { margin: 0; color: var(--lightest-slate); font-size: 15px; line-height: 1.45; }
+
+/* The room: code in big letters and the share buttons. */
+.ol-room {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 16px 14px;
+  border: 1px solid var(--green-bright);
+  border-radius: 14px;
+  background: var(--green-tint);
+  text-align: center;
+}
+.doc .tool .ol-room__label { margin: 0; color: var(--slate); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.doc .tool .ol-room__code {
+  margin: 0;
+  color: var(--lightest-slate);
+  font: 700 46px/1.1 var(--text);
+  letter-spacing: 0.22em;
+  padding-left: 0.22em;   /* keeps the letters centred despite the spacing */
+  font-variant-numeric: tabular-nums;
+}
+.doc .tool .ol-room__hint { margin: 0 0 6px; color: var(--light-slate); font-size: 14px; }
+.ol-share { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.tool .ol-share .btn--sm { min-height: 40px; padding: 6px 14px; font-size: 15px; }
+.doc .tool a.ol-share__app { text-decoration: none; }
+.doc .tool a.ol-share--wa { border-color: #25d366; }
+.doc .tool a.ol-share--viber { border-color: #7360f2; }
+.doc .tool .ol-link {
+  max-width: 100%;
+  margin: 2px 0 0;
+  overflow: hidden;
+  color: var(--slate);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: all;
+}
+
+/* Players in the room. */
+.doc .tool .ol-seats { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.doc .tool .ol-seats li::before { content: none; display: none; }
+.doc .tool .ol-seats li { margin: 0; line-height: 1.3; }
+.doc .tool .ol-seat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 10px 6px 6px;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 999px;
+  background: var(--navy);
+}
+.doc .tool .ol-seat.is-empty { border-style: dashed; }
+.doc .tool .ol-seat.is-empty .ol-av { opacity: 0.35; }
+.doc .tool .ol-seat.is-away .ol-av { opacity: 0.55; }
+.ol-seat__name { flex: 1 1 auto; min-width: 0; overflow: hidden; color: var(--lightest-slate); font-size: 15px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.doc .tool .ol-seat.is-empty .ol-seat__name { color: var(--slate); font-weight: 500; }
+.ol-badge {
+  flex: none;
+  padding: 2px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--light-slate);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.ol-badge.is-wait { border-color: var(--warn); color: var(--warn); }
+.ol-seat__kick {
+  flex: none;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--slate);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.ol-seat__kick:hover { border-color: var(--bad); color: var(--bad); }
+
+.ol-av {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--av);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+.ol-av svg { width: 22px; height: 22px; fill: none; stroke: #10202e; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.doc .tool .ol-cpu { justify-self: center; font-size: 15px; }
+.ol-options .field-row { margin: 0; }
+.doc .tool .ol-hint { margin: 0; color: var(--light-slate); font-size: 15px; text-align: center; }
+.ol-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.ol-actions .btn { min-width: 150px; white-space: nowrap; }
+.ol-actions .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* Connection label: "Online · 2 players", "Reconnecting…". */
+.ol-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1px solid var(--green-bright);
+  border-radius: 999px;
+  color: var(--green-bright);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ol-chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.ol-chip.is-wait { border-color: var(--warn); color: var(--warn); }
+.ol-chip.is-wait::before { animation: ol-blink 1s ease-in-out infinite; }
+.ol-chip.is-off { border-color: var(--line-strong); color: var(--slate); }
+@keyframes ol-blink { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .ol-chip.is-wait::before { animation: none; } }
+
+@media only screen and (max-width: 560px) {
+  .ol-modes { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .ol-mode { min-height: 56px; padding: 8px 12px; }
+  .ol-mode__icon { width: 28px; height: 28px; }
+  .doc .tool .ol-room__code { font-size: 40px; }
+  .ol-actions .btn { flex: 1 1 140px; min-width: 0; padding: 10px 14px; font-size: 16px; }
+  .tool .ol-share .btn--sm { flex: 1 1 auto; }
+}
+
+/* Quick match ------------------------------------------------------------------- */
+
+.ol-quick { display: grid; gap: 6px; justify-items: center; text-align: center; }
+.ol-quick__btn { min-width: min(100%, 280px); min-height: 48px; justify-content: center; font-size: 17px; }
+.doc .tool .ol-quick__line { margin: 0; color: var(--slate); font-size: 14px; }
+.ol-queue {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 22px 16px;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 16px;
+  background: var(--navy);
+  text-align: center;
+}
+.ol-queue__spin {
+  width: 42px;
+  height: 42px;
+  border: 4px solid var(--lightest-navy);
+  border-top-color: var(--green-bright);
+  border-radius: 50%;
+  animation: ol-spin 0.9s linear infinite;
+}
+.ol-queue.is-done .ol-queue__spin { display: none; }
+@keyframes ol-spin { to { transform: rotate(360deg); } }
+.doc .tool .ol-queue__title { margin: 0; color: var(--lightest-slate); font-size: 18px; font-weight: 700; }
+.doc .tool .ol-queue__info { margin: 0; color: var(--light-slate); font-size: 14px; }
+.doc .tool .ol-queue__clock { margin: 0; color: var(--slate); font-size: 14px; font-variant-numeric: tabular-nums; }
+.ol-ways { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 4px; }
+.ol-room.is-quick .ol-share, .ol-room.is-quick .ol-link, .ol-room.is-quick .ol-room__hint { display: none; }
+@media (prefers-reduced-motion: reduce) { .ol-queue__spin { animation-duration: 3s; } }

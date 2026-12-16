@@ -6,51 +6,77 @@
       you have lived, and how long it is until your next birthday.
     </p>
 
-    <form class="tool" id="age" novalidate onsubmit="return false">
-      <div class="field-row">
-        <div class="field">
-          <label for="age-dob">Date of birth (AD)</label>
-          <input type="date" id="age-dob" min="0001-01-01" max="9999-12-31">
+    <form class="tool tool--split" id="age" novalidate onsubmit="return false">
+      <div class="tool__in">
+        <div class="tool__actions" role="radiogroup" aria-label="Calendar for the dates">
+          <label class="check"><input type="radio" name="age-cal" value="ad" checked> AD (English date)</label>
+          <label class="check"><input type="radio" name="age-cal" value="bs"> BS (Nepali date, बि.सं.)</label>
         </div>
-        <div class="field">
-          <label for="age-asof">Age as of (AD)</label>
-          <input type="date" id="age-asof" min="0001-01-01" max="9999-12-31">
+
+        <div class="field-row" id="age-ad">
+          <div class="field">
+            <label for="age-dob">Date of birth (AD)</label>
+            <input type="date" id="age-dob" min="0001-01-01" max="9999-12-31">
+          </div>
+          <div class="field">
+            <label for="age-asof">Age as of (AD)</label>
+            <input type="date" id="age-asof" min="0001-01-01" max="9999-12-31">
+          </div>
         </div>
+
+        <div class="field-row field-row--top" id="age-bs" hidden>
+          <div class="field">
+            <label for="age-dob-bs">Date of birth (BS)</label>
+            <input type="text" id="age-dob-bs" inputmode="numeric" autocomplete="off" maxlength="10"
+              placeholder="YYYY-MM-DD" aria-describedby="age-dob-bs-hint">
+            <p class="field__hint" id="age-dob-bs-hint">For example 2052-04-30</p>
+          </div>
+          <div class="field">
+            <label for="age-asof-bs">Age as of (BS)</label>
+            <input type="text" id="age-asof-bs" inputmode="numeric" autocomplete="off" maxlength="10"
+              placeholder="YYYY-MM-DD" aria-describedby="age-asof-bs-hint">
+            <p class="field__hint" id="age-asof-bs-hint"></p>
+          </div>
+        </div>
+
+        <div class="tool__actions">
+          <button class="btn btn--sm btn--ghost" type="button" id="age-today">Use today's date</button>
+        </div>
+
+        <p class="tool__error" id="age-error" role="alert"></p>
+
       </div>
-
-      <div class="tool__actions">
-        <button class="btn btn--sm btn--ghost" type="button" id="age-today">Use today's date</button>
+      <div class="tool__out" aria-live="polite">
+        <dl class="stats stats--wide" aria-live="polite">
+          <div class="stat stat--accent stat--full">
+            <dt>Exact age</dt>
+            <dd id="age-out">-</dd>
+          </div>
+          <div class="stat">
+            <dt>Total months</dt>
+            <dd id="age-months">-</dd>
+          </div>
+          <div class="stat">
+            <dt>Total weeks</dt>
+            <dd id="age-weeks">-</dd>
+          </div>
+          <div class="stat">
+            <dt>Total days</dt>
+            <dd id="age-days">-</dd>
+          </div>
+          <div class="stat">
+            <dt>Next birthday</dt>
+            <dd id="age-next">-</dd>
+          </div>
+        </dl>
+        <p class="tool__note" id="age-note"></p>
       </div>
-
-      <p class="tool__error" id="age-error" role="alert"></p>
-
-      <dl class="stats stats--wide" aria-live="polite">
-        <div class="stat stat--accent stat--full">
-          <dt>Exact age</dt>
-          <dd id="age-out">-</dd>
-        </div>
-        <div class="stat">
-          <dt>Total months</dt>
-          <dd id="age-months">-</dd>
-        </div>
-        <div class="stat">
-          <dt>Total weeks</dt>
-          <dd id="age-weeks">-</dd>
-        </div>
-        <div class="stat">
-          <dt>Total days</dt>
-          <dd id="age-days">-</dd>
-        </div>
-        <div class="stat">
-          <dt>Next birthday</dt>
-          <dd id="age-next">-</dd>
-        </div>
-      </dl>
-      <p class="tool__note" id="age-note"></p>
     </form>
 
     <h2 id="how-to-use">How to use the age calculator</h2>
     <ul>
+      <li>Choose <strong>AD</strong> for an English (Gregorian) date or <strong>BS</strong> for a
+        Nepali Bikram Sambat date, as written on a citizenship certificate or birth registration.</li>
       <li>Enter the date of birth.</li>
       <li>The &ldquo;as of&rdquo; date starts as today. Change it to find someone's age on a
         particular day, such as the closing date of a job application or an exam form.</li>
@@ -58,10 +84,11 @@
         uploaded or saved.</li>
     </ul>
     <p>
-      <strong>Dates must be in the Gregorian calendar (AD).</strong> This calculator does not
-      accept Bikram Sambat (BS) dates. If your date of birth is written in BS, as it is on many
-      Nepali documents, convert it to AD first and then enter it here. Typing a BS date such as
-      2052-05-01 straight into the box would be read as the year 2052 AD and give a wrong answer.
+      <strong>AD or BS?</strong> Pick the calendar your date of birth is written in. In BS mode the
+      age is counted in Nepali months, so your birthday is the same BS day each year, and the
+      calculator also shows the matching AD date. BS dates from 1970 to 2090 can be used. Month
+      lengths up to Chaitra 2083 come from the published calendar; later years follow the usual
+      projected calendar and may move by a day when the official one comes out.
     </p>
 
     <h2 id="method">How the age is worked out</h2>
@@ -110,8 +137,15 @@
       uses is explained above.
     </p>
     <p>
-      <strong>Can I convert a BS date of birth here?</strong> No. This page works only with AD
-      dates. Use a BS to AD date converter first, then enter the AD date.
+      <strong>Can I use a BS date of birth here?</strong> Yes. Choose BS at the top and type the
+      date as year, month and day, such as 2052-04-30. Nepali digits (२०५२-०४-३०) and slashes work
+      too. The result shows your age in BS years, months and days, your next BS
+      birthday, and the same dates in AD.
+    </p>
+    <p>
+      <strong>Why is my age in BS a few days different from my age in AD?</strong> BS months are 29
+      to 32 days long and do not line up with AD months, so the leftover days can differ. The
+      years, and the total number of days lived, are the same either way.
     </p>
     <p>
       <strong>How far back can I go?</strong> Any date from year 1 AD onwards. Dates before the

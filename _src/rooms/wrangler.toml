@@ -1,0 +1,49 @@
+name = "game-rooms"
+main = "rooms.js"
+compatibility_date = "2026-06-01"
+workers_dev = false
+
+# Only the room addresses are handled here. Everything else stays on GitHub Pages.
+[[routes]]
+pattern = "sujangainju.com.np/api/rooms*"
+zone_name = "sujangainju.com.np"
+
+# Each visitor may make about 20 requests a minute to create, join or reconnect.
+# Messages inside a room are not limited here (the room limits those itself).
+[[ratelimits]]
+name = "VISITORS"
+namespace_id = "1002"
+
+  [ratelimits.simple]
+  limit = 20
+  period = 60
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+[[durable_objects.bindings]]
+name = "BUDGET"
+class_name = "Budget"
+
+# Quick match: a queue for each game and number of players.
+[[durable_objects.bindings]]
+name = "MATCH"
+class_name = "Match"
+
+# SQLite storage is the only kind the free plan allows.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room", "Budget"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Match"]
+
+[vars]
+# Operations a day (Worker and Durable Object requests counted together). The free plan
+# allows 100,000 of each a day, shared with the page opener, so stay at 40% or less.
+# "0" turns online play off on the server.
+DAILY_BUDGET = "40000"
+# Rooms open at the same time.
+MAX_ROOMS = "20"

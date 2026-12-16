@@ -6,64 +6,68 @@
       category it falls in, and find the healthy weight range for your height.
     </p>
 
-    <form class="tool" id="bmi" novalidate onsubmit="return false">
-      <div class="field-row">
-        <div class="field">
-          <label for="bmi-units">Units</label>
-          <select id="bmi-units">
-            <option value="metric" selected>Metric (cm, kg)</option>
-            <option value="imperial">Imperial (ft and in, lb)</option>
-          </select>
-        </div>
-      </div>
-
-      <div id="bmi-metric">
+    <form class="tool tool--split" id="bmi" novalidate onsubmit="return false">
+      <div class="tool__in">
         <div class="field-row">
           <div class="field">
-            <label for="bmi-cm">Height (cm)</label>
-            <input type="number" id="bmi-cm" inputmode="decimal" min="0" step="any" placeholder="e.g. 170">
-          </div>
-          <div class="field">
-            <label for="bmi-kg">Weight (kg)</label>
-            <input type="number" id="bmi-kg" inputmode="decimal" min="0" step="any" placeholder="e.g. 65">
+            <label for="bmi-units">Units</label>
+            <select id="bmi-units">
+              <option value="metric" selected>Metric (cm, kg)</option>
+              <option value="imperial">Imperial (ft and in, lb)</option>
+            </select>
           </div>
         </div>
+
+        <div id="bmi-metric">
+          <div class="field-row">
+            <div class="field">
+              <label for="bmi-cm">Height (cm)</label>
+              <input type="number" id="bmi-cm" inputmode="decimal" min="0" step="any" placeholder="e.g. 170">
+            </div>
+            <div class="field">
+              <label for="bmi-kg">Weight (kg)</label>
+              <input type="number" id="bmi-kg" inputmode="decimal" min="0" step="any" placeholder="e.g. 65">
+            </div>
+          </div>
+        </div>
+
+        <div id="bmi-imperial" hidden>
+          <div class="field-row">
+            <div class="field">
+              <label for="bmi-ft">Height (ft)</label>
+              <input type="number" id="bmi-ft" inputmode="numeric" min="0" step="1" placeholder="e.g. 5">
+            </div>
+            <div class="field">
+              <label for="bmi-in">+ inches</label>
+              <input type="number" id="bmi-in" inputmode="decimal" min="0" max="11.99" step="any" placeholder="e.g. 7">
+            </div>
+            <div class="field">
+              <label for="bmi-lb">Weight (lb)</label>
+              <input type="number" id="bmi-lb" inputmode="decimal" min="0" step="any" placeholder="e.g. 150">
+            </div>
+          </div>
+        </div>
+
+        <p class="tool__error" id="bmi-error" role="alert"></p>
+
       </div>
-
-      <div id="bmi-imperial" hidden>
-        <div class="field-row">
-          <div class="field">
-            <label for="bmi-ft">Height (ft)</label>
-            <input type="number" id="bmi-ft" inputmode="numeric" min="0" step="1" placeholder="e.g. 5">
+      <div class="tool__out" aria-live="polite">
+        <dl class="stats" aria-live="polite">
+          <div class="stat stat--accent">
+            <dt>BMI</dt>
+            <dd id="bmi-out">-</dd>
           </div>
-          <div class="field">
-            <label for="bmi-in">+ inches</label>
-            <input type="number" id="bmi-in" inputmode="decimal" min="0" max="11.99" step="any" placeholder="e.g. 7">
+          <div class="stat">
+            <dt>WHO category</dt>
+            <dd id="bmi-cat">-</dd>
           </div>
-          <div class="field">
-            <label for="bmi-lb">Weight (lb)</label>
-            <input type="number" id="bmi-lb" inputmode="decimal" min="0" step="any" placeholder="e.g. 150">
+          <div class="stat">
+            <dt>Healthy weight</dt>
+            <dd id="bmi-range">-</dd>
           </div>
-        </div>
+        </dl>
+        <p class="tool__note" id="bmi-note"></p>
       </div>
-
-      <p class="tool__error" id="bmi-error" role="alert"></p>
-
-      <dl class="stats" aria-live="polite">
-        <div class="stat stat--accent">
-          <dt>BMI</dt>
-          <dd id="bmi-out">-</dd>
-        </div>
-        <div class="stat">
-          <dt>WHO category</dt>
-          <dd id="bmi-cat">-</dd>
-        </div>
-        <div class="stat">
-          <dt>Healthy weight</dt>
-          <dd id="bmi-range">-</dd>
-        </div>
-      </dl>
-      <p class="tool__note" id="bmi-note"></p>
     </form>
 
     <h2 id="how-to-use">How to use the BMI calculator</h2>

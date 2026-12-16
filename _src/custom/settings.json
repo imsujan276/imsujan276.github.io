@@ -1,6 +1,7 @@
 {
   "ad_label": "Advertisements",
   "open_by_address": true,
+  "online_play": true,
   "no_ads_on": ["/me/", "/about/", "/contact/", "/terms/", "/privacy-policy/*"],
   "turn_off": {
     "/tools/example-tool/": ["below-intro"]

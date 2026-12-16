@@ -6,42 +6,46 @@
       amount before VAT, the VAT itself and the total.
     </p>
 
-    <form class="tool" id="vat" novalidate onsubmit="return false">
-      <div class="field-row field-row--tight">
-        <div class="field">
-          <label for="vat-mode">Calculation</label>
-          <select id="vat-mode">
-            <option value="add" selected>Add VAT to a price</option>
-            <option value="extract">Extract VAT from a VAT-inclusive price</option>
-          </select>
+    <form class="tool tool--split" id="vat" novalidate onsubmit="return false">
+      <div class="tool__in">
+        <div class="field-row field-row--tight">
+          <div class="field">
+            <label for="vat-mode">Calculation</label>
+            <select id="vat-mode">
+              <option value="add" selected>Add VAT to a price</option>
+              <option value="extract">Extract VAT from a VAT-inclusive price</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="vat-amount" id="vat-amount-label">Price before VAT (Rs.)</label>
+            <input type="text" id="vat-amount" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,000">
+          </div>
+          <div class="field">
+            <label for="vat-rate">VAT rate (%)</label>
+            <input type="number" id="vat-rate" inputmode="decimal" min="0" max="100" step="any" value="13">
+          </div>
         </div>
-        <div class="field">
-          <label for="vat-amount" id="vat-amount-label">Price before VAT (Rs.)</label>
-          <input type="text" id="vat-amount" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,000">
-        </div>
-        <div class="field">
-          <label for="vat-rate">VAT rate (%)</label>
-          <input type="number" id="vat-rate" inputmode="decimal" min="0" max="100" step="any" value="13">
-        </div>
+
+        <p class="tool__error" id="vat-error" role="alert"></p>
+
       </div>
-
-      <p class="tool__error" id="vat-error" role="alert"></p>
-
-      <dl class="stats" aria-live="polite">
-        <div class="stat">
-          <dt>Amount before VAT</dt>
-          <dd id="vat-net">-</dd>
-        </div>
-        <div class="stat">
-          <dt>VAT</dt>
-          <dd id="vat-tax">-</dd>
-        </div>
-        <div class="stat stat--accent">
-          <dt>Total with VAT</dt>
-          <dd id="vat-total">-</dd>
-        </div>
-      </dl>
-      <p class="tool__note mono" id="vat-formula"></p>
+      <div class="tool__out" aria-live="polite">
+        <dl class="stats" aria-live="polite">
+          <div class="stat">
+            <dt>Amount before VAT</dt>
+            <dd id="vat-net">-</dd>
+          </div>
+          <div class="stat">
+            <dt>VAT</dt>
+            <dd id="vat-tax">-</dd>
+          </div>
+          <div class="stat stat--accent">
+            <dt>Total with VAT</dt>
+            <dd id="vat-total">-</dd>
+          </div>
+        </dl>
+        <p class="tool__note mono" id="vat-formula"></p>
+      </div>
     </form>
 
     <h2 id="how-to-use">How to use the VAT calculator</h2>

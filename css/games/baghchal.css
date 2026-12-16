@@ -1,0 +1,117 @@
+/* Bagh-Chal (/games/baghchal/). Loaded only on that page, after game-ui.css. */
+
+.bc .field-row { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+.doc .tool.bc > .bc-players { margin-bottom: 12px; }
+.doc .tool.bc > .bc-status { margin-bottom: 12px; }
+
+.bc-board {
+  position: relative;
+  width: min(100%, 520px);
+  aspect-ratio: 1;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #c79a5b, #a87a3f);
+  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.15), 0 14px 30px -18px var(--navy-shadow);
+}
+.doc .tool.bc > .bc-board { margin: 0 auto 18px; }
+.bc-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bc-lines line { stroke: #4a3316; stroke-width: 0.7; stroke-linecap: round; }
+.bc-point {
+  position: absolute;
+  width: 15%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: clamp(24px, 7vw, 40px);
+  line-height: 1;
+  cursor: pointer;
+  transition: box-shadow 0.15s, background-color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+/* The point itself: a small dark dot where lines meet. */
+.bc-point::before {
+  content: "";
+  position: absolute;
+  width: 16%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #4a3316;
+  transition: width 0.15s, background-color 0.15s;
+}
+.bc-point.is-tiger::before, .bc-point.is-goat::before { display: none; }
+.bc-point.is-tiger, .bc-point.is-goat { background: rgba(255, 248, 235, 0.88); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35); }
+.bc-point.is-tiger { background: #ffe4b8; }
+
+/* Where a goat can be placed, and where a picked piece can go. */
+.bc-point.is-open::before { width: 24%; background: rgba(31, 157, 107, 0.55); }
+.bc-point.is-open:hover::before, .bc-point.is-target::before { width: 34%; background: #1f9d6b; }
+.bc-point.is-target { box-shadow: 0 0 0 2px rgba(31, 157, 107, 0.6); }
+.bc-point.is-jump::before { background: #c62828; }
+.bc-point.is-jump { box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.75); }
+.bc-point.is-prey { box-shadow: 0 0 0 3px #c62828, 0 3px 8px rgba(0, 0, 0, 0.35); }
+
+/* Pieces that can move: a soft ring. The picked piece: a solid one. */
+.bc-point.is-movable { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.75), 0 3px 8px rgba(0, 0, 0, 0.35); }
+.bc-point.is-picked { outline: 3px solid #1f9d6b; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(31, 157, 107, 0.35), 0 3px 8px rgba(0, 0, 0, 0.35); }
+
+/* The last move: where it came from, where it went and any goat taken. */
+.bc-point.is-last { box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0, 0, 0, 0.35); }
+.bc-point.is-from::before { width: 26%; background: transparent; border: 2px dashed #ffd54f; }
+.bc-point.is-took::after {
+  content: "";
+  position: absolute;
+  width: 46%;
+  aspect-ratio: 1;
+  border: 2px dashed #c62828;
+  border-radius: 50%;
+}
+.bc-point.is-last.is-goat, .bc-point.is-last.is-tiger { animation: bc-land 0.25s var(--ease-out, ease-out); }
+@keyframes bc-land { from { transform: translate(-50%, -50%) scale(0.8); } }
+
+.bc-point:focus-visible { outline: 3px solid var(--green-bright); outline-offset: 2px; }
+.bc-board.is-over .bc-point, .bc-board.is-waiting .bc-point { cursor: default; }
+.bc-board.is-over .bc-point:not(.is-tiger):not(.is-goat)::before { width: 16%; background: #4a3316; }
+
+.doc .tool.bc > .bc-stats { max-width: 520px; margin-left: auto; margin-right: auto; }
+.doc .tool.bc > .g-results,
+.doc .tool.bc > .g-ask { max-width: 520px; margin-left: auto; margin-right: auto; }
+
+@media only screen and (max-width: 560px) {
+  .bc-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .bc-stats .stat { padding: 8px 10px; }
+  .bc-stats .stat dt { font-size: 13px; }
+  .bc-stats .stat dd { font-size: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bc-point, .bc-point::before { transition: none; }
+  .bc-point.is-last.is-goat, .bc-point.is-last.is-tiger { animation: none; }
+}
+
+/* Full screen: players, status, board and buttons, centred; setup and results hidden. */
+.bc.fx-max { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.doc .tool.bc.fx-max > * { width: min(100%, 720px); margin: 0; }
+.bc.fx-max > .field-row, .bc.fx-max > .bc-speed, .bc.fx-max > #bc-results { display: none; }
+.doc .tool.bc.fx-max > .bc-board { width: min(100%, calc(100dvh - 290px), 720px); min-width: 220px; }
+.bc.fx-max .bc-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Full screen on a phone turned sideways: board on the left, the rest on the right. */
+@media only screen and (orientation: landscape) and (max-height: 520px) {
+  .bc.fx-max { display: grid; grid-template-columns: calc(100dvh - 24px) minmax(200px, 300px); grid-auto-rows: min-content; align-content: center; justify-content: center; column-gap: 18px; row-gap: 8px; }
+  .doc .tool.bc.fx-max > * { grid-column: 2; width: 100%; }
+  .doc .tool.bc.fx-max > .bc-board { grid-column: 1; grid-row: 1 / span 6; width: 100%; min-width: 0; }
+}
+
+/* Focused (full screen or sideways): small stats in one row, slim buttons. */
+@media only screen and (orientation: landscape) and (max-height: 520px) {
+  .bc.fx-max .bc-stats { gap: 6px; }
+  .bc.fx-max .bc-stats .stat { padding: 4px 8px; }
+  .bc.fx-max .bc-stats dt { font-size: 13px; line-height: 1.2; }
+  .bc.fx-max .bc-stats dd { font-size: 17px; }
+  .bc.fx-max .g-actions .btn { min-height: 36px; padding: 4px 10px; font-size: 14px; }
+  .doc .tool.bc.fx-max .g-status { font-size: 15px; margin: 0; }
+}

@@ -6,106 +6,110 @@
       or 2082/83. See the tax for the year, the monthly amount and how each band adds up.
     </p>
 
-    <form class="tool" id="tax" novalidate onsubmit="return false">
-      <fieldset>
-        <legend>Your income</legend>
-        <div class="field-row">
-          <div class="field">
-            <label for="tax-year">Fiscal year</label>
-            <select id="tax-year">
-              <option value="2083" selected>2083/84 (current)</option>
-              <option value="2082">2082/83 (last year)</option>
-            </select>
+    <form class="tool tool--split" id="tax" novalidate onsubmit="return false">
+      <div class="tool__in">
+        <fieldset>
+          <legend>Your income</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="tax-year">Fiscal year</label>
+              <select id="tax-year">
+                <option value="2083" selected>2083/84 (current)</option>
+                <option value="2082">2082/83 (last year)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="tax-status">You are filing as</label>
+              <select id="tax-status">
+                <option value="single" selected>Single</option>
+                <option value="couple">Married</option>
+              </select>
+            </div>
           </div>
-          <div class="field">
-            <label for="tax-status">You are filing as</label>
-            <select id="tax-status">
-              <option value="single" selected>Single</option>
-              <option value="couple">Married</option>
-            </select>
+          <div class="field-row field-row--tight">
+            <div class="field">
+              <label for="tax-income">Salary before tax (Rs.)</label>
+              <input type="text" id="tax-income" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,00,000">
+            </div>
+            <div class="field">
+              <label for="tax-period">Salary is</label>
+              <select id="tax-period">
+                <option value="12" selected>Per month</option>
+                <option value="1">Per year</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="tax-bonus">Yearly bonus (Rs.)</label>
+              <input type="text" id="tax-bonus" inputmode="decimal" autocomplete="off" placeholder="0">
+            </div>
           </div>
-        </div>
-        <div class="field-row field-row--tight">
-          <div class="field">
-            <label for="tax-income">Salary before tax (Rs.)</label>
-            <input type="text" id="tax-income" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,00,000">
-          </div>
-          <div class="field">
-            <label for="tax-period">Salary is</label>
-            <select id="tax-period">
-              <option value="12" selected>Per month</option>
-              <option value="1">Per year</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="tax-bonus">Yearly bonus (Rs.)</label>
-            <input type="text" id="tax-bonus" inputmode="decimal" autocomplete="off" placeholder="0">
-          </div>
-        </div>
-        <p class="tool__note" id="tax-status-note"></p>
-      </fieldset>
+          <p class="tool__note" id="tax-status-note"></p>
+        </fieldset>
 
-      <fieldset>
-        <legend>Deductions for the year (optional)</legend>
-        <div class="field-row">
-          <div class="field">
-            <label for="tax-ret">SSF, EPF and CIT (Rs.)</label>
-            <input type="text" id="tax-ret" inputmode="decimal" placeholder="0" autocomplete="off">
+        <fieldset>
+          <legend>Deductions for the year (optional)</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="tax-ret">SSF, EPF and CIT (Rs.)</label>
+              <input type="text" id="tax-ret" inputmode="decimal" placeholder="0" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="tax-life">Life insurance (Rs.)</label>
+              <input type="text" id="tax-life" inputmode="decimal" placeholder="0" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="tax-health">Health insurance (Rs.)</label>
+              <input type="text" id="tax-health" inputmode="decimal" placeholder="0" autocomplete="off">
+            </div>
+            <div class="field" id="tax-school-field">
+              <label for="tax-school">School fees (Rs.)</label>
+              <input type="text" id="tax-school" inputmode="decimal" placeholder="0" autocomplete="off">
+            </div>
           </div>
-          <div class="field">
-            <label for="tax-life">Life insurance (Rs.)</label>
-            <input type="text" id="tax-life" inputmode="decimal" placeholder="0" autocomplete="off">
+          <div class="check-list">
+            <label class="check"><input type="checkbox" id="tax-ssf"> I pay into the Social Security Fund (SSF) or Pension Fund</label>
+            <label class="check"><input type="checkbox" id="tax-woman"> I am a woman and salary is my only income</label>
           </div>
-          <div class="field">
-            <label for="tax-health">Health insurance (Rs.)</label>
-            <input type="text" id="tax-health" inputmode="decimal" placeholder="0" autocomplete="off">
-          </div>
-          <div class="field" id="tax-school-field">
-            <label for="tax-school">School fees (Rs.)</label>
-            <input type="text" id="tax-school" inputmode="decimal" placeholder="0" autocomplete="off">
-          </div>
-        </div>
-        <div class="check-list">
-          <label class="check"><input type="checkbox" id="tax-ssf"> I pay into the Social Security Fund (SSF) or Pension Fund</label>
-          <label class="check"><input type="checkbox" id="tax-woman"> I am a woman and salary is my only income</label>
-        </div>
-      </fieldset>
+        </fieldset>
 
-      <p class="tool__error" id="tax-error" role="alert"></p>
+        <p class="tool__error" id="tax-error" role="alert"></p>
 
-      <dl class="stats stats--wide" aria-live="polite">
-        <div class="stat stat--accent">
-          <dt>Tax for the year</dt>
-          <dd id="tax-total">-</dd>
-        </div>
-        <div class="stat">
-          <dt>Tax per month</dt>
-          <dd id="tax-monthly">-</dd>
-        </div>
-        <div class="stat">
-          <dt>Taxable income</dt>
-          <dd id="tax-taxable">-</dd>
-        </div>
-        <div class="stat">
-          <dt>Share of income</dt>
-          <dd id="tax-share">-</dd>
-        </div>
-      </dl>
-
-      <div class="table-scroll table-scroll--full">
-        <table>
-          <thead>
-            <tr>
-              <th>Income band</th>
-              <th class="num">Rate</th>
-              <th class="num">Your income in band</th>
-              <th class="num">Tax</th>
-            </tr>
-          </thead>
-          <tbody id="tax-bands"></tbody>
-        </table>
       </div>
-      <p class="tool__note" id="tax-note"></p>
+      <div class="tool__out" aria-live="polite">
+        <dl class="stats stats--wide" aria-live="polite">
+          <div class="stat stat--accent">
+            <dt>Tax for the year</dt>
+            <dd id="tax-total">-</dd>
+          </div>
+          <div class="stat">
+            <dt>Tax per month</dt>
+            <dd id="tax-monthly">-</dd>
+          </div>
+          <div class="stat">
+            <dt>Taxable income</dt>
+            <dd id="tax-taxable">-</dd>
+          </div>
+          <div class="stat">
+            <dt>Share of income</dt>
+            <dd id="tax-share">-</dd>
+          </div>
+        </dl>
+
+        <div class="table-scroll table-scroll--full">
+          <table>
+            <thead>
+              <tr>
+                <th>Income band</th>
+                <th class="num">Rate</th>
+                <th class="num">Your income in band</th>
+                <th class="num">Tax</th>
+              </tr>
+            </thead>
+            <tbody id="tax-bands"></tbody>
+          </table>
+        </div>
+        <p class="tool__note" id="tax-note"></p>
+      </div>
     </form>
 
     <h2 id="how-to-use">How to use it</h2>

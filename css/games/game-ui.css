@@ -1,0 +1,159 @@
+/* Shared pieces for the board games (Bagh-Chal, Tic-Tac-Toe, Snakes and
+   Ladders): avatars, player labels, the "new game?" question and the results.
+   Loaded only on those pages, with js/game-ui.js. */
+
+/* Avatars ----------------------------------------------------------------------- */
+
+.gav {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--av);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+.gav svg { width: 22px; height: 22px; fill: none; stroke: #10202e; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Player labels ------------------------------------------------------------------- */
+
+.g-players { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.g-player {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 6px 14px 6px 6px;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 999px;
+  background: var(--navy);
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+.g-player__text { display: grid; min-width: 0; line-height: 1.2; }
+.g-player strong { overflow: hidden; color: var(--lightest-slate); font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+.g-player__badge { color: var(--slate); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.g-player__badge:empty { display: none; }
+.g-player.is-turn { border-color: var(--green-bright); background: var(--green-tint); box-shadow: 0 0 0 1px var(--green-bright); }
+.g-player.is-turn .gav { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5), 0 0 0 3px var(--green-bright); animation: g-glow 1.4s ease-in-out infinite; }
+.g-player.is-winner { border-color: var(--warn); box-shadow: 0 0 0 1px var(--warn); }
+.g-player.is-winner .gav { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5), 0 0 0 3px var(--warn); }
+@keyframes g-glow { 50% { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5), 0 0 0 6px color-mix(in srgb, var(--green-bright) 30%, transparent); } }
+
+/* Status line --------------------------------------------------------------------- */
+
+.doc .tool .g-status {
+  min-height: 1.5em;
+  color: var(--lightest-slate);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+}
+.doc .tool .g-status.is-thinking { color: var(--light-slate); font-weight: 500; }
+.doc .tool .g-status.is-over { color: var(--green-bright); }
+.doc .tool .g-status.is-lost { color: var(--warn); }
+
+/* Turn timer setting (drawn by js/sfx.js): Auto, Off, Relaxed, Normal, Fast. */
+.g-speed.fx-speed { margin: 0 0 14px; }
+
+/* Controls row: buttons with the sound switch. */
+.g-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
+.tool .g-actions [data-sfx-toggle],
+.tool .g-actions [data-vibrate-toggle] { min-width: 44px; padding-left: 10px; padding-right: 10px; font-size: 18px; }
+
+/* "Start a new game?" ------------------------------------------------------------- */
+
+.doc .tool .g-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--warn);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--warn) 10%, transparent);
+}
+.doc .tool .g-ask__text { margin: 0; color: var(--lightest-slate); font-size: 16px; font-weight: 600; }
+.g-ask__btns { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Results ------------------------------------------------------------------------- */
+
+.g-results {
+  padding: 12px;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 12px;
+  background: var(--navy);
+}
+.g-results__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.doc .tool .g-results__title { margin: 0; color: var(--lightest-slate); font-size: 17px; font-weight: 700; }
+.tool .g-results .g-results__clear { min-height: 36px; padding: 0 12px; font-size: 14px; }
+
+.doc .tool ul.g-tally { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; padding: 0; }
+.doc .tool ul.g-tally li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 3px 10px 3px 3px;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 999px;
+  background: var(--light-navy);
+  color: var(--light-slate);
+  font-size: 14px;
+  line-height: 1.3;
+}
+.doc .tool ul.g-tally li::before { content: none; }
+.doc .tool ul.g-tally li.g-tally__draws { padding-left: 10px; min-height: 32px; }
+.g-tally .gav { width: 24px; height: 24px; }
+.g-tally .gav svg { width: 16px; height: 16px; }
+.g-tally b { color: var(--lightest-slate); font-variant-numeric: tabular-nums; }
+
+.g-results__scroll {
+  max-height: 240px;
+  overflow: auto;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 10px;
+  background: var(--light-navy);
+  overscroll-behavior: contain;
+}
+.g-results__scroll:focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
+.doc .tool table.g-results__table { width: 100%; min-width: 0; margin: 0; border-collapse: separate; border-spacing: 0; font-size: 15px; }
+.doc .tool .g-results__table th,
+.doc .tool .g-results__table td { padding: 7px 10px; vertical-align: middle; }
+.doc .tool .g-results__table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  background: var(--raised);
+  font-size: 13px;
+  border-bottom: 1px solid var(--lightest-navy);
+}
+.doc .tool .g-results__table th:first-child,
+.doc .tool .g-results__table td:first-child { width: 3.6em; color: var(--slate); text-align: left; }
+.doc .tool .g-results__table td:last-child { width: 4.4em; }
+.g-results__who { display: inline-flex; align-items: center; gap: 7px; color: var(--lightest-slate); }
+.g-results__who .gav { width: 22px; height: 22px; }
+.g-results__who .gav svg { width: 15px; height: 15px; }
+.doc .tool .g-results__empty { margin: 0; padding: 12px; color: var(--slate); font-size: 15px; text-align: center; }
+.g-results__empty[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .g-player, .g-player .gav { transition: none; animation: none !important; }
+}
+
+/* Phones: keep the game buttons on one line. */
+@media only screen and (max-width: 420px) {
+  .g-actions { gap: 6px; }
+  .doc .tool .g-results__table th,
+  .doc .tool .g-results__table td { padding: 6px 8px; font-size: 14px; }
+  .doc .tool .g-results__table thead th { font-size: 13px; }
+  .doc .tool .g-results__table td:last-child { width: 3.6em; }
+  .tool .g-actions .btn--sm { padding-left: 12px; padding-right: 12px; font-size: 15px; }
+  .g-speed .fx-speed__opt { padding-left: 9px; padding-right: 9px; font-size: 13px; }
+  .tool .g-actions [data-sfx-toggle],
+  .tool .g-actions [data-vibrate-toggle] { min-width: 40px; padding-left: 8px; padding-right: 8px; font-size: 17px; }
+}

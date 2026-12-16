@@ -1,0 +1,102 @@
+    <div class="doc__header">
+      <h1>Preeti to Unicode Converter (Nepal)</h1>
+    </div>
+    <p class="doc__intro">
+      Turn text typed in the Preeti font into Nepali Unicode that works on websites, phones, email
+      and social media, or turn Unicode back into Preeti for old documents.
+    </p>
+
+    <form class="tool" id="preeti" novalidate onsubmit="return false">
+      <div class="tool__actions" role="radiogroup" aria-label="Direction">
+        <label class="check"><input type="radio" name="pr-dir" value="unicode" checked> Preeti &rarr; Unicode</label>
+        <label class="check"><input type="radio" name="pr-dir" value="preeti"> Unicode &rarr; Preeti</label>
+      </div>
+
+      <div class="field-row field-row--top pr-boxes">
+        <div class="field">
+          <label for="pr-in" id="pr-in-label">Preeti text</label>
+          <textarea id="pr-in" spellcheck="false" placeholder="Paste Preeti text here, for example g]kfn"></textarea>
+        </div>
+        <div class="field">
+          <label for="pr-out" id="pr-out-label">Unicode text</label>
+          <textarea id="pr-out" readonly placeholder="The converted text appears here"></textarea>
+        </div>
+      </div>
+
+      <div class="tool__actions">
+        <button class="btn btn--sm" type="button" id="pr-copy" disabled>Copy result</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="pr-swap" disabled>Convert the result back</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="pr-clear">Clear</button>
+      </div>
+      <p class="tool__note" id="pr-count" aria-live="polite"></p>
+    </form>
+
+    <h2 id="how-to-use">How to use the Preeti converter</h2>
+    <ul>
+      <li>Open your Word, Excel or PageMaker file, select the Nepali text and copy it. On a computer
+        without Preeti it looks like English letters, such as <code>g]kfn</code>. That is
+        expected.</li>
+      <li>Paste it in the first box. The Unicode text (नेपाल) appears at once. Copy it into a
+        website, Facebook, a Google Doc or an online form.</li>
+      <li>To go the other way, choose <strong>Unicode &rarr; Preeti</strong>, paste Nepali Unicode
+        text, and paste the result into a document set in the Preeti font.</li>
+    </ul>
+
+    <h2 id="why">Why Preeti text needs converting</h2>
+    <p>
+      Preeti is an old font made before computers could store Nepali properly. It draws Nepali
+      letters in place of English ones, so the file really contains English letters: <code>g]kfn</code>
+      only looks like नेपाल when the Preeti font is installed and chosen. Send it to someone
+      without the font, put it on a website or paste it into a phone, and it turns back into
+      English letters.
+    </p>
+    <p>
+      Unicode gives every Nepali letter its own code, so the text reads the same on every device,
+      can be searched by Google and can be read aloud by screen readers. Government forms, Lok
+      Sewa applications and most websites expect Unicode.
+    </p>
+
+    <h2 id="how-it-works">How the conversion works</h2>
+    <p>
+      Each Preeti key is matched to its letter, and then the pieces are put in the order Unicode
+      uses. In Preeti some signs are typed in a different order from how they are stored in
+      Unicode: the ि sign is typed before its letter (<code>lg</code> = नि), the र् on top of a
+      letter is typed after it (<code>ug{</code> = गर्न), and <code>m</code> changes the letter
+      before it (<code>km</code> = फ, <code>em</code> = झ). The converter handles all of these,
+      along with joined letters such as क्ष, त्र, द्ध and श्र, and Nepali digits.
+    </p>
+    <p>
+      It was checked against 48 test words that cover these cases, in both directions. Text in
+      other old fonts such as Kantipur or PCS Nepali uses a slightly different layout and may come
+      out with a few wrong letters.
+    </p>
+
+    <h2 id="example">Examples</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Preeti</th><th>Unicode</th></tr></thead>
+        <tbody>
+          <tr><td><code>g]kfn</code></td><td>नेपाल</td></tr>
+          <tr><td><code>wGojfb</code></td><td>धन्यवाद</td></tr>
+          <tr><td><code>sf7df8f}+</code></td><td>काठमाडौं</td></tr>
+          <tr><td><code>/fli6«o</code></td><td>राष्ट्रिय</td></tr>
+          <tr><td><code>g]kfnsf] ;+ljwfg @)&amp;@</code></td><td>नेपालको संविधान २०७२</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Is my text uploaded anywhere?</strong> No. The conversion happens in your browser, so
+      private letters and documents never leave your device.
+    </p>
+    <p>
+      <strong>Some letters came out wrong. Why?</strong> The text was probably typed in a
+      different old font, or someone typed a sign in an unusual order. Fix those words by hand, or
+      type them again with the <a href="/tools/nepali-typing/">Nepali typing tool</a>.
+    </p>
+    <p>
+      <strong>Can I type Nepali without Preeti?</strong> Yes. Use the
+      <a href="/tools/nepali-typing/">Nepali typing tool</a>: type in English letters by sound and
+      get Unicode Nepali straight away.
+    </p>

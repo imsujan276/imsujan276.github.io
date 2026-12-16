@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compound Interest Calculator - FD, RD and SIP</title>
+  <meta name="description" content="See how a fixed deposit, recurring deposit or SIP grows with compound interest. Get the final amount, interest earned and a year-by-year table.">
+  <meta name="author" content="Sujan Gainju">
+  <meta name="theme-color" content="#0a192f">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sujangainju.com.np/tools/compound-interest-calculator/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sujan’s Tools">
+  <meta property="og:url" content="https://sujangainju.com.np/tools/compound-interest-calculator/">
+  <meta property="og:title" content="Compound Interest Calculator - FD, RD and SIP">
+  <meta property="og:description" content="See how a fixed deposit, recurring deposit or SIP grows with compound interest. Get the final amount, interest earned and a year-by-year table.">
+  <meta property="og:image" content="https://sujangainju.com.np/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Compound Interest Calculator - FD, RD and SIP">
+  <meta name="twitter:description" content="See how a fixed deposit, recurring deposit or SIP grows with compound interest. Get the final amount, interest earned and a year-by-year table.">
+
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/logo192.png">
+  <link rel="manifest" href="/manifest.json">
+
+  <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/global.css?v=c4eaab60">
+  <link rel="stylesheet" href="/css/page.css?v=c4eaab60">
+  <link rel="stylesheet" href="/css/tools.css?v=c4eaab60">
+
+  <script>
+    (function () {
+      var t = "";
+      try { t = localStorage.getItem("theme"); } catch (e) { /* storage is off */ }
+      var r = document.documentElement;
+      // No choice yet: the page's own start theme (the portfolio has one), or the device's.
+      if (t !== "light" && t !== "dark") t = r.getAttribute("data-start-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      r.setAttribute("data-theme", t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.content = t === "light" ? "#f4f7fb" : "#0a192f";
+    })();
+  </script>
+  <!-- Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-9000154121468885">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9000154121468885"
+    crossorigin="anonymous"></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4YWZT8ERH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-P4YWZT8ERH');
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://sujangainju.com.np/tools/compound-interest-calculator/",
+        "url": "https://sujangainju.com.np/tools/compound-interest-calculator/",
+        "name": "Compound Interest Calculator - FD, RD and SIP",
+        "description": "See how a fixed deposit, recurring deposit or SIP grows with compound interest. Get the final amount, interest earned and a year-by-year table.",
+        "inLanguage": "en",
+        "dateModified": "2026-12-16",
+        "isPartOf": {
+          "@id": "https://sujangainju.com.np/#website"
+        },
+        "author": {
+          "@id": "https://sujangainju.com.np/#sujan"
+        },
+        "mainEntity": {
+          "@id": "https://sujangainju.com.np/tools/compound-interest-calculator/#tool"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://sujangainju.com.np/#website",
+        "url": "https://sujangainju.com.np/",
+        "name": "Sujan’s Tools",
+        "alternateName": [
+          "sujangainju.com.np"
+        ],
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://sujangainju.com.np/#sujan"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://sujangainju.com.np/#sujan",
+        "name": "Sujan Gainju",
+        "url": "https://sujangainju.com.np/me/",
+        "jobTitle": "Senior Software Engineer",
+        "image": "https://sujangainju.com.np/assets/profile.png",
+        "sameAs": [
+          "https://github.com/imsujan276",
+          "https://www.linkedin.com/in/sujan-gainju-415147114",
+          "https://pub.dev/publishers/sujangainju.com.np/packages"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://sujangainju.com.np/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Compound Interest and SIP Calculator",
+            "item": "https://sujangainju.com.np/tools/compound-interest-calculator/"
+          }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://sujangainju.com.np/tools/compound-interest-calculator/#tool",
+        "name": "Compound Interest and SIP Calculator",
+        "url": "https://sujangainju.com.np/tools/compound-interest-calculator/",
+        "description": "See how a fixed deposit, recurring deposit or SIP grows with compound interest. Get the final amount, interest earned and a year-by-year table.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "NPR"
+        },
+        "author": {
+          "@id": "https://sujangainju.com.np/#sujan"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://sujangainju.com.np/tools/compound-interest-calculator/#faq",
+        "isPartOf": {
+          "@id": "https://sujangainju.com.np/tools/compound-interest-calculator/"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between simple and compound interest?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Simple interest is paid only on the money you put in. Compound interest is also paid on interest already added, so the balance grows faster each year."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does my bank show a slightly different amount?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Banks count interest by the exact number of days, deduct tax, and may add the first deposit partway through a quarter. Small differences are normal."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does it take money to double?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Divide 72 by the yearly rate: at 8% it takes about 9 years. The table above shows the exact year."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="nav nav--pages" aria-label="Primary">
+    <div class="nav__inner">
+      <a class="nav__brand" href="/" aria-label="Sujan’s Tools, home"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="4" fill="#12b59a"/><rect x="17" y="2" width="13" height="13" rx="4" fill="#ff7d95"/><rect x="2" y="17" width="13" height="13" rx="4" fill="#ffb84d"/><circle cx="23.5" cy="23.5" r="6.5" fill="#7c8cff"/></svg><span>Sujan’s Tools</span></a>
+      <ul class="nav__links">
+        <li><a class="nav__link nav__link--text" href="/" aria-current="true">Tools</a></li>
+        <li><a class="nav__link nav__link--text" href="/games/">Games</a></li>
+        <li><a class="nav__link nav__link--text" href="/contact/">Contact</a></li>
+        <li><button class="theme-btn" type="button" data-theme-switch aria-label="Use light theme">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+        </button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="doc doc--tool" id="main">
+    <a class="doc__eyebrow" href="/tools/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      All tools
+    </a>
+
+    <div class="doc__header">
+      <h1>Compound Interest and SIP Calculator</h1>
+    </div>
+    <p class="doc__intro">
+      See how savings grow with compound interest: a lump sum, a monthly deposit such as a
+      recurring deposit or SIP, or both. Get the final amount, the interest earned and a
+      year-by-year table.
+    </p>
+    <div class="ad-spot" data-spot="below-intro" hidden></div>
+
+    <form class="tool tool--split" id="compound" novalidate onsubmit="return false">
+      <div class="tool__in">
+        <div class="field-row">
+          <div class="field">
+            <label for="ci-start">Starting amount (Rs.)</label>
+            <input type="text" id="ci-start" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,00,000">
+          </div>
+          <div class="field">
+            <label for="ci-monthly">Monthly deposit (Rs.)</label>
+            <input type="text" id="ci-monthly" inputmode="decimal" autocomplete="off" placeholder="Optional">
+          </div>
+          <div class="field">
+            <label for="ci-rate">Interest rate (% a year)</label>
+            <input type="number" id="ci-rate" inputmode="decimal" min="0" max="100" step="any" placeholder="e.g. 8">
+          </div>
+          <div class="field">
+            <label for="ci-years">Years</label>
+            <input type="number" id="ci-years" inputmode="numeric" min="1" max="60" step="1" placeholder="e.g. 10">
+          </div>
+          <div class="field">
+            <label for="ci-freq">Interest added</label>
+            <select id="ci-freq">
+              <option value="1">Every year</option>
+              <option value="2">Every six months</option>
+              <option value="4" selected>Every 3 months (most banks)</option>
+              <option value="12">Every month</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="tool__error" id="ci-error" role="alert"></p>
+
+      </div>
+      <div class="tool__out" aria-live="polite">
+        <dl class="stats" aria-live="polite">
+          <div class="stat stat--accent">
+            <dt>Final amount</dt>
+            <dd id="ci-total">-</dd>
+          </div>
+          <div class="stat">
+            <dt>You put in</dt>
+            <dd id="ci-paid">-</dd>
+          </div>
+          <div class="stat">
+            <dt>Interest earned</dt>
+            <dd id="ci-interest">-</dd>
+          </div>
+        </dl>
+        <p class="tool__note" id="ci-note"></p>
+
+        <h2 class="visually-hidden">Growth by year</h2>
+        <div class="table-scroll" id="ci-table" hidden>
+          <table>
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th class="num">Put in so far</th>
+                <th class="num">Interest so far</th>
+                <th class="num">Balance</th>
+              </tr>
+            </thead>
+            <tbody id="ci-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </form>
+    <div class="ad-spot" data-spot="below-tool" hidden></div>
+    <div class="doc__body">
+      <div class="doc__article">
+
+      <h2 id="how-to-use">How to use the calculator</h2>
+      <ul>
+        <li>For a <strong>fixed deposit</strong>, enter the amount as the starting amount and leave
+          the monthly deposit empty.</li>
+        <li>For a <strong>recurring deposit</strong> or a <strong>SIP</strong> in a mutual fund,
+          enter the monthly amount. Add a starting amount too if you begin with a lump sum.</li>
+        <li>Choose how often interest is added. Most banks in Nepal add interest to savings and fixed
+          deposits every three months. For a mutual fund, use &ldquo;every month&rdquo; with the
+          yearly return you expect.</li>
+      </ul>
+
+      <h2 id="formula">How it is worked out</h2>
+      <p>
+        The calculator goes month by month. Each monthly deposit is added at the start of the month.
+        Interest is earned every day the money is in the account and is added to the balance at the
+        end of each period you chose, from then on earning interest itself. That is what makes it
+        compound. For a lump sum alone this gives the usual formula:
+      </p>
+      <p class="mono">A = P &times; (1 + r / n)<sup>n &times; t</sup></p>
+      <p>
+        where P is the starting amount, r the yearly rate as a decimal, n how many times a year
+        interest is added and t the number of years.
+      </p>
+      <p>
+        Interest earned on deposits in Nepal is taxed at source, usually 6% for individuals, and
+        fund returns go up and down. The numbers here are before tax and assume the rate stays the
+        same, so treat them as a guide, not a promise.
+      </p>
+
+      <div class="ad-spot" data-spot="in-article" hidden></div>
+      <h2 id="example">Worked example</h2>
+      <p>
+        Rs. 1,00,000 in a fixed deposit at 8% a year, with interest added every three months, grows
+        to <strong>Rs. 2,20,804</strong> in 10 years, so Rs. 1,20,804 is interest. Adding Rs. 5,000
+        every month for the same 10 years at the same rate brings the total to about Rs. 11.4 lakh,
+        of which Rs. 7 lakh is what you put in.
+      </p>
+
+      <h2 id="faq">Common questions</h2>
+      <p>
+        <strong>What is the difference between simple and compound interest?</strong> Simple
+        interest is paid only on the money you put in. Compound interest is also paid on interest
+        already added, so the balance grows faster each year.
+      </p>
+      <p>
+        <strong>Why does my bank show a slightly different amount?</strong> Banks count interest by
+        the exact number of days, deduct tax, and may add the first deposit partway through a
+        quarter. Small differences are normal.
+      </p>
+      <p>
+        <strong>How long does it take money to double?</strong> Divide 72 by the yearly rate: at 8% it
+        takes about 9 years. The table above shows the exact year.
+      </p>
+      </div>
+      <nav class="doc__toc" aria-label="On this page">
+        <p class="doc__toc-title">On this page</p>
+        <ol>
+          <li><a href="#how-to-use">How to use the calculator</a></li>
+          <li><a href="#formula">How it is worked out</a></li>
+          <li><a href="#example">Worked example</a></li>
+          <li><a href="#faq">Common questions</a></li>
+        </ol>
+      </nav>
+    </div>
+
+    <aside class="share-bar" aria-labelledby="share-bar-title" data-share>
+      <p class="share-bar__label" id="share-bar-title">Share this tool</p>
+      <div class="share-bar__list">
+        <button class="share-bar__btn share-bar__btn--text" type="button" data-share-native hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M5 12v8h14v-8"/></svg><span>Share</span></button>
+        <a class="share-bar__btn share-bar__btn--facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fsujangainju.com.np%2Ftools%2Fcompound-interest-calculator%2F" target="_blank" rel="noopener" aria-label="Share on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.5H14a4 4 0 0 0-4 4v13M6.5 11h8"/></svg></a>
+        <a class="share-bar__btn share-bar__btn--x" href="https://x.com/intent/tweet?text=Compound%20Interest%20Calculator%20-%20FD%2C%20RD%20and%20SIP%0ASee%20how%20a%20fixed%20deposit%2C%20recurring%20deposit%20or%20SIP%20grows%20with%20compound%20interest.%20Get%20the%20final%20amount%2C%20interest%20earned%20and%20a%20year-by-year%20table.&amp;url=https%3A%2F%2Fsujangainju.com.np%2Ftools%2Fcompound-interest-calculator%2F" target="_blank" rel="noopener" aria-label="Share on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 16M19 4L5 20"/></svg></a>
+        <a class="share-bar__btn share-bar__btn--whatsapp" href="https://wa.me/?text=Compound%20Interest%20Calculator%20-%20FD%2C%20RD%20and%20SIP%0ASee%20how%20a%20fixed%20deposit%2C%20recurring%20deposit%20or%20SIP%20grows%20with%20compound%20interest.%20Get%20the%20final%20amount%2C%20interest%20earned%20and%20a%20year-by-year%20table.%0Ahttps%3A%2F%2Fsujangainju.com.np%2Ftools%2Fcompound-interest-calculator%2F" target="_blank" rel="noopener" aria-label="Share on WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5zM9 8.5c0 3.5 3 6.5 6.5 6.5"/></svg></a>
+        <a class="share-bar__btn share-bar__btn--viber" href="viber://forward?text=Compound%20Interest%20Calculator%20-%20FD%2C%20RD%20and%20SIP%0ASee%20how%20a%20fixed%20deposit%2C%20recurring%20deposit%20or%20SIP%20grows%20with%20compound%20interest.%20Get%20the%20final%20amount%2C%20interest%20earned%20and%20a%20year-by-year%20table.%0Ahttps%3A%2F%2Fsujangainju.com.np%2Ftools%2Fcompound-interest-calculator%2F" aria-label="Share on Viber" title="Viber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10a3.5 3.5 0 0 1 3.5 3.5v6a3.5 3.5 0 0 1-3.5 3.5h-5l-4.5 4v-4H7A3.5 3.5 0 0 1 3.5 13V7A3.5 3.5 0 0 1 7 3.5zM13 7a3 3 0 0 1 3 3M9.5 7.5c0 2.5 2 4.5 4.5 4.5"/></svg></a>
+        <a class="share-bar__btn share-bar__btn--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsujangainju.com.np%2Ftools%2Fcompound-interest-calculator%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10v9M6 5.5v.01M10.5 19v-9M10.5 13.5a3.5 3.5 0 0 1 7 0V19"/></svg></a>
+        <a class="share-bar__btn share-bar__btn--reddit" href="https://www.reddit.com/submit?url=https%3A%2F%2Fsujangainju.com.np%2Ftools%2Fcompound-interest-calculator%2F&amp;title=Compound%20Interest%20Calculator%20-%20FD%2C%20RD%20and%20SIP" target="_blank" rel="noopener" aria-label="Share on Reddit" title="Reddit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9c-4.4 0-8 2.4-8 5.3S7.6 19.5 12 19.5s8-2.3 8-5.2S16.4 9 12 9zM12 9l1.3-5 4.2 1.2M18.5 5.5h.01M9 13.5h.01M15 13.5h.01M9.5 16.3c1.5.9 3.5.9 5 0"/></svg></a>
+        <a class="share-bar__btn share-bar__btn--email" href="mailto:?subject=Compound%20Interest%20Calculator%20-%20FD%2C%20RD%20and%20SIP&amp;body=See%20how%20a%20fixed%20deposit%2C%20recurring%20deposit%20or%20SIP%20grows%20with%20compound%20interest.%20Get%20the%20final%20amount%2C%20interest%20earned%20and%20a%20year-by-year%20table.%0A%0Ahttps%3A%2F%2Fsujangainju.com.np%2Ftools%2Fcompound-interest-calculator%2F" aria-label="Share by email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h17v13h-17zM3.5 6l8.5 7 8.5-7"/></svg></a>
+        <button class="share-bar__btn share-bar__btn--text" type="button" data-share-copy><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span aria-live="polite">Copy link</span></button>
+      </div>
+    </aside>
+
+    <h2 id="related">Related tools</h2>
+    <ul class="hub-list related">
+      <li class="cat-finance"><a class="hub-feature cat-finance" href="/tools/share-calculator-nepal/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8M15 8h5v5"/></svg></span><strong>Share Calculator (Nepal)</strong><span class="hub-feature__desc">NEPSE buy and sell, with every fee</span><span class="hub-feature__line">Commission, SEBON, DP and tax</span></a></li>
+      <li class="cat-finance"><a class="hub-feature cat-finance" href="/tools/electricity-bill-calculator-nepal/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><strong>Electricity Bill (Nepal)</strong><span class="hub-feature__desc">Your NEA bill from the units used</span><span class="hub-feature__line">5, 15, 30 and 60 ampere meters</span></a></li>
+      <li class="cat-finance"><a class="hub-feature cat-finance" href="/tools/vehicle-tax-calculator-nepal/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5h11l1.5 5M4 16h16v3H4zM7 19v2M17 19v2M7.5 13.5h.01M16.5 13.5h.01"/></svg></span><strong>Vehicle Tax (Nepal)</strong><span class="hub-feature__desc">Bike and car tax in every province</span><span class="hub-feature__line">Fiscal year 2083/84</span></a></li>
+      <li class="cat-finance"><a class="hub-feature cat-finance" href="/tools/income-tax-calculator-nepal/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3zM9 8h6M9 12h6"/></svg></span><strong>Income Tax (Nepal)</strong><span class="hub-feature__desc">Tax on your salary, single or married</span><span class="hub-feature__line">Rates for fiscal year 2083/84</span></a></li>
+    </ul>
+    <div class="ad-spot" data-spot="page-end" hidden></div>
+    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-16">16 December 2026</time>.</p>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer__links" aria-label="Footer">
+      <a href="/">Tools</a>
+      <a href="/games/">Games</a>
+      <a href="/me/">Portfolio</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Use</a>
+    </nav>
+    <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
+  </footer>
+
+  <script src="/js/main.js?v=c4eaab60" defer></script>
+  <script src="/js/tools/compound-interest.js?v=c4eaab60" defer></script>
+</body>
+
+</html>

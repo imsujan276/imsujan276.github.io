@@ -1,0 +1,29 @@
+    <div class="hub hub--all">
+      <header class="hub-hero">
+        <h1>All tools</h1>
+        <p>{{COUNT}} free tools, sorted A to Z within each group. Pick a group, or type what you need to search them all.</p>
+        <div class="hub-search" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l5 5"/></svg>
+          <label class="visually-hidden" for="hub-q">Search tools</label>
+          <input type="search" id="hub-q" placeholder="Search all tools…" autocomplete="off" spellcheck="false">
+          <kbd aria-hidden="true">/</kbd>
+        </div>
+      </header>
+
+      <nav class="hub-chips" aria-label="Tool groups">
+{{CHIPS}}
+      </nav>
+
+      <p class="hub-status" id="hub-status" role="status"></p>
+      <section class="hub-group" id="list" aria-label="Tools">
+{{ANCHORS}}
+        <ul class="hub-list hub-list--all">
+{{LIST}}
+        </ul>
+      </section>
+      <div class="hub-none" id="hub-none" hidden>
+        <p><strong>No tool for that yet.</strong></p>
+        <p>Try another word, or <a href="/contact/">tell me what you need</a> and I may build it.</p>
+        <button class="btn btn--sm" type="button" id="hub-reset">Show all tools</button>
+      </div>
+    </div>

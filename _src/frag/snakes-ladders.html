@@ -1,0 +1,64 @@
+    <div class="doc__header">
+      <h1>Snakes and Ladders (साँप सिँढी)</h1>
+    </div>
+    <p class="doc__intro">
+      Roll the die, climb the ladders, dodge the snakes and be the first to reach 100. Play with up to
+      three computer players, or pass the phone around with friends.
+    </p>
+
+    <form class="tool sl" id="snakes-ladders" novalidate onsubmit="return false">
+      <div class="sl-layout">
+        <div class="sl-board" id="sl-board" role="img" aria-label="Snakes and ladders board"></div>
+        <div class="sl-side">
+          <ul class="sl-players" id="sl-players" aria-label="Players"></ul>
+          <p class="g-status sl-status" id="sl-status" role="status" aria-live="polite"></p>
+          <div class="sl-dice">
+            <span class="sl-die" id="sl-die" role="img" aria-label="Die: not rolled yet"></span>
+            <button class="btn" type="button" id="sl-roll">Roll the die</button>
+          </div>
+          <div class="sl-log-box" tabindex="0" role="region" aria-label="Last moves">
+            <ol class="sl-log" id="sl-log"></ol>
+          </div>
+          <div class="g-actions sl-actions" id="sl-actions">
+            <button class="btn btn--sm btn--ghost" type="button" id="sl-new">New game</button>
+            <button type="button" class="btn btn--sm btn--ghost" data-sfx-toggle aria-pressed="true">🔊</button>
+            <button type="button" class="btn btn--sm btn--ghost" data-vibrate-toggle aria-pressed="true">📳</button>
+            <button type="button" class="btn btn--sm btn--ghost" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+          </div>
+          <fieldset class="sl-seats">
+            <legend>Seats</legend>
+            <div class="sl-seats__list" id="sl-seats"></div>
+            <div class="g-speed sl-speed" id="sl-speed"></div>
+          </fieldset>
+          <div id="sl-results"></div>
+        </div>
+      </div>
+    </form>
+
+    <h2 id="rules">How to play</h2>
+    <ul>
+      <li>Players take turns to roll the die and move their counter that many squares, starting
+        from square 1.</li>
+      <li>Land at the foot of a ladder and climb to its top. Land on a snake's head and slide down to
+        its tail.</li>
+      <li>Roll a 6 and you roll again.</li>
+      <li>You must land exactly on 100 to win. If the roll is too big, you stay where you are.</li>
+    </ul>
+
+    <h2 id="about">About the game</h2>
+    <p>
+      Snakes and ladders began in ancient India as a game about good and bad deeds: ladders for
+      virtues, snakes for vices. In Nepal it is known as साँप सिँढी and is a favourite on rainy days
+      and during festivals. It is pure luck, so it is a fair game for players of any age.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Is the die fair?</strong> Yes. Each roll uses your browser's secure random number
+      generator, so every number from 1 to 6 is equally likely.
+    </p>
+    <p>
+      <strong>Can I play with friends on one phone?</strong> Yes. Under &ldquo;Seats&rdquo;, set each
+      seat to Player or Computer, or leave seats 3 and 4 empty. Then pass
+      the phone round, each player pressing Roll on their turn.
+    </p>

@@ -6,65 +6,69 @@
       how much of what you repay is interest.
     </p>
 
-    <form class="tool" id="emi" novalidate onsubmit="return false">
-      <div class="field-row">
-        <div class="field">
-          <label for="emi-amount">Loan amount (Rs.)</label>
-          <input type="text" id="emi-amount" inputmode="decimal" autocomplete="off" placeholder="e.g. 25,00,000">
+    <form class="tool tool--split" id="emi" novalidate onsubmit="return false">
+      <div class="tool__in">
+        <div class="field-row">
+          <div class="field">
+            <label for="emi-amount">Loan amount (Rs.)</label>
+            <input type="text" id="emi-amount" inputmode="decimal" autocomplete="off" placeholder="e.g. 25,00,000">
+          </div>
+          <div class="field">
+            <label for="emi-rate">Yearly interest (%)</label>
+            <input type="number" id="emi-rate" inputmode="decimal" min="0" max="50" step="0.01" placeholder="e.g. 9.5">
+          </div>
+          <div class="field">
+            <label for="emi-years">Tenure (years)</label>
+            <input type="number" id="emi-years" inputmode="numeric" min="0" max="40" step="1" placeholder="e.g. 15">
+          </div>
+          <div class="field">
+            <label for="emi-months">+ months</label>
+            <input type="number" id="emi-months" inputmode="numeric" min="0" max="11" step="1" placeholder="0">
+          </div>
         </div>
-        <div class="field">
-          <label for="emi-rate">Yearly interest (%)</label>
-          <input type="number" id="emi-rate" inputmode="decimal" min="0" max="50" step="0.01" placeholder="e.g. 9.5">
-        </div>
-        <div class="field">
-          <label for="emi-years">Tenure (years)</label>
-          <input type="number" id="emi-years" inputmode="numeric" min="0" max="40" step="1" placeholder="e.g. 15">
-        </div>
-        <div class="field">
-          <label for="emi-months">+ months</label>
-          <input type="number" id="emi-months" inputmode="numeric" min="0" max="11" step="1" placeholder="0">
-        </div>
+
+        <p class="tool__error" id="emi-error" role="alert"></p>
+
       </div>
+      <div class="tool__out" aria-live="polite">
+        <dl class="stats" aria-live="polite">
+          <div class="stat stat--accent">
+            <dt>Monthly EMI</dt>
+            <dd id="emi-out">-</dd>
+          </div>
+          <div class="stat">
+            <dt>Total interest</dt>
+            <dd id="emi-interest">-</dd>
+          </div>
+          <div class="stat">
+            <dt>Total payment</dt>
+            <dd id="emi-total">-</dd>
+          </div>
+        </dl>
 
-      <p class="tool__error" id="emi-error" role="alert"></p>
-
-      <dl class="stats" aria-live="polite">
-        <div class="stat stat--accent">
-          <dt>Monthly EMI</dt>
-          <dd id="emi-out">-</dd>
+        <div class="split-bar" aria-hidden="true">
+          <span class="split-bar__a" id="emi-bar-a"></span>
+          <span class="split-bar__b" id="emi-bar-b"></span>
         </div>
-        <div class="stat">
-          <dt>Total interest</dt>
-          <dd id="emi-interest">-</dd>
+        <div class="split-legend">
+          <span style="--dot: var(--green-bright)" id="emi-legend-a">Principal</span>
+          <span style="--dot: var(--warn)" id="emi-legend-b">Interest</span>
         </div>
-        <div class="stat">
-          <dt>Total payment</dt>
-          <dd id="emi-total">-</dd>
+
+        <h2 class="visually-hidden">Repayment schedule by year</h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th class="num">Principal paid</th>
+                <th class="num">Interest paid</th>
+                <th class="num">Balance left</th>
+              </tr>
+            </thead>
+            <tbody id="emi-schedule"></tbody>
+          </table>
         </div>
-      </dl>
-
-      <div class="split-bar" aria-hidden="true">
-        <span class="split-bar__a" id="emi-bar-a"></span>
-        <span class="split-bar__b" id="emi-bar-b"></span>
-      </div>
-      <div class="split-legend">
-        <span style="--dot: var(--green-bright)" id="emi-legend-a">Principal</span>
-        <span style="--dot: var(--warn)" id="emi-legend-b">Interest</span>
-      </div>
-
-      <h2 class="visually-hidden">Repayment schedule by year</h2>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Year</th>
-              <th class="num">Principal paid</th>
-              <th class="num">Interest paid</th>
-              <th class="num">Balance left</th>
-            </tr>
-          </thead>
-          <tbody id="emi-schedule"></tbody>
-        </table>
       </div>
     </form>
 

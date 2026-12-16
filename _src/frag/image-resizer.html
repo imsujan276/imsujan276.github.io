@@ -9,8 +9,8 @@
     <form class="tool" id="image-resizer" novalidate onsubmit="return false">
       <div class="dropzone" id="ir-drop">
         <p class="dropzone__text">Drag and drop up to 10 pictures here, paste, or choose files.</p>
-        <label class="visually-hidden" for="ir-file">Choose pictures to resize</label>
-        <input type="file" id="ir-file" accept="image/*" multiple>
+        <label class="btn btn--sm" for="ir-file">Choose pictures</label>
+        <input type="file" id="ir-file" class="visually-hidden" aria-label="Choose pictures to resize" accept="image/*" multiple>
         <p class="field__hint" id="ir-info">JPG, PNG, WebP, GIF or BMP. Nothing leaves your device.</p>
       </div>
 
@@ -89,7 +89,7 @@
 
       <p class="tool__error" id="ir-error" role="alert"></p>
 
-      <dl class="stats" aria-live="polite">
+      <dl id="ir-stats" class="stats" aria-live="polite">
         <div class="stat">
           <dt>Pictures</dt>
           <dd id="ir-count">-</dd>

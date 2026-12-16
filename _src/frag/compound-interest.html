@@ -1,0 +1,128 @@
+    <div class="doc__header">
+      <h1>Compound Interest and SIP Calculator</h1>
+    </div>
+    <p class="doc__intro">
+      See how savings grow with compound interest: a lump sum, a monthly deposit such as a
+      recurring deposit or SIP, or both. Get the final amount, the interest earned and a
+      year-by-year table.
+    </p>
+
+    <form class="tool tool--split" id="compound" novalidate onsubmit="return false">
+      <div class="tool__in">
+        <div class="field-row">
+          <div class="field">
+            <label for="ci-start">Starting amount (Rs.)</label>
+            <input type="text" id="ci-start" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,00,000">
+          </div>
+          <div class="field">
+            <label for="ci-monthly">Monthly deposit (Rs.)</label>
+            <input type="text" id="ci-monthly" inputmode="decimal" autocomplete="off" placeholder="Optional">
+          </div>
+          <div class="field">
+            <label for="ci-rate">Interest rate (% a year)</label>
+            <input type="number" id="ci-rate" inputmode="decimal" min="0" max="100" step="any" placeholder="e.g. 8">
+          </div>
+          <div class="field">
+            <label for="ci-years">Years</label>
+            <input type="number" id="ci-years" inputmode="numeric" min="1" max="60" step="1" placeholder="e.g. 10">
+          </div>
+          <div class="field">
+            <label for="ci-freq">Interest added</label>
+            <select id="ci-freq">
+              <option value="1">Every year</option>
+              <option value="2">Every six months</option>
+              <option value="4" selected>Every 3 months (most banks)</option>
+              <option value="12">Every month</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="tool__error" id="ci-error" role="alert"></p>
+
+      </div>
+      <div class="tool__out" aria-live="polite">
+        <dl class="stats" aria-live="polite">
+          <div class="stat stat--accent">
+            <dt>Final amount</dt>
+            <dd id="ci-total">-</dd>
+          </div>
+          <div class="stat">
+            <dt>You put in</dt>
+            <dd id="ci-paid">-</dd>
+          </div>
+          <div class="stat">
+            <dt>Interest earned</dt>
+            <dd id="ci-interest">-</dd>
+          </div>
+        </dl>
+        <p class="tool__note" id="ci-note"></p>
+
+        <h2 class="visually-hidden">Growth by year</h2>
+        <div class="table-scroll" id="ci-table" hidden>
+          <table>
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th class="num">Put in so far</th>
+                <th class="num">Interest so far</th>
+                <th class="num">Balance</th>
+              </tr>
+            </thead>
+            <tbody id="ci-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </form>
+
+    <h2 id="how-to-use">How to use the calculator</h2>
+    <ul>
+      <li>For a <strong>fixed deposit</strong>, enter the amount as the starting amount and leave
+        the monthly deposit empty.</li>
+      <li>For a <strong>recurring deposit</strong> or a <strong>SIP</strong> in a mutual fund,
+        enter the monthly amount. Add a starting amount too if you begin with a lump sum.</li>
+      <li>Choose how often interest is added. Most banks in Nepal add interest to savings and fixed
+        deposits every three months. For a mutual fund, use &ldquo;every month&rdquo; with the
+        yearly return you expect.</li>
+    </ul>
+
+    <h2 id="formula">How it is worked out</h2>
+    <p>
+      The calculator goes month by month. Each monthly deposit is added at the start of the month.
+      Interest is earned every day the money is in the account and is added to the balance at the
+      end of each period you chose, from then on earning interest itself. That is what makes it
+      compound. For a lump sum alone this gives the usual formula:
+    </p>
+    <p class="mono">A = P &times; (1 + r / n)<sup>n &times; t</sup></p>
+    <p>
+      where P is the starting amount, r the yearly rate as a decimal, n how many times a year
+      interest is added and t the number of years.
+    </p>
+    <p>
+      Interest earned on deposits in Nepal is taxed at source, usually 6% for individuals, and
+      fund returns go up and down. The numbers here are before tax and assume the rate stays the
+      same, so treat them as a guide, not a promise.
+    </p>
+
+    <h2 id="example">Worked example</h2>
+    <p>
+      Rs. 1,00,000 in a fixed deposit at 8% a year, with interest added every three months, grows
+      to <strong>Rs. 2,20,804</strong> in 10 years, so Rs. 1,20,804 is interest. Adding Rs. 5,000
+      every month for the same 10 years at the same rate brings the total to about Rs. 11.4 lakh,
+      of which Rs. 7 lakh is what you put in.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>What is the difference between simple and compound interest?</strong> Simple
+      interest is paid only on the money you put in. Compound interest is also paid on interest
+      already added, so the balance grows faster each year.
+    </p>
+    <p>
+      <strong>Why does my bank show a slightly different amount?</strong> Banks count interest by
+      the exact number of days, deduct tax, and may add the first deposit partway through a
+      quarter. Small differences are normal.
+    </p>
+    <p>
+      <strong>How long does it take money to double?</strong> Divide 72 by the yearly rate: at 8% it
+      takes about 9 years. The table above shows the exact year.
+    </p>

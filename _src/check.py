@@ -36,7 +36,7 @@ for f in glob.glob(os.path.join(ROOT, "**", "index.html"), recursive=True):
     rel = os.path.relpath(f, ROOT)
     if not rel.startswith(("_", ".", "node_modules")):
         pages["/" + rel[:-len("index.html")]] = re.sub(r"<!--.*?-->", "", open(f).read(), flags=re.S)
-MOVED = {"/tools/": "/", "/portfolio/": "/me/"}  # the same list as in build.py
+MOVED = {"/portfolio/": "/me/"}  # the same list as in build.py
 for old, new in MOVED.items():
     if f'rel="canonical" href="{SITE}{new}"' not in pages.pop(old, ""):
         bad(old, f"should only send visitors to {new}")

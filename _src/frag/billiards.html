@@ -1,0 +1,153 @@
+    <div class="doc__header">
+      <h1>3-Cushion Billiards (बिलियर्ड)</h1>
+    </div>
+    <p class="doc__intro">
+      No pockets, three balls: hit both of the other balls with your own, after three cushions. Play
+      3-cushion billiards against the computer on easy, medium or hard, or with a friend on one device.
+      A free game, where touching both balls is enough, is there for an easier start.
+    </p>
+
+    <form class="tool cue cue--carom" id="cue-game" novalidate onsubmit="return false">
+      <div class="cue-setup">
+        <fieldset class="cue-seats">
+          <legend>Who plays?</legend>
+          <div class="cue-seat">
+            <label class="cue-seat__label" for="cue-seat-0">Seat 1</label>
+            <select id="cue-seat-0">
+              <option value="human" selected>Player</option>
+              <option value="cpu">Computer</option>
+            </select>
+            <span class="cue-seat__name"></span>
+          </div>
+          <div class="cue-seat">
+            <label class="cue-seat__label" for="cue-seat-1">Seat 2</label>
+            <select id="cue-seat-1">
+              <option value="human">Player</option>
+              <option value="cpu" selected>Computer</option>
+            </select>
+            <span class="cue-seat__name"></span>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="cue-level">Level</label>
+          <select id="cue-level">
+            <option value="0">Easy</option>
+            <option value="1" selected>Medium</option>
+            <option value="2">Hard</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cue-opt">Game</label>
+          <select id="cue-opt">
+            <option value="three-5">3-cushion, first to 5</option>
+            <option value="three-10" selected>3-cushion, first to 10</option>
+            <option value="three-15">3-cushion, first to 15</option>
+            <option value="free-5">Free game, first to 5</option>
+            <option value="free-10">Free game, first to 10</option>
+            <option value="free-15">Free game, first to 15</option>
+          </select>
+        </div>
+        <div class="cue-timer" id="cue-timer"></div>
+      </div>
+
+      <div class="cue-play" id="cue-play" data-fs-root data-fs-landscape>
+        <div class="cue-bar">
+          <div class="g-players cue-players" id="cue-players"></div>
+          <div class="g-actions cue-actions">
+            <button class="btn btn--sm" type="button" id="cue-new">New game</button>
+            <button type="button" class="btn btn--sm btn--ghost" data-sfx-toggle aria-pressed="true">🔊</button>
+            <button type="button" class="btn btn--sm btn--ghost" data-vibrate-toggle aria-pressed="true">📳</button>
+            <button type="button" class="btn btn--sm btn--ghost" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+          </div>
+        </div>
+        <p class="cue-extra" id="cue-extra"></p>
+        <p class="g-status cue-status" id="cue-status" role="status" aria-live="polite"></p>
+        <div class="cue-main">
+          <div class="cue-stage" id="cue-stage">
+            <canvas class="cue-canvas" id="cue-canvas" tabindex="0" role="application"
+              aria-label="Billiards table. Drag to aim around the cue ball, or tap a ball to aim at it. Left and right arrows aim, Shift for small steps. Hold Space to build power and let go to shoot."
+              aria-describedby="cue-status"></canvas>
+            <div class="cue-panel" id="cue-panel" role="dialog" aria-labelledby="cue-panel-title" hidden>
+              <p class="cue-panel__title" id="cue-panel-title"></p>
+              <p class="cue-panel__text" id="cue-panel-text"></p>
+              <button class="btn btn--sm" type="button" id="cue-panel-btn">Play again</button>
+            </div>
+          </div>
+          <div class="cue-side">
+            <div class="cue-spin" id="cue-spin" tabindex="0" role="slider" aria-label="Spin: tap a point on the cue ball" aria-valuetext="Centre, no spin">
+              <span class="cue-spin__dot" id="cue-spin-dot"></span>
+            </div>
+            <span class="cue-side__label" aria-hidden="true">Spin</span>
+            <div class="cue-power" id="cue-power" tabindex="0" role="slider" aria-label="Power: pull down and let go to shoot" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="cue-power__fill" id="cue-power-fill"></span>
+              <span class="cue-power__grip" aria-hidden="true"></span>
+            </div>
+            <span class="cue-side__label" aria-hidden="true">Power</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cue-results" id="cue-results"></div>
+    </form>
+
+    <h2 id="how-to-play">How to play</h2>
+    <ul>
+      <li>Make each seat a player or the computer. Friends take turns on the same device. The player's chip shows which ball is theirs.</li>
+      <li><strong>Aim:</strong> drag anywhere on the table and the cue turns around the cue ball.
+        Drag far from the ball for fine control, or tap a ball to aim straight at it.</li>
+      <li><strong>Shoot:</strong> pull the power bar beside the table down and let go. You can also
+        drag back from the cue ball itself. Let go near the top to cancel.</li>
+      <li><strong>Guide:</strong> the dotted line shows where the cue ball goes, the ring shows where
+        your ball meets the first ball, and short lines show where both balls go next. They are shorter on
+        Hard.</li>
+      <li><strong>Spin:</strong> tap the small cue ball. Low on the ball draws your ball back
+        after the hit, high makes it follow, and left or right changes how it comes off a cushion.</li>
+      <li>On a keyboard, click the table, aim with the arrow keys (hold Shift for small steps), hold
+        Space to build power and let go to shoot. Tap the table while the balls roll to speed them up.</li>
+    </ul>
+
+    <h2 id="rules">Rules</h2>
+    <ul>
+      <li><strong>The balls:</strong> seat 1 always plays the white ball and seat 2 the yellow. The red
+        belongs to nobody. Your own ball is the only one you strike.</li>
+      <li><strong>Scoring a point:</strong> your ball must touch both other balls, and touch the
+        cushions at least three times before it touches the second ball. Cushions before the first
+        ball count too, and the same cushion can count more than once.</li>
+      <li><strong>Turns:</strong> a point lets you shoot again. A miss passes the turn. There are no
+        fouls and no ball in hand: the balls stay where they stop.</li>
+      <li><strong>The break:</strong> the red sits on the far spot, the other player's ball on the near
+        spot, and the breaker's ball beside it. On the break the red must be hit first.</li>
+      <li><strong>Winning:</strong> the first player to reach 5, 10 or 15 points wins. Breaks alternate
+        between games.</li>
+      <li><strong>Free game:</strong> the same, but touching both balls is enough. Cushions do not
+        matter. Good for learning the angles.</li>
+    </ul>
+
+    <h2 id="tips">Tips</h2>
+    <ul>
+      <li>Hit the first ball thinly or about half full, so your ball keeps most of its speed for the
+        cushions.</li>
+      <li>Use the diamonds on the rails to judge angles: a ball that leaves a corner tends to come back
+        to the opposite long rail.</li>
+      <li>Side spin makes the ball run longer off each cushion. Try it when a path comes up short.</li>
+      <li>Medium to firm speed works best. Too soft and your ball dies before the third cushion.</li>
+    </ul>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Why did I not get a point when I hit both balls?</strong> Check the message above the
+      table: your ball probably touched the second ball before its third cushion.
+    </p>
+    <p>
+      <strong>How strong is the computer?</strong> It tries shots all round its ball on a copy of the
+      table. Easy tries only a few and often misses. Hard tries many more and with less error, so it
+      finds points much more often.
+    </p>
+    <p>
+      <strong>Is this the same as carom or caroms?</strong> 3-cushion is a kind of carom billiards,
+      played on a table with no pockets. It is not the same game as carrom board.
+    </p>
+    <p>
+      <strong>Does the game save if I close the page?</strong> No. The results stay only while the
+      page is open, and nothing is sent anywhere.
+    </p>

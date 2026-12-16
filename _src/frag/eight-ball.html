@@ -1,0 +1,157 @@
+    <div class="doc__header">
+      <h1>8-Ball Pool (एट बल पुल)</h1>
+    </div>
+    <p class="doc__intro">
+      Break the rack, claim solids or stripes and sink the 8 to win. Play 8-ball pool against the
+      computer on easy, medium or hard, or with a friend on one device.
+    </p>
+
+    <form class="tool cue cue--pool" id="cue-game" novalidate onsubmit="return false">
+      <div class="cue-setup">
+        <fieldset class="cue-seats">
+          <legend>Who plays?</legend>
+          <div class="cue-seat">
+            <label class="cue-seat__label" for="cue-seat-0">Seat 1</label>
+            <select id="cue-seat-0">
+              <option value="human" selected>Player</option>
+              <option value="cpu">Computer</option>
+            </select>
+            <span class="cue-seat__name"></span>
+          </div>
+          <div class="cue-seat">
+            <label class="cue-seat__label" for="cue-seat-1">Seat 2</label>
+            <select id="cue-seat-1">
+              <option value="human">Player</option>
+              <option value="cpu" selected>Computer</option>
+            </select>
+            <span class="cue-seat__name"></span>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="cue-level">Level</label>
+          <select id="cue-level">
+            <option value="0">Easy</option>
+            <option value="1" selected>Medium</option>
+            <option value="2">Hard</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cue-opt">Play</label>
+          <select id="cue-opt">
+            <option value="1" selected>One rack</option>
+            <option value="3">Race to 3 racks</option>
+            <option value="5">Race to 5 racks</option>
+          </select>
+        </div>
+        <div class="cue-timer" id="cue-timer"></div>
+      </div>
+
+      <div class="cue-play" id="cue-play" data-fs-root data-fs-landscape>
+        <div class="cue-bar">
+          <div class="g-players cue-players" id="cue-players"></div>
+          <div class="g-actions cue-actions">
+            <button class="btn btn--sm" type="button" id="cue-new">New game</button>
+            <button type="button" class="btn btn--sm btn--ghost" data-sfx-toggle aria-pressed="true">🔊</button>
+            <button type="button" class="btn btn--sm btn--ghost" data-vibrate-toggle aria-pressed="true">📳</button>
+            <button type="button" class="btn btn--sm btn--ghost" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+          </div>
+        </div>
+        <p class="g-status cue-status" id="cue-status" role="status" aria-live="polite"></p>
+        <div class="cue-main">
+          <div class="cue-stage" id="cue-stage">
+            <canvas class="cue-canvas" id="cue-canvas" tabindex="0" role="application"
+              aria-label="Pool table. Drag to aim around the cue ball, or tap a ball to aim at it. Left and right arrows aim, Shift for small steps. Hold Space to build power and let go to shoot."
+              aria-describedby="cue-status"></canvas>
+            <div class="cue-panel" id="cue-panel" role="dialog" aria-labelledby="cue-panel-title" hidden>
+              <p class="cue-panel__title" id="cue-panel-title"></p>
+              <p class="cue-panel__text" id="cue-panel-text"></p>
+              <button class="btn btn--sm" type="button" id="cue-panel-btn">Next rack</button>
+            </div>
+          </div>
+          <div class="cue-side">
+            <div class="cue-spin" id="cue-spin" tabindex="0" role="slider" aria-label="Spin: tap a point on the cue ball" aria-valuetext="Centre, no spin">
+              <span class="cue-spin__dot" id="cue-spin-dot"></span>
+            </div>
+            <span class="cue-side__label" aria-hidden="true">Spin</span>
+            <div class="cue-power" id="cue-power" tabindex="0" role="slider" aria-label="Power: pull down and let go to shoot" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="cue-power__fill" id="cue-power-fill"></span>
+              <span class="cue-power__grip" aria-hidden="true"></span>
+            </div>
+            <span class="cue-side__label" aria-hidden="true">Power</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cue-results" id="cue-results"></div>
+    </form>
+
+    <h2 id="how-to-play">How to play</h2>
+    <ul>
+      <li>Make each seat a player or the computer. Friends take turns on the same device.</li>
+      <li><strong>Aim:</strong> drag anywhere on the table and the cue turns around the cue ball.
+        Drag far from the ball for fine control, or tap a ball to aim straight at it.</li>
+      <li><strong>Shoot:</strong> pull the power bar beside the table down and let go. You can also
+        drag back from the cue ball itself. Let go near the top to cancel.</li>
+      <li><strong>Guide:</strong> the dotted line shows where the cue ball goes, the ring shows where
+        it meets the first ball, and short lines show where both balls go next. They are shorter on
+        Hard.</li>
+      <li><strong>Spin:</strong> tap the small cue ball. Low on the ball draws the cue ball back
+        after the hit, high makes it follow, and left or right changes how it comes off a cushion.</li>
+      <li><strong>Ball in hand:</strong> drag the cue ball to any clear spot, then aim.</li>
+      <li>On a keyboard, click the table, aim with the arrow keys (hold Shift for small steps), hold
+        Space to build power and let go to shoot. With ball in hand, Alt and the arrows move the cue
+        ball. Tap the table while the balls roll to speed them up.</li>
+    </ul>
+
+    <h2 id="rules">Rules</h2>
+    <ul>
+      <li><strong>The break:</strong> the breaker places the cue ball behind the faint line at the
+        breaking end of the table and hits the rack. Pocket a ball and you shoot again. The table is still open after
+        the break.</li>
+      <li><strong>Solids and stripes:</strong> the first player to pocket balls on a legal shot after
+        the break takes that group: solids 1 to 7, or stripes 9 to 15. If both go in, the first ball to
+        drop decides.</li>
+      <li><strong>Your turn:</strong> keep shooting while you pocket your own balls. Pocketing only
+        the other player's balls ends your turn, and they stay down.</li>
+      <li><strong>Fouls:</strong> the cue ball going in, hitting nothing, hitting the wrong ball first
+        (the 8 on an open table, or the other group), or no ball reaching a cushion after the hit with
+        nothing pocketed. The other player gets ball in hand anywhere on the table.</li>
+      <li><strong>The 8:</strong> once your group is cleared, the 8 is your ball. Pocket it on a legal
+        shot to win the rack. Pocket it before your group is done, or with a foul (including the cue
+        ball following it in), and you lose the rack.</li>
+      <li><strong>House rules:</strong> no need to call your pocket. The 8 going in on the break is
+        put back on its spot and play goes on. A scratch on the break gives ball in hand behind the
+        line. Breaks alternate between racks.</li>
+    </ul>
+
+    <h2 id="tips">Tips</h2>
+    <ul>
+      <li>Aim at the ring, not at the ball: the cue ball must touch the object ball on the side
+        away from the pocket.</li>
+      <li>Use the softest shot that gets the ball there. Soft shots drop more easily and leave the
+        cue ball close.</li>
+      <li>Clear balls that sit near pockets early, and break up clusters while you still have
+        easy shots.</li>
+      <li>Think one ball ahead: a little draw or follow leaves you a better angle on the next one.</li>
+      <li>If there is no good shot, roll the cue ball behind your balls so the other player has
+        nothing easy.</li>
+    </ul>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>How strong is the computer?</strong> Easy misses often and sometimes picks a weaker
+      shot. Medium plays good shots with a little error. Hard tries many shots ahead on a copy of
+      the table and rarely misses an easy pot.
+    </p>
+    <p>
+      <strong>Why did I lose ball in hand?</strong> After you hit a ball, a ball must go in or touch a
+      cushion. A very soft shot that just touches a ball is a foul.
+    </p>
+    <p>
+      <strong>Can I play on a phone?</strong> Yes. The table turns upright on a phone held tall. Tap
+      the full screen button for the biggest table, and turn the phone sideways if you like.
+    </p>
+    <p>
+      <strong>Does the game save if I close the page?</strong> No. The results stay only while the
+      page is open, and nothing is sent anywhere.
+    </p>

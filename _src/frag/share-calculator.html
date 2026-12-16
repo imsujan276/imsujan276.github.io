@@ -1,0 +1,187 @@
+    <div class="doc__header">
+      <h1>NEPSE Share Calculator (Nepal)</h1>
+    </div>
+    <p class="doc__intro">
+      See exactly what buying shares costs, or what you take home from selling them, after broker
+      commission, SEBON fee, DP charge and capital gains tax. With the break-even price.
+    </p>
+
+    <form class="tool tool--split sc" id="share" novalidate onsubmit="return false">
+      <div class="tool__in">
+        <section class="sc-card" aria-labelledby="sc-h-buy">
+          <h2 class="sc-card__title" id="sc-h-buy">1. Buying <span lang="ne">खरिद</span></h2>
+          <div class="field-row">
+            <div class="field">
+              <label for="sc-qty">Number of shares (kitta)</label>
+              <input type="text" id="sc-qty" inputmode="numeric" autocomplete="off" placeholder="e.g. 100">
+            </div>
+            <div class="field">
+              <label for="sc-buy">Buying price per share (Rs.)</label>
+              <input type="text" id="sc-buy" inputmode="decimal" autocomplete="off" placeholder="e.g. 520">
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-card" aria-labelledby="sc-h-sell">
+          <h2 class="sc-card__title" id="sc-h-sell">2. Selling <span lang="ne">बिक्री</span> <em>optional</em></h2>
+          <div class="field">
+            <label for="sc-sell">Selling price per share (Rs.)</label>
+            <input type="text" id="sc-sell" inputmode="decimal" autocomplete="off" placeholder="Leave empty to see only the buying cost">
+          </div>
+        </section>
+
+        <section class="sc-card" aria-labelledby="sc-h-tax">
+          <h2 class="sc-card__title" id="sc-h-tax">3. Holding period <span lang="ne">शेयर राखेको अवधि</span></h2>
+          <div class="sc-choice" role="radiogroup" aria-label="How long you held the shares">
+            <label class="sc-option"><input type="radio" name="sc-held" value="short" checked>
+              <strong>365 days or less</strong><span id="sc-rate-short">Tax 5%</span></label>
+            <label class="sc-option"><input type="radio" name="sc-held" value="long">
+              <strong>More than 365 days</strong><span id="sc-rate-long">Tax 3.75%</span></label>
+          </div>
+          <label class="check sc-entity"><input type="checkbox" id="sc-entity"> I am selling for a company, not myself</label>
+        </section>
+
+        <p class="tool__error" id="sc-error" role="alert"></p>
+
+        <details class="sc-rates">
+          <summary>Rates used</summary>
+          <div class="field-row">
+            <div class="field">
+              <label for="sc-sebon">SEBON fee (%)</label>
+              <input type="number" id="sc-sebon" inputmode="decimal" min="0" step="any">
+            </div>
+            <div class="field">
+              <label for="sc-dp">DP charge (Rs.)</label>
+              <input type="number" id="sc-dp" inputmode="decimal" min="0" step="any">
+            </div>
+            <div class="field">
+              <label for="sc-cgt">Capital gains tax (%)</label>
+              <input type="number" id="sc-cgt" inputmode="decimal" min="0" step="any">
+            </div>
+          </div>
+          <div class="tool__actions">
+            <label class="check"><input type="checkbox" id="sc-dp-buy"> My broker also charges DP when buying</label>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Trade amount</th><th class="num">Broker commission</th></tr></thead>
+              <tbody id="sc-slabs"></tbody>
+            </table>
+          </div>
+          <p class="tool__note">Minimum commission: <span id="sc-min"></span> per trade.
+            <button class="btn btn--sm btn--ghost" type="button" id="sc-reset">Use the standard rates</button></p>
+        </details>
+      </div>
+
+      <div class="tool__out" aria-live="polite">
+        <section class="sc-panel sc-result" id="sc-result" aria-label="Result">
+          <p class="sc-result__label" id="sc-l0">Your result</p>
+          <p class="sc-result__value" id="sc-main">-</p>
+          <p class="sc-result__sub" id="sc-sub">Enter the number of shares and the buying price.</p>
+          <dl class="sc-mini">
+            <div><dt id="sc-l1">Total invested</dt><dd id="sc-s1">-</dd></div>
+            <div><dt id="sc-l2">Net proceeds</dt><dd id="sc-s2">-</dd></div>
+            <div><dt id="sc-l3">Buying costs</dt><dd id="sc-s3">-</dd></div>
+            <div><dt id="sc-l4">Capital gains tax</dt><dd id="sc-s4">-</dd></div>
+          </dl>
+        </section>
+
+        <section class="sc-panel sc-even" id="sc-even-box" hidden aria-label="Break-even price">
+          <p class="sc-panel__title">Break-even price <span lang="ne">नाफा सुरु हुने मूल्य</span></p>
+          <p class="sc-even__value" id="sc-even">-</p>
+          <p class="sc-panel__note" id="sc-even-note"></p>
+        </section>
+
+        <section class="sc-panel" id="sc-bar-box" hidden aria-label="Price position">
+          <p class="sc-panel__title">Price position</p>
+          <div class="sc-bar" id="sc-bar" aria-hidden="true"></div>
+          <p class="sc-legend" id="sc-legend"></p>
+        </section>
+
+        <section class="sc-panel" id="sc-more" hidden aria-labelledby="sc-h-more">
+          <p class="sc-panel__title" id="sc-h-more">Full breakdown <span lang="ne">विस्तृत विवरण</span></p>
+          <dl class="sc-detail" id="sc-detail"></dl>
+          <p class="tool__note" id="sc-note"></p>
+        </section>
+
+        <div class="tool__actions">
+          <button class="btn btn--sm btn--ghost" type="button" id="sc-copy" disabled>Copy result</button>
+        </div>
+      </div>
+    </form>
+
+    <h2 id="how-to-use">How to use the share calculator</h2>
+    <ul>
+      <li><strong>Before buying:</strong> enter how many shares and the buying price. You see the
+        total your broker will ask for, your real cost per share and the break-even price.</li>
+      <li><strong>Before selling:</strong> also enter the selling price and choose how long you have
+        held the shares. For the buying price, use your WACC
+        from Meroshare. You see what reaches your bank account, the tax, and your profit after
+        every fee.</li>
+      <li>The <strong>break-even price</strong> is the lowest selling price at which you lose
+        nothing after fees on both sides.</li>
+    </ul>
+
+    <h2 id="fees">The fees, one by one</h2>
+    <ul>
+      <li><strong>Broker commission:</strong> a percentage of the trade amount, lower for bigger
+        trades. The whole amount is charged at the rate of the band it falls in (see &ldquo;Rates
+        used&rdquo; above), with a minimum per trade.</li>
+      <li><strong>SEBON fee:</strong> a small regulator fee on the trade amount, paid on both buying
+        and selling.</li>
+      <li><strong>DP charge:</strong> a flat fee to your depository participant for moving the shares
+        out of your demat account when you sell, per company per day. If your broker also charges it
+        when you buy, tick the box under &ldquo;Rates used&rdquo;.</li>
+      <li><strong>Capital gains tax:</strong> taken only from a profit, when you sell, and deducted
+        for you at settlement. The profit is the selling amount after selling fees, minus everything
+        you paid when buying. For listed shares it is a final tax: there is nothing more to pay on
+        that profit in your income tax return.</li>
+    </ul>
+
+    <h2 id="cgt-rates">Capital gains tax rates</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Shares sold</th><th class="num">Held more than 365 days</th><th class="num">Held 365 days or less</th></tr></thead>
+        <tbody>
+          <tr><td>From 22 September 2026 (Ashoj 6, 2083), individuals</td><td class="num"><strong>3.75%</strong></td><td class="num"><strong>5%</strong></td></tr>
+          <tr><td>17 July to 21 September 2026, individuals</td><td class="num">7.5%</td><td class="num">10%</td></tr>
+          <tr><td>Before 17 July 2026 (fiscal year 2082/83), individuals</td><td class="num">5%</td><td class="num">7.5%</td></tr>
+          <tr><td>Companies and other entities</td><td class="num">10%</td><td class="num">10%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The rates were raised in the budget for fiscal year 2083/84 and then halved by a Ministry of
+      Finance notice published in the Nepal Gazette in September 2026. The new rates apply to
+      resident individuals selling listed shares. Many websites still show the older rates, so check
+      the date on any rate you see.
+    </p>
+    <p>
+      Rates change with the government's budget and SEBON's decisions. The rates here are shown
+      under &ldquo;Rates used&rdquo;, and you can change the SEBON fee, DP charge and tax rate to
+      match your broker's bill.
+    </p>
+
+    <h2 id="example">Worked example</h2>
+    <p>
+      Buying 100 shares at Rs. 500 is a Rs. 50,000 trade. Commission at 0.36% is Rs. 180 and the
+      SEBON fee Rs. 7.50, so you pay <strong>Rs. 50,187.50</strong>, or Rs. 501.88 per share. Selling them later at Rs. 600 brings Rs. 60,000. That is above Rs. 50,000, so commission
+      is 0.33%: Rs. 198. With the Rs. 9 SEBON fee and Rs. 25 DP charge, Rs. 59,768 is left. The
+      gain is Rs. 59,768 minus Rs. 50,187.50, so Rs. 9,580.50. Held for 365 days or less, the tax at
+      5% is Rs. 479.03 and the net profit <strong>Rs. 9,101.48</strong>.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>What price should I enter when selling shares I got from an IPO or bonus?</strong>
+      Enter your WACC from Meroshare: Rs. 100 for IPO shares, and the adjusted cost Meroshare shows
+      once bonus shares are added.
+    </p>
+    <p>
+      <strong>Is the DP charge paid on buying too?</strong> Usually only on selling. Your broker's
+      bill shows it; if yours charges it on buying as well, tick the box under &ldquo;Rates used&rdquo;.
+    </p>
+    <p>
+      <strong>Why is my broker's bill a few paisa different?</strong> Brokers round each fee their
+      own way. The difference should be no more than a rupee.
+    </p>

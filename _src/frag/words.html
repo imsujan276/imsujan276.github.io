@@ -7,28 +7,31 @@
       leaves your browser.
     </p>
 
-    <form class="tool" id="words" novalidate onsubmit="return false">
-      <dl class="stats" aria-live="polite">
-        <div class="stat stat--accent"><dt>Words</dt><dd id="w-words">0</dd></div>
-        <div class="stat"><dt>Characters</dt><dd id="w-chars">0</dd></div>
-        <div class="stat"><dt>Without spaces</dt><dd id="w-nospace">0</dd></div>
-        <div class="stat"><dt>Sentences</dt><dd id="w-sentences">0</dd></div>
-        <div class="stat"><dt>Paragraphs</dt><dd id="w-paras">0</dd></div>
-        <div class="stat"><dt>Reading time</dt><dd id="w-read">0 sec</dd></div>
-        <div class="stat"><dt>Speaking time</dt><dd id="w-speak">0 sec</dd></div>
-      </dl>
+    <form class="tool tool--split" id="words" novalidate onsubmit="return false">
+      <div class="tool__in">
+        <div class="field words-input">
+          <label for="w-in">Your text</label>
+          <textarea id="w-in" spellcheck="true" placeholder="Start typing, or paste your text here..."></textarea>
+        </div>
 
-      <div class="field">
-        <label for="w-in">Your text</label>
-        <textarea id="w-in" spellcheck="true" style="min-height: 280px" placeholder="Start typing, or paste your text here..."></textarea>
+        <div class="tool__actions">
+          <button class="btn btn--sm btn--ghost" type="button" id="w-clear">Clear</button>
+        </div>
+
       </div>
-
-      <div class="tool__actions">
-        <button class="btn btn--sm btn--ghost" type="button" id="w-clear">Clear</button>
+      <div class="tool__out">
+        <dl class="stats" aria-live="polite">
+          <div class="stat stat--accent"><dt>Words</dt><dd id="w-words">0</dd></div>
+          <div class="stat"><dt>Characters</dt><dd id="w-chars">0</dd></div>
+          <div class="stat"><dt>Without spaces</dt><dd id="w-nospace">0</dd></div>
+          <div class="stat"><dt>Sentences</dt><dd id="w-sentences">0</dd></div>
+          <div class="stat"><dt>Paragraphs</dt><dd id="w-paras">0</dd></div>
+          <div class="stat"><dt>Reading time</dt><dd id="w-read">0 sec</dd></div>
+          <div class="stat"><dt>Speaking time</dt><dd id="w-speak">0 sec</dd></div>
+        </dl>
+        <h2 class="tool__subhead">Most used words</h2>
+        <p class="tool__note" id="w-top">Common short words like &ldquo;the&rdquo; and &ldquo;and&rdquo; are left out.</p>
       </div>
-
-      <h2 class="tool__subhead">Most used words</h2>
-      <p class="tool__note" id="w-top">Common short words like &ldquo;the&rdquo; and &ldquo;and&rdquo; are left out.</p>
     </form>
 
     <h2 id="how-counted">How things are counted</h2>

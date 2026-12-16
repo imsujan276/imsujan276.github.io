@@ -1,0 +1,189 @@
+    <div class="doc__header">
+      <h1>Chess</h1>
+    </div>
+    <p class="doc__intro">
+      Play chess free in your browser. Take on the computer at easy, medium or hard, play a
+      friend on the same device, or play online with a friend on another phone. Every rule is
+      built in, from castling to en passant.
+    </p>
+
+    <form class="tool chess" id="chess" novalidate onsubmit="return false">
+      <div class="chess-modes" id="ch-modes"></div>
+      <div class="field-row chess-setup" id="ch-setup">
+        <div class="field" id="ch-level-field">
+          <label for="ch-level">Computer level</label>
+          <select id="ch-level">
+            <option value="0">Easy</option>
+            <option value="1" selected>Medium</option>
+            <option value="2">Hard</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ch-colour">Player 1 plays</label>
+          <select id="ch-colour">
+            <option value="w" selected>White</option>
+            <option value="b">Black</option>
+            <option value="r">Random colour</option>
+          </select>
+        </div>
+        <div class="field" id="ch-clock-field">
+          <label for="ch-clock">Clock</label>
+          <select id="ch-clock">
+            <option value="0" selected>No clock</option>
+            <option value="180">3 min each</option>
+            <option value="300">5 min each</option>
+            <option value="600">10 min each</option>
+          </select>
+        </div>
+      </div>
+      <label class="check chess-flip-each" id="ch-flip-field" hidden>
+        <input type="checkbox" id="ch-flip-each" checked> Turn the board round for each player
+      </label>
+
+      <div class="chess-online" id="ch-online" hidden></div>
+
+      <div class="chess-play" id="ch-play">
+        <div class="chess-main">
+          <div class="chess-head">
+            <p class="chess-status" id="ch-status" role="status" aria-live="polite"></p>
+            <span class="chess-chip" id="ch-chip" hidden></span>
+          </div>
+          <p class="chess-note" id="ch-note" role="status" hidden></p>
+          <div class="chess-player" id="ch-top"><span class="chess-player__name"></span><span class="chess-clock" hidden></span></div>
+          <div class="chess-frame">
+            <div class="chess-ranks" id="ch-ranks" aria-hidden="true"></div>
+            <div class="chess-wrap">
+              <div class="chess-board" id="ch-board" role="group" aria-label="Chess board"></div>
+              <div class="chess-promo" id="ch-promo" role="dialog" aria-label="Choose a piece" hidden>
+                <p class="chess-promo__title">Promote the pawn to</p>
+                <div class="chess-promo__row" id="ch-promo-row"></div>
+                <button class="btn btn--sm btn--ghost" type="button" id="ch-promo-cancel">Cancel</button>
+              </div>
+            </div>
+            <div class="chess-files" id="ch-files" aria-hidden="true"></div>
+          </div>
+          <div class="chess-player" id="ch-bottom"><span class="chess-player__name"></span><span class="chess-clock" hidden></span></div>
+          <div class="tool__actions chess-actions">
+            <button class="btn btn--sm" type="button" id="ch-new">New game</button>
+            <button class="btn btn--sm btn--ghost" type="button" id="ch-undo" disabled>Undo</button>
+            <button class="btn btn--sm btn--ghost" type="button" id="ch-flip" aria-label="Flip board">Flip<span class="chess-wide"> board</span></button>
+            <button type="button" class="btn btn--sm btn--ghost chess-sound" data-sfx-toggle aria-pressed="true">&#128266;</button>
+            <button type="button" class="btn btn--sm btn--ghost chess-sound" data-vibrate-toggle aria-pressed="true">&#128243;</button>
+            <button type="button" class="btn btn--sm btn--ghost chess-sound" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+          </div>
+          <div class="tool__actions chess-actions chess-online-actions">
+            <button class="btn btn--sm btn--ghost" type="button" id="ch-draw" hidden>Offer draw</button>
+            <button class="btn btn--sm btn--ghost" type="button" id="ch-resign" hidden>Resign</button>
+            <button class="btn btn--sm" type="button" id="ch-claim" hidden>Claim the win</button>
+            <button class="btn btn--sm btn--ghost" type="button" id="ch-leave" hidden>Leave room</button>
+          </div>
+          <div class="chess-confirm" id="ch-ask" role="alertdialog" aria-labelledby="ch-ask-text" hidden>
+            <p id="ch-ask-text"></p>
+            <div class="chess-confirm__buttons">
+              <button class="btn btn--sm" type="button" id="ch-ask-yes">Yes</button>
+              <button class="btn btn--sm btn--ghost" type="button" id="ch-ask-no">No</button>
+            </div>
+          </div>
+          <div class="chess-confirm" id="ch-confirm" role="alertdialog" aria-label="Start a new game?" hidden>
+            <p>End this game and start a new one?</p>
+            <div class="chess-confirm__buttons">
+              <button class="btn btn--sm" type="button" id="ch-yes">Yes, new game</button>
+              <button class="btn btn--sm btn--ghost" type="button" id="ch-no">Keep playing</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="chess-side">
+          <div class="chess-panel">
+            <p class="chess-panel__title">Moves</p>
+            <div class="chess-moves" id="ch-moves" aria-label="Moves played"></div>
+          </div>
+          <div class="chess-panel">
+            <p class="chess-panel__title">Games this session</p>
+            <dl class="stats chess-score" id="ch-score"></dl>
+            <ol class="chess-results" id="ch-results"></ol>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <h2 id="how-to-play">How to play</h2>
+    <ul>
+      <li>Choose how to play: the computer, two players on this device, or online. Against the
+        computer, pick a level and the colour Player 1 plays. White always moves first.</li>
+      <li>Tap one of your pieces to see where it can go. Dots mark empty squares and rings mark
+        pieces you can take. Tap a marked square to move there. You can also drag a piece.</li>
+      <li>Only legal moves are allowed, so you cannot leave your king in check by mistake.</li>
+      <li>Undo takes back your last move, and the computer's reply too. New game starts again.</li>
+      <li>With two players, the board can turn round after each move so each player sees their
+        own pieces at the bottom. Untick the box if you sit opposite each other.</li>
+      <li>Pick a clock of 3, 5 or 10 minutes for each player, or play without one. A player whose
+        time runs out loses, unless the other side has too few pieces left to checkmate: then it
+        is a draw.</li>
+    </ul>
+
+    <h2 id="online">Play online with a friend</h2>
+    <ul>
+      <li>Choose Online and tap Create room. You get a 4-letter room code and a link to send by
+        WhatsApp, Viber or any other app.</li>
+      <li>Your friend opens the link, or chooses Online on this page and types the code. When you
+        both see each other in the room, you choose the colours and the clock and tap Start game.</li>
+      <li>Each of you sees the board from your own side. You can offer a draw or resign. Undo is
+        off in online games.</li>
+      <li>If the connection drops, the game reconnects by itself. If the other player does not come
+        back within a minute, you can claim the win.</li>
+    </ul>
+
+    <h2 id="rules">The special rules</h2>
+    <ul>
+      <li><strong>Check and checkmate:</strong> a king that is attacked is in check, and the player
+        must get it out of check. If there is no way out, it is checkmate and the game is over.</li>
+      <li><strong>Castling:</strong> move the king two squares towards a rook, and the rook jumps
+        to the other side of it. Neither piece may have moved before, the squares between them must
+        be empty, and the king may not be in check, pass over an attacked square or land in check.</li>
+      <li><strong>En passant:</strong> when a pawn moves two squares and lands beside an enemy pawn,
+        that pawn can take it as if it had moved one square. This is allowed on the very next move
+        only.</li>
+      <li><strong>Promotion:</strong> a pawn that reaches the far side becomes a queen, rook,
+        bishop or knight. You choose which.</li>
+      <li><strong>Draws:</strong> the game is drawn by stalemate (the player to move has no legal
+        move but is not in check), when neither side has enough pieces left to checkmate, when the
+        same position comes up three times, or after 50 moves each with no capture and no pawn
+        move.</li>
+    </ul>
+
+    <h2 id="tips">Tips</h2>
+    <ul>
+      <li>Bring your knights and bishops out early and fight for the four centre squares.</li>
+      <li>Castle in the first ten moves or so to keep your king safe.</li>
+      <li>Before each move, check what your opponent's last move attacks.</li>
+      <li>Do not move your queen out too early. It can be chased around while the other side
+        develops.</li>
+      <li>Pieces are worth roughly: pawn 1, knight 3, bishop 3, rook 5, queen 9. Do not give one
+        away for less.</li>
+    </ul>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>How strong is the computer?</strong> Easy makes mistakes on purpose and suits
+      beginners. Medium plays sensibly but can be caught by a trap. Hard looks several moves ahead
+      and gives most club players a real game.
+    </p>
+    <p>
+      <strong>Why can I not move a piece?</strong> Either it is not your turn, or every move of
+      that piece would leave your king in check. Tap another piece to see its moves.
+    </p>
+    <p>
+      <strong>Does the game save if I close the page?</strong> No. Games and scores are kept only
+      while the page is open. In an online game the moves pass through our game server to your
+      friend, and nothing is stored there.
+    </p>
+    <p>
+      <strong>Why does online play sometimes say it has reached today's limit?</strong> Online
+      rooms run on a free service with a daily limit. When it is used up, you can still play the
+      computer or a friend on one device, and online play opens again after 00:00 UTC.
+    </p>
+    <p>
+      <strong>What is chess called in Nepali?</strong> It is called buddhichal, which means a game
+      of the mind.
+    </p>

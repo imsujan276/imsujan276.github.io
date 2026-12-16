@@ -10,6 +10,7 @@
   var drop = $("ir-drop"), wEl = $("ir-w"), hEl = $("ir-h"), pctEl = $("ir-pct"), lockEl = $("ir-lock");
   var modePx = $("ir-mode-px"), modePct = $("ir-mode-pct"), fitEl = $("ir-fit"), formatEl = $("ir-format");
   var qEl = $("ir-q"), bgEl = $("ir-bg"), errorEl = $("ir-error"), noteEl = $("ir-note"), listEl = $("ir-list");
+  var picked = window.PickedList(drop, { results: $("ir-stats"), max: 10, onRemove: function (it) { drop1(it); } });
 
   var EXT = { "image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp" };
   var MAX_FILES = 10, MAX_SIDE = 10000, MAX_AREA = 50000000;
@@ -187,6 +188,7 @@
   }
 
   function render() {
+    picked.render(items);
     var id = ++runId;
     syncFields();
     var t = wanted();

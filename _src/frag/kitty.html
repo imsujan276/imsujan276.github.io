@@ -1,0 +1,159 @@
+    <div class="doc__header">
+      <h1>Kitty (Kitti) Card Game</h1>
+    </div>
+    <p class="doc__intro">
+      Play Kitty, the nine-card game loved across Nepal. Arrange your nine cards into three hands of
+      three, then win two of the three shows. Play against the computer, with friends on one phone
+      or computer, or online with friends on their own phones, for 2 to 5 players.
+    </p>
+
+    <form class="tool ct kt" id="kitty" novalidate onsubmit="return false">
+      <div class="kt-modes" id="kt-modes"></div>
+      <div class="ct-setup" id="kt-setup">
+        <p class="ct-setup__title">Who is playing?</p>
+        <div class="seats" id="kt-seats"></div>
+        <div class="kt-speed" id="kt-speed"></div>
+        <p class="tool__note">Two to five players. With more than one person, each arranges their cards in
+          turn while the others look away.</p>
+        <button class="btn" type="button" id="kt-start">Start game</button>
+      </div>
+      <div class="kt-online" id="kt-online" hidden></div>
+
+      <div class="ct-game" id="kt-game" hidden>
+        <div class="ct-bar">
+          <span class="ct-round" id="kt-round"></span>
+          <span class="kt-chip" id="kt-chip" hidden></span>
+          <p class="ct-status" id="kt-status" role="status" aria-live="polite"></p>
+          <div class="ct-bar__actions">
+            <button class="btn btn--sm btn--ghost" type="button" data-sfx-toggle aria-pressed="true">🔊</button>
+            <button class="btn btn--sm btn--ghost" type="button" data-vibrate-toggle aria-pressed="true">📳</button>
+            <button class="btn btn--sm btn--ghost" type="button" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+            <button class="btn btn--sm btn--ghost" type="button" id="kt-new">New game</button>
+          </div>
+        </div>
+        <div class="ct-table" id="kt-table">
+          <div class="ct-seats" id="kt-table-seats"></div>
+          <div class="kt-mid" id="kt-mid"></div>
+          <div class="ct-panel" id="kt-summary" hidden>
+            <p class="ct-panel__title" id="kt-summary-title"></p>
+            <p class="ct-panel__note" id="kt-summary-note"></p>
+            <ol class="kt-sum" id="kt-summary-shows" aria-label="The shows this round"></ol>
+            <button class="btn btn--sm" type="button" id="kt-next">Next round</button>
+          </div>
+        </div>
+        <div class="kt-bottom">
+          <div class="ct-hand" id="kt-hand" aria-label="Your cards"></div>
+          <div class="kt-shows" id="kt-shows" hidden>
+            <ol class="kt-track" id="kt-track" aria-label="Shows won"></ol>
+            <div class="kt-shows__nav" id="kt-shows-nav">
+              <button class="btn btn--sm btn--ghost kt-auto" type="button" id="kt-auto" aria-pressed="true"
+                title="Go on to the next show by itself">Auto</button>
+              <button class="btn btn--sm" type="button" id="kt-nextshow">Next show</button>
+            </div>
+          </div>
+          <div class="kt-tools" id="kt-tools" hidden>
+            <p class="kt-chance" id="kt-chance" aria-live="polite"></p>
+            <div class="kt-tools__buttons">
+              <button class="btn btn--sm btn--ghost" type="button" id="kt-clear">Clear</button>
+              <button class="btn btn--sm btn--ghost" type="button" id="kt-best">Best for me</button>
+              <button class="btn btn--sm" type="button" id="kt-done" disabled>Done</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="ct-results" id="kt-results" aria-labelledby="kt-results-title" hidden>
+        <h2 class="ct-results__title" id="kt-results-title">Rounds</h2>
+        <div class="ct-scroll" tabindex="0">
+          <table class="ct-score">
+            <thead><tr id="kt-score-head"></tr></thead>
+            <tbody id="kt-scores"></tbody>
+            <tfoot><tr id="kt-score-total"></tr></tfoot>
+          </table>
+        </div>
+      </section>
+    </form>
+
+    <h2 id="how-to-play">How to play Kitty</h2>
+    <ul>
+      <li><strong>Deal:</strong> each player gets nine cards from one pack of 52.</li>
+      <li><strong>Arrange:</strong> split your nine cards into three hands of three: Hand 1, Hand 2 and
+        Hand 3. Tap a card to put it in the highlighted hand; tap a placed card to take it back. Not
+        sure? Tap <strong>Best for me</strong>.</li>
+      <li><strong>Shows:</strong> everyone's Hand 1 is turned over and compared, then Hand 2, then
+        Hand 3. The best hand wins that show.</li>
+      <li><strong>Winning a round:</strong> win two shows and the round is yours. If nobody wins two
+        (for example, three different players win one each), it is a <strong>kitty</strong>: nobody
+        scores and the point carries over to the next round.</li>
+      <li><strong>Winning the game:</strong> the first player to five points wins.</li>
+    </ul>
+
+    <h2 id="online">Play online with friends</h2>
+    <ul>
+      <li>Choose Online and tap Create room. You get a 4-letter room code and a link to send by
+        WhatsApp, Viber or any other app. Up to five people can join.</li>
+      <li>Friends open the link, or choose Online on this page and type the code. Tick the box to fill
+        empty seats with computers, pick how many players sit at the table and tap Start game.</li>
+      <li>Everyone gets their own nine cards on their own phone and arranges them at the same time.
+        The others only see who is ready. When everyone is ready, the shows are turned over on every
+        phone together.</li>
+      <li>If someone loses the connection, the computer arranges their cards until they come back. If
+        the player who made the room leaves, the room closes and you can go on against the computer.</li>
+    </ul>
+
+    <h2 id="hands">Hands, from best to worst</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Hand</th><th>What it is</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Trial</td><td>Three cards of the same rank</td><td>7♠ 7♥ 7♦</td></tr>
+          <tr><td>Pure run</td><td>Three in a row, all one suit</td><td>9♥ 10♥ J♥</td></tr>
+          <tr><td>Run</td><td>Three in a row, mixed suits</td><td>4♣ 5♦ 6♠</td></tr>
+          <tr><td>Colour</td><td>Three cards of one suit</td><td>K♠ 8♠ 3♠</td></tr>
+          <tr><td>Pair</td><td>Two cards of the same rank</td><td>Q♦ Q♣ 5♥</td></tr>
+          <tr><td>Top</td><td>None of the above; the highest card counts</td><td>A♣ 9♦ 4♠</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Ace is the highest card. In runs, A-K-Q is the best and A-2-3 the second best, then K-Q-J down
+      to 4-3-2. When two hands are of the same kind, the higher cards win: for pairs, the pair first,
+      then the odd card. If two hands are exactly equal, that show is a tie and nobody wins it.
+    </p>
+
+    <h2 id="tips">Tips</h2>
+    <ul>
+      <li>You only need two shows, so make two strong hands rather than three average ones. A weak
+        third hand is fine.</li>
+      <li>Most players lead with their strongest hand. Putting it in Hand 1 wins early shows and puts
+        pressure on the others.</li>
+      <li>Look for trials and runs first: they beat any colour or pair. Two pairs are often better than
+        one colour and a weak top.</li>
+      <li>After you place all nine cards, the game shows your rough chance of winning against the
+        number of players at the table.</li>
+    </ul>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Can I play Kitty with friends?</strong> Yes. Set each seat to Player or Computer before
+      the game. Two to five people can share one phone or computer: each arranges their cards in turn,
+      and the game hides them before passing the device on. Or choose Online, and each friend plays
+      on their own phone with a room code.
+    </p>
+    <p>
+      <strong>Can the others see my cards in an online game?</strong> No. The phone of the player who
+      made the room deals the cards and sends each player only their own nine. Everyone's hands are
+      shown to all only when they are turned over in the shows. Nothing is stored on our game server.
+    </p>
+    <p>
+      <strong>Why does online play sometimes say it has reached today's limit?</strong> Online rooms
+      run on a free service with a daily limit. When it is used up, you can still play the computer or
+      friends on one device, and online play opens again after 00:00 UTC.
+    </p>
+    <p>
+      <strong>Is A-2-3 higher than K-Q-J?</strong> Here, yes: A-K-Q is the highest run and A-2-3 the
+      second highest. House rules differ from place to place, so agree before you play with real cards.
+    </p>
+    <p>
+      <strong>Is this played for money?</strong> No. This is a free game for fun, with points only.
+    </p>

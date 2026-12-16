@@ -1,0 +1,218 @@
+    <div class="doc__header">
+      <h1>Marriage Card Game (मेरिज)</h1>
+    </div>
+    <p class="doc__intro">
+      Play Marriage, the 21-card rummy game loved across Nepal, especially at Tihar. Build pure
+      sequences to see the maal, use your jokers, and finish first to collect points. Play against the
+      computer or with friends on one phone or computer, for 2 to 5 players.
+    </p>
+
+    <form class="tool ct mr" id="marriage" novalidate onsubmit="return false">
+      <div class="ct-setup" id="mr-setup">
+        <p class="ct-setup__title">Who is playing?</p>
+        <div class="seats" id="mr-seats"></div>
+        <div class="ct-speed" id="mr-speed"></div>
+        <p class="tool__note">Two to five players. With more than one person, pass the device on your turn.
+          Your cards stay hidden until you tap to see them.</p>
+        <button class="btn" type="button" id="mr-start">Start game</button>
+      </div>
+
+      <div class="ct-game" id="mr-game" hidden>
+        <div class="ct-bar">
+          <span class="ct-round" id="mr-round"></span>
+          <p class="ct-status" id="mr-status" role="status" aria-live="polite"></p>
+          <div class="ct-bar__actions">
+            <button class="btn btn--sm btn--ghost" type="button" data-sfx-toggle aria-pressed="true">🔊</button>
+            <button class="btn btn--sm btn--ghost" type="button" data-vibrate-toggle aria-pressed="true">📳</button>
+            <button class="btn btn--sm btn--ghost" type="button" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+            <button class="btn btn--sm btn--ghost" type="button" id="mr-new">New game</button>
+          </div>
+        </div>
+        <div class="ct-table" id="mr-table">
+          <div class="ct-seats" id="mr-table-seats"></div>
+          <div class="mr-mid">
+            <button class="mr-pile" type="button" id="mr-deck"></button>
+            <div class="mr-pile mr-pile--maal" id="mr-maal" title="The maal: face down until you show 3 sequences"></div>
+            <button class="mr-pile" type="button" id="mr-discard" data-drop="discard"></button>
+          </div>
+          <div class="ct-panel mr-summary" id="mr-summary" hidden>
+            <p class="ct-panel__title" id="mr-summary-title"></p>
+            <div class="mr-summary__maal" id="mr-summary-maal"></div>
+            <div class="mr-summary__melds" id="mr-summary-melds"></div>
+            <div class="ct-panel__list" id="mr-summary-list"></div>
+            <button class="btn btn--sm" type="button" id="mr-next">Next round</button>
+          </div>
+        </div>
+        <div class="ct-bottom mr-bottom">
+          <p class="mr-help" id="mr-help" aria-live="polite"></p>
+          <div class="mr-shown" id="mr-shown" hidden></div>
+          <div class="mr-hand" id="mr-hand" aria-label="Your cards"></div>
+          <div class="mr-tools" id="mr-tools">
+            <button class="btn btn--sm btn--ghost" type="button" id="mr-sort">Sort: suit</button>
+            <button class="btn btn--sm btn--ghost" type="button" id="mr-auto">Auto group</button>
+            <button class="btn btn--sm btn--ghost" type="button" id="mr-group" hidden>Group</button>
+            <button class="btn btn--sm btn--ghost" type="button" id="mr-ungroup" hidden>Ungroup</button>
+            <button class="btn btn--sm" type="button" id="mr-show" hidden>Show 3 sequences</button>
+            <button class="btn btn--sm" type="button" id="mr-finish" hidden>Finish</button>
+            <button class="btn btn--sm" type="button" id="mr-discard-btn" hidden>Discard</button>
+          </div>
+          <div class="mr-drops" aria-hidden="true">
+            <div class="mr-drop" data-drop="new">Drop here: new group</div>
+            <div class="mr-drop" data-drop="loose">Drop here: out of group</div>
+          </div>
+        </div>
+      </div>
+
+      <section class="ct-results" id="mr-results" aria-labelledby="mr-results-title" hidden>
+        <h2 class="ct-results__title" id="mr-results-title">Points</h2>
+        <div class="ct-scroll" tabindex="0">
+          <table class="ct-score">
+            <thead><tr id="mr-score-head"></tr></thead>
+            <tbody id="mr-scores"></tbody>
+            <tfoot><tr id="mr-score-total"></tr></tfoot>
+          </table>
+        </div>
+      </section>
+    </form>
+
+    <h2 id="how-to-play">How to play Marriage</h2>
+    <ul>
+      <li><strong>Cards:</strong> three packs of 52 cards are shuffled together (156 cards, no printed
+        jokers). Each player gets 21 cards. One card is put face down in the middle: this is the
+        <strong>maal</strong> (also called the tiplu). The next card starts the discard pile.</li>
+      <li><strong>Your turn:</strong> tap the deck or the top card of the discard pile to take it. Then
+        tap one card and press <strong>Discard</strong>, or drag the card onto the discard pile. You always end your turn with 21 cards. A card
+        you take from the pile cannot be thrown back on the same turn.</li>
+      <li><strong>See the maal:</strong> collect 3 pure sequences or tunnelas. After you take a card,
+        press <strong>Show 3 sequences</strong>. They are laid down, and you can now see the maal card.</li>
+      <li><strong>Use jokers:</strong> once you have seen the maal, the cards marked ★ in your hand are
+        jokers. They can stand in for any card in a sequence or a trial.</li>
+      <li><strong>Finish:</strong> from your next turn, when every card but one fits into melds, press
+        <strong>Finish</strong>. The last card is discarded and the round ends.</li>
+      <li><strong>Grouping:</strong> tap cards and press <strong>Group</strong> to keep them together,
+        or drag a card onto a group (or onto <strong>new group</strong>, which appears while you drag).
+        Drag cards along a row to put them in your own order. Each group shows what it is: pure
+        sequence, trial, tunnela or not a meld. <strong>Auto group</strong> sorts your hand for you, and
+        <strong>Sort</strong> switches between suit and rank order.</li>
+    </ul>
+
+    <h2 id="rules">Melds</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Meld</th><th>What it is</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Pure sequence</td><td>3 or more cards in a row, all one suit, no jokers</td><td>5♥ 6♥ 7♥</td></tr>
+          <tr><td>Tunnela</td><td>Three identical cards: same rank and same suit. Counts as a pure sequence</td><td>9♣ 9♣ 9♣</td></tr>
+          <tr><td>Trial</td><td>3 or 4 cards of one rank, all different suits</td><td>Q♠ Q♥ Q♦</td></tr>
+          <tr><td>Sequence with joker</td><td>A sequence where jokers fill the gaps (after seeing the maal)</td><td>4♠ ★ 6♠</td></tr>
+          <tr><td>Trial with joker</td><td>A trial with jokers in it (after seeing the maal)</td><td>K♣ K♦ ★</td></tr>
+          <tr><td>Dublee</td><td>Two identical cards. 7 dublees let you see the maal, an 8th finishes</td><td>3♦ 3♦</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Ace can be low (A-2-3) or high (Q-K-A), but a sequence cannot go round the corner (K-A-2). Two
+      identical cards and a joker do not make a meld.
+    </p>
+
+    <h2 id="jokers">The maal and jokers</h2>
+    <p>Say the maal card is 7♥. After you have seen it, these cards are jokers for you:</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Name</th><th>Which card</th><th>Example (maal 7♥)</th></tr></thead>
+        <tbody>
+          <tr><td>Tiplu</td><td>The same card as the maal</td><td>7♥</td></tr>
+          <tr><td>Poplu</td><td>One rank above, same suit</td><td>8♥</td></tr>
+          <tr><td>Jhiplu</td><td>One rank below, same suit</td><td>6♥</td></tr>
+          <tr><td>Alter</td><td>Same rank, the other suit of the same colour</td><td>7♦</td></tr>
+          <tr><td>Ordinary joker</td><td>Same rank, the two suits of the other colour</td><td>7♠ 7♣</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Jhiplu, tiplu and poplu of the same suit together (6♥ 7♥ 8♥) are a <strong>marriage</strong>.
+      Once you have seen the maal you cannot take a joker from the discard pile. Players who have not
+      seen the maal treat these cards as normal cards.
+    </p>
+
+    <h2 id="scoring">Scoring</h2>
+    <p>When a player finishes, everyone who has seen the maal counts maal points in their cards (hand
+      and shown). Players who have not seen the maal count nothing.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Maal</th><th>1 card</th><th>2 cards</th><th>3 cards</th></tr></thead>
+        <tbody>
+          <tr><td>Tiplu</td><td>3</td><td>7</td><td>not possible</td></tr>
+          <tr><td>Poplu or jhiplu (each)</td><td>2</td><td>5</td><td>10</td></tr>
+          <tr><td>Alter</td><td>5</td><td>15</td><td>25</td></tr>
+          <tr><td>Marriage (jhiplu, tiplu, poplu)</td><td>10</td><td>30 for two</td><td>not possible</td></tr>
+          <tr><td>Ordinary joker</td><td>0</td><td>0</td><td>0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Shown tunnela</th><th>Points</th></tr></thead>
+        <tbody>
+          <tr><td>Ordinary cards</td><td>5</td></tr>
+          <tr><td>Ordinary jokers</td><td>10</td></tr>
+          <tr><td>Poplu or jhiplu</td><td>20</td></tr>
+          <tr><td>Alter</td><td>35</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Then the points are settled. Add up everyone's maal points (the total), and count the players.
+      Each player who did not finish scores: their maal × number of players, minus the total, minus 3
+      if they had seen the maal or 10 if they had not. If the winner finished with 8 dublees, each
+      other player loses 5 more. The winner gets whatever the others lose, so each round adds up to
+      zero.
+    </p>
+    <p>
+      Example with 3 players: the winner has no maal, Computer 1 has seen the maal with 7 points, and
+      Computer 2 has not seen it. The total is 7. Computer 1 scores 3 × 7 − 7 − 3 = +11. Computer 2
+      scores 0 − 7 − 10 = −17. The winner scores +6.
+    </p>
+    <p>
+      If the deck runs out, the discard pile (all but its top card) is shuffled into a new deck. This
+      happens at most twice; when the deck runs out a third time, the round is a draw and nobody scores.
+    </p>
+
+    <h2 id="tips">Tips</h2>
+    <ul>
+      <li>Seeing the maal early matters most: it turns many cards into jokers and lets your maal count.
+        Keep cards that are close to pure sequences, like 5♠ 6♠ or 9♥ J♥.</li>
+      <li>Two identical cards are worth keeping: one more makes a tunnela, which counts as a pure
+        sequence and scores 5 when shown.</li>
+      <li>Throw cards that link with nothing. High cards are no worse than low ones here: there are no
+        points for cards left in your hand, only for maal.</li>
+      <li>After seeing the maal, keep every ★ card. They fill gaps and the tiplu, poplu, jhiplu and alter
+        also score points.</li>
+      <li>Watch the discard pile: if a player picks up a card, they are probably building with it, so
+        avoid throwing them its neighbours.</li>
+    </ul>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>How many people can play Marriage here?</strong> Two to five. Set each seat to Player,
+      Computer or Empty before the game. People share one phone or computer, and the game hides each
+      hand before passing the device on.
+    </p>
+    <p>
+      <strong>Why can I not use my jokers?</strong> Jokers only work after you have seen the maal by
+      showing 3 pure sequences or tunnelas (or 7 dublees). Before that, every card is just a normal card.
+    </p>
+    <p>
+      <strong>Can I finish on the same turn I show my sequences?</strong> No. Showing ends with a
+      discard, and you can finish from your next turn, after you take a card.
+    </p>
+    <p>
+      <strong>Which rules does this game use?</strong> The common Nepali rules: three packs, 21 cards,
+      3 pure sequences or 7 dublees to see the maal, tiplu, poplu, jhiplu, alter and ordinary jokers, and
+      the maal points above. There are no printed jokers (man cards), no kidnap or murder variants, and
+      tunnelas count only when shown to see the maal. House rules differ from place to place, so agree on
+      them before you play with real cards.
+    </p>
+    <p>
+      <strong>Is this played for money?</strong> No. This is a free game for fun, with points only.
+    </p>

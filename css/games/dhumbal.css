@@ -1,0 +1,144 @@
+/* Dhumbal: the deck and the last throw in the middle of the table, your hand
+   with the total and the Throw and Show buttons below it. Shared card table
+   styles are in cards.css. */
+
+.dh .dh-layer { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.dh .dh-card {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+.dh .dh-card--drawn { position: absolute; transform: translate(-50%, -50%); pointer-events: none; z-index: 40; }
+.dh .dh-card .card { display: block; }
+.dh .dh-card button.card { cursor: pointer; transition: transform 0.15s; }
+.dh .dh-card button.card.is-legal { box-shadow: 0 0 0 2px #ffd666, 0 3px 8px rgba(0, 0, 0, 0.35); }
+.dh .dh-card button.card.is-legal:hover,
+.dh .dh-card button.card.is-legal:focus-visible { transform: translateY(-6px); }
+.dh .dh-card button.card:focus-visible { outline: 3px solid #ffd666; outline-offset: 2px; }
+
+.doc .tool .dh-label {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #eaf6ef;
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.dh-label[hidden] { display: none; }
+
+/* The deck: a small stack of card backs with the number of cards left. */
+.dh .dh-deck {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  width: calc(var(--cw) + 8px);
+  height: calc(var(--ch) + 8px);
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font: inherit;
+  cursor: default;
+}
+.dh .dh-deck[hidden] { display: none; }
+.dh .dh-deck .card { position: absolute; left: 0; top: 0; }
+.dh .dh-deck .card:nth-child(2) { left: 3px; top: 3px; }
+.dh .dh-deck .card:nth-child(3) { left: 6px; top: 6px; }
+.dh .dh-deck.is-legal { cursor: pointer; }
+.dh .dh-deck.is-legal .card:nth-child(3) { box-shadow: inset 0 0 0 4px #fff, 0 0 0 2px #ffd666, 0 3px 8px rgba(0, 0, 0, 0.35); }
+.dh .dh-deck.is-legal:hover .card:nth-child(3), .dh .dh-deck.is-legal:focus-visible .card:nth-child(3) { transform: translateY(-4px); }
+.dh .dh-deck.is-legal, .dh .dh-card button.card.is-legal { touch-action: none; }
+.dh .dh-deck.is-dragging, .dh .dh-card button.card.is-dragging { z-index: 30; transition: none; cursor: grabbing; }
+.dh .ct-hand.is-drop { outline: 3px dashed #ffd666; outline-offset: 4px; border-radius: 10px; }
+.dh .dh-deck:focus-visible { outline: 3px solid #ffd666; outline-offset: 3px; }
+.dh-deck__count {
+  position: absolute;
+  left: 50%;
+  bottom: -20px;
+  transform: translateX(-50%);
+  padding: 0 6px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #eaf6ef;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dh .ct-seat.is-out { opacity: 0.55; }
+.dh .ct-score .is-out { color: var(--bad); }
+
+/* Show: every hand turned over in front of its player. */
+.dh-spots { position: absolute; inset: 0; pointer-events: none; }
+.dh-spot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  --cw: 40px;
+  --ch: 56px;
+  transition: transform 0.25s var(--ease-out);
+}
+.dh-spot .card { animation: dh-flip 0.3s var(--ease-out); }
+.dh-fan { display: flex; }
+.dh-fan > .card + .card { margin-left: calc(var(--cw) * -0.4); }
+.dh-tag { padding: 1px 8px; border-radius: 6px; background: rgba(0, 0, 0, 0.45); color: #eaf6ef; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.dh-spot.is-caller .dh-tag { box-shadow: 0 0 0 1px #eaf6ef; }
+.dh-spot.is-winner { transform: translate(-50%, -50%) scale(1.08); }
+.dh-spot.is-winner.is-under { transform: translate(-50%, 0) scale(1.06); }
+.dh-spot.is-winner .card { box-shadow: 0 0 0 2px #ffd666, 0 4px 10px rgba(0, 0, 0, 0.35); }
+.dh-spot.is-winner .dh-tag { background: #ffd666; color: #3a2a00; }
+@keyframes dh-flip { from { transform: rotateY(90deg); } }
+
+/* Your hand and the buttons under the table. */
+.ct-game > .dh-bottom { grid-row: 4; }
+.dh-bottom { display: grid; gap: 6px; min-width: 0; }
+.dh-bottom .ct-hand { padding-top: 14px; min-height: calc(var(--ch) + 16px); }
+.dh .ct-hand button.card { cursor: pointer; }
+.dh .ct-hand button.card.is-legal { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28); }
+.dh .ct-hand button.card.is-legal:hover { transform: translateY(-4px); }
+.dh .ct-hand button.card.is-sel,
+.dh .ct-hand button.card.is-sel:hover { transform: translateY(-14px); box-shadow: 0 0 0 3px #ffd666, 0 6px 12px rgba(0, 0, 0, 0.35); z-index: 1; }
+.dh .ct-hand .card.is-new { box-shadow: 0 0 0 3px var(--green-bright), 0 3px 8px rgba(0, 0, 0, 0.3); }
+.dh .ct-hand button.card.is-sel.is-new { box-shadow: 0 0 0 3px #ffd666, 0 6px 12px rgba(0, 0, 0, 0.35); }
+
+.dh-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; min-height: 38px; }
+.doc .tool .dh-total { margin: 0; color: var(--light-slate); font-size: 15px; }
+.dh-total[hidden] { display: none; }
+.dh-total b { color: var(--lightest-slate); font-size: 18px; font-variant-numeric: tabular-nums; }
+.dh-total small { margin-left: 6px; color: var(--slate); font-size: 13px; }
+.dh-tools__buttons { display: flex; gap: 6px; margin-left: auto; }
+.dh-tools__buttons .btn { min-height: 38px; justify-content: center; }
+.dh-tools__buttons .btn[hidden] { display: none; }
+.dh .dh-show { border-color: #ffd666; color: var(--lightest-slate); font-weight: 700; }
+#dh-throw { min-width: 96px; }
+#dh-throw:disabled { opacity: 0.55; cursor: not-allowed; }
+
+@media only screen and (max-width: 560px) {
+  .dh-spot { --cw: 30px; --ch: 42px; }
+  .dh-fan > .card + .card { margin-left: calc(var(--cw) * -0.45); }
+  .dh-bottom { gap: 2px; }
+  .dh-bottom .ct-hand { padding-top: 12px; }
+  .doc .tool .dh-total { font-size: 14px; }
+  .dh-total b { font-size: 17px; }
+}
+
+/* A phone turned sideways: the buttons sit beside the hand. */
+@media only screen and (orientation: landscape) and (max-height: 520px) {
+  .dh-bottom { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px; }
+  .dh-bottom .ct-hand { padding-top: 10px; min-height: calc(var(--ch) + 10px); }
+  .dh-tools { flex-direction: column; align-items: flex-end; justify-content: flex-end; flex-wrap: nowrap; gap: 4px; }
+  .dh-tools__buttons .btn { min-height: 34px; }
+  .dh-spot { --cw: 28px; --ch: 40px; }
+  .dh-deck__count { bottom: -18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dh-spot .card { animation: none; }
+  .dh .ct-hand button.card, .dh .dh-card button.card { transition: none; }
+}

@@ -1,6 +1,8 @@
-/* Age calculator: exact age in years, months and days (Gregorian dates only).
-   Month-end rule: if the birth day does not exist in a month (31st, or 29 Feb in
-   a common year), the last day of that month counts as the anniversary. */
+/* Age calculator: exact age in years, months and days, with dates in either the
+   Gregorian calendar (AD) or Bikram Sambat (BS). Calendar maths: js/nepali-calendar.js.
+   Month-end rule: if the birth day does not exist in a month (31st, 29 Feb in a
+   common year, or the 32nd of a short BS month), the last day of that month
+   counts as the anniversary. */
 (function () {
   "use strict";
 
@@ -9,61 +11,70 @@
   var asofEl = $("age-asof");
   if (!dobEl) return;
 
-  var MONTHS = ["January", "February", "March", "April", "May", "June", "July",
-    "August", "September", "October", "November", "December"];
-  var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var NC = window.NepaliCalendar;
+  var MONTHS = NC.AD_MONTHS, BS_MONTHS = NC.BS_MONTHS, BS_MONTHS_NE = NC.BS_MONTHS_NE, DAYS = NC.DAYS;
+  var adDim = NC.adDim, adToDays = NC.adToDays, adFromDays = NC.adFromDays;
+  var bsDim = NC.bsDim, bsInRange = NC.bsInRange, bsToDays = NC.bsToDays, bsFromDays = NC.bsFromDays;
+  var BS_FIRST = NC.BS_FIRST, BS_LAST = NC.BS_LAST;
   var fmt = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
 
-  function isLeap(y) { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
+  /* --- Calendars --------------------------------------------------------- */
 
-  function daysInMonth(y, m) {
-    return [31, isLeap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
+  var CAL = {
+    ad: { dim: adDim, toDays: adToDays, ok: function () { return true; } },
+    bs: { dim: bsDim, toDays: bsToDays, ok: bsInRange }
+  };
+
+  function adLong(o) { return o.d + " " + MONTHS[o.m - 1] + " " + o.y; }
+  function bsLong(o) { return o.d + " " + BS_MONTHS[o.m - 1] + " " + o.y + " BS"; }
+
+  function weekday(n) {
+    // Day 0 (1970-01-01) was a Thursday (index 4).
+    var w = (n + 4) % 7;
+    return DAYS[w < 0 ? w + 7 : w];
   }
-
-  // Days since 1970-01-01 in the proleptic Gregorian calendar (no Date object,
-  // so time zones and two-digit years cannot interfere).
-  function dayNumber(y, m, d) {
-    y -= m <= 2 ? 1 : 0;
-    var era = Math.floor(y / 400);
-    var yoe = y - era * 400;
-    var mp = (m + 9) % 12;
-    var doy = Math.floor((153 * mp + 2) / 5) + d - 1;
-    var doe = yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy;
-    return era * 146097 + doe - 719468;
-  }
-
-  function weekday(y, m, d) {
-    // 1970-01-01 was a Thursday (index 4).
-    var n = (dayNumber(y, m, d) + 4) % 7;
-    return DAYS[n < 0 ? n + 7 : n];
-  }
-
-  function parse(s) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
-    if (!m) return null;
-    var y = +m[1], mo = +m[2], d = +m[3];
-    if (y < 1 || mo < 1 || mo > 12 || d < 1 || d > daysInMonth(y, mo)) return null;
-    return { y: y, m: mo, d: d };
-  }
-
-  // The date `k` whole months after the birth date, clamped to the month's end.
-  function anniversary(b, k) {
-    var t = b.y * 12 + (b.m - 1) + k;
-    var y = Math.floor(t / 12), m = (t % 12) + 1;
-    return { y: y, m: m, d: Math.min(b.d, daysInMonth(y, m)) };
-  }
-
-  function num(o) { return dayNumber(o.y, o.m, o.d); }
 
   function plural(n, word) { return fmt.format(n) + " " + word + (n === 1 ? "" : "s"); }
 
-  function longDate(o) { return o.d + " " + MONTHS[o.m - 1] + " " + o.y; }
+  /* --- Inputs ---------------------------------------------------------- */
 
-  function todayString() {
-    var t = new Date();
-    var mm = String(t.getMonth() + 1), dd = String(t.getDate());
-    return t.getFullYear() + "-" + (mm.length < 2 ? "0" : "") + mm + "-" + (dd.length < 2 ? "0" : "") + dd;
+  var mode = "ad";
+  var radios = document.querySelectorAll('input[name="age-cal"]');
+
+  // A BS date typed as YYYY-MM-DD, with the date it means shown under the box.
+  function bsField(id) {
+    var f = NC.bsInput($(id)), hint = $(id + "-hint"), example = hint.textContent;
+    f.show = function (o) {
+      hint.textContent = o ? o.d + " " + BS_MONTHS[o.m - 1] + " (" + BS_MONTHS_NE[o.m - 1] + ") " + o.y +
+        " BS = " + adLong(adFromDays(bsToDays(o))) + " AD" : example;
+    };
+    var set = f.set;
+    f.set = function (o) { set(o); f.show(o); };
+    return f;
   }
+
+  var dobBs = bsField("age-dob-bs");
+  var asofBs = bsField("age-asof-bs");
+
+  function parseAd(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    if (y < 1 || mo < 1 || mo > 12 || d < 1 || d > adDim(y, mo)) return null;
+    return { y: y, m: mo, d: d };
+  }
+
+  function adString(o) {
+    var p = function (n, w) { n = String(n); while (n.length < w) n = "0" + n; return n; };
+    return p(o.y, 4) + "-" + p(o.m, 2) + "-" + p(o.d, 2);
+  }
+
+  function todayDays() {
+    var t = new Date();
+    return adToDays({ y: t.getFullYear(), m: t.getMonth() + 1, d: t.getDate() });
+  }
+
+  /* --- Output ------------------------------------------------------------- */
 
   function clearOut() {
     ["age-out", "age-months", "age-weeks", "age-days", "age-next"].forEach(function (id) {
@@ -72,25 +83,56 @@
     $("age-note").textContent = "";
   }
 
+  function readInputs() {
+    if (mode === "ad") {
+      if (!dobEl.value && !dobEl.validity.badInput) return { empty: true };
+      var b = parseAd(dobEl.value), a = parseAd(asofEl.value);
+      if (!b) return { err: "Enter a valid date of birth (AD)." };
+      if (!a) return { err: "Enter a valid \"as of\" date (AD)." };
+      return { b: b, a: a };
+    }
+    if (dobBs.empty()) { dobBs.show(null); return { empty: true }; }
+    var bb = dobBs.get(), ab = asofBs.get();
+    dobBs.show(bb || null);
+    asofBs.show(ab || null);
+    var typing = document.activeElement;
+    if ((bb === null && typing === dobBs.el) || (ab === null && typing === asofBs.el)) return { wait: true };
+    if (!bb) return { err: dobBs.problem("date of birth") };
+    if (!ab) return { err: asofBs.problem("\"as of\" date") };
+    return { b: bb, a: ab };
+  }
+
   function update() {
-    var b = parse(dobEl.value);
-    var a = parse(asofEl.value);
-    var err = "";
-    if (!dobEl.value && !dobEl.validity.badInput) { $("age-error").textContent = ""; clearOut(); return; }
-    if (!b) err = "Enter a valid date of birth (AD).";
-    else if (!a) err = "Enter a valid \"as of\" date (AD).";
-    else if (num(b) > num(a)) {
+    var r = readInputs();
+    var err = r.err || "";
+    var cal = CAL[mode];
+    if (!err && r.b && cal.toDays(r.b) > cal.toDays(r.a)) {
       err = "The date of birth is after the \"as of\" date.";
-      if (b.y > a.y) err += " If you entered a Bikram Sambat (BS) date, convert it to AD first.";
+      if (mode === "ad" && r.b.y > r.a.y && r.b.y >= 1970 && r.b.y <= 2100) {
+        err += " If this is a Bikram Sambat (BS) date, choose BS at the top.";
+      }
     }
     $("age-error").textContent = err;
-    if (err) { clearOut(); return; }
+    if (err || !r.b) { clearOut(); return; }
+
+    var b = r.b, a = r.a, nb = num(b), na = num(a);
+
+    function num(o) { return cal.toDays(o); }
+
+    // The date `k` whole months after the birth date, clamped to the month's end.
+    // Returns null past the end of the BS table.
+    function anniversary(k) {
+      var t = b.y * 12 + (b.m - 1) + k;
+      var y = Math.floor(t / 12), m = (t % 12) + 1;
+      if (!cal.ok(y)) return null;
+      return { y: y, m: m, d: Math.min(b.d, cal.dim(y, m)) };
+    }
 
     var k = (a.y - b.y) * 12 + (a.m - b.m);
-    if (num(anniversary(b, k)) > num(a)) k -= 1;
-    var days = num(a) - num(anniversary(b, k));
+    if (num(anniversary(k)) > na) k -= 1;
+    var days = na - num(anniversary(k));
     var years = Math.floor(k / 12), months = k % 12;
-    var total = num(a) - num(b);
+    var total = na - nb;
 
     $("age-out").textContent = plural(years, "year") + ", " + plural(months, "month") +
       ", " + plural(days, "day");
@@ -99,39 +141,91 @@
       (total % 7 ? " + " + plural(total % 7, "day") : "");
     $("age-days").textContent = fmt.format(total);
 
-    // Next birthday on or after the "as of" date.
-    var nb = { y: a.y, m: b.m, d: Math.min(b.d, daysInMonth(a.y, b.m)) };
-    if (num(nb) < num(a)) {
-      nb = { y: a.y + 1, m: b.m, d: Math.min(b.d, daysInMonth(a.y + 1, b.m)) };
-    }
-    var until = num(nb) - num(a);
-    var turning = nb.y - b.y;
-    var wd = weekday(nb.y, nb.m, nb.d);
-
-    if (until === 0) {
-      $("age-next").textContent = turning > 0 ? "Today" : "-";
-      $("age-note").textContent = turning > 0
-        ? "Happy birthday: " + plural(turning, "year") + " old today, a " + wd + "."
-        : "That is the date of birth itself.";
+    // The same dates in the other calendar.
+    var notes = [];
+    if (mode === "bs") {
+      notes.push("Born " + bsLong(b) + " = " + adLong(adFromDays(nb)) + " AD.");
     } else {
-      $("age-next").textContent = plural(until, "day");
-      $("age-note").textContent = "Next birthday: " + wd + ", " + longDate(nb) +
-        " (turning " + turning + ")." +
-        (b.m === 2 && b.d === 29 && nb.d === 28
-          ? " " + nb.y + " is not a leap year, so 28 February is used." : "");
+      var bsB = bsFromDays(nb);
+      if (bsB) notes.push("Born " + adLong(b) + " = " + bsLong(bsB) + ".");
     }
+
+    // Next birthday on or after the "as of" date, in the chosen calendar.
+    var yrs = a.y - b.y;
+    var next = anniversary(yrs * 12);
+    if (next && num(next) < na) next = anniversary((yrs + 1) * 12);
+    if (!next) {
+      $("age-next").textContent = "-";
+      notes.push("The next birthday is after " + BS_LAST + " BS, which is past the end of the BS calendar this page has.");
+    } else {
+      var nn = num(next), until = nn - na, turning = next.y - b.y, wd = weekday(nn);
+      var shown = mode === "bs" ? bsLong(next) + " (" + adLong(adFromDays(nn)) + ")" : adLong(next);
+      if (until === 0) {
+        $("age-next").textContent = turning > 0 ? "Today" : "-";
+        notes.push(turning > 0
+          ? "Happy birthday: " + plural(turning, "year") + " old today, a " + wd + "."
+          : "That is the date of birth itself.");
+      } else {
+        $("age-next").textContent = plural(until, "day");
+        var clamp = next.d < b.d
+          ? (mode === "ad"
+            ? " " + next.y + " is not a leap year, so 28 February is used."
+            : " " + BS_MONTHS[next.m - 1] + " " + next.y + " has only " + next.d + " days, so its last day is used.")
+          : "";
+        notes.push("Next birthday: " + wd + ", " + shown + " (turning " + turning + ")." + clamp);
+      }
+    }
+    $("age-note").textContent = notes.join(" ");
   }
 
+  /* --- Switching calendars keeps the dates already entered ---------------- */
+
+  function setMode(next) {
+    if (next === mode) return;
+    var cur = readInputs();
+    var toDays = CAL[mode].toDays;
+    var dobN = cur.b ? toDays(cur.b) : null;
+    var asofN = mode === "ad" ? (parseAd(asofEl.value) ? adToDays(parseAd(asofEl.value)) : null)
+      : (asofBs.get() ? bsToDays(asofBs.get()) : null);
+    mode = next;
+    $("age-ad").hidden = mode !== "ad";
+    $("age-bs").hidden = mode !== "bs";
+    if (mode === "bs") {
+      dobBs.set(dobN != null ? bsFromDays(dobN) : null);
+      asofBs.set(bsFromDays(asofN != null ? asofN : todayDays()));
+    } else {
+      dobEl.value = dobN != null ? adString(adFromDays(dobN)) : "";
+      asofEl.value = adString(adFromDays(asofN != null ? asofN : todayDays()));
+    }
+    try { localStorage.setItem("age-cal", mode); } catch (e) { /* private mode */ }
+    update();
+  }
+
+  Array.prototype.forEach.call(radios, function (r) {
+    r.addEventListener("change", function () { if (r.checked) setMode(r.value); });
+  });
+
   $("age-today").addEventListener("click", function () {
-    asofEl.value = todayString();
+    if (mode === "ad") asofEl.value = adString(adFromDays(todayDays()));
+    else asofBs.set(bsFromDays(todayDays()));
     update();
   });
 
-  [dobEl, asofEl].forEach(function (el) {
+  [dobEl, asofEl, dobBs.el, asofBs.el].forEach(function (el) {
     el.addEventListener("input", update);
     el.addEventListener("change", update);
   });
+  // A half-typed BS date is only an error once the person leaves the box.
+  [dobBs.el, asofBs.el].forEach(function (el) { el.addEventListener("blur", update); });
 
-  asofEl.value = todayString();
-  update();
+  asofEl.value = adString(adFromDays(todayDays()));
+  asofBs.set(bsFromDays(todayDays()));
+  var saved = null;
+  try { saved = localStorage.getItem("age-cal"); } catch (e) { /* private mode */ }
+  if (saved === "bs") {
+    Array.prototype.forEach.call(radios, function (r) { r.checked = r.value === "bs"; });
+    setMode("bs");
+  } else {
+    update();
+  }
 })();

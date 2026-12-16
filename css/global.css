@@ -224,6 +224,11 @@ img {
   transform: translateY(-100%);
 }
 
+/* Where sticky bars stop. js/main.js sets .nav-hidden on <html> while the nav
+   is hidden, so they follow it up instead of leaving a see-through gap. */
+:root { --sticky-top: var(--nav-height); }
+html.nav-hidden { --sticky-top: 0px; }
+
 .nav__inner {
   width: 100%;
   max-width: 1400px;
@@ -575,4 +580,129 @@ img {
 @media only screen and (max-width: 350px) {
   .nav--pages .nav__link--text { padding-left: 5px; padding-right: 5px; font-size: 14px; }
   .theme-btn { width: 34px; height: 34px; }
+}
+
+
+/* Result bar on phones (js/main.js): the main result of a calculator, while the
+   full results are scrolled out of view. */
+.peek {
+  position: fixed;
+  left: 10px;
+  right: 10px;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 10px 16px;
+  border: 1px solid var(--green-bright);
+  border-radius: 14px;
+  background: var(--light-navy);
+  box-shadow: 0 12px 30px -8px var(--navy-shadow);
+}
+.peek[hidden] { display: none; }
+.peek__text { display: grid; flex: 1; min-width: 0; }
+.peek__label { color: var(--slate); font-size: 13px; }
+.peek__value { overflow: hidden; color: var(--green-bright); font-size: 18px; text-overflow: ellipsis; white-space: nowrap; }
+.peek .btn { flex: none; }
+body.has-peek .footer { padding-bottom: 90px; }
+
+/* Share bar ---------------------------------------------------------------
+   At the end of every built page (share_bar in _src/build.py). Plain links to
+   each network, plus the phone's own Share and Copy link (initShare in
+   js/main.js). Each network's icon wears its colour; Copy link and Share stay
+   in the page's colours. */
+.share-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin: 44px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--lightest-navy);
+}
+
+.share-bar .share-bar__label {
+  margin: 0;
+  color: var(--light-slate);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.share-bar__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.share-bar .share-bar__btn {
+  --brand: var(--lightest-slate);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 38px;
+  height: 38px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--brand);
+  font: 600 14px/1 var(--text);
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out);
+}
+
+.share-bar .share-bar__btn[hidden] {
+  display: none;
+}
+
+.share-bar .share-bar__btn svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.share-bar .share-bar__btn--text {
+  padding: 0 15px 0 12px;
+}
+
+.share-bar .share-bar__btn:hover,
+.share-bar .share-bar__btn:focus-visible {
+  border-color: var(--brand);
+  background-color: color-mix(in srgb, var(--brand) 13%, transparent);
+  color: var(--brand);
+  transform: translateY(-1px);
+}
+
+.share-bar .share-bar__btn--text:hover,
+.share-bar .share-bar__btn--text:focus-visible,
+.share-bar .share-bar__btn.is-done {
+  --brand: var(--green-bright);
+}
+
+.share-bar .share-bar__btn--facebook { --brand: #4b8ff7; }
+.share-bar .share-bar__btn--whatsapp { --brand: #25d366; }
+.share-bar .share-bar__btn--viber { --brand: #9d8cff; }
+.share-bar .share-bar__btn--linkedin { --brand: #4a9ae6; }
+.share-bar .share-bar__btn--reddit { --brand: #ff6a33; }
+.share-bar .share-bar__btn--email { --brand: var(--green-bright); }
+
+/* Darker shades keep the icons clear on the light page. */
+[data-theme="light"] .share-bar .share-bar__btn--facebook { --brand: #1464d8; }
+[data-theme="light"] .share-bar .share-bar__btn--whatsapp { --brand: #128c4b; }
+[data-theme="light"] .share-bar .share-bar__btn--viber { --brand: #6a4fd6; }
+[data-theme="light"] .share-bar .share-bar__btn--linkedin { --brand: #0a66c2; }
+[data-theme="light"] .share-bar .share-bar__btn--reddit { --brand: #d93a00; }
+
+@media (prefers-reduced-motion: reduce) {
+  .share-bar .share-bar__btn:hover { transform: none; }
 }

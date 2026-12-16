@@ -1,0 +1,181 @@
+    <div class="doc__header">
+      <h1>Kauda (कौडा)</h1>
+    </div>
+    <p class="doc__intro">
+      Kauda is the cowrie-shell game families play at Tihar. Sixteen shells are thrown, and the number
+      that land mouth up decides which of four spots wins. This version is for points only: everyone
+      starts with 100 points. Play against the computer or with friends on one phone or computer, for
+      2 to 6 players.
+    </p>
+
+    <svg class="kd-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="kd-back" cx="40%" cy="35%" r="70%">
+          <stop offset="0" stop-color="#fffaf0"/>
+          <stop offset="0.55" stop-color="#ead9b8"/>
+          <stop offset="1" stop-color="#b89a6c"/>
+        </radialGradient>
+        <radialGradient id="kd-belly" cx="50%" cy="45%" r="65%">
+          <stop offset="0" stop-color="#fffdf6"/>
+          <stop offset="1" stop-color="#e3d2b0"/>
+        </radialGradient>
+        <symbol id="kd-shell-down" viewBox="0 0 40 28">
+          <ellipse cx="20" cy="14" rx="18.5" ry="12.5" fill="url(#kd-back)" stroke="#8a6d45" stroke-width="1"/>
+          <ellipse cx="14" cy="10" rx="2" ry="1.4" fill="#a8855a" opacity="0.55"/>
+          <ellipse cx="24" cy="8.5" rx="1.6" ry="1.1" fill="#a8855a" opacity="0.5"/>
+          <ellipse cx="27" cy="16" rx="2.2" ry="1.5" fill="#a8855a" opacity="0.45"/>
+          <ellipse cx="17" cy="18" rx="1.5" ry="1" fill="#a8855a" opacity="0.45"/>
+          <path d="M8 9.5c4-5 18-6.5 24-1" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+        </symbol>
+        <symbol id="kd-shell-up" viewBox="0 0 40 28">
+          <ellipse cx="20" cy="14" rx="18.5" ry="12.5" fill="url(#kd-belly)" stroke="#8a6d45" stroke-width="1"/>
+          <path d="M4.5 14.5C11 12 29 12 35.5 13.5C29 16 11 16.5 4.5 14.5Z" fill="#3b2714"/>
+          <path d="M9 12.6v1.6M12.5 12.3v1.7M16 12.1v1.8M19.5 12v1.8M23 12.1v1.8M26.5 12.3v1.7M30 12.6v1.5M10 16.2v-1.5M13.5 16.4v-1.7M17 16.5v-1.8M20.5 16.5v-1.8M24 16.3v-1.7M27.5 16v-1.6M31 15.6v-1.3" stroke="#fffaf0" stroke-width="1.2" stroke-linecap="round"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <form class="tool ct kd" id="kauda" novalidate onsubmit="return false">
+      <div class="ct-setup" id="kd-setup">
+        <p class="ct-setup__title">Who is playing?</p>
+        <div class="seats" id="kd-seats-setup"></div>
+        <div class="kd-speed" id="kd-speed"></div>
+        <div class="field kd-length">
+          <label for="kd-length">Game length</label>
+          <select id="kd-length">
+            <option value="2">Short: everyone throws twice</option>
+            <option value="3" selected>Normal: everyone throws three times</option>
+            <option value="5">Long: everyone throws five times</option>
+          </select>
+        </div>
+        <p class="tool__note">Two to six players. Each shell lands mouth up or mouth down with an even
+          chance, using your browser's secure random numbers.</p>
+        <button class="btn" type="button" id="kd-start">Start game</button>
+      </div>
+
+      <div class="ct-game" id="kd-game" hidden>
+        <div class="ct-bar">
+          <span class="ct-round" id="kd-round"></span>
+          <p class="ct-status" id="kd-status" role="status" aria-live="polite"></p>
+          <div class="ct-bar__actions">
+            <button class="btn btn--sm btn--ghost" type="button" data-sfx-toggle aria-pressed="true">🔊</button>
+            <button class="btn btn--sm btn--ghost" type="button" data-vibrate-toggle aria-pressed="true">📳</button>
+            <button class="btn btn--sm btn--ghost" type="button" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+            <button class="btn btn--sm btn--ghost" type="button" id="kd-new">New game</button>
+          </div>
+        </div>
+        <div class="ct-table kd-table" id="kd-table">
+          <div class="kd-players" id="kd-players"></div>
+          <div class="kd-throw">
+            <div class="kd-shells" id="kd-shells" aria-hidden="true"></div>
+            <p class="kd-count" id="kd-count" hidden><b id="kd-count-n"></b><span id="kd-count-label"></span></p>
+            <ol class="kd-history" id="kd-history" aria-label="Recent throws: shells mouth up" hidden></ol>
+          </div>
+          <div class="kd-mat" id="kd-mat" role="group" aria-label="The four spots"></div>
+          <div class="ct-panel" id="kd-summary" hidden>
+            <p class="ct-panel__title" id="kd-summary-title"></p>
+            <p class="ct-panel__note" id="kd-summary-note"></p>
+            <div class="ct-panel__list" id="kd-summary-list"></div>
+            <button class="btn btn--sm" type="button" id="kd-again">Play again</button>
+          </div>
+        </div>
+        <div class="kd-controls">
+          <div class="kd-pick" id="kd-pick" hidden>
+            <div class="kd-pick__chips" id="kd-chips" role="radiogroup" aria-label="Points per tap"></div>
+            <span class="kd-pick__left" id="kd-left"></span>
+            <div class="kd-pick__buttons">
+              <button class="btn btn--sm btn--ghost" type="button" id="kd-clear">Clear</button>
+              <button class="btn btn--sm" type="button" id="kd-done">Done</button>
+            </div>
+          </div>
+          <button class="btn kd-throw-btn" type="button" id="kd-throw-btn" hidden>Throw the shells</button>
+          <button class="btn kd-next" type="button" id="kd-next" hidden>Next round</button>
+          <p class="kd-wait" id="kd-wait"></p>
+        </div>
+      </div>
+
+      <section class="ct-results" id="kd-results" aria-labelledby="kd-results-title" hidden>
+        <h2 class="ct-results__title" id="kd-results-title">Throws</h2>
+        <div class="ct-scroll" tabindex="0">
+          <table class="ct-score">
+            <thead><tr id="kd-score-head"></tr></thead>
+            <tbody id="kd-scores"></tbody>
+            <tfoot><tr id="kd-score-total"></tr></tfoot>
+          </table>
+        </div>
+      </section>
+    </form>
+
+    <h2 id="how-to-play">How to play Kauda</h2>
+    <ul>
+      <li><strong>Start:</strong> every player starts with 100 points. Each round, one player is the
+        <strong>thrower</strong>. The job moves to the next player every round.</li>
+      <li><strong>Pick:</strong> everyone except the thrower may put points on one or more of the four
+        spots: Tiya, Chauka, Panja and Chhakka. Choose 5, 10, 25 or 50, then tap a spot to add that many.
+        You can also sit a round out.</li>
+      <li><strong>Throw:</strong> the thrower throws all 16 shells. Count the shells that land mouth up
+        (the side with the toothed slit). That count names the winning spot.</li>
+      <li><strong>Points:</strong> points on the winning spot come back to you, plus three times as many
+        from the thrower. Points on the other spots go to the thrower.</li>
+      <li><strong>End:</strong> the game ends when everyone has thrown the set number of times, or when
+        only one player has points left. Most points wins.</li>
+    </ul>
+
+    <h2 id="rules">Which count wins which spot</h2>
+    <p>
+      The four spots are named after the counts 3 to 6. Bigger counts are read in fours: take away 4
+      until you reach 3 to 6. So 7 is Tiya, 8 is Chauka and 13 is Panja. Very low counts work the same
+      way upwards: 0 counts as Chauka, 1 as Panja and 2 as Chhakka.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Spot</th><th>Mouth up counts</th><th>Chance each throw</th></tr></thead>
+        <tbody>
+          <tr><td>Tiya (तिया, 3)</td><td>3, 7, 11, 15</td><td>25.0%</td></tr>
+          <tr><td>Chauka (चौका, 4)</td><td>0, 4, 8, 12, 16</td><td>25.2%</td></tr>
+          <tr><td>Panja (पन्जा, 5)</td><td>1, 5, 9, 13</td><td>25.0%</td></tr>
+          <tr><td>Chhakka (छक्का, 6)</td><td>2, 6, 10, 14</td><td>24.8%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Your points on a spot</th><th>If that spot wins</th><th>If another spot wins</th></tr></thead>
+        <tbody>
+          <tr><td>10</td><td>You get your 10 back, plus 30 from the thrower</td><td>Your 10 go to the thrower</td></tr>
+          <tr><td>25</td><td>You get your 25 back, plus 75 from the thrower</td><td>Your 25 go to the thrower</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Because each spot wins about one throw in four, getting back three times as many keeps the game
+      even for everyone over time. If the thrower runs out of points, the winners share what the thrower
+      has. A player with no points left is out, and the throw passes over them.
+    </p>
+
+    <h2 id="tips">Tips</h2>
+    <ul>
+      <li>Every throw is new. A spot that has not won for a while is no more likely to win next.</li>
+      <li>Spreading points over several spots makes your score move more slowly, both up and down.</li>
+      <li>Watch the thrower's points. A thrower with few points cannot give you the full amount if you win big.</li>
+      <li>Points matter at the end, so a player who is ahead can take smaller risks in the last rounds.</li>
+    </ul>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>How is Kauda played at Tihar?</strong> Traditionally, four players sit at four spots named
+      Tiya, Chauka, Panja and Chhakka, and the shells are thrown in turn. Rules change from home to home.
+      This version keeps the 16 shells and the four spots and turns them into a simple game for points.
+    </p>
+    <p>
+      <strong>Are the throws fair?</strong> Yes. Each of the 16 shells lands mouth up or mouth down with an
+      even chance, decided by your browser's secure random numbers. Chauka wins slightly more often
+      because it has five winning counts, including 0 and 16.
+    </p>
+    <p>
+      <strong>Can I play with friends?</strong> Yes. Set each seat to Player or Computer before you start.
+      Everything is on the mat for all to see, so you simply take turns on one device.
+    </p>
+    <p>
+      <strong>Is this played for money?</strong> No. This is a free game for fun, with points only.
+    </p>

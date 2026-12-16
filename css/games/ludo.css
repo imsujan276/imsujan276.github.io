@@ -1,0 +1,411 @@
+/* Ludo (/games/ludo/). The board is a 15 x 15 grid: four bases in the corners,
+   the track round the middle cross, each colour's lane and the home triangles.
+   Tokens sit in a layer over the grid, placed in cell units (--x, --y, --s). */
+
+.ludo {
+  --c0: #e5484d;
+  --c1: #2fb36b;
+  --c2: #f0b429;
+  --c3: #4c8df6;
+  --ludo-sq: var(--raised);
+  --ludo-line: var(--line-strong);
+  --ludo-pip: #1b2433;
+}
+
+[data-theme="light"] .ludo {
+  --c0: #d93a3f;
+  --c1: #1e9a55;
+  --c2: #e0a100;
+  --c3: #2f6fdf;
+  --ludo-sq: #ffffff;
+}
+
+.ludo .s0 { --c: var(--c0); }
+.ludo .s1 { --c: var(--c1); }
+.ludo .s2 { --c: var(--c2); }
+.ludo .s3 { --c: var(--c3); }
+
+.ludo [hidden] { display: none !important; }
+
+/* Layout: board on the left, players and log on the right. */
+.ludo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 560px) minmax(250px, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.ludo-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.ludo-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+.doc .tool .ludo-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 2.9em;
+  margin: 0;
+  color: var(--lightest-slate);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  scroll-margin-top: calc(var(--nav-height) + 12px);
+}
+
+/* The board ------------------------------------------------------------- */
+
+.ludo-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  grid-template-rows: repeat(15, 1fr);
+  width: min(100%, 560px);
+  aspect-ratio: 1;
+  border-radius: 14px;
+  background: var(--ludo-sq);
+  box-shadow: 0 0 0 1px var(--ludo-line), 0 12px 30px -18px var(--navy-shadow);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ludo-cell {
+  display: grid;
+  place-items: center;
+  background: var(--ludo-sq);
+  box-shadow: inset 0 0 0 0.5px var(--ludo-line);
+}
+.ludo-cell.is-lane { background: color-mix(in srgb, var(--c) 72%, var(--ludo-sq)); }
+.ludo-cell.is-start { position: relative; background: var(--c); }
+.ludo-cell.is-start::after {
+  content: "";
+  width: 46%;
+  aspect-ratio: 1;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+}
+.ludo-cell.is-star svg { width: 68%; height: 68%; fill: var(--slate); opacity: 0.85; }
+.ludo-cell.is-target,
+.ludo-goal.is-target { box-shadow: inset 0 0 0 3px var(--lightest-slate); }
+
+.ludo-base {
+  position: relative;
+  display: grid;
+  background: var(--c);
+  padding: 15%;
+  transition: opacity 0.3s, filter 0.3s;
+}
+.ludo-base.s0 { border-radius: 14px 0 0 0; }
+.ludo-base.s1 { border-radius: 0 14px 0 0; }
+.ludo-base.s2 { border-radius: 0 0 14px 0; }
+.ludo-base.s3 { border-radius: 0 0 0 14px; }
+.ludo-base.is-off { opacity: 0.3; filter: grayscale(0.85); }
+/* During a game the other bases fade a little, so the current one stands out. */
+.ludo.is-playing .ludo-base:not(.is-turn):not(.is-off) { filter: saturate(0.55) opacity(0.7); }
+.ludo-yard {
+  position: relative;
+  border-radius: 12%;
+  background: var(--ludo-sq);
+  transition: box-shadow 0.3s;
+}
+.ludo-base.is-turn .ludo-yard {
+  box-shadow: 0 0 0 3px var(--ludo-sq), 0 0 0 6px var(--lightest-slate);
+  animation: ludo-glow 1.4s ease-in-out infinite alternate;
+}
+/* Four spots, at 1.9 and 4.1 cells into the 6-cell base (yard: 0.9 to 5.1). */
+.ludo-spot {
+  position: absolute;
+  width: 26%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--c) 26%, transparent);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 55%, transparent);
+  transform: translate(-50%, -50%);
+}
+.ludo-spot:nth-child(1) { left: 23.8%; top: 23.8%; }
+.ludo-spot:nth-child(2) { left: 76.2%; top: 23.8%; }
+.ludo-spot:nth-child(3) { left: 23.8%; top: 76.2%; }
+.ludo-spot:nth-child(4) { left: 76.2%; top: 76.2%; }
+
+.ludo-goal { position: relative; background: var(--ludo-sq); }
+.ludo-goal__tri { position: absolute; inset: 0; background: var(--c); }
+.ludo-goal__tri.s0 { clip-path: polygon(0 0, 50% 50%, 0 100%); }
+.ludo-goal__tri.s1 { clip-path: polygon(0 0, 100% 0, 50% 50%); }
+.ludo-goal__tri.s2 { clip-path: polygon(100% 0, 100% 100%, 50% 50%); }
+.ludo-goal__tri.s3 { clip-path: polygon(0 100%, 100% 100%, 50% 50%); }
+
+/* Tokens ------------------------------------------------------------------ */
+
+.ludo-tokens { position: absolute; inset: 0; pointer-events: none; }
+.ludo-token {
+  position: absolute;
+  left: calc(var(--x, 0) * 100% / 15);
+  top: calc(var(--y, 0) * 100% / 15);
+  width: calc(var(--s, 0.78) * 100% / 15);
+  height: calc(var(--s, 0.78) * 100% / 15);
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, color-mix(in srgb, var(--c) 55%, #fff) 0 18%, var(--c) 58%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: default;
+  z-index: 1;
+  transition: left 0.11s linear, top 0.11s linear, width 0.2s, height 0.2s, scale 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.ludo-token.is-movable {
+  z-index: 3;
+  cursor: pointer;
+  animation: ludo-pulse 0.75s ease-in-out infinite alternate;
+}
+/* A bigger area to tap than the token itself. */
+.ludo-token.is-movable::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  border-radius: 50%;
+}
+.ludo-token:focus-visible { outline: 3px solid var(--green-bright); outline-offset: 2px; }
+.ludo-token.is-hopping { z-index: 4; scale: 1.2; }
+.ludo-token.is-sent { transition: left 0.5s var(--ease-out), top 0.5s var(--ease-out), width 0.2s, height 0.2s; }
+
+@keyframes ludo-pulse {
+  from { scale: 1; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.35), 0 0 0 2px var(--lightest-slate); }
+  to { scale: 1.16; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.35), 0 0 0 5px var(--lightest-slate); }
+}
+@keyframes ludo-glow {
+  from { box-shadow: 0 0 0 3px var(--ludo-sq), 0 0 0 5px var(--lightest-slate); }
+  to { box-shadow: 0 0 0 3px var(--ludo-sq), 0 0 0 8px var(--lightest-slate); }
+}
+
+/* Die and Roll button ------------------------------------------------------ */
+
+.ludo-dice { display: flex; align-items: center; gap: 16px; }
+.ludo-die {
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  gap: 3px;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  padding: 10px;
+  border: 3px solid var(--c, var(--line-strong));
+  border-radius: 14px;
+  background: #fdfdfb;
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.45);
+  cursor: default;
+  touch-action: manipulation;
+}
+.ludo-die span { border-radius: 50%; }
+.ludo-die span.on { background: var(--ludo-pip); }
+.ludo-die.is-ready { cursor: pointer; animation: ludo-ready 0.9s ease-in-out infinite alternate; }
+.ludo-die.is-rolling { animation: ludo-roll 0.14s linear infinite; }
+.ludo-die:focus-visible { outline: 3px solid var(--green-bright); outline-offset: 3px; }
+@keyframes ludo-ready {
+  from { box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.45), 0 0 0 0 var(--c, transparent); }
+  to { box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.45), 0 0 0 5px color-mix(in srgb, var(--c, transparent) 45%, transparent); }
+}
+@keyframes ludo-roll {
+  0% { transform: rotate(0deg) translateY(0); }
+  50% { transform: rotate(14deg) translateY(-4px); }
+  100% { transform: rotate(-10deg) translateY(0); }
+}
+.ludo-roll { flex: 1; max-width: 240px; min-height: 56px; font-size: 20px; touch-action: manipulation; }
+.ludo-sound { flex: none; min-width: 48px; min-height: 48px; padding: 6px 10px; font-size: 20px; }
+.ludo-roll:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* Setup, players, log, results ------------------------------------------- */
+
+.ludo .ludo-setup fieldset { margin: 0 0 10px; }
+.ludo-seat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(128px, 1.2fr);
+  grid-template-areas: "colour choice" "name choice";
+  align-items: center;
+  gap: 0 10px;
+  margin: 0 0 10px;
+}
+.ludo-seat label { grid-area: colour; }
+.ludo-seat select { grid-area: choice; width: 100%; }
+.ludo-seat__name { grid-area: name; padding-left: 21px; }
+.ludo-seat label { display: flex; align-items: center; gap: 8px; color: var(--lightest-slate); font-size: 16px; font-weight: 600; }
+.doc .tool .ludo-seat select { height: 42px; font-size: 16px; }
+.ludo-seat__name { color: var(--slate); font-size: 14px; }
+.doc .tool .ludo-note { margin: 0 0 12px; color: var(--slate); font-size: 15px; }
+#ludo-start:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.ludo-dot {
+  display: inline-block;
+  flex: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3);
+  vertical-align: -1px;
+}
+
+.doc .tool ul.ludo-players { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.doc .tool .ludo-players li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 10px;
+  font-size: 16px;
+}
+.doc .tool .ludo-players li::before { content: none; }
+.doc .tool .ludo-players li.is-turn {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 16%, transparent);
+  box-shadow: inset 4px 0 0 var(--c);
+}
+.ludo-players li.is-turn .ludo-pname { font-weight: 700; }
+.ludo-pname { display: flex; align-items: center; gap: 8px; color: var(--lightest-slate); }
+.ludo-players b { margin-left: auto; color: var(--slate); font-size: 14px; font-weight: 400; }
+
+.ludo-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.doc .tool .ludo-label {
+  margin: 0 0 6px;
+  color: var(--slate);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.doc .tool ol.ludo-log {
+  max-height: 200px;
+  overflow: auto;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 10px;
+  list-style: none;
+}
+.doc .tool .ludo-log li { margin: 0 0 3px; padding: 0; color: var(--slate); font-size: 14px; line-height: 1.45; }
+.doc .tool .ludo-log li::before { content: none; }
+.doc .tool .ludo-log li.is-key { color: var(--lightest-slate); font-weight: 600; }
+
+.tool .table-scroll.ludo-results { max-height: 220px; margin: 0; }
+.doc .tool .ludo-results table { min-width: 0; font-size: 14px; }
+.doc .tool .ludo-results th,
+.doc .tool .ludo-results td { padding: 7px 10px; font-size: 14px; white-space: nowrap; }
+.doc .tool .ludo-results th { font-size: 13px; }
+.ludo-results td .ludo-dot { margin-right: 6px; }
+
+/* Phones and tablets: status, board and die first, the rest below. Before a
+   game starts the seat choices come first. */
+@media only screen and (max-width: 860px) {
+  .ludo-layout { display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
+  .ludo-side { display: contents; }
+  .ludo-main { order: 1; align-items: center; }
+  .doc .tool .ludo-status { align-self: stretch; }
+  .ludo-dice { align-self: stretch; justify-content: center; }
+  .ludo-setup { order: 0; }
+  .ludo-players { order: 2; }
+  .ludo-actions { order: 3; }
+  #ludo-log-wrap { order: 4; }
+  #ludo-results { order: 5; }
+}
+@media only screen and (max-width: 560px) {
+  .tool.ludo { padding: 10px; }
+  .doc .tool .ludo-status { font-size: 16px; min-height: 2.8em; }
+  .ludo-board { border-radius: 10px; }
+  .ludo-base.s0 { border-radius: 10px 0 0 0; }
+  .ludo-base.s1 { border-radius: 0 10px 0 0; }
+  .ludo-base.s2 { border-radius: 0 0 10px 0; }
+  .ludo-base.s3 { border-radius: 0 0 0 10px; }
+  .ludo-token { border-width: 1.5px; }
+  .ludo-cell.is-start::after { border-width: 1.5px; }
+  .ludo-seat { grid-template-columns: 82px minmax(0, 1fr) 92px; gap: 8px; }
+  .ludo-die { width: 58px; height: 58px; padding: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ludo-token,
+  .ludo-token.is-sent { transition: none; }
+  .ludo-token.is-movable { animation: none; box-shadow: 0 0 0 4px var(--lightest-slate); }
+  .ludo-base.is-turn .ludo-yard,
+  .ludo-die.is-ready,
+  .ludo-die.is-rolling { animation: none; }
+}
+
+/* Full screen: the board as big as the screen allows, players and Roll beside it. */
+.ludo.fx-max { display: flex; flex-direction: column; justify-content: center; }
+.ludo.fx-max .ludo-layout { width: 100%; grid-template-columns: minmax(0, calc(100dvh - 140px)) minmax(240px, 320px); justify-content: center; }
+.ludo.fx-max #ludo-log-wrap, .ludo.fx-max #ludo-results { display: none; }
+@media only screen and (max-width: 860px) {
+  .ludo.fx-max { justify-content: safe center; }
+  .ludo.fx-max .ludo-layout { grid-template-columns: minmax(0, 1fr); }
+  .ludo.fx-max .ludo-main { width: min(100%, calc(100dvh - 150px)); margin: 0 auto; }
+}
+
+/* Full screen on a phone turned sideways: board on the left, everything else on the right. */
+@media only screen and (orientation: landscape) and (max-height: 520px) {
+  .ludo.fx-max { justify-content: center; }
+  .ludo.fx-max .ludo-layout { display: grid; grid-template-columns: calc(100dvh - 24px) minmax(200px, 300px); grid-auto-rows: min-content; align-content: center; justify-content: center; column-gap: 16px; row-gap: 8px; }
+  .ludo.fx-max .ludo-main, .ludo.fx-max .ludo-side { display: contents; }
+  .ludo.fx-max .ludo-main > *, .ludo.fx-max .ludo-side > * { grid-column: 2; }
+  .ludo.fx-max .ludo-main > .ludo-board { grid-column: 1; grid-row: 1 / span 8; width: 100%; align-self: center; }
+  .ludo.fx-max .ludo-roll { min-height: 44px; font-size: 17px; }
+}
+
+/* Focused (full screen or sideways): players as small chips, a slim Roll row. */
+@media only screen and (orientation: landscape) and (max-height: 520px) {
+  .doc .tool .ludo.fx-max .ludo-players { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .ludo.fx-max .ludo-players > li { padding: 3px 6px; min-height: 0; font-size: 13px; }
+  .ludo.fx-max .ludo-roll { min-height: 40px; font-size: 16px; }
+  .ludo.fx-max .ludo-die { width: 40px; height: 40px; }
+  .ludo.fx-max .ludo-actions .btn { min-height: 34px; padding: 4px 10px; font-size: 13px; }
+  .doc .tool .ludo.fx-max .ludo-status { font-size: 14px; margin: 0; }
+}
+
+/* Turn timers -------------------------------------------------------------
+   The ring (drawn by js/sfx.js) sits in the middle of the current player's
+   yard, between the four token spots, with the seconds inside it. */
+.ludo .ludo-speed { grid-template-columns: minmax(0, 1fr); }
+.ludo-yard > .fx-timer { --fx-tw: 34px; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.ludo-yard > .fx-timer .fx-timer__n { right: auto; bottom: auto; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+@media only screen and (max-width: 560px) {
+  .ludo-yard > .fx-timer { --fx-tw: 28px; }
+}
+@media only screen and (orientation: landscape) and (max-height: 520px) {
+  .ludo.fx-max .ludo-yard > .fx-timer { --fx-tw: 26px; }
+}
+
+/* Online -------------------------------------------------------------------
+   How to play (the mode cards), the room lobby in the side column, a note
+   line above the board and the connection label beside the buttons. */
+.ludo-modes .ol-modes { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.ludo-online .ol-lobby { width: 100%; margin: 0 0 8px; }
+.doc .tool .ludo-msg {
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 10px;
+  background: var(--raised);
+  color: var(--light-slate);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.ludo-chip { display: inline-flex; align-items: center; }
+.ludo-actions .ludo-chip { margin-right: auto; }
+/* Your colour: a ring round your base. */
+.ludo.is-online .ludo-base.is-you { box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.55); }
+
+/* Online, the board turns so your colour sits at the bottom left; the timer
+   ring and its seconds turn back so they read upright. */
+.ludo-board.is-turned { rotate: var(--rot, 0deg); }
+.ludo-board.is-turned .ludo-yard > .fx-timer { transform: translate(-50%, -50%) rotate(calc(var(--rot, 0deg) * -1)); }
+
+@media only screen and (max-width: 860px) {
+  .ludo-modes .ol-modes { grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); }
+}
+.ludo.fx-max .ludo-modes { display: none; }
+@media only screen and (orientation: landscape) and (max-height: 520px) {
+  .doc .tool .ludo.fx-max .ludo-msg { padding: 4px 8px; font-size: 13px; }
+}

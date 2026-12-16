@@ -1,0 +1,302 @@
+/* Kauda: players along the top, the shells in the middle, the four spots below.
+   Builds on css/games/cards.css (setup, bar, table, panel, results). */
+
+/* Portrait suits this game, so the card games' "turn sideways" tip is not shown. */
+.kd .ct-rotate { display: none !important; }
+.ct-game > .kd-controls { grid-row: 4; }
+
+.kd-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.kd .kd-length { margin: 0 0 12px; }
+.kd .kd-length select { width: 100%; }
+
+.kd {
+  --tiya: #ef8a80;
+  --chauka: #ffd666;
+  --panja: #7cc4f5;
+  --chhakka: #c99be0;
+}
+
+.kd-table {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 12px;
+}
+
+/* Turn timer setting under the seats (drawn by js/sfx.js). */
+.kd-speed.fx-speed { margin: 4px 0 14px; }
+@media only screen and (max-width: 420px) {
+  .kd-speed .fx-speed__opt { padding-left: 9px; padding-right: 9px; font-size: 13px; }
+}
+
+/* Players: a row of seat labels. */
+.kd-players {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 6px;
+  min-width: 0;
+}
+.kd-players .ct-seat {
+  position: relative;
+  transform: none;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+}
+.kd-players .ct-seat__text { overflow: hidden; }
+.doc .tool .kd-players .ct-seat strong { color: #f4fbf7; }
+.kd-players .ct-seat__badge { overflow: hidden; text-overflow: ellipsis; }
+.kd-players .ct-seat.is-thrower { box-shadow: inset 0 0 0 1px rgba(255, 214, 102, 0.6); }
+.kd-players .ct-seat.is-turn { box-shadow: 0 0 0 2px #ffd666; }
+.kd-players .ct-seat.is-out { opacity: 0.5; }
+.kd-delta {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  animation: kd-fade 0.5s var(--ease-out);
+}
+.kd-delta.is-good { background: #9cf0c4; color: #08331c; }
+.kd-delta.is-bad { background: #ffb3ad; color: #4a0d08; }
+
+/* The throw area: shells scatter here. */
+.kd-throw {
+  position: relative;
+  container-type: size;
+  min-height: 150px;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.22));
+  box-shadow: inset 0 0 0 1px rgba(234, 246, 239, 0.12);
+}
+.kd-shells { position: absolute; inset: 0; }
+.kd-shell {
+  --sw: 46px;
+  --sw: clamp(30px, 17cqmin, 74px);
+  position: absolute;
+  width: var(--sw);
+  height: calc(var(--sw) * 0.7);
+  transform: translate(-50%, -50%) rotate(var(--r, 0deg));
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.35));
+  transition: filter 0.2s;
+}
+.kd-shell svg { display: block; width: 100%; height: 100%; }
+.kd-shell .kd-shell__up { display: none; }
+.kd-shell.is-up .kd-shell__up { display: inline; }
+.kd-shell.is-up .kd-shell__down { display: none; }
+.kd-shells.is-shaking .kd-shell { animation: kd-shake 0.13s ease-in-out infinite alternate; }
+.kd-shells.is-shaking .kd-shell:nth-child(3n) { animation-delay: -0.05s; }
+.kd-shells.is-shaking .kd-shell:nth-child(3n + 1) { animation-delay: -0.09s; }
+.kd-shell.is-flying { z-index: 1; }
+.kd-shells.is-landed .kd-shell.is-up { filter: drop-shadow(0 0 4px #ffd666) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4)); }
+.kd-shells.is-landed .kd-shell:not(.is-up) { opacity: 0.8; }
+@keyframes kd-shake {
+  from { transform: translate(-58%, -46%) rotate(calc(var(--r, 0deg) - 14deg)); }
+  to { transform: translate(-42%, -54%) rotate(calc(var(--r, 0deg) + 14deg)); }
+}
+
+/* The count, big, in the corner of the throw area. */
+.doc .tool .kd-count {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  margin: 0;
+  padding: 4px 12px 6px;
+  border-radius: 14px;
+  background: var(--spot, #ffd666);
+  color: #2a1c00;
+  line-height: 1;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  animation: kd-pop 0.45s cubic-bezier(0.34, 1.5, 0.64, 1);
+}
+.kd-count[hidden] { display: none; }
+.kd-count b { font-size: 44px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.kd-count span { font-size: 13px; font-weight: 700; }
+.kd-count--tiya { --spot: var(--tiya); }
+.kd-count--chauka { --spot: var(--chauka); }
+.kd-count--panja { --spot: var(--panja); }
+.kd-count--chhakka { --spot: var(--chhakka); }
+@keyframes kd-pop { from { transform: scale(0.4); opacity: 0; } }
+@keyframes kd-fade { from { opacity: 0; } }
+
+/* Recent throws as small chips. */
+.kd-history {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  left: 8px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  pointer-events: none;
+}
+.kd-history[hidden] { display: none; }
+.doc .tool .kd-hchip {
+  flex: none;
+  margin: 0;
+  min-width: 26px;
+  padding: 2px 5px;
+  border-radius: 999px;
+  background: var(--spot);
+  color: #2a1c00;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  opacity: 0.85;
+}
+.doc .tool .kd-hchip::before { display: none; }
+.doc .tool .kd-hchip:last-child { opacity: 1; box-shadow: 0 0 0 2px #fff; }
+.kd-hchip--tiya { --spot: var(--tiya); }
+.kd-hchip--chauka { --spot: var(--chauka); }
+.kd-hchip--panja { --spot: var(--panja); }
+.kd-hchip--chhakka { --spot: var(--chhakka); }
+
+/* The mat: four spots. */
+.kd-mat {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  border-radius: 14px;
+}
+.kd-spot {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  min-height: 92px;
+  padding: 8px;
+  border: 2px solid color-mix(in srgb, var(--spot) 70%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--spot) 16%, rgba(0, 0, 0, 0.25));
+  color: #eaf6ef;
+  font: inherit;
+  text-align: left;
+  cursor: default;
+  transition: transform 0.15s, background-color 0.2s, opacity 0.2s, box-shadow 0.2s;
+}
+.kd-spot--tiya { --spot: var(--tiya); }
+.kd-spot--chauka { --spot: var(--chauka); }
+.kd-spot--panja { --spot: var(--panja); }
+.kd-spot--chhakka { --spot: var(--chhakka); }
+.kd-spot:disabled { opacity: 1; }
+.kd-mat.is-picking .kd-spot { cursor: pointer; }
+.kd-mat.is-picking .kd-spot:hover { background: color-mix(in srgb, var(--spot) 30%, rgba(0, 0, 0, 0.2)); }
+.kd-mat.is-picking .kd-spot:active { transform: scale(0.97); }
+.kd-spot:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.kd-spot.is-win { background: color-mix(in srgb, var(--spot) 45%, rgba(0, 0, 0, 0.1)); box-shadow: 0 0 0 3px var(--spot), 0 0 24px color-mix(in srgb, var(--spot) 60%, transparent); }
+.kd-spot.is-lose { opacity: 0.55; }
+.kd-spot__head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.kd-spot__n {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--spot);
+  color: #2a1c00;
+  font-size: 17px;
+  font-weight: 800;
+}
+.kd-spot__name { display: grid; min-width: 0; line-height: 1.15; }
+.doc .tool .kd-spot__name strong { color: #f4fbf7; overflow: hidden; font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+.kd-spot__name small { color: rgba(234, 246, 239, 0.8); font-size: 13px; }
+.kd-spot__counts { color: rgba(234, 246, 239, 0.85); font-size: 13px; font-variant-numeric: tabular-nums; }
+.kd-spot__chips { display: flex; flex-wrap: wrap; gap: 3px; min-height: 20px; }
+.kd-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--av, #ccc) 85%, #000);
+  color: #10202e;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 20px;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+.kd-chip.is-new { animation: kd-pop 0.25s var(--ease-out); }
+.kd-chip--more { background: rgba(234, 246, 239, 0.85); }
+
+/* Controls under the table. */
+.kd-controls { display: grid; min-height: 44px; align-items: center; }
+.kd-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.kd-pick[hidden] { display: none; }
+.kd-pick__chips { display: flex; gap: 6px; }
+.kd-pick__chip { position: relative; }
+.kd-pick__chip input { position: absolute; opacity: 0; pointer-events: none; }
+.kd-pick__chip span {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 2px dashed var(--lightest-navy);
+  border-radius: 50%;
+  color: var(--light-slate);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.kd-pick__chip input:checked + span { border: 2px solid var(--green-bright); background: var(--green-bright); color: var(--on-accent); }
+.kd-pick__chip input:disabled + span { opacity: 0.4; cursor: default; }
+.kd-pick__chip input:focus-visible + span { outline: 2px solid var(--green-bright); outline-offset: 2px; }
+.kd-pick__left { color: var(--light-slate); font-size: 14px; font-variant-numeric: tabular-nums; }
+.kd-pick__buttons { display: flex; gap: 6px; margin-left: auto; }
+.kd-throw-btn, .kd-next { justify-self: center; min-width: min(100%, 260px); justify-content: center; }
+.kd-throw-btn[hidden], .kd-next[hidden] { display: none; }
+.doc .tool .kd-wait { margin: 0; color: var(--slate); font-size: 14px; text-align: center; }
+.kd-wait[hidden] { display: none; }
+
+@media only screen and (max-width: 560px) {
+  .kd-table { gap: 6px; padding: 8px; }
+  .kd-players { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 4px; }
+  .kd-players .ct-seat { padding-right: 6px; }
+  .kd-delta { right: 4px; top: 2px; transform: none; padding: 0 5px; }
+  .kd-throw { min-height: 150px; }
+  .kd-count b { font-size: 36px; }
+  .kd-mat { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .kd-spot { min-height: 0; padding: 6px 8px; gap: 2px; }
+  .kd-spot__n { width: 26px; height: 26px; font-size: 15px; }
+  .kd-spot__head { gap: 6px; }
+  .kd-spot__name strong { font-size: 14px; }
+  .kd-pick { gap: 6px 8px; }
+  .kd-pick__chip span { width: 38px; height: 38px; font-size: 14px; }
+  .kd-pick { flex-wrap: nowrap; }
+  .kd-pick__chips { gap: 4px; }
+  .kd-pick__left { display: none; }
+  .kd-pick__buttons .btn { padding-left: 10px; padding-right: 10px; }
+}
+
+/* A phone turned sideways: a slim layout with the four spots in one row. */
+@media only screen and (orientation: landscape) and (max-height: 520px) {
+  .kd-table { gap: 4px; padding: 6px; }
+  .kd-players { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 4px; }
+  .kd-throw { min-height: 90px; }
+  .kd-count b { font-size: 26px; }
+  .kd-mat { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .kd-spot { min-height: 0; padding: 4px 6px; gap: 2px; }
+  .kd-spot__counts { display: none; }
+  .kd-spot__n { width: 24px; height: 24px; font-size: 14px; }
+  .kd-pick__chip span { width: 36px; height: 36px; }
+  .kd-controls { min-height: 38px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kd-delta, .kd-count, .kd-chip { animation: none; }
+  .kd-shells.is-shaking .kd-shell { animation: none; }
+}

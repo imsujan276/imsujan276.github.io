@@ -1,6 +1,7 @@
 /* Page viewer shared by all the PDF tools: one or two pages at a time, with
    arrows, page number, small pages, zoom, full screen and download.
    Pages are drawn with pdf.js (Apache 2.0). Everything stays in the browser.
+   Pinch to zoom comes from js/pinch-zoom.js, loaded before this file.
 
    var v = PdfViewer(element, options);
    v.open(blob, { title, download: { href, name } })  show a PDF
@@ -208,7 +209,8 @@
     function setZoom(z) {
       zoom = Math.max(1, Math.min(5, z));
       if (zoom < 1.05) zoom = 1;
-      draw(0);
+      host.classList.toggle("pv--zoomed", zoom > 1);
+      return draw(0);
     }
 
     function full() {
@@ -274,6 +276,7 @@
         doc = d;
         at = 1;
         zoom = 1;
+        host.classList.remove("pv--zoomed");
         title.textContent = info.title || "";
         title.hidden = !info.title;
         save.hidden = !info.download;
@@ -323,6 +326,36 @@
       var dx = e.changedTouches[0].clientX - from[0], dy = e.changedTouches[0].clientY - from[1];
       from = null;
       if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+    });
+
+    // Pinch to zoom, double tap, and trackpad pinch (js/pinch-zoom.js).
+    if (window.PinchZoom) {
+      window.PinchZoom(stage, {
+        zoom: function () { return zoom; },
+        zoomTo: setZoom,
+        min: 1,
+        max: 5,
+        live: function () { return doc ? spread : null; },
+        content: function () { return doc && spread.firstChild ? spread : null; },
+        scrollBy: function (dx, dy) { stage.scrollLeft += dx; stage.scrollTop += dy; },
+        doubleTap: true
+      });
+    }
+
+    // With a mouse, drag a zoomed-in page to move it around.
+    stage.addEventListener("mousedown", function (e) {
+      if (zoom === 1 || e.button !== 0) return;
+      e.preventDefault();
+      var x = e.clientX, y = e.clientY, l = stage.scrollLeft, t = stage.scrollTop;
+      stage.classList.add("is-dragging");
+      var move = function (ev) { stage.scrollLeft = l - (ev.clientX - x); stage.scrollTop = t - (ev.clientY - y); };
+      var up = function () {
+        stage.classList.remove("is-dragging");
+        window.removeEventListener("mousemove", move);
+        window.removeEventListener("mouseup", up);
+      };
+      window.addEventListener("mousemove", move);
+      window.addEventListener("mouseup", up);
     });
 
     var timer, width = 0;

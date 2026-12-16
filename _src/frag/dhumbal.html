@@ -1,0 +1,154 @@
+    <div class="doc__header">
+      <h1>Dhumbal (Jhyap) Card Game</h1>
+    </div>
+    <p class="doc__intro">
+      Play Dhumbal, the quick card game of Nepal also known as Jhyap. Throw away your high cards,
+      keep your hand total low and call Show when you think you have the lowest hand. Play against
+      the computer or with friends on one phone or computer, for 2 to 6 players.
+    </p>
+
+    <form class="tool ct dh" id="dhumbal" novalidate onsubmit="return false">
+      <div class="ct-setup" id="dh-setup">
+        <p class="ct-setup__title">Who is playing?</p>
+        <div class="seats" id="dh-seats"></div>
+        <div class="ct-speed" id="dh-speed"></div>
+        <p class="tool__note">Two to six players. With more than one person, pass the device on your
+          turn. Your cards stay hidden until you tap to see them.</p>
+        <button class="btn" type="button" id="dh-start">Start game</button>
+      </div>
+
+      <div class="ct-game" id="dh-game" hidden>
+        <div class="ct-bar">
+          <span class="ct-round" id="dh-round"></span>
+          <p class="ct-status" id="dh-status" role="status" aria-live="polite"></p>
+          <div class="ct-bar__actions">
+            <button class="btn btn--sm btn--ghost" type="button" data-sfx-toggle aria-pressed="true">🔊</button>
+            <button class="btn btn--sm btn--ghost" type="button" data-vibrate-toggle aria-pressed="true">📳</button>
+            <button class="btn btn--sm btn--ghost" type="button" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+            <button class="btn btn--sm btn--ghost" type="button" id="dh-new">New game</button>
+          </div>
+        </div>
+        <div class="ct-table" id="dh-table" data-drop="play">
+          <div class="ct-seats" id="dh-table-seats"></div>
+          <div class="dh-layer" id="dh-layer"></div>
+          <p class="dh-label" id="dh-label" hidden></p>
+          <button class="dh-deck" type="button" id="dh-deck" hidden disabled>
+            <span class="card card--back"></span><span class="card card--back"></span><span class="card card--back"></span>
+            <span class="dh-deck__count" id="dh-deck-count"></span>
+          </button>
+          <div class="dh-spots" id="dh-spots"></div>
+          <div class="ct-panel" id="dh-summary" hidden>
+            <p class="ct-panel__title" id="dh-summary-title"></p>
+            <div class="ct-panel__list" id="dh-summary-list"></div>
+            <p class="ct-panel__note" id="dh-summary-note"></p>
+            <button class="btn btn--sm" type="button" id="dh-next">Next round</button>
+          </div>
+        </div>
+        <div class="ct-bottom dh-bottom">
+          <div class="ct-hand" id="dh-hand" aria-label="Your cards"></div>
+          <div class="dh-tools">
+            <p class="dh-total" id="dh-total">Your total: <b id="dh-total-num"></b> <small id="dh-total-note"></small></p>
+            <div class="dh-tools__buttons">
+              <button class="btn btn--sm btn--ghost dh-show" type="button" id="dh-show" hidden>Show</button>
+              <button class="btn btn--sm" type="button" id="dh-throw" hidden disabled>Throw</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="ct-results" id="dh-results" aria-labelledby="dh-results-title" hidden>
+        <h2 class="ct-results__title" id="dh-results-title">Scores</h2>
+        <div class="ct-scroll" tabindex="0">
+          <table class="ct-score">
+            <thead><tr id="dh-score-head"></tr></thead>
+            <tbody id="dh-scores"></tbody>
+            <tfoot><tr id="dh-score-total"></tr></tfoot>
+          </table>
+        </div>
+      </section>
+    </form>
+
+    <h2 id="how-to-play">How to play Dhumbal</h2>
+    <ul>
+      <li><strong>Deal:</strong> each player gets five cards. The next card is turned face up as the
+        first throw, and the rest make the deck.</li>
+      <li><strong>Throw:</strong> on your turn, tap cards in your hand and tap <strong>Throw</strong>.
+        You can throw one card, a set of the same rank (two, three or four 7s) or a run of three or
+        more cards in a row, all of one suit (4♥ 5♥ 6♥). You can also drag a card up onto the table to
+        throw it, and drag cards along your hand to put them in any order.</li>
+      <li><strong>Pick up:</strong> then take one card: the top card of the deck, or any one of the
+        cards the player before you threw: tap it, or drag it down to your hand. The rest of their
+        throw is out of play.</li>
+      <li><strong>Show:</strong> when your hand totals 10 or less, you may call <strong>Show</strong>
+        at the start of your turn instead of throwing. You cannot show on your first turn of a round.
+        Everyone then turns their cards over.</li>
+      <li><strong>Winning a round:</strong> if the caller has the lowest total, the caller scores 0
+        and everyone else adds their hand total to their score. If anyone has the same total as the
+        caller or less, that is <strong>Dhumbal</strong>: the caller is caught and adds 25 points,
+        and nobody else scores.</li>
+      <li><strong>Winning the game:</strong> a player whose score goes over 100 is out. The last
+        player left in wins. The winner of each round starts the next one.</li>
+    </ul>
+
+    <h2 id="rules">Card values and scoring</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Card</th><th>Points</th></tr></thead>
+        <tbody>
+          <tr><td>Ace</td><td>1</td></tr>
+          <tr><td>2 to 10</td><td>As numbered</td></tr>
+          <tr><td>Jack</td><td>11</td></tr>
+          <tr><td>Queen</td><td>12</td></tr>
+          <tr><td>King</td><td>13</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>One pack of 52 cards, no jokers. Play goes anticlockwise round the table.</li>
+      <li>In runs the ace is low: A-2-3 is a run, but Q-K-A is not.</li>
+      <li>A tie with the caller counts against the caller. If two other players tie for lowest, the
+        first of them after the caller wins the round.</li>
+      <li>Exactly 100 points is still in; 101 or more is out.</li>
+      <li>If the deck runs out, the cards out of play are shuffled to make a new deck.</li>
+    </ul>
+    <p>
+      Rules for Dhumbal and Jhyap change from place to place. Some groups count picture cards as 10,
+      let you show at 5 or 15, or play to 200. This page uses one common Nepali set of rules, shown
+      above.
+    </p>
+
+    <h2 id="tips">Tips</h2>
+    <ul>
+      <li>Throw your kings and queens early. A high card left in your hand when someone shows costs
+        you its full value.</li>
+      <li>Keep a pair if you can: next turn you can throw both cards at once, which drops your total
+        fast.</li>
+      <li>Watch what the player before you throws. A low card like an ace or a 2 is often better than
+        a blind card from the deck.</li>
+      <li>Watch the card counts. A player holding one or two cards may be very low, so showing with 9
+        against them is risky.</li>
+      <li>Do not wait too long for a perfect hand. A total of 6 or 7 often wins, and every extra turn
+        gives the others a chance to get lower.</li>
+    </ul>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Is Dhumbal the same as Jhyap?</strong> Yes. It is called Dhumbal in some places and
+      Jhyap in others. It is very close to the game Yaniv played in other countries.
+    </p>
+    <p>
+      <strong>Can I play with friends?</strong> Yes. Set each seat to Player or Computer before the
+      game. Up to six people can share one phone or computer: when it is your turn, the game asks the
+      others to look away and shows your cards only after you tap.
+    </p>
+    <p>
+      <strong>Why is the Throw button greyed out?</strong> The cards you selected are not a valid
+      throw. Select one card, cards of the same rank, or three or more cards in a row of one suit.
+    </p>
+    <p>
+      <strong>Why can I not call Show?</strong> Your total must be 10 or less, and you must have had
+      at least one turn in the round. The Show button appears at the start of your turn when you can.
+    </p>
+    <p>
+      <strong>Is this played for money?</strong> No. This is a free game for fun, with points only.
+    </p>

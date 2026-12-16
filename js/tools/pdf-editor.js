@@ -126,6 +126,7 @@
     $("e-work").hidden = false;
     zoom = 1;
     setTool("text");
+    measureView();
     layout();
   }
 
@@ -237,10 +238,23 @@
     if (v && what !== "del") v.root.scrollIntoView({ block: "nearest" });
   }
 
+  // Room for a whole page under the toolbar. Measured when a PDF opens and when
+  // the window gets wider or narrower, not on every height change, because a
+  // phone's address bar coming and going would otherwise change the zoom.
+  var viewH = 0;
+  function measureView() {
+    var bar = document.querySelector(".pdfed-bar"), nav = document.querySelector(".nav");
+    // Toolbar, site menu (it comes back when scrolling up), the page's own title line and a gap.
+    viewH = window.innerHeight - (bar ? bar.offsetHeight : 0) - (nav ? nav.offsetHeight : 0) - 64;
+  }
+
   function layout() {
     var widest = Math.max.apply(null, pages.map(function (p) { return p.w; }));
+    var tallest = Math.max.apply(null, pages.map(function (p) { return p.h; }));
     var room = pagesEl.clientWidth - 2;
-    fit = room > 0 ? Math.min(room / widest, 1.5) : 1;
+    // At 100% a whole page fits on screen; never so small that it is hard to use.
+    var byW = room / widest, byH = viewH > 0 ? viewH / tallest : byW;
+    fit = room > 0 ? Math.min(byW, Math.max(byH, Math.min(byW, 360 / widest)), 1.5) : 1;
     scale = fit * zoom;
     $("e-zoom").textContent = Math.round(scale * 100) + "%";
 
@@ -528,20 +542,36 @@
     return [clamp((e.clientX - r.left) / scale, 0, v.page.w), clamp((e.clientY - r.top) / scale, 0, v.page.h)];
   }
 
+  var dragging = null;   // the drag in progress, so a pinch can cancel it
+
   function drag(e, target, move, end) {
-    var id = e.pointerId;
+    var id = e.pointerId, start = snap();
     try { target.setPointerCapture(id); } catch (x) { /* not supported for this pointer */ }
     var onMove = function (ev) { if (ev.pointerId === id) move(ev); };
-    var onEnd = function (ev) {
-      if (ev.pointerId !== id) return;
+    var stop = function () {
       target.removeEventListener("pointermove", onMove);
       target.removeEventListener("pointerup", onEnd);
       target.removeEventListener("pointercancel", onEnd);
+      dragging = null;
+    };
+    var onEnd = function (ev) {
+      if (ev.pointerId !== id) return;
+      stop();
       end(ev);
     };
     target.addEventListener("pointermove", onMove);
     target.addEventListener("pointerup", onEnd);
     target.addEventListener("pointercancel", onEnd);
+    // A second finger means a pinch: undo whatever the first finger started.
+    dragging = {
+      cancel: function () {
+        stop();
+        try { target.releasePointerCapture(id); } catch (x) { /* already released */ }
+        Array.prototype.forEach.call(pagesEl.querySelectorAll(".pdfed-live"), function (n) { n.remove(); });
+        pages = JSON.parse(start);
+        layout();
+      }
+    };
   }
 
   function sheetDown(e, v) {
@@ -1005,6 +1035,36 @@
   $("e-remove").addEventListener("click", removeSelected);
   $("e-save").addEventListener("click", save);
   function setZoom(z) { finishText(); zoom = clamp(z, 0.5, 4); layout(); }
+
+  // Two fingers zoom and move the pages (js/pinch-zoom.js) instead of writing.
+  var touches = {};
+  pagesEl.addEventListener("pointerdown", function (e) {
+    if (e.pointerType !== "touch") return;
+    touches[e.pointerId] = true;
+    if (Object.keys(touches).length < 2) return;
+    e.stopPropagation();
+    e.preventDefault();
+    if (dragging) dragging.cancel();
+    finishText();
+  }, true);
+  ["pointerup", "pointercancel"].forEach(function (t) {
+    window.addEventListener(t, function (e) { delete touches[e.pointerId]; }, true);
+  });
+  if (window.PinchZoom) {
+    window.PinchZoom(pagesEl, {
+      zoom: function () { return zoom; },
+      zoomTo: setZoom,
+      min: 0.5,
+      max: 4,
+      live: function () { return doc ? pagesEl : null; },
+      content: function (x, y) {
+        var hit = document.elementFromPoint(x, y);
+        var page = hit && hit.closest && hit.closest(".pdfed-page");
+        return page && pagesEl.contains(page) ? page : pagesEl.querySelector(".pdfed-page");
+      },
+      scrollBy: function (dx, dy) { pagesEl.scrollLeft += dx; window.scrollBy(0, dy); }
+    });
+  }
   $("e-in").addEventListener("click", function () { setZoom(zoom * 1.25); });
   $("e-out").addEventListener("click", function () { setZoom(zoom / 1.25); });
   $("e-close").addEventListener("click", function () {
@@ -1037,7 +1097,7 @@
     if (!doc || window.innerWidth === wide) return;   // phones resize when the keyboard opens
     wide = window.innerWidth;
     clearTimeout(timer);
-    timer = setTimeout(function () { finishText(); layout(); }, 150);
+    timer = setTimeout(function () { finishText(); measureView(); layout(); }, 150);
   });
   window.addEventListener("beforeunload", function (e) { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
 })();

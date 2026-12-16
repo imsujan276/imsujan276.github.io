@@ -1,0 +1,141 @@
+    <div class="doc__header">
+      <h1>Vehicle Tax Calculator (Nepal)</h1>
+    </div>
+    <p class="doc__intro">
+      Find the yearly tax for a private motorcycle, scooter, car, jeep or electric car in any of
+      Nepal's seven provinces, with the bluebook renewal fee, for fiscal year 2083/84.
+    </p>
+
+    <form class="tool tool--split vt" id="vehicle-tax" novalidate onsubmit="return false">
+      <div class="tool__in">
+        <fieldset class="vt-group">
+          <legend>Province on your bluebook</legend>
+          <div class="vt-provs" id="vt-provs">
+            <label class="vt-pill"><input type="radio" name="vt-prov" value="koshi"><span>Koshi</span></label>
+            <label class="vt-pill"><input type="radio" name="vt-prov" value="madhesh"><span>Madhesh</span></label>
+            <label class="vt-pill"><input type="radio" name="vt-prov" value="bagmati" checked><span>Bagmati</span></label>
+            <label class="vt-pill"><input type="radio" name="vt-prov" value="gandaki"><span>Gandaki</span></label>
+            <label class="vt-pill"><input type="radio" name="vt-prov" value="lumbini"><span>Lumbini</span></label>
+            <label class="vt-pill"><input type="radio" name="vt-prov" value="karnali"><span>Karnali</span></label>
+            <label class="vt-pill"><input type="radio" name="vt-prov" value="sudurpashchim"><span>Sudurpashchim</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="vt-group">
+          <legend>Vehicle</legend>
+          <div class="vt-kinds">
+            <label class="vt-kind"><input type="radio" name="vt-kind" value="bike" checked>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5l4-6h5l4 6M9.5 10.5L8 7H5.5M14.5 10.5l1.5-4h2.5"/></svg>
+              <strong>Motorcycle</strong><span>or scooter</span></label>
+            <label class="vt-kind"><input type="radio" name="vt-kind" value="car">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-3l2-5h14l2 5v3zM3 16v2.5h3V16M18 16v2.5h3V16M3 13h18"/><circle cx="7.5" cy="14.5" r=".6"/><circle cx="16.5" cy="14.5" r=".6"/></svg>
+              <strong>Car</strong><span>jeep or van</span></label>
+            <label class="vt-kind"><input type="radio" name="vt-kind" value="ev">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17v-3l2-5h14l2 5v3zM3 17v2h3v-2M18 17v2h3v-2"/><path d="M12.5 3L10 7.5h3L11 11"/></svg>
+              <strong>Electric car</strong><span>by motor kW</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="vt-group">
+          <legend id="vt-size-label">Engine size (cc)</legend>
+          <div class="vt-size">
+            <input type="text" id="vt-size" inputmode="numeric" autocomplete="off" placeholder="e.g. 125"
+              aria-labelledby="vt-size-label" aria-describedby="vt-size-hint">
+            <span class="vt-size__unit" id="vt-unit">cc</span>
+          </div>
+          <p class="tool__note" id="vt-size-hint">As printed in the bluebook. Or pick a common size:</p>
+          <div class="vt-quick" id="vt-quick"></div>
+        </fieldset>
+
+        <p class="tool__error" id="vt-error" role="alert"></p>
+
+        <div class="vt-panel vt-panel--compare">
+          <h2 class="vt-panel__title" id="vt-compare-title">Same vehicle in other provinces</h2>
+          <ul class="vt-compare" id="vt-compare"></ul>
+        </div>
+      </div>
+
+      <div class="tool__out" aria-live="polite">
+        <div class="vt-result" id="vt-result" data-peek>
+          <p class="vt-result__label">Total to pay this year</p>
+          <p class="vt-result__value" id="vt-total">-</p>
+          <p class="vt-result__sub" id="vt-sub">Enter the engine size to see the tax.</p>
+          <dl class="vt-split">
+            <div><dt>Vehicle tax</dt><dd id="vt-tax">-</dd></div>
+            <div><dt>Bluebook renewal</dt><dd id="vt-renew">-</dd></div>
+          </dl>
+          <p class="vt-badge" id="vt-badge"></p>
+        </div>
+
+        <div class="vt-panel vt-panel--rates">
+          <h2 class="vt-panel__title" id="vt-rates-title">Bagmati motorcycle rates</h2>
+          <div class="table-scroll">
+            <table class="vt-table">
+              <thead><tr><th id="vt-rates-head">Engine size</th><th class="num">Tax a year</th></tr></thead>
+              <tbody id="vt-rates"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </form>
+
+    <h2 id="how-to-use">How to use the vehicle tax calculator</h2>
+    <ul>
+      <li>Choose the province on your bluebook. Tax goes to the province where the vehicle is
+        registered, not where you live.</li>
+      <li>Choose the vehicle and enter its engine size in cc (or motor power in kW for an electric
+        car), as printed in the bluebook, or tap a common size.</li>
+      <li>The rate table beside the result changes with the province and vehicle you pick and marks
+        your band. Below it you can compare the same vehicle across all seven provinces.</li>
+      <li>The total adds the yearly tax and the bluebook renewal fee. Insurance is separate: third-party
+        insurance must be valid before the tax can be paid.</li>
+    </ul>
+
+    <h2 id="bagmati">Bagmati rates, 2083/84 (for reference)</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Motorcycle or scooter</th><th class="num">Tax a year</th><th>Car, jeep or van</th><th class="num">Tax a year</th></tr></thead>
+        <tbody>
+          <tr><td>Up to 125 cc</td><td class="num">Rs. 3,000</td><td>Up to 1,000 cc</td><td class="num">Rs. 22,000</td></tr>
+          <tr><td>126 to 150 cc</td><td class="num">Rs. 5,000</td><td>1,001 to 1,500 cc</td><td class="num">Rs. 25,000</td></tr>
+          <tr><td>151 to 225 cc</td><td class="num">Rs. 6,500</td><td>1,501 to 2,000 cc</td><td class="num">Rs. 27,000</td></tr>
+          <tr><td>226 to 400 cc</td><td class="num">Rs. 12,000</td><td>2,001 to 2,500 cc</td><td class="num">Rs. 37,000</td></tr>
+          <tr><td>401 to 650 cc</td><td class="num">Rs. 25,000</td><td>2,501 to 3,000 cc</td><td class="num">Rs. 50,000</td></tr>
+          <tr><td>Above 650 cc</td><td class="num">Rs. 35,000</td><td>3,001 to 3,500 cc</td><td class="num">Rs. 65,000</td></tr>
+          <tr><td></td><td></td><td>Above 3,500 cc</td><td class="num">Rs. 70,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Electric cars in Bagmati pay Rs. 6,500 up to 50 kW, Rs. 15,000 up to 125 kW, Rs. 20,000 up to
+      200 kW and Rs. 30,000 above that. The 2083/84 Finance Act kept the earlier rates and raised only
+      the smallest electric car band, by Rs. 1,500. Bluebook renewal is Rs. 300 for a motorcycle and
+      Rs. 500 for a car.
+    </p>
+    <p>
+      <strong>Other provinces:</strong> each province sets its own rates in its yearly Finance Act.
+      The rates used here for Koshi, Madhesh, Gandaki, Lumbini, Karnali and Sudurpashchim come from
+      published summaries rather than the Acts themselves, so confirm them at your transport office
+      or on the province's online payment system before you pay.
+    </p>
+
+    <h2 id="late">Paying late</h2>
+    <p>
+      Tax is due within three months of the date in your bluebook. After that a fine is added, which
+      grows the longer you wait and differs between provinces; in Bagmati it starts at 5% of the tax
+      in the first month. Renewing the bluebook late also costs extra. The calculator shows the amount
+      for paying on time.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Can I pay vehicle tax online?</strong> Yes, in most provinces, through the province's
+      vehicle registration system or a payment app. In Bagmati a bluebook paid online no longer needs a
+      stamp.
+    </p>
+    <p>
+      <strong>Is there a different rate for old vehicles?</strong> Bagmati adds 5% a year for vehicles
+      older than 14 years, up to the amount of the tax itself. Ask your transport office for other
+      provinces.
+    </p>

@@ -1,0 +1,245 @@
+    <div class="doc__header">
+      <h1>Carrom (क्यारम बोर्ड)</h1>
+    </div>
+    <p class="doc__intro">
+      Flick the striker, sink your coins and cover the queen. Play carrom against the computer on
+      easy, medium or hard, with friends on one device, or online with friends on their own phones.
+      Two players, or four in two teams.
+    </p>
+
+    <form class="tool carrom" id="carrom" novalidate onsubmit="return false">
+      <div class="cr-modes" id="cr-modes"></div>
+      <div class="field-row cr-setup" id="cr-setup">
+        <div class="field">
+          <label for="cr-mode">Players</label>
+          <select id="cr-mode">
+            <option value="2" selected>2 players</option>
+            <option value="4">4 players, two teams</option>
+          </select>
+        </div>
+        <div class="field" id="cr-level-field">
+          <label for="cr-level">Computer level</label>
+          <select id="cr-level">
+            <option value="0">Easy</option>
+            <option value="1" selected>Medium</option>
+            <option value="2">Hard</option>
+          </select>
+        </div>
+        <div class="field" id="cr-target-field">
+          <label for="cr-target">Play</label>
+          <select id="cr-target">
+            <option value="1" selected>One board</option>
+            <option value="15">First to 15 points</option>
+            <option value="25">First to 25 points</option>
+          </select>
+        </div>
+      </div>
+
+      <fieldset class="cr-seats" id="cr-seats">
+        <legend>Who plays each seat?</legend>
+        <div class="cr-seat-list">
+          <div class="cr-team cr-team--white">
+            <p class="cr-team__title"><span class="cr-team__coin" aria-hidden="true"></span><span class="cr-team__name">White</span></p>
+          <div class="cr-seat">
+            <label class="cr-seat__label visually-hidden" for="cr-seat-0">Seat 1</label>
+            <span class="cr-seat__name"></span>
+            <select id="cr-seat-0" class="cr-seat__select">
+              <option value="human" selected>Player</option>
+              <option value="cpu">Computer</option>
+            </select>
+            <div class="cr-seat__pills" role="radiogroup" aria-label="Seat 1"></div>
+          </div>
+          <div class="cr-seat" hidden>
+            <label class="cr-seat__label visually-hidden" for="cr-seat-2">Seat 3</label>
+            <span class="cr-seat__name"></span>
+            <select id="cr-seat-2" class="cr-seat__select">
+              <option value="human">Player</option>
+              <option value="cpu" selected>Computer</option>
+            </select>
+            <div class="cr-seat__pills" role="radiogroup" aria-label="Seat 3"></div>
+          </div>
+          </div>
+          <div class="cr-team cr-team--black">
+            <p class="cr-team__title"><span class="cr-team__coin" aria-hidden="true"></span><span class="cr-team__name">Black</span></p>
+          <div class="cr-seat">
+            <label class="cr-seat__label visually-hidden" for="cr-seat-1">Seat 2</label>
+            <span class="cr-seat__name"></span>
+            <select id="cr-seat-1" class="cr-seat__select">
+              <option value="human">Player</option>
+              <option value="cpu" selected>Computer</option>
+            </select>
+            <div class="cr-seat__pills" role="radiogroup" aria-label="Seat 2"></div>
+          </div>
+          <div class="cr-seat" hidden>
+            <label class="cr-seat__label visually-hidden" for="cr-seat-3">Seat 4</label>
+            <span class="cr-seat__name"></span>
+            <select id="cr-seat-3" class="cr-seat__select">
+              <option value="human">Player</option>
+              <option value="cpu" selected>Computer</option>
+            </select>
+            <div class="cr-seat__pills" role="radiogroup" aria-label="Seat 4"></div>
+          </div>
+          </div>
+        </div>
+      </fieldset>
+      <div class="cr-speed" id="cr-speed"></div>
+
+      <div class="cr-online" id="cr-online" hidden></div>
+
+      <div class="cr-play" id="cr-play">
+        <div class="cr-board" id="cr-board">
+          <canvas class="cr-canvas" id="cr-canvas" tabindex="0" role="application"
+            aria-label="Carrom board. Left and right arrows move the striker, Space to aim. Then left and right aim, up and down set the power, Space shoots. Escape goes back."
+            aria-describedby="cr-status"></canvas>
+          <div class="cr-panel" id="cr-panel" role="dialog" aria-labelledby="cr-panel-title" hidden>
+            <p class="cr-panel__title" id="cr-panel-title"></p>
+            <p class="cr-panel__text" id="cr-panel-text"></p>
+            <button class="btn btn--sm" type="button" id="cr-panel-btn">Next board</button>
+          </div>
+        </div>
+
+        <div class="cr-side">
+          <div class="g-players cr-players" id="cr-players"></div>
+          <p class="g-status cr-status" id="cr-status" role="status" aria-live="polite"></p>
+          <p class="cr-note" id="cr-note" role="status" hidden></p>
+          <div class="cr-meter">
+            <span class="cr-meter__label" id="cr-power-label">Power</span>
+            <div class="cr-power" id="cr-power" role="meter" aria-labelledby="cr-power-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+          </div>
+          <div class="g-actions cr-actions">
+            <button class="btn btn--sm" type="button" id="cr-new">New game</button>
+            <span class="cr-chip" id="cr-chip" hidden></span>
+            <button class="btn btn--sm btn--ghost" type="button" id="cr-leave" hidden>Leave room</button>
+            <button type="button" class="btn btn--sm btn--ghost" data-sfx-toggle aria-pressed="true">🔊</button>
+            <button type="button" class="btn btn--sm btn--ghost" data-vibrate-toggle aria-pressed="true">📳</button>
+            <button type="button" class="btn btn--sm btn--ghost" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+          </div>
+          <p class="cr-keys">Keys: click the board, then <kbd>←</kbd> <kbd>→</kbd> move the striker and <kbd>Space</kbd> aims;
+            <kbd>←</kbd> <kbd>→</kbd> turn, <kbd>↑</kbd> <kbd>↓</kbd> power, <kbd>Space</kbd> shoots. Hold <kbd>Shift</kbd> for small steps.</p>
+        </div>
+      </div>
+
+      <div class="g-results cr-results" id="cr-results-wrap">
+        <div class="g-results__head">
+          <p class="g-results__title">Results</p>
+          <button type="button" class="btn btn--sm btn--ghost g-results__clear" id="cr-results-clear">Clear</button>
+        </div>
+        <div class="g-results__scroll" tabindex="0" role="region" aria-label="Boards played">
+          <table class="g-results__table cr-table">
+            <thead><tr><th scope="col">Board</th><th scope="col">Won by</th><th scope="col" class="num">Points</th><th scope="col">Score</th></tr></thead>
+            <tbody id="cr-results-body"></tbody>
+            <tfoot><tr><th scope="row">Total</th><td colspan="3" id="cr-results-foot"></td></tr></tfoot>
+          </table>
+          <p class="g-results__empty" id="cr-results-empty">No boards finished yet.</p>
+        </div>
+      </div>
+    </form>
+
+    <h2 id="how-to-play">How to play</h2>
+    <ul>
+      <li>Choose how to play: the computer, friends on this device, or online. Then choose 2
+        players, or 4 players in two teams with partners sitting opposite. With friends on one
+        device, make each seat a player or the computer and take turns.</li>
+      <li>Your baseline glows when it is your turn. Drag the striker left or right along it to
+        place it. It cannot sit on a coin.</li>
+      <li>Then pull back from the striker, like a slingshot. The dotted line shows where it will
+        go and which way the first coin it hits will move. Pull further for more power, and let
+        go to shoot. Move back to the striker to cancel.</li>
+      <li>With more than one player on the device, the board turns so the person shooting is
+        always at the bottom.</li>
+      <li>On a keyboard, click the board, move the striker with the arrow keys and press Space,
+        then aim with left and right, set the power with up and down, and press Space to shoot.</li>
+    </ul>
+
+    <h2 id="online">Play online with friends</h2>
+    <ul>
+      <li>Choose Online, pick 2 or 4 players and tap Create room. You get a 4-letter room code and
+        a link to send by WhatsApp, Viber or any other app.</li>
+      <li>Friends open the link, or choose Online on this page and type the code. Players join in
+        seat order. The host can fill empty seats with computers, choose the level and the length
+        of the game, and taps Start game.</li>
+      <li>Each phone shows its own baseline at the bottom. In four-player games your partner sits
+        opposite you.</li>
+      <li>The host's phone runs the rules, the computers and the turn timers, so every phone sees the
+        same board. If someone's connection drops, the computer shoots for them until they are back.
+        If the host leaves, the room closes and the game can go on with everyone on one device.</li>
+    </ul>
+
+    <h2 id="rules">Rules</h2>
+    <ul>
+      <li><strong>The coins:</strong> 9 white, 9 black and the red queen start in the middle.
+        The side that breaks plays white and shoots first. The break passes round the table
+        each board.</li>
+      <li><strong>Turns:</strong> pocket one of your own coins and you shoot again. Otherwise the
+        turn passes to the next seat, going round to the right. Your coins that the other side
+        pockets still count as yours.</li>
+      <li><strong>Shoot forward:</strong> the striker must go forward or sideways from your
+        baseline, never back towards you. Reach coins behind your line off a cushion.</li>
+      <li><strong>The queen:</strong> you can pocket the queen at any time, but you must cover
+        it by pocketing one of your own coins on the same shot or the very next one. If you do
+        not, the queen goes back to the centre.</li>
+      <li><strong>Foul:</strong> if the striker goes into a pocket, any of your coins pocketed on
+        that shot come back to the centre, plus one more of your pocketed coins as a penalty,
+        and your turn ends. With nothing pocketed yet, you owe the penalty coin until you have
+        one. A queen pocketed on that shot, or waiting to be covered, goes back too.</li>
+      <li><strong>Last coin:</strong> the last coin of either colour cannot go in while the
+        queen is still on the board or waiting to be covered. If it does, it comes back to the
+        centre.</li>
+      <li><strong>Winning a board:</strong> the first side to pocket all 9 of its coins, once the
+        queen is covered, wins the board. Pocket your opponent's last coin and they win it.</li>
+    </ul>
+
+    <h2 id="scoring">Scoring</h2>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Points to the winner of a board</th><th class="num">Points</th></tr></thead>
+      <tbody>
+        <tr><td>Each of the other side's coins left on the board</td><td class="num">1</td></tr>
+        <tr><td>The queen, if the winner covered it</td><td class="num">3</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>
+      The losing side scores nothing for the board. Play a single board, or keep playing boards
+      until one side reaches 15 or 25 points. A board is worth at most 12 points.
+    </p>
+
+    <h2 id="tips">Tips</h2>
+    <ul>
+      <li>Use only as much power as you need. A hard straight shot often sends the striker in
+        after the coin, which is a foul.</li>
+      <li>Aim at the point where the striker must touch the coin, not at the coin itself. The
+        striker and coin centres should line up with the pocket.</li>
+      <li>Coins near the pockets in front of you are the easiest. Take them early, before the
+        other side knocks them away.</li>
+      <li>Go for the queen when you have an easy coin lined up to cover it next.</li>
+      <li>Do not leave your opponent's coins sitting next to a pocket.</li>
+    </ul>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>How strong is the computer?</strong> Easy misses often and sometimes picks the
+      wrong shot. Medium picks good shots with a little error. Hard tries many shots ahead on a
+      copy of the board and rarely misses an easy one.
+    </p>
+    <p>
+      <strong>Why will the striker not shoot?</strong> It may be sitting on a coin (it shows a
+      red ring), or you pulled forward instead of back. Slide it to a clear spot and pull back
+      towards yourself.
+    </p>
+    <p>
+      <strong>Are these the official rules?</strong> They follow the main tournament rules in a
+      simpler form. The turn timer can be turned off, thumb shots are fine, and the queen can be taken at
+      any time.
+    </p>
+    <p>
+      <strong>Does the game save if I close the page?</strong> No. The results stay only while
+      the page is open. In an online game the shots pass through our game server to your friends,
+      and nothing is stored there.
+    </p>
+    <p>
+      <strong>Can I play carrom online with friends?</strong> Yes. Choose Online, create a room and
+      send the link. Two players, or four in two teams, each on their own phone. Online rooms run on
+      a free service with a daily limit; when it is used up you can still play the computer or
+      friends on one device, and online play opens again after 00:00 UTC.
+    </p>

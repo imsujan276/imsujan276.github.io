@@ -1,0 +1,66 @@
+    <div class="doc__header">
+      <h1>Tic-Tac-Toe (Katti)</h1>
+    </div>
+    <p class="doc__intro">
+      Get three in a row before the computer does, or play a friend on the same device. On Hard, the
+      best you can do is a draw.
+    </p>
+
+    <form class="tool ttt" id="tic-tac-toe" novalidate onsubmit="return false">
+      <div class="field-row">
+        <div class="field">
+          <label for="ttt-mode">Players</label>
+          <select id="ttt-mode">
+            <option value="x" selected>Player 1 (X) vs Computer 1 (O)</option>
+            <option value="o">Player 1 (O) vs Computer 1 (X)</option>
+            <option value="two">Player 1 (X) vs Player 2 (O)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ttt-level">Computer level</label>
+          <select id="ttt-level">
+            <option value="0">Easy</option>
+            <option value="1" selected>Medium</option>
+            <option value="2">Hard (cannot be beaten)</option>
+          </select>
+        </div>
+      </div>
+      <div class="g-speed ttt-speed" id="ttt-speed"></div>
+      <div class="g-players ttt-players" id="ttt-players"></div>
+      <p class="g-status ttt-status" id="ttt-status" role="status" aria-live="polite"></p>
+      <div class="ttt-board" id="ttt-board" role="group" aria-label="Board"></div>
+      <div class="g-actions ttt-actions" id="ttt-actions">
+        <button class="btn btn--sm" type="button" id="ttt-new">New game</button>
+        <button type="button" class="btn btn--sm btn--ghost" data-sfx-toggle aria-pressed="true">🔊</button>
+        <button type="button" class="btn btn--sm btn--ghost" data-vibrate-toggle aria-pressed="true">📳</button>
+        <button type="button" class="btn btn--sm btn--ghost" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+      </div>
+      <div id="ttt-results"></div>
+    </form>
+
+    <h2 id="rules">How to play</h2>
+    <ul>
+      <li>Two players, X and O, take turns to mark a square of the 3 by 3 grid.</li>
+      <li>The first to get three marks in a row, across, down or diagonally, wins.</li>
+      <li>If all nine squares are filled with no row of three, it is a draw. The players take turns
+        to go first.</li>
+    </ul>
+
+    <h2 id="tips">Tips</h2>
+    <ul>
+      <li>Starting in a corner gives the other player the most chances to go wrong.</li>
+      <li>If you play second and your opponent takes a corner, take the centre.</li>
+      <li>Look for a &ldquo;fork&rdquo;: a move that makes two lines of two at once, so the other
+        player can block only one.</li>
+    </ul>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Can I play with a friend?</strong> Yes. Choose Player 1 (X) vs Player 2 (O) and take
+      turns tapping the board on the same phone or computer. The results list keeps count of who
+      won each game until you close the page.
+    </p>
+    <p>
+      <strong>Can anyone beat the Hard level?</strong> No. It checks every possible game before each
+      move, so with your best play the game ends in a draw. Easy and Medium make mistakes on purpose.
+    </p>

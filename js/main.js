@@ -144,6 +144,9 @@
       var goingDown = y > lastY && y > 220;
       if (!nav.contains(document.activeElement)) {
         nav.classList.toggle("is-hidden", goingDown);
+        // Sticky bars on tool pages move up into the space the nav leaves,
+        // so page content never shows through a gap above them.
+        document.documentElement.classList.toggle("nav-hidden", goingDown);
       }
       lastY = y;
       ticking = false;
@@ -391,6 +394,65 @@
     );
   }
 
+  /* --- Share bar ---------------------------------------------------------
+     The links to each network are written into the page by the build. Here:
+     the device's own Share button, where there is one (mostly phones), and
+     Copy link, which says "Copied" for a moment. */
+
+  function initShare() {
+    var bar = document.querySelector("[data-share]");
+    if (!bar) return;
+    var canon = document.querySelector('link[rel="canonical"]');
+    var url = canon ? canon.href : location.href;
+
+    var native = bar.querySelector("[data-share-native]");
+    if (native && navigator.share) {
+      native.hidden = false;
+      native.addEventListener("click", function () {
+        var about = document.querySelector('meta[name="description"]');
+        navigator.share({ title: document.title, text: about ? about.content : "", url: url }).catch(function () {
+          /* closed without sharing */
+        });
+      });
+    }
+
+    var copy = bar.querySelector("[data-share-copy]");
+    if (!copy) return;
+    var label = copy.querySelector("span");
+    var timer = 0;
+
+    function oldWay() {
+      var box = document.createElement("textarea");
+      box.value = url;
+      box.setAttribute("readonly", "");
+      box.style.position = "fixed";
+      box.style.opacity = "0";
+      document.body.appendChild(box);
+      box.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { /* not allowed */ }
+      document.body.removeChild(box);
+      return ok ? Promise.resolve() : Promise.reject(new Error("copy"));
+    }
+
+    function say(text, done) {
+      label.textContent = text;
+      copy.classList.toggle("is-done", done);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () {
+        label.textContent = "Copy link";
+        copy.classList.remove("is-done");
+      }, 2000);
+    }
+
+    copy.addEventListener("click", function () {
+      var write = navigator.clipboard && window.isSecureContext
+        ? navigator.clipboard.writeText(url).catch(oldWay)
+        : oldWay();
+      write.then(function () { say("Copied", true); }, function () { say("Could not copy", false); });
+    });
+  }
+
   /* --- Boot ------------------------------------------------------------- */
 
   function boot() {
@@ -401,6 +463,7 @@
     initTabs();
     initCarousel();
     initYear();
+    initShare();
   }
 
   if (document.readyState === "loading") {
@@ -447,6 +510,77 @@
   }
 
   initTheme();
+
+  /* --- "On this page" on tool pages: mark the section being read ---------- */
+
+  (function initToc() {
+    var toc = document.querySelector(".doc__toc");
+    if (!toc || !("IntersectionObserver" in window)) return;
+    var links = Array.prototype.slice.call(toc.querySelectorAll("a"));
+    var byId = {};
+    links.forEach(function (a) { byId[decodeURIComponent(a.hash.slice(1))] = a; });
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (l) { l.classList.remove("is-here"); });
+        if (byId[e.target.id]) byId[e.target.id].classList.add("is-here");
+      });
+    }, { rootMargin: "-15% 0px -70% 0px" });
+    Object.keys(byId).forEach(function (id) {
+      var h = document.getElementById(id);
+      if (h) seen.observe(h);
+    });
+  })();
+
+  /* --- Result bar on phones ---------------------------------------------
+     On a narrow screen a calculator's results sit below its inputs, out of
+     sight while typing. A bar at the bottom shows the main result and jumps
+     to the details; it hides when the results themselves are on screen. */
+
+  (function initPeek() {
+    var tool = document.querySelector(".tool--split:not(.tool--nopeek)");
+    var out = tool && tool.querySelector(".tool__out");
+    if (!out || !("IntersectionObserver" in window)) return;
+    var narrow = window.matchMedia("(max-width: 959px)");
+    // A page can name the box to watch (when its result column has no box of its own).
+    var target = tool.querySelector("[data-peek]") || out;
+    var bar = document.createElement("div");
+    bar.className = "peek";
+    bar.hidden = true;
+    bar.innerHTML = '<span class="peek__text"><span class="peek__label"></span><strong class="peek__value"></strong></span>' +
+      '<button type="button" class="btn btn--sm">Details &darr;</button>';
+    document.body.appendChild(bar);
+    var inView = false;
+
+    function main() {
+      var label = out.querySelector(".sc-result__label, .vt-result__label, .stat--accent dt");
+      var value = out.querySelector(".sc-result__value, .vt-result__value, .stat--accent dd");
+      return label && value ? [label.textContent.trim(), value.textContent.trim()] : null;
+    }
+
+    function update() {
+      var m = main();
+      var show = narrow.matches && !inView && m && m[1] && m[1] !== "-";
+      bar.hidden = !show;
+      document.body.classList.toggle("has-peek", !!show);
+      if (show) {
+        bar.querySelector(".peek__label").textContent = m[0];
+        bar.querySelector(".peek__value").textContent = m[1];
+      }
+    }
+
+    new IntersectionObserver(function (entries) {
+      inView = entries[0].isIntersecting;
+      update();
+    }, { threshold: 0.15 }).observe(target);
+    new MutationObserver(function () { window.requestAnimationFrame(update); })
+      .observe(out, { childList: true, characterData: true, subtree: true });
+    bar.querySelector("button").addEventListener("click", function () {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    if (narrow.addEventListener) narrow.addEventListener("change", update);
+    update();
+  })();
 
   /* --- Ad space preview -------------------------------------------------
      On your own computer, add ?ads=preview to any address to see where the

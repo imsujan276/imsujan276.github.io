@@ -107,7 +107,9 @@ Rebuild after any of these, then deploy.
 | Colours and shared styles | `css/global.css` |
 | Tool page styles | `css/tools.css` |
 | Portfolio styles | `css/portfolio.css` |
-| Large cards at the top of the home page | `FEATURED` in `_src/build.py` |
+| Tools shown on the home page (about 16) | `POPULAR` in `_src/build.py` |
+| Line under a tool's card ("Rates for 2083/84") | `"line"` in its card, in `_src/pages/*.json` |
+| Menu at the top of every page | `nav()` in `_src/build.py` |
 | Order of tools in a group | `FIRST` in `_src/build.py` |
 | Picture shown when a link is shared | `assets/share.png` (1200 × 630) |
 
@@ -121,10 +123,22 @@ change. They are kept in `_src/dates.json`.
 - **Income tax, every year around Shrawan:** the rates are `RULES` and the
   deduction limits are `CAP` in `js/tools/income-tax.js`. Also update the year and
   the tables in `_src/frag/income-tax.html`, the title in `_src/pages/06-tax.json`
-  and the line in `FEATURED`. Use the Inland Revenue Department's notice.
+  and the card's `"line"` in `06-tax.json`. Use the Inland Revenue Department's notice.
 - **DV photo rules, when new instructions come out:** the limits are on the first
   lines of `js/tools/dv-photo.js`. Also update the table and the "last checked"
   date in `_src/frag/dv-photo.html`. The current rules are from DV-2026.
+- **Nepali (BS) calendar, about once a year:** month lengths are `BS_DATA` in
+  `js/nepali-calendar.js`, checked against published calendars up to Chaitra 2083.
+  Later years are a projection: when the official calendar for a new year comes out,
+  compare its month lengths and correct that year's 12 digits (each digit is the
+  month's length minus 29). Both the age calculator and the date converter use it.
+- **NEPSE share fees and capital gains tax:** `RATES` at the top of
+  `js/tools/share-calculator.js`, and the rate table on its page. Capital gains tax
+  was 3.75% / 5% for individuals from 22 September 2026.
+- **NEA electricity tariff and VAT on bills:** `TARIFF` in
+  `js/tools/electricity-bill.js`, and the tariff table on its page.
+- **Vehicle tax, every Asar when provinces pass their Finance Acts:** the province
+  tables in `js/tools/vehicle-tax.js`, and the Bagmati table on its page.
 - **VAT rate, land units and other facts:** stated on each tool's page.
 
 ## Add a tool
@@ -154,20 +168,67 @@ change. They are kept in `_src/dates.json`.
    }
    ```
 
-   - `category`: `nepal`, `everyday`, `image`, `pdf`, `text`, `seo` or `developer`
+   - `category`: `everyday`, `image`, `pdf`, `finance`, `converters`, `text`, `seo`
+     or `developer`. Use `games` for a game: its address starts with `/games/`, its
+     `back` is `["/games/", "All games"]`, and it is listed on `/games/` instead
+     of with the tools.
+   - optional `"line"` in the card: a short line under a rule on the card, such as
+     "Rates for fiscal year 2083/84". Cards without one show their group.
    - `icon`: an SVG path on a 24 × 24 grid
+   - a tool made for Nepal (Nepal's rates or rules, Nepali dates, text or units)
+     is named "Name (Nepal)" in its H1, `title`, `tool` and card, such as
+     "Income Tax Calculator (Nepal)". A card title stays short, about 22 letters,
+     so "Income Tax (Nepal)". Names that already say Nepali, such as "Nepali
+     Typing", stay as they are. A tool that works the same anywhere is not marked,
+     even if it has a Nepali option or mentions Nepal's banks: Age, EMI,
+     Compound Interest and Number to Words are plain names.
    - optional: `"wide": true` or `"full": true` for the page width, `"uses"` for
-     shared scripts in `js/` such as `["pdf-viewer"]`, `"vendor"` for libraries in
-     `js/vendor/`
+     shared scripts in `js/` such as `["pinch-zoom", "pdf-viewer"]`, `"vendor"` for
+     libraries in `js/vendor/`
+   - shared scripts: `pdf-viewer` (page viewer for PDFs, needs `pinch-zoom` before
+     it), `pinch-zoom` (two-finger and trackpad zoom), `nepali-calendar` (AD and BS
+     dates), `picked-list` (shows the pictures chosen in multi-picture tools),
+     `image-preview`, `zip`, `open-page`, `sfx` (game sounds), `cards` (card games)
+   - optional `"styles"`: a page's own stylesheets in `css/`, such as
+     `["games/chess"]` for `css/games/chess.css`. Games keep their styles there,
+     not in `tools.css`.
 4. Run `make check`. The home page, its count, the search, the related tools and the
    sitemap update themselves.
+
+**Popular games** come first on `/games/` with a gold edge:
+the list is `POPULAR_GAMES` in `_src/build.py` (slugs, in order).
+
+**Games** name people "Player 1", "Player 2" and computers "Computer 1",
+"Computer 2", and keep a results list of the session in a scrolling box.
+- `js/sfx.js` makes the sounds in the browser (no sound files):
+  `Sfx.play("card")`. Each kind of event has its own sound: interface (tap,
+  toggle, open, start, notify, join, leave, error), turns and timer (turn, hurry,
+  timeout, away, back), cards (shuffle, deal, card, pick, discard, flip, trick,
+  lost, chips), boards (dice, step, enter, finish, ladder, snake, move, capture,
+  castle, promote, check, place), shells, striker and balls (shake, throw,
+  strike, clack, cushion, pocket, foul) and results (roundwin, roundlose, and
+  win, lose and draw through `Sfx.result`). A button with `data-sfx-toggle`
+  mutes them. `Sfx.timer` runs turn timers (see js/sfx.js).
+- `js/cards.js` and `css/games/cards.css` are the card table used by Call Break and
+  Kitty: deck and shuffle, the seat setup (Player, Computer or Empty for each seat),
+  avatars, seats round the table with the person holding the device at the
+  bottom, card movement, and the cover that hides one person's cards before the
+  device is passed on.
+
+**Calculators** look best in two columns on wide screens: inputs on the left,
+results on the right, staying in view. Give the form `class="tool tool--split"`
+and put the inputs in `<div class="tool__in">` and the results in
+`<div class="tool__out">`. On phones a bar at the bottom then shows the main result
+(the first `stat--accent`, or `.vt-result__label` and `.vt-result__value`) while
+the results are out of view; add `tool--nopeek` to turn it off, and `data-peek` on
+the box to watch if the results column has none of its own.
 
 Every tool follows the same rules: it runs in the browser, opens empty with no
 example values filled in, shows no error until there is a real mistake, works on a
 phone, and explains itself in plain words.
 
 To remove a tool, delete its entry, its two files and its folder in `tools/`, then
-rebuild. Also remove it from `FEATURED` if it is there.
+rebuild. Also remove it from `POPULAR` if it is there.
 
 ## Add a privacy policy
 
@@ -186,6 +247,13 @@ clear, correct and useful pages it can read. There is no special file or code fo
 The build adds to every page: title and description, preferred address, share
 picture, related tools, who made it and when it changed, and structured data
 (page, breadcrumb, tool, author and questions).
+
+Every built page also ends with a **share bar** (`share_bar` in `_src/build.py`):
+plain links to Facebook, X, WhatsApp, Viber, LinkedIn, Reddit and email with the
+page's address and title, Copy link, and the phone's own Share button where there
+is one (`initShare` in `js/main.js`, styles under "Share bar" in `css/global.css`).
+It loads nothing from those sites. On tool and game pages it sits above the related
+tools. The hand-written pages (portfolio, privacy policies, 404) do not have it.
 
 What to do by hand:
 
@@ -284,6 +352,28 @@ After changing `_src/worker/page-opener.js` or `wrangler.toml`, run
 `make worker-login` first. Limits, safety rules and how to turn it off are in
 [`_src/worker/README.md`](_src/worker/README.md).
 
+## Online play
+
+The games can be played on different phones: one player taps Online, then Create room,
+and sends the link. A small Cloudflare Worker at `/api/rooms` (in `_src/rooms`) passes
+the moves between the players; the games run in each browser, and the host's browser
+decides dice, deals and computer players. It keeps itself well inside Cloudflare's free
+daily limits and says no once its own daily budget is used, so the games fall back to
+playing on one device. It is separate from GitHub Pages: deploy it with
+`cd _src/rooms && npx wrangler@4 deploy` (log in first with `npx wrangler@4 login`).
+
+- Quick match: the lobby's "Quick match" button finds anyone else looking for the same
+  game and starts a room for them (the first one in the queue hosts). No names or chat.
+  Games pass `onComputer` to `Online.lobby` so it can offer the computer if nobody comes.
+- Turn it off: `"online_play": false` in `_src/custom/settings.json`, build and push.
+- Try it locally: `node _src/rooms/dev-server.mjs` (port 8788) next to the site on port 4173.
+- Add it to a game: add `"online"` to the page's `"uses"` and `"styles"`, then use
+  `Online.modePicker`, `Online.lobby` and the room's `send`, `on("msg")`, `isHost`, `seat`
+  and `seats` from `js/online.js`. Chess is the example.
+
+How the budget works, the limits, the message format and the full client API are in
+[`_src/rooms/README.md`](_src/rooms/README.md).
+
 ## AdSense checklist
 
 - [ ] The site is live and `/ads.txt` shows the publisher line
@@ -345,6 +435,7 @@ _src/pages/*.json            list of generated pages
 _src/frag/*.html             their content
 _src/custom/                 ads, header and footer code, settings
 _src/worker/                 Cloudflare Worker
+_src/rooms/                  game rooms for online play (Cloudflare Worker and local server)
 _src/serve.mjs               local server with the Worker included
 _template/                   template for app privacy policies
 assets/  fonts/              images and the NTR font

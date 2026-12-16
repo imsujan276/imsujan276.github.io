@@ -1,0 +1,179 @@
+    <div class="doc__header">
+      <h1>Teen Patti (तीन पत्ती)</h1>
+    </div>
+    <p class="doc__intro">
+      Play Teen Patti, the three-card game played across Nepal at Tihar and family gatherings. Play
+      blind or look at your cards, chaal, double, ask for a side show or a show, and win the pot. Play
+      against the computer or with friends on one phone or computer, for 2 to 6 players. Points only,
+      just for fun.
+    </p>
+
+    <form class="tool ct tp" id="teen-patti" novalidate onsubmit="return false">
+      <div class="ct-setup" id="tp-setup">
+        <p class="ct-setup__title">Who is playing?</p>
+        <div class="seats" id="tp-seats"></div>
+        <div class="ct-speed" id="tp-speed"></div>
+        <p class="tool__note">Two to six players. Everyone starts with 1,000 chips. With more than one
+          person, pass the device on your turn: your cards stay hidden until you tap.</p>
+        <button class="btn" type="button" id="tp-start">Start game</button>
+      </div>
+
+      <div class="ct-game" id="tp-game" hidden>
+        <div class="ct-bar">
+          <span class="ct-round" id="tp-round"></span>
+          <p class="ct-status" id="tp-status" role="status" aria-live="polite"></p>
+          <div class="ct-bar__actions">
+            <button class="btn btn--sm btn--ghost" type="button" data-sfx-toggle aria-pressed="true">🔊</button>
+            <button class="btn btn--sm btn--ghost" type="button" data-vibrate-toggle aria-pressed="true">📳</button>
+            <button class="btn btn--sm btn--ghost" type="button" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+            <button class="btn btn--sm btn--ghost" type="button" id="tp-new">New game</button>
+          </div>
+        </div>
+        <div class="ct-table" id="tp-table">
+          <div class="ct-seats" id="tp-table-seats"></div>
+          <div class="tp-mid" id="tp-mid"></div>
+          <div class="tp-pot" id="tp-pot" aria-live="polite">
+            <span class="tp-stack" aria-hidden="true"></span>
+            <b id="tp-pot-amount"></b>
+            <span class="tp-pot__stake"><span id="tp-pot-stake"></span><span class="tp-pot__limit" id="tp-pot-limit"></span></span>
+          </div>
+          <div class="ct-panel" id="tp-ask" hidden>
+            <p class="ct-panel__title" id="tp-ask-title"></p>
+            <p class="ct-panel__note" id="tp-ask-note"></p>
+            <div class="tp-ask__buttons">
+              <button class="btn btn--sm btn--ghost" type="button" id="tp-refuse">Refuse</button>
+              <button class="btn btn--sm" type="button" id="tp-accept">Accept</button>
+            </div>
+          </div>
+          <div class="ct-panel" id="tp-summary" hidden>
+            <p class="ct-panel__title" id="tp-summary-title"></p>
+            <p class="ct-panel__note" id="tp-summary-note"></p>
+            <div class="ct-panel__list" id="tp-summary-list"></div>
+            <button class="btn btn--sm" type="button" id="tp-next">Next round</button>
+          </div>
+        </div>
+        <div class="ct-bottom tp-bottom">
+          <div class="ct-hand tp-hand" id="tp-hand" aria-label="Your cards"></div>
+          <p class="tp-mine" id="tp-mine" aria-live="polite"></p>
+          <div class="tp-actions" id="tp-actions">
+            <button class="btn btn--sm btn--ghost" type="button" id="tp-see">See cards</button>
+            <button class="btn btn--sm btn--ghost" type="button" id="tp-pack">Pack</button>
+            <button class="btn btn--sm" type="button" id="tp-chaal">Chaal</button>
+            <button class="btn btn--sm btn--ghost" type="button" id="tp-double">Double</button>
+            <button class="btn btn--sm btn--ghost" type="button" id="tp-side">Side show</button>
+            <button class="btn btn--sm btn--ghost" type="button" id="tp-show">Show</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="ct-results" id="tp-results" aria-labelledby="tp-results-title" hidden>
+        <h2 class="ct-results__title" id="tp-results-title">Rounds</h2>
+        <div class="ct-scroll" tabindex="0">
+          <table class="ct-score">
+            <thead><tr id="tp-score-head"></tr></thead>
+            <tbody id="tp-scores"></tbody>
+            <tfoot><tr id="tp-score-total"></tr></tfoot>
+          </table>
+        </div>
+      </section>
+    </form>
+
+    <h2 id="how-to-play">How to play Teen Patti</h2>
+    <ul>
+      <li><strong>Boot:</strong> everyone starts with 1,000 chips. At the start of each round, every
+        player puts the boot of 10 chips in the pot and gets three cards face down.</li>
+      <li><strong>Blind or seen:</strong> you start blind, without looking at your cards. On your turn,
+        tap <strong>See cards</strong> to look. From then on you are a seen player.</li>
+      <li><strong>Chaal:</strong> to stay in, put chips in the pot. A blind player puts in the current
+        stake; a seen player puts in twice the stake. <strong>Double</strong> puts in twice that and
+        doubles the stake for everyone.</li>
+      <li><strong>Pack:</strong> give up the round. The chips you put in stay in the pot.</li>
+      <li><strong>Side show:</strong> a seen player can pay a seen chaal and ask the previous player,
+        if they are seen too, to compare cards privately. They may refuse. If they accept, the weaker
+        hand packs.</li>
+      <li><strong>Show:</strong> when only two players are left, either can pay a chaal and ask for a
+        show. Both hands are turned over and the better hand wins the pot.</li>
+      <li><strong>Winning:</strong> the last player left, or the best hand at the show, takes the
+        whole pot. After 10 rounds, or when only one player has chips, the most chips wins the game.</li>
+    </ul>
+
+    <h2 id="rules">Hands, from best to worst</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Hand</th><th>What it is</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Trail (trio)</td><td>Three cards of the same rank</td><td>7♠ 7♥ 7♦</td></tr>
+          <tr><td>Pure sequence</td><td>Three in a row, all one suit</td><td>9♥ 10♥ J♥</td></tr>
+          <tr><td>Sequence (run)</td><td>Three in a row, mixed suits</td><td>4♣ 5♦ 6♠</td></tr>
+          <tr><td>Colour</td><td>Three cards of one suit</td><td>K♠ 8♠ 3♠</td></tr>
+          <tr><td>Pair</td><td>Two cards of the same rank</td><td>Q♦ Q♣ 5♥</td></tr>
+          <tr><td>High card</td><td>None of the above; the highest card counts</td><td>A♣ 9♦ 4♠</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Ace is the highest card, and three aces is the best trail. In sequences, A-K-Q is the best and
+      A-2-3 the second best, then K-Q-J down to 4-3-2. K-A-2 is not a sequence. When two hands are of
+      the same kind, the higher cards win: for pairs, the pair first, then the odd card. Suits never
+      rank.
+    </p>
+
+    <h3>What each move costs</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Move</th><th>Blind player</th><th>Seen player</th></tr></thead>
+        <tbody>
+          <tr><td>Chaal</td><td>The stake</td><td>Twice the stake</td></tr>
+          <tr><td>Double</td><td>Twice the stake (the stake doubles)</td><td>Four times the stake (the stake doubles)</td></tr>
+          <tr><td>Side show</td><td>Not allowed</td><td>Twice the stake</td></tr>
+          <tr><td>Show</td><td>The stake</td><td>Twice the stake</td></tr>
+          <tr><td>Pack</td><td>Free</td><td>Free</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>House rules used here</h3>
+    <p>Teen Patti rules change from home to home. This game uses these:</p>
+    <ul>
+      <li>The boot and the first stake are 10 chips. The pot limit is 1,000 chips: when the pot
+        reaches it, play stops and everyone still in shows their cards.</li>
+      <li>You can look at your cards only on your turn. Looking does not end your turn.</li>
+      <li>A side show needs three or more players still in. A tie in a side show packs the player who
+        asked.</li>
+      <li>A seen player cannot ask for a show while the other player is still blind. A tie in a show
+        loses for the player who asked.</li>
+      <li>If you cannot pay a full chaal, you can put in all your chips. Play then stops and
+        everyone still in shows. In any show of all players, equal best hands share the pot.</li>
+      <li>A player with fewer than 10 chips is out of the game.</li>
+    </ul>
+
+    <h2 id="tips">Tips</h2>
+    <ul>
+      <li>Playing blind costs half as much as playing seen. A few blind rounds keep your costs low and
+        make others nervous.</li>
+      <li>Pack weak hands early. A high card or a low pair rarely wins against several players.</li>
+      <li>Double with strong hands such as a sequence or better, so the pot grows while others stay in.</li>
+      <li>Use a side show to get rid of one player when your hand is good but not great.</li>
+      <li>After you look, the game shows what your hand beats, for example "beats 74% of hands".
+        Remember that the more players still in, the better your hand needs to be.</li>
+    </ul>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Can I play Teen Patti with friends?</strong> Yes. Set each seat to Player or Computer
+      before the game. Two to six people can share one phone or computer. The game hides your cards
+      and asks you to pass the device before each person's turn.
+    </p>
+    <p>
+      <strong>Is A-2-3 higher than K-Q-J?</strong> Here, yes: A-K-Q is the highest sequence and A-2-3
+      the second highest. Some homes rank A-2-3 first, so agree before you play with real cards.
+    </p>
+    <p>
+      <strong>What is the difference between blind and seen?</strong> A blind player has not looked
+      at their cards and pays half as much for each chaal. A seen player knows their hand but pays
+      twice as much, and can ask for a side show.
+    </p>
+    <p>
+      <strong>Is this played for money?</strong> No. This is a free game for fun, with points only.
+      The chips have no value.
+    </p>

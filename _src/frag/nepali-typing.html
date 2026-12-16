@@ -1,0 +1,84 @@
+    <div class="doc__header">
+      <h1>Nepali Typing (English to Nepali)</h1>
+    </div>
+    <p class="doc__intro">
+      Type Nepali using English letters, by sound, and get Nepali Unicode text you can copy into
+      Facebook, a form, an email or a document. Type <em>namaste</em> and get नमस्ते.
+    </p>
+
+    <form class="tool" id="nepali-typing" novalidate onsubmit="return false">
+      <div class="field">
+        <label for="nt-in">Type in English letters</label>
+        <textarea id="nt-in" spellcheck="false" autocapitalize="off" autocomplete="off"
+          placeholder="mero naam ... ho"></textarea>
+      </div>
+      <div class="field">
+        <label for="nt-out">Nepali (नेपाली)</label>
+        <textarea id="nt-out" class="nt-out" readonly placeholder="नेपाली अक्षर यहाँ आउँछ"></textarea>
+      </div>
+      <div class="tool__actions">
+        <button class="btn btn--sm" type="button" id="nt-copy" disabled>Copy Nepali text</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="nt-clear">Clear</button>
+        <label class="check"><input type="checkbox" id="nt-digits"> Nepali digits (१२३)</label>
+      </div>
+      <p class="tool__note">Your text is kept on this device only, so it is still here if you close the page.</p>
+    </form>
+
+    <h2 id="keys">Which letters to type</h2>
+    <p>
+      Capital letters matter: <code>t</code> is त but <code>T</code> is ट. A letter with no vowel
+      after it joins the next one, so <code>st</code> gives स्त. A letter at the end of a word is
+      written in full.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Type</th><th>Get</th><th>Type</th><th>Get</th><th>Type</th><th>Get</th></tr></thead>
+        <tbody>
+          <tr><td><code>a</code></td><td>अ</td><td><code>aa</code> or <code>A</code></td><td>आ / ा</td><td><code>i</code></td><td>इ / ि</td></tr>
+          <tr><td><code>ii</code> or <code>ee</code></td><td>ई / ी</td><td><code>u</code></td><td>उ / ु</td><td><code>uu</code> or <code>oo</code></td><td>ऊ / ू</td></tr>
+          <tr><td><code>e</code></td><td>ए / े</td><td><code>ai</code></td><td>ऐ / ै</td><td><code>o</code></td><td>ओ / ो</td></tr>
+          <tr><td><code>au</code></td><td>औ / ौ</td><td><code>R</code></td><td>ऋ / ृ</td><td><code>M</code></td><td>ं</td></tr>
+          <tr><td><code>~</code></td><td>ँ</td><td><code>H</code></td><td>ः</td><td><code>.</code></td><td>।</td></tr>
+          <tr><td><code>k</code> <code>kh</code></td><td>क ख</td><td><code>g</code> <code>gh</code></td><td>ग घ</td><td><code>ch</code> <code>chh</code></td><td>च छ</td></tr>
+          <tr><td><code>j</code> <code>jh</code></td><td>ज झ</td><td><code>T</code> <code>Th</code></td><td>ट ठ</td><td><code>D</code> <code>Dh</code></td><td>ड ढ</td></tr>
+          <tr><td><code>t</code> <code>th</code></td><td>त थ</td><td><code>d</code> <code>dh</code></td><td>द ध</td><td><code>n</code> <code>N</code></td><td>न ण</td></tr>
+          <tr><td><code>p</code> <code>ph</code> / <code>f</code></td><td>प फ</td><td><code>b</code> <code>bh</code></td><td>ब भ</td><td><code>m</code> <code>y</code></td><td>म य</td></tr>
+          <tr><td><code>r</code> <code>l</code></td><td>र ल</td><td><code>w</code> or <code>v</code></td><td>व</td><td><code>s</code></td><td>स</td></tr>
+          <tr><td><code>sh</code></td><td>श</td><td><code>Sh</code></td><td>ष</td><td><code>h</code></td><td>ह</td></tr>
+          <tr><td><code>ksh</code> or <code>x</code></td><td>क्ष</td><td><code>gy</code></td><td>ज्ञ</td><td><code>Ng</code> <code>Yn</code></td><td>ङ ञ</td></tr>
+          <tr><td><code>\</code></td><td>् (halanta)</td><td><code>OM</code></td><td>ॐ</td><td><code>{English}</code></td><td>left in English</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="examples">Examples</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Type</th><th>Get</th></tr></thead>
+        <tbody>
+          <tr><td><code>namaste</code></td><td>नमस्ते</td></tr>
+          <tr><td><code>mero naam raam ho.</code></td><td>मेरो नाम राम हो।</td></tr>
+          <tr><td><code>kaaThamaaDauM</code></td><td>काठमाडौं</td></tr>
+          <tr><td><code>raaShTriya</code></td><td>राष्ट्रिय</td></tr>
+          <tr><td><code>gyaan</code>, <code>kshetra</code>, <code>shrii</code></td><td>ज्ञान, क्षेत्र, श्री</td></tr>
+          <tr><td><code>hu~daina</code></td><td>हुँदैन</td></tr>
+          <tr><td><code>ma {Facebook} chalaauchhu</code></td><td>म Facebook चलाउछु</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>How do I stop two letters joining?</strong> Put a vowel between them. For example
+      <code>kaaThmaaDau</code> joins ठ and म (काठ्माडौ), while <code>kaaThamaaDau</code> gives
+      काठमाडौ.
+    </p>
+    <p>
+      <strong>Why does a capital letter at the start of a name come out wrong?</strong> Capital
+      letters are used for the harder sounds, so <code>Hari</code> gives ःअरि. Type names in small
+      letters: <code>hari</code> gives हरि.
+    </p>
+    <p>
+      <strong>I have old text in the Preeti font. Can I use it?</strong> Yes, convert it with the
+      <a href="/tools/preeti-to-unicode/">Preeti to Unicode converter</a>.
+    </p>

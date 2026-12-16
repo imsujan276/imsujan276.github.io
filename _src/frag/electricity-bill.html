@@ -1,0 +1,370 @@
+    <div class="doc__header">
+      <h1>Electricity Bill Calculator (Nepal)</h1>
+    </div>
+    <p class="doc__intro">
+      Work out your NEA electricity bill from the units you used or your meter readings, with the
+      minimum charge, the energy charge slab by slab, and VAT. Not sure how many units you use? Add
+      your appliances and get an estimate.
+    </p>
+
+    <form class="eb" id="electricity" data-tab="bill" novalidate onsubmit="return false">
+      <div class="eb-tabs" role="tablist" aria-label="Calculator sections">
+        <button type="button" class="eb-tab" role="tab" id="eb-tab-bill" aria-controls="eb-bill" aria-selected="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>Bill</span></button>
+        <button type="button" class="eb-tab" role="tab" id="eb-tab-appl" aria-controls="eb-appl" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></svg><span>Appliances</span></button>
+        <button type="button" class="eb-tab" role="tab" id="eb-tab-tariff" aria-controls="eb-tariff" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M4 15h16M10 5v14"/></svg><span>Tariff</span></button>
+      </div>
+
+      <!-- Bill -->
+      <div class="tool tool--split eb-pane" id="eb-bill" role="tabpanel" aria-labelledby="eb-tab-bill">
+        <div class="tool__in">
+          <fieldset class="eb-group">
+            <legend>Meter size</legend>
+            <div class="eb-meters">
+              <label class="eb-meter"><input type="radio" name="eb-amp" value="5">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
+                <b>5A</b><strong>Basic</strong><span>Lights, fans, TV, fridge</span></label>
+              <label class="eb-meter"><input type="radio" name="eb-amp" value="15" checked>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5"/></svg>
+                <b>15A</b><strong>Standard home</strong><span>Adds a rice cooker, iron, kettle</span></label>
+              <label class="eb-meter"><input type="radio" name="eb-amp" value="30">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12l10-8 10 8M4 10.5V20h16v-9.5M8 20v-4h3v4M14 13h3v3h-3z"/></svg>
+                <b>30A</b><strong>Large home</strong><span>Geyser, induction or an AC</span></label>
+              <label class="eb-meter"><input type="radio" name="eb-amp" value="60">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5l8-2v18M12 8l8 2v11M3 21h18M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/></svg>
+                <b>60A</b><strong>Big house</strong><span>Several ACs and heaters</span></label>
+            </div>
+            <p class="tool__note" id="eb-amp-hint"></p>
+          </fieldset>
+
+          <fieldset class="eb-group">
+            <legend>Units this month</legend>
+            <div class="eb-seg" role="radiogroup" aria-label="How you enter the units">
+              <label><input type="radio" name="eb-mode" value="units" checked><span>Units used</span></label>
+              <label><input type="radio" name="eb-mode" value="reading"><span>Meter readings</span></label>
+            </div>
+            <div id="eb-by-units">
+              <div class="eb-units">
+                <input type="text" id="eb-units" inputmode="numeric" autocomplete="off" placeholder="e.g. 120"
+                  aria-label="Units used this month (kWh)" aria-describedby="eb-units-hint">
+                <span class="eb-units__unit">units</span>
+              </div>
+              <p class="tool__note eb-small" id="eb-units-hint">One unit is one kWh. It is on your bill. Or pick:</p>
+              <div class="eb-chips" id="eb-chips">
+                <button type="button" class="vt-chip" data-units="50">50</button>
+                <button type="button" class="vt-chip" data-units="100">100</button>
+                <button type="button" class="vt-chip" data-units="150">150</button>
+                <button type="button" class="vt-chip" data-units="200">200</button>
+                <button type="button" class="vt-chip" data-units="300">300</button>
+              </div>
+            </div>
+            <div id="eb-by-reading" hidden>
+              <div class="field-row eb-readings">
+                <div class="field">
+                  <label for="eb-prev">Last reading</label>
+                  <input type="text" id="eb-prev" inputmode="numeric" autocomplete="off" placeholder="e.g. 4520">
+                </div>
+                <div class="field">
+                  <label for="eb-now">This reading</label>
+                  <input type="text" id="eb-now" inputmode="numeric" autocomplete="off" placeholder="e.g. 4640">
+                </div>
+              </div>
+              <p class="tool__note eb-small" id="eb-used"></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="eb-group">
+            <legend>VAT above 150 units</legend>
+            <div class="eb-opts">
+              <label class="eb-opt"><input type="radio" name="eb-vat" value="whole" checked><span>1% of the whole bill</span></label>
+              <label class="eb-opt"><input type="radio" name="eb-vat" value="above"><span>1% only on units above 150</span></label>
+              <label class="eb-opt"><input type="radio" name="eb-vat" value="none"><span>No VAT</span></label>
+            </div>
+            <p class="tool__note eb-small">Up to 150 units there is no VAT, whatever the meter size. NEA has not yet
+              said which way it charges the 1%. The two ways differ by a few rupees.</p>
+          </fieldset>
+
+          <p class="tool__error" id="eb-error" role="alert"></p>
+        </div>
+
+        <div class="tool__out" aria-live="polite">
+          <div class="vt-result eb-result">
+            <p class="vt-result__label">Total bill</p>
+            <p class="vt-result__value" id="eb-total">-</p>
+            <p class="vt-result__sub" id="eb-sub">Enter your units to see the bill.</p>
+            <p class="eb-badge" id="eb-badge"></p>
+          </div>
+
+          <div class="vt-panel">
+            <div class="eb-band__head">
+              <h2 class="vt-panel__title">Your band: <span id="eb-band">-</span></h2>
+              <span class="eb-band__count" id="eb-count"></span>
+            </div>
+            <div class="eb-track" id="eb-track" aria-hidden="true">
+              <span class="eb-track__seg"><i></i></span><span class="eb-track__seg"><i></i></span><span class="eb-track__seg"><i></i></span><span class="eb-track__seg"><i></i></span><span class="eb-track__seg"><i></i></span><span class="eb-track__seg"><i></i></span>
+              <span class="eb-track__pin" id="eb-pin" hidden></span>
+            </div>
+            <div class="eb-ticks" aria-hidden="true">
+              <span>0</span><span>20</span><span>30</span><span>50</span><span>100</span><span>250</span>
+            </div>
+            <p class="eb-hint" id="eb-hint">The minimum charge goes up at 21, 31, 51, 101 and 251 units.</p>
+          </div>
+
+          <div class="vt-panel">
+            <h2 class="vt-panel__title">What you pay for</h2>
+            <div class="eb-mix" id="eb-mix" aria-hidden="true"><i class="eb-mix__energy"></i><i class="eb-mix__min"></i><i class="eb-mix__vat"></i></div>
+            <dl class="eb-stats">
+              <div class="eb-stat eb-stat--energy"><dt>Energy charge</dt><dd id="eb-energy">-</dd><dd class="eb-stat__sub" id="eb-energy-sub">Units, slab by slab</dd></div>
+              <div class="eb-stat eb-stat--min"><dt>Minimum charge</dt><dd id="eb-min">-</dd><dd class="eb-stat__sub" id="eb-min-sub">Set by meter and band</dd></div>
+              <div class="eb-stat eb-stat--vat"><dt>VAT</dt><dd id="eb-vat">-</dd><dd class="eb-stat__sub" id="eb-vat-sub">None up to 150 units</dd></div>
+              <div class="eb-stat eb-stat--total"><dt>Grand total</dt><dd id="eb-total2">-</dd><dd class="eb-stat__sub" id="eb-total-sub">What NEA will ask for</dd></div>
+            </dl>
+          </div>
+
+          <div class="vt-panel">
+            <h2 class="vt-panel__title">Energy charge, slab by slab</h2>
+            <div class="table-scroll eb-scroll">
+              <table class="vt-table eb-table">
+                <thead><tr><th>Slab</th><th class="num">Units &times; rate</th><th class="num">Charge</th></tr></thead>
+                <tbody id="eb-rows"></tbody>
+                <tfoot id="eb-foot"></tfoot>
+              </table>
+            </div>
+          </div>
+
+          <div class="vt-panel" id="eb-compare-panel" hidden>
+            <h2 class="vt-panel__title" id="eb-compare-title">Same units on other meters</h2>
+            <ul class="vt-compare" id="eb-compare"></ul>
+          </div>
+
+          <p class="tool__note eb-small" id="eb-note"></p>
+        </div>
+      </div>
+
+      <!-- Appliances -->
+      <div class="tool eb-pane" id="eb-appl" role="tabpanel" aria-labelledby="eb-tab-appl" hidden>
+        <h2 class="vt-panel__title eb-pane__title">Estimate your units from your appliances</h2>
+        <p class="tool__note eb-lead">Set how many of each you have and how many hours it runs on a normal day.
+          Units are for a 30-day month. Your list is saved on this device.</p>
+
+        <dl class="eb-sum">
+          <div class="eb-sum__main"><dt>Units a month</dt><dd id="eb-a-units">0</dd></div>
+          <div><dt id="eb-a-bill-label">Bill on a 15A meter</dt><dd id="eb-a-bill">-</dd></div>
+          <div><dt>Load if all are on</dt><dd id="eb-a-load">0 W</dd></div>
+          <div><dt>Meter, rough guide</dt><dd id="eb-a-meter">5A</dd></div>
+        </dl>
+        <p class="tool__note eb-small" id="eb-a-guide"></p>
+
+        <div class="eb-list__head" aria-hidden="true">
+          <span>Appliance</span><span>Watts</span><span>How many</span><span>Hours a day</span><span>Units a month</span><span></span>
+        </div>
+        <ul class="eb-list" id="eb-list"></ul>
+
+        <fieldset class="eb-add">
+          <legend>Add your own</legend>
+          <div class="eb-row eb-row--add">
+            <label class="eb-cell eb-cell--name"><span class="eb-cap">Name</span>
+              <input type="text" id="eb-new-name" autocomplete="off" placeholder="e.g. Mixer"></label>
+            <label class="eb-cell"><span class="eb-cap">Watts</span>
+              <input type="text" id="eb-new-w" inputmode="numeric" autocomplete="off" placeholder="500"></label>
+            <label class="eb-cell"><span class="eb-cap">How many</span>
+              <input type="text" id="eb-new-q" inputmode="numeric" autocomplete="off" placeholder="1"></label>
+            <label class="eb-cell"><span class="eb-cap">Hours a day</span>
+              <input type="text" id="eb-new-h" inputmode="decimal" autocomplete="off" placeholder="1"></label>
+            <button type="button" class="btn btn--sm btn--ghost eb-add__btn" id="eb-new-add">Add</button>
+          </div>
+          <p class="tool__error" id="eb-new-error" role="alert"></p>
+        </fieldset>
+
+        <div class="eb-appl-bar">
+          <p class="eb-appl-bar__text"><strong id="eb-a-units2">0</strong> units a month</p>
+          <button type="button" class="btn btn--sm btn--ghost" id="eb-a-reset">Reset list</button>
+          <button type="button" class="btn btn--sm" id="eb-a-use">Use these units</button>
+        </div>
+      </div>
+
+      <!-- Tariff -->
+      <div class="tool eb-pane" id="eb-tariff" role="tabpanel" aria-labelledby="eb-tab-tariff" hidden>
+        <h2 class="vt-panel__title eb-pane__title">NEA household tariff, single phase</h2>
+        <p class="tool__note eb-lead" id="eb-t-lead">Your meter and band are marked. Change them on the Bill tab.</p>
+
+        <div class="eb-tariff">
+          <div class="vt-panel">
+            <h2 class="vt-panel__title">Minimum charge a month, in Rs.</h2>
+            <div class="table-scroll eb-scroll">
+              <table class="vt-table eb-table eb-t-min" id="eb-t-min">
+                <thead><tr><th>Units</th><th class="num">5A</th><th class="num">15A</th><th class="num">30A</th><th class="num">60A</th></tr></thead>
+                <tbody>
+                  <tr><td>0 to 20</td><td class="num">30</td><td class="num">50</td><td class="num">75</td><td class="num">125</td></tr>
+                  <tr><td>21 to 30</td><td class="num">50</td><td class="num">75</td><td class="num">100</td><td class="num">125</td></tr>
+                  <tr><td>31 to 50</td><td class="num">50</td><td class="num">75</td><td class="num">100</td><td class="num">125</td></tr>
+                  <tr><td>51 to 100</td><td class="num">75</td><td class="num">100</td><td class="num">125</td><td class="num">150</td></tr>
+                  <tr><td>101 to 250</td><td class="num">100</td><td class="num">125</td><td class="num">150</td><td class="num">200</td></tr>
+                  <tr><td>Above 250</td><td class="num">150</td><td class="num">175</td><td class="num">200</td><td class="num">250</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="tool__note eb-small">Added every month, whatever you use. The whole month's total decides the band.</p>
+          </div>
+
+          <div class="vt-panel">
+            <h2 class="vt-panel__title">Energy charge per unit</h2>
+            <div class="table-scroll eb-scroll">
+              <table class="vt-table eb-table eb-t-energy" id="eb-t-energy">
+                <thead><tr><th>Units</th><th class="num">Rate</th></tr></thead>
+                <tbody>
+                  <tr><td>1 to 20</td><td class="num" id="eb-t-first">Rs. 3 to Rs. 6, by meter</td></tr>
+                  <tr><td>21 to 30</td><td class="num">Rs. 6.50</td></tr>
+                  <tr><td>31 to 50</td><td class="num">Rs. 8</td></tr>
+                  <tr><td>51 to 250</td><td class="num">Rs. 9.50</td></tr>
+                  <tr><td>Above 250</td><td class="num">Rs. 11</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="tool__note eb-small">Each unit is charged at the rate of its own slab, so the first units stay cheap
+              even in a big month.</p>
+          </div>
+        </div>
+
+        <ul class="eb-rules">
+          <li class="eb-rule"><strong>The first 20 units</strong>
+            <span>Rs. 4 each on 15A, Rs. 5 on 30A and Rs. 6 on 60A. On 5A they are free if the month stays
+              within 20 units, so the bill is just the Rs. 30 minimum. Go over 20 and they cost Rs. 3 each.</span></li>
+          <li class="eb-rule eb-rule--vat"><strong>VAT</strong>
+            <span>From Poush 1, 2083, no VAT up to 150 units a month and 1% when you use more, on every
+              single-phase meter. NEA has not yet said if the 1% is on the whole bill or only on the units
+              above 150.</span></li>
+          <li class="eb-rule eb-rule--min"><strong>Bigger meter, bigger minimum</strong>
+            <span>The meter size changes only the minimum charge and the price of the first 20 units. Units
+              above 20 cost the same on every meter.</span></li>
+        </ul>
+
+        <p class="tool__note eb-small eb-source">Source: NEA's domestic tariff set by the Electricity Regulatory
+          Commission in Mangsir 2078, as printed in NEA's annual report for fiscal year 2025/26. Three-phase,
+          business and time-of-day connections have their own rates and are not covered here.</p>
+      </div>
+    </form>
+
+    <h2 id="how-to-use">How to use the bill calculator</h2>
+    <ul>
+      <li><strong>Bill:</strong> choose your meter size. It is printed on your bill and the meter; most
+        homes have 15 ampere. Then enter the units used, or the last and this month's meter readings.
+        The bill updates as you type.</li>
+      <li>Under the total you can see which band your month falls in and how close you are to the next
+        one, what each part of the bill costs, how many units fell in each price slab, and what the same
+        units would cost on the other meter sizes. Tap another meter in that list to switch to it.</li>
+      <li><strong>Appliances:</strong> if you do not know your units, set how many of each appliance you
+        have and how long it runs a day, or add your own. Then tap "Use these units" to see the bill.</li>
+      <li><strong>Tariff:</strong> the full NEA rate list, with your meter and band marked.</li>
+    </ul>
+
+    <h2 id="meter-size">How the meter size changes the bill</h2>
+    <p>
+      The meter size (in ampere) is how much power your home can draw at once. It changes two things
+      on the bill and nothing else:
+    </p>
+    <ul>
+      <li><strong>The minimum charge.</strong> A bigger meter pays more each month: Rs. 30 to Rs. 150 on
+        5A, Rs. 50 to Rs. 175 on 15A, Rs. 75 to Rs. 200 on 30A and Rs. 125 to Rs. 250 on 60A.</li>
+      <li><strong>The first 20 units.</strong> They cost Rs. 4 each on 15A, Rs. 5 on 30A and Rs. 6 on 60A.
+        On 5A they are free if the month stays within 20 units, and Rs. 3 each otherwise.</li>
+    </ul>
+    <p>
+      Units above 20 cost the same on every meter, and so does VAT: it depends only on how many units
+      you use. For 120 units, a 5A meter pays Rs. 1,050, 15A Rs. 1,095, 30A Rs. 1,140 and 60A Rs. 1,210.
+    </p>
+    <p>
+      A 5A meter (about 1,100 W at once) is enough for lights, fans, a TV and a fridge. A 15A meter (about
+      3,300 W) also runs a rice cooker, an iron or a kettle. Go to 30A (about 6,600 W) or 60A (about
+      13,200 W) only if you run heavy things at the same time, such as an AC, a geyser or an induction
+      stove. Changing the meter needs an application to NEA.
+    </p>
+
+    <h2 id="tariff">NEA household tariff</h2>
+    <p>
+      The bill has two parts. The <strong>minimum charge</strong> is set by your meter size and the
+      band your month's total falls in. The <strong>energy charge</strong> is worked out slab by slab:
+      the first units are cheap and later units cost more.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Units a month</th><th class="num">5A</th><th class="num">15A</th><th class="num">30A</th><th class="num">60A</th><th class="num">Rate per unit</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0 to 20</td><td class="num">Rs. 30</td><td class="num">Rs. 50</td><td class="num">Rs. 75</td><td class="num">Rs. 125</td><td class="num">5A: Rs. 0 (Rs. 3 above 20 units) &middot; 15A: Rs. 4 &middot; 30A: Rs. 5 &middot; 60A: Rs. 6</td></tr>
+          <tr><td>21 to 30</td><td class="num">Rs. 50</td><td class="num">Rs. 75</td><td class="num">Rs. 100</td><td class="num">Rs. 125</td><td class="num">Rs. 6.50</td></tr>
+          <tr><td>31 to 50</td><td class="num">Rs. 50</td><td class="num">Rs. 75</td><td class="num">Rs. 100</td><td class="num">Rs. 125</td><td class="num">Rs. 8</td></tr>
+          <tr><td>51 to 100</td><td class="num">Rs. 75</td><td class="num">Rs. 100</td><td class="num">Rs. 125</td><td class="num">Rs. 150</td><td class="num">Rs. 9.50</td></tr>
+          <tr><td>101 to 250</td><td class="num">Rs. 100</td><td class="num">Rs. 125</td><td class="num">Rs. 150</td><td class="num">Rs. 200</td><td class="num">Rs. 9.50</td></tr>
+          <tr><td>Above 250</td><td class="num">Rs. 150</td><td class="num">Rs. 175</td><td class="num">Rs. 200</td><td class="num">Rs. 250</td><td class="num">Rs. 11</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The minimum-charge columns are for each meter size; the last column is the energy charge for
+      the units in that row. This is NEA's single-phase household tariff set by the Electricity
+      Regulatory Commission in Mangsir 2078, unchanged since and printed in NEA's annual report for
+      fiscal year 2025/26. Three-phase and business connections have their own rates.
+    </p>
+
+    <h2 id="vat">VAT on the electricity bill</h2>
+    <p>
+      From Poush 1, 2083 (16 December 2026), household use up to 150 units a month is free of VAT, and
+      1% applies when you use more. It is the same for every single-phase meter size. Before that, from
+      17 July 2026, it was 5% above 50 units.
+    </p>
+    <p>
+      NEA has not yet said whether the 1% is charged on the whole bill or only on the units above 150,
+      so the calculator lets you pick. It starts with the whole bill, the way the 5% was charged. For
+      200 units on a 5A meter that is Rs. 18.10 on the whole bill, or Rs. 4.75 on the units above 150.
+      Three-phase, demand and time-of-day connections still pay 13% VAT and are not covered here.
+    </p>
+
+    <h2 id="example">Worked examples</h2>
+    <p>
+      A 15 ampere home that uses 105 units pays a minimum charge of Rs. 125 (the 101 to 250 band) plus
+      energy: 20 units at Rs. 4 (Rs. 80), 10 at Rs. 6.50 (Rs. 65), 20 at Rs. 8 (Rs. 160) and 55 at
+      Rs. 9.50 (Rs. 522.50). The bill is <strong>Rs. 952.50</strong>, the same as NEA's own example.
+      There is no VAT, because the month stays under 150 units.
+    </p>
+    <p>
+      A 5 ampere home that uses 200 units pays a minimum charge of Rs. 100 plus energy: 20 units at
+      Rs. 3 (Rs. 60), 10 at Rs. 6.50 (Rs. 65), 20 at Rs. 8 (Rs. 160) and 150 at Rs. 9.50 (Rs. 1,425).
+      That is Rs. 1,810 before VAT, and <strong>Rs. 1,828.10</strong> with 1% VAT on the whole bill.
+    </p>
+
+    <h2 id="appliances">Units from your appliances</h2>
+    <p>
+      An appliance's units a month are its watts, times the hours it runs a day, times 30 days, divided
+      by 1,000. A 9 W LED bulb on for 5 hours a day uses 1.35 units a month. A 1,500 W kettle used for
+      15 minutes a day uses about 11 units, and a 2,000 W geyser used for an hour a day uses 60.
+    </p>
+    <p>
+      A fridge is rated at about 150 W, but its motor switches on and off, so it runs about 8 to 10 hours
+      out of 24. That is roughly 36 to 45 units a month. The estimate is a guide: your real use changes
+      with the season, the age of the appliance and how you use it.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Why is my bill higher than the units times the rate?</strong> Because of the minimum
+      charge, which is added every month whatever you use, and because later units cost more than the
+      first ones.
+    </p>
+    <p>
+      <strong>How can I lower my bill?</strong> Stay within a lower band where you can: going from 250
+      to 251 units raises both the minimum charge and the rate for the extra units. A 5 ampere meter
+      that stays within 20 units pays only Rs. 30.
+    </p>
+    <p>
+      <strong>Which appliances use the most units?</strong> Anything that heats: a geyser, a room heater,
+      an induction stove, a kettle or an iron. An AC and a fridge also add up, because they run for many
+      hours. Lights, phone chargers and a wifi router use very little.
+    </p>
+    <p>
+      <strong>Does it include late fees or early-payment discounts?</strong> No. They depend on when you
+      pay, so check the amount on your bill or the NEA app.
+    </p>

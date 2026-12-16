@@ -1,0 +1,101 @@
+    <div class="doc__header">
+      <h1>Random Number Generator and Name Picker</h1>
+    </div>
+    <p class="doc__intro">
+      Pick random numbers between any two values, or draw names from a list for a lucky draw,
+      a giveaway winner, teams or turns. Fair, and nothing is sent anywhere.
+    </p>
+
+    <form class="tool tool--split" id="random" novalidate onsubmit="return false">
+      <div class="tool__in">
+        <div class="tool__actions" role="radiogroup" aria-label="What to pick">
+          <label class="check"><input type="radio" name="rp-mode" value="names" checked> Names from a list</label>
+          <label class="check"><input type="radio" name="rp-mode" value="numbers"> Numbers</label>
+        </div>
+
+        <div id="rp-names">
+          <div class="field">
+            <label for="rp-list">Names or items, one per line</label>
+            <textarea id="rp-list" spellcheck="false" placeholder="Sita&#10;Ram&#10;Hari&#10;Gita"></textarea>
+            <p class="field__hint" id="rp-list-hint">Commas also separate names. Blank lines are left out.</p>
+          </div>
+        </div>
+
+        <div class="field-row" id="rp-numbers" hidden>
+          <div class="field">
+            <label for="rp-min">From</label>
+            <input type="number" id="rp-min" inputmode="numeric" step="1" placeholder="1">
+          </div>
+          <div class="field">
+            <label for="rp-max">To</label>
+            <input type="number" id="rp-max" inputmode="numeric" step="1" placeholder="100">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="rp-count">How many to pick</label>
+            <input type="number" id="rp-count" inputmode="numeric" min="1" max="1000" step="1" value="1">
+          </div>
+        </div>
+        <div class="tool__actions">
+          <label class="check"><input type="checkbox" id="rp-repeat"> Allow the same one twice</label>
+          <label class="check" id="rp-sort-wrap" hidden><input type="checkbox" id="rp-sort"> Sort the numbers</label>
+        </div>
+
+        <div class="tool__actions">
+          <button class="btn" type="button" id="rp-go">Pick</button>
+          <button class="btn btn--sm btn--ghost" type="button" id="rp-copy" disabled>Copy</button>
+        </div>
+
+        <p class="tool__error" id="rp-error" role="alert"></p>
+
+      </div>
+      <div class="tool__out" aria-live="polite">
+        <dl class="stats stats--wide" aria-live="polite">
+          <div class="stat stat--accent stat--full">
+            <dt id="rp-out-label">Picked</dt>
+            <dd id="rp-out">-</dd>
+          </div>
+        </dl>
+        <p class="tool__note" id="rp-note"></p>
+      </div>
+    </form>
+
+    <h2 id="how-to-use">How to use the random picker</h2>
+    <ul>
+      <li><strong>Names:</strong> paste the list, one name per line, choose how many winners and
+        press Pick. Untick &ldquo;allow the same one twice&rdquo; so nobody wins twice.</li>
+      <li><strong>Numbers:</strong> choose the lowest and highest number. Both ends can come up, so
+        1 to 6 works like a dice.</li>
+      <li>Press Pick again for a new draw. Each press is independent of the last one.</li>
+    </ul>
+
+    <h2 id="fair">Is it fair?</h2>
+    <p>
+      Yes. The picker uses your browser's cryptographic random number generator
+      (<code>crypto.getRandomValues</code>), the same source used to make passwords and
+      encryption keys, rather than the simpler <code>Math.random</code>. It also avoids
+      &ldquo;modulo bias&rdquo;, a common mistake that makes some numbers come up slightly more
+      often than others. Every name or number in the range has exactly the same chance.
+    </p>
+    <p>
+      For a public draw, share your screen or record it while you press Pick, so everyone can see
+      that the result was not chosen by hand.
+    </p>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Can I pick a winner for an Instagram or Facebook giveaway?</strong> Yes. Copy the
+      names of the people who entered into the list, one per line, and pick. The picker cannot
+      read comments from social media itself.
+    </p>
+    <p>
+      <strong>What happens to duplicate names?</strong> They are kept, so a name entered twice has
+      twice the chance. Remove duplicates first with the <a href="/tools/text-cleaner/">text
+      cleaner</a> if each person should have one entry.
+    </p>
+    <p>
+      <strong>How many can I pick at once?</strong> Up to 1,000. Without repeats, you cannot pick
+      more than there are names or numbers to choose from.
+    </p>

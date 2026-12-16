@@ -1,0 +1,242 @@
+/* Snakes and Ladders (/games/snakes-and-ladders/). Loaded only on that page,
+   after game-ui.css. */
+
+.sl-layout { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.sl-side { display: grid; gap: 14px; min-width: 0; }
+
+/* The board ---------------------------------------------------------------------- */
+
+.sl-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(10, 1fr);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 0 0 2px #b89a5e, 0 10px 30px -15px var(--navy-shadow);
+  user-select: none;
+}
+.sl-sq {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  min-width: 0;
+  padding: 2px 3px;
+  background: #f8f1dc;
+  color: #93805a;
+  font-size: clamp(9px, 1.25vw, 12px);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.sl-sq--alt { background: #ecdcb4; }
+.sl-sq--start { background: #cdebd5; color: #2b6b3f; }
+.sl-sq--end { background: #ffd978; color: #7a5200; }
+.sl-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Ladders: wooden rails and rungs with a dark edge. */
+.sl-ladder-edge { fill: none; stroke: rgba(60, 35, 10, 0.55); stroke-width: 1.7; stroke-linecap: round; }
+.sl-rail { fill: none; stroke: #9a6332; stroke-width: 1.05; stroke-linecap: round; }
+.sl-rung { fill: none; stroke: #c48a4e; stroke-width: 0.85; stroke-linecap: round; }
+
+/* Snakes: a coloured body with a dark edge and a light belly line. */
+.sl-snake-edge { fill: none; stroke: rgba(0, 0, 0, 0.45); stroke-width: 2.9; stroke-linecap: round; stroke-linejoin: round; }
+.sl-snake { fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.sl-snake-belly { fill: none; stroke: rgba(255, 255, 255, 0.35); stroke-width: 0.5; stroke-linecap: round; stroke-dasharray: 1.2 1.4; }
+.sl-head { stroke: rgba(0, 0, 0, 0.5); stroke-width: 0.35; }
+.sl-eye { fill: #fff; }
+.sl-pupil { fill: #111; }
+.sl-tongue { fill: none; stroke: #d62828; stroke-width: 0.35; stroke-linecap: round; }
+
+/* Counters: the one whose turn it is sits on top with a ring and a small bob. */
+.sl-token {
+  position: absolute;
+  z-index: 1;
+  width: 5.8%;
+  aspect-ratio: 1;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 2px 5px rgba(0, 0, 0, 0.5);
+  transition: left 0.45s var(--ease-out), top 0.45s var(--ease-out);
+}
+.sl-token.is-hopping { transition-duration: 0.1s; }
+.sl-token.is-turn { z-index: 2; box-shadow: 0 0 0 2px #10202e, 0 0 0 4px #ffd54f, 0 2px 6px rgba(0, 0, 0, 0.5); animation: sl-bob 1.2s ease-in-out infinite; }
+@keyframes sl-bob { 50% { transform: translateY(-14%); } }
+
+/* Players: compact chips with avatar, name and square. ---------------------------- */
+
+.doc .tool ul.sl-players { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 8px; margin: 0; padding: 0; }
+.doc .tool ul.sl-players li { margin: 0; padding: 5px 10px 5px 5px; border-radius: 12px; font-size: 15px; line-height: 1.2; }
+.doc .tool ul.sl-players li::before { content: none; }
+.sl-players .g-player__badge { font-weight: 600; }
+
+.doc .tool .sl-status { margin: 0; text-align: left; }
+
+/* Die and roll button ------------------------------------------------------------ */
+
+.sl-dice { display: flex; align-items: center; gap: 14px; }
+.sl-dice .btn { flex: 1; max-width: 260px; min-height: 52px; padding: 0 20px; }
+.sl-die {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  place-items: center;
+  flex: none;
+  width: 54px;
+  height: 54px;
+  padding: 7px;
+  border-radius: 12px;
+  background: #fff;
+  color: #1b2433;
+  font-size: 26px;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3), inset 0 -3px 0 rgba(0, 0, 0, 0.12);
+}
+.sl-die.is-blank { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+.sl-die i { width: 10px; height: 10px; border-radius: 50%; background: #1b2433; }
+.sl-die i.is-off { visibility: hidden; }
+.sl-die.is-rolling { animation: sl-roll 0.42s ease-in-out; }
+@keyframes sl-roll {
+  25% { transform: rotate(-18deg) scale(1.05); }
+  50% { transform: rotate(14deg) translateY(-4px); }
+  75% { transform: rotate(-8deg); }
+}
+
+/* Last moves: a small scroll box, newest first. ---------------------------------- */
+
+.sl-log-box {
+  max-height: 104px;
+  overflow: auto;
+  padding: 6px 10px;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 10px;
+  background: var(--navy);
+  overscroll-behavior: contain;
+}
+.sl-log-box:has(ol:empty) { display: none; }
+.sl-log-box:focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
+.doc .tool ol.sl-log { list-style: none; margin: 0; padding: 0; }
+.doc .tool ol.sl-log li { margin: 0; padding: 3px 0; color: var(--slate); font-size: 14px; line-height: 1.35; }
+.doc .tool ol.sl-log li + li { border-top: 1px solid var(--lightest-navy); }
+.doc .tool ol.sl-log li::before { content: none; }
+.doc .tool ol.sl-log li:first-child { color: var(--lightest-slate); font-weight: 600; }
+
+.sl .g-actions { justify-content: flex-start; }
+
+/* Seat setup: Player, Computer or Empty for each seat. ---------------------------- */
+
+.tool fieldset.sl-seats { margin: 0; }
+.tool .sl-seats legend { margin-bottom: 8px; font-size: 17px; }
+.sl-seats__list { display: grid; gap: 6px; }
+.sl-seat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px 5px 8px;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 12px;
+  background: var(--navy);
+}
+.sl-seat.is-off { opacity: 0.75; }
+.sl-seat__who { display: flex; align-items: center; gap: 7px; min-width: 0; overflow: hidden; color: var(--lightest-slate); font-size: 14px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.sl-seat.is-off .sl-seat__who { color: var(--slate); font-weight: 400; padding-left: 4px; }
+.sl-seat__who .gav { width: 26px; height: 26px; }
+.sl-seat__who .gav svg { width: 17px; height: 17px; }
+.sl-seat__opts { display: flex; gap: 4px; }
+.sl-seat__opt { position: relative; }
+.sl-seat__opt input { position: absolute; opacity: 0; pointer-events: none; }
+.sl-seat__opt span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 999px;
+  color: var(--light-slate);
+  font-size: 14px;
+  cursor: pointer;
+}
+.sl-seat__opt input:checked + span { border-color: var(--green-bright); background: var(--green-bright); color: var(--on-accent); font-weight: 600; }
+.sl-seat__opt input:focus-visible + span { outline: 2px solid var(--green-bright); outline-offset: 2px; }
+.sl-speed.fx-speed { margin: 12px 0 0; }
+
+/* Phones and narrow screens -------------------------------------------------------
+   One screen for a turn: the players, the board, then the status and the die
+   right under it. The last moves, setup and results come after. */
+@media only screen and (max-width: 860px) {
+  .sl-layout { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+  .sl-side { display: contents; }
+  .doc .tool ul.sl-players { order: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .sl-board { order: 2; width: min(100%, calc(100svh - 290px)); min-width: min(100%, 300px); align-self: center; }
+  .doc .tool .sl-status { order: 3; min-height: 1.35em; font-size: 16px; text-align: center; }
+  .sl-dice { order: 4; justify-content: center; }
+  .sl-log-box { order: 5; }
+  .sl-actions { order: 6; }
+  .g-ask { order: 6; }
+  .sl-seats { order: 7; }
+  #sl-results { order: 8; }
+}
+
+@media only screen and (max-width: 560px) {
+  /* A little wider than the text column, so the board is as big as it can be. */
+  .doc .tool.sl { margin-left: -12px; margin-right: -12px; padding: 10px; }
+  .sl-board { border-radius: 8px; }
+  .doc .tool ul.sl-players li { gap: 6px; padding: 3px 8px 3px 3px; border-radius: 10px; }
+  .sl-players .gav { width: 28px; height: 28px; }
+  .sl-players .gav svg { width: 18px; height: 18px; }
+  .sl-players .g-player strong { font-size: 14px; }
+  .sl-dice { gap: 12px; }
+  .sl-dice .btn { min-height: 48px; font-size: 17px; }
+  .sl-die { width: 48px; height: 48px; padding: 6px; }
+  .sl-die i { width: 9px; height: 9px; }
+  .sl-seat__opt span { padding: 0 8px; }
+  .sl-seat { gap: 6px; }
+  .sl .g-results { padding: 10px; }
+}
+
+@media only screen and (max-width: 420px) {
+  .sl-seat { gap: 4px; padding-left: 6px; }
+  .sl-seat__who { gap: 5px; }
+  .sl-seat__who .gav { width: 24px; height: 24px; }
+  .sl-seat__who .gav svg { width: 16px; height: 16px; }
+  .sl-seat__opts { gap: 3px; }
+  .sl-seat__opt span { padding: 0 7px; font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-token, .sl-token.is-hopping { transition: none; }
+  .sl-token.is-turn, .sl-die.is-rolling { animation: none; }
+}
+
+/* Full screen: the board fills the height, players and the die beside it. */
+.sl.fx-max { display: flex; flex-direction: column; justify-content: center; }
+.sl.fx-max .sl-layout { width: 100%; grid-template-columns: minmax(0, calc(100dvh - 40px)) minmax(240px, 320px); justify-content: center; align-items: center; }
+.sl.fx-max .sl-seats, .sl.fx-max #sl-results, .sl.fx-max .sl-log-box { display: none; }
+@media only screen and (max-width: 860px) {
+  .sl.fx-max { justify-content: safe center; }
+  .sl.fx-max .sl-layout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .sl.fx-max .sl-board { width: min(100%, calc(100dvh - 230px)); margin: 0 auto; }
+}
+
+/* Full screen on a phone turned sideways: board on the left, players and the die on the right. */
+@media only screen and (orientation: landscape) and (max-height: 520px) {
+  .sl.fx-max { justify-content: center; }
+  .sl.fx-max .sl-layout { display: grid; grid-template-columns: calc(100dvh - 24px) minmax(200px, 300px); grid-auto-rows: min-content; align-content: center; justify-content: center; column-gap: 16px; row-gap: 8px; }
+  .sl.fx-max .sl-side { display: contents; }
+  .sl.fx-max .sl-side > * { grid-column: 2; }
+  .sl.fx-max .sl-board { grid-column: 1; grid-row: 1 / span 8; width: 100%; min-width: 0; align-self: center; }
+  .doc .tool .sl.fx-max ul.sl-players, .sl.fx-max ul.sl-players { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Focused (full screen or sideways): players as small chips, a slim die row. */
+@media only screen and (orientation: landscape) and (max-height: 520px) {
+  .doc .tool .sl.fx-max ul.sl-players, .sl.fx-max ul.sl-players { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .sl.fx-max .sl-players > li { padding: 3px 6px; min-height: 0; font-size: 13px; }
+  .sl.fx-max .sl-players .g-avatar, .sl.fx-max .sl-players .avatar { width: 24px; height: 24px; }
+  .sl.fx-max .sl-dice .btn { min-height: 40px; font-size: 15px; }
+  .sl.fx-max .sl-die { width: 40px; height: 40px; }
+  .sl.fx-max .g-actions .btn { min-height: 34px; padding: 4px 10px; font-size: 13px; }
+  .doc .tool .sl.fx-max .sl-status { font-size: 14px; margin: 0; }
+}

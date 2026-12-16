@@ -20,6 +20,8 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free PDF Editor - Add Text, Sign, Highlight and Change Words">
+  <meta name="twitter:description" content="Edit a PDF in your browser: add text in English or Nepali, change words, sign, highlight, add pictures, and delete or reorder pages. Nothing uploaded.">
 
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
@@ -27,9 +29,9 @@
   <link rel="manifest" href="/manifest.json">
 
   <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/global.css?v=6c845eca">
-  <link rel="stylesheet" href="/css/page.css?v=6c845eca">
-  <link rel="stylesheet" href="/css/tools.css?v=6c845eca">
+  <link rel="stylesheet" href="/css/global.css?v=c4eaab60">
+  <link rel="stylesheet" href="/css/page.css?v=c4eaab60">
+  <link rel="stylesheet" href="/css/tools.css?v=c4eaab60">
 
   <script>
     (function () {
@@ -68,7 +70,7 @@
         "name": "Free PDF Editor - Add Text, Sign, Highlight and Change Words",
         "description": "Edit a PDF in your browser: add text in English or Nepali, change words, sign, highlight, add pictures, and delete or reorder pages. Nothing uploaded.",
         "inLanguage": "en",
-        "dateModified": "2026-12-14",
+        "dateModified": "2026-12-16",
         "isPartOf": {
           "@id": "https://sujangainju.com.np/#website"
         },
@@ -202,10 +204,9 @@
     <div class="nav__inner">
       <a class="nav__brand" href="/" aria-label="Sujan’s Tools, home"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="4" fill="#12b59a"/><rect x="17" y="2" width="13" height="13" rx="4" fill="#ff7d95"/><rect x="2" y="17" width="13" height="13" rx="4" fill="#ffb84d"/><circle cx="23.5" cy="23.5" r="6.5" fill="#7c8cff"/></svg><span>Sujan’s Tools</span></a>
       <ul class="nav__links">
-        <li><a class="nav__link nav__link--text" href="/" aria-current="true">tools</a></li>
-        <li><a class="nav__link nav__link--text" href="/me/">portfolio</a></li>
-        <li><a class="nav__link nav__link--text" href="/about/">about</a></li>
-        <li><a class="nav__link nav__link--text" href="/contact/">contact</a></li>
+        <li><a class="nav__link nav__link--text" href="/" aria-current="true">Tools</a></li>
+        <li><a class="nav__link nav__link--text" href="/games/">Games</a></li>
+        <li><a class="nav__link nav__link--text" href="/contact/">Contact</a></li>
         <li><button class="theme-btn" type="button" data-theme-switch aria-label="Use light theme">
           <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
           <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
@@ -214,8 +215,8 @@
     </div>
   </nav>
 
-  <main class="doc doc--full" id="main">
-    <a class="doc__eyebrow" href="/">
+  <main class="doc doc--tool" id="main">
+    <a class="doc__eyebrow" href="/tools/">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
       All tools
     </a>
@@ -278,98 +279,128 @@
       <input type="file" id="e-pic" class="visually-hidden" accept="image/*" aria-label="Choose a picture" tabindex="-1">
     </form>
     <div class="ad-spot" data-spot="below-tool" hidden></div>
+    <div class="doc__body">
+      <div class="doc__article">
 
-    <dialog class="pv-dialog" id="e-preview" aria-label="Preview of the edited PDF">
-      <div class="pv-dialog__close"><button type="button" class="btn btn--sm" id="e-back">Back to editing</button></div>
-      <div id="e-view"></div>
-    </dialog>
+      <dialog class="pv-dialog" id="e-preview" aria-label="Preview of the edited PDF">
+        <div class="pv-dialog__close"><button type="button" class="btn btn--sm" id="e-back">Back to editing</button></div>
+        <div id="e-view"></div>
+      </dialog>
 
-    <dialog class="pdfed-dialog" id="e-sign" aria-labelledby="e-sign-h">
-      <h2 id="e-sign-h">Draw your signature</h2>
-      <p>Use your finger, a pen or the mouse.</p>
-      <canvas id="e-pad" width="1000" height="360"></canvas>
-      <div class="tool__actions">
-        <button type="button" class="btn btn--sm" id="e-sign-ok" disabled>Add to page</button>
-        <button type="button" class="btn btn--sm btn--ghost" id="e-sign-clear">Clear</button>
-        <button type="button" class="btn btn--sm btn--ghost" id="e-sign-pic">Use a picture instead</button>
-        <button type="button" class="btn btn--sm btn--ghost" id="e-sign-cancel">Cancel</button>
+      <dialog class="pdfed-dialog" id="e-sign" aria-labelledby="e-sign-h">
+        <h2 id="e-sign-h">Draw your signature</h2>
+        <p>Use your finger, a pen or the mouse.</p>
+        <canvas id="e-pad" width="1000" height="360"></canvas>
+        <div class="tool__actions">
+          <button type="button" class="btn btn--sm" id="e-sign-ok" disabled>Add to page</button>
+          <button type="button" class="btn btn--sm btn--ghost" id="e-sign-clear">Clear</button>
+          <button type="button" class="btn btn--sm btn--ghost" id="e-sign-pic">Use a picture instead</button>
+          <button type="button" class="btn btn--sm btn--ghost" id="e-sign-cancel">Cancel</button>
+        </div>
+      </dialog>
+
+      <h2 id="how-to-use">How to edit a PDF</h2>
+      <ul>
+        <li>Open your PDF, then pick a tool from the bar above the pages.</li>
+        <li><strong>Text:</strong> tap where you want to write and start typing. Nepali works too.</li>
+        <li><strong>Change text:</strong> tap a line that is already in the PDF, then type over it.</li>
+        <li><strong>Sign:</strong> draw your signature once, then drag it into place.</li>
+        <li><strong>Select:</strong> move things, make them bigger with the corner dot, or remove them.</li>
+        <li>Press <strong>Preview</strong> to look through the finished pages, then
+          <strong>Save PDF</strong>. You get a new file, and your original stays as it was.</li>
+      </ul>
+
+      <h2 id="good-for">What it is good for</h2>
+      <ul>
+        <li>Filling in a form that can&rsquo;t be typed into.</li>
+        <li>Signing a letter or an agreement without printing it.</li>
+        <li>Fixing a date, a name or a small typing mistake.</li>
+        <li>Marking important lines before you share a document.</li>
+        <li>Removing a blank page or putting pages in the right order.</li>
+      </ul>
+
+      <div class="ad-spot" data-spot="in-article" hidden></div>
+      <h2 id="limits">What to know before you start</h2>
+      <p>
+        <strong>Changed words may look slightly different.</strong> A PDF often holds only the letters
+        it needs, so new text uses a similar common font instead of the original one.
+      </p>
+      <p>
+        <strong>&ldquo;Cover&rdquo; hides things from view, but does not delete them.</strong> Someone
+        with the right software can still find what is underneath. Don&rsquo;t use Cover or Change text
+        to hide private details such as a citizenship or bank account number. For that, turn the page
+        into a picture after covering it, with <a href="/tools/pdf-to-jpg/">PDF to JPG</a>.
+      </p>
+      <p>
+        <strong>Scanned pages are pictures.</strong> You can write on them, sign them and cover parts,
+        but there are no words to change.
+      </p>
+
+      <h2 id="faq">Common questions</h2>
+      <p>
+        <strong>Is it free, and is there a watermark?</strong> It is free, and nothing is added to your
+        file except what you put there.
+      </p>
+      <p>
+        <strong>Is my document private?</strong> Yes. The editing happens in your browser, and the file
+        is not sent anywhere.
+      </p>
+      <p>
+        <strong>Why does &ldquo;Change text&rdquo; show strange letters?</strong> Some older Nepali
+        documents store the words in a special way, and the letters come out scrambled. Use Cover to
+        hide the line, then Text to write the new one.
+      </p>
+      <p>
+        <strong>Can it open a PDF with a password?</strong> No. Remove the password first in the
+        program that added it, if you are allowed to.
+      </p>
+      <p>
+        <strong>How do I turn a page around or join two files?</strong> Use
+        <a href="/tools/rotate-pdf/">Rotate PDF</a> and <a href="/tools/merge-pdf/">Merge PDF</a>.
+      </p>
       </div>
-    </dialog>
+      <nav class="doc__toc" aria-label="On this page">
+        <p class="doc__toc-title">On this page</p>
+        <ol>
+          <li><a href="#e-sign-h">Draw your signature</a></li>
+          <li><a href="#how-to-use">How to edit a PDF</a></li>
+          <li><a href="#good-for">What it is good for</a></li>
+          <li><a href="#limits">What to know before you start</a></li>
+          <li><a href="#faq">Common questions</a></li>
+        </ol>
+      </nav>
+    </div>
 
-    <h2 id="how-to-use">How to edit a PDF</h2>
-    <ul>
-      <li>Open your PDF, then pick a tool from the bar above the pages.</li>
-      <li><strong>Text:</strong> tap where you want to write and start typing. Nepali works too.</li>
-      <li><strong>Change text:</strong> tap a line that is already in the PDF, then type over it.</li>
-      <li><strong>Sign:</strong> draw your signature once, then drag it into place.</li>
-      <li><strong>Select:</strong> move things, make them bigger with the corner dot, or remove them.</li>
-      <li>Press <strong>Preview</strong> to look through the finished pages, then
-        <strong>Save PDF</strong>. You get a new file, and your original stays as it was.</li>
-    </ul>
-
-    <h2 id="good-for">What it is good for</h2>
-    <ul>
-      <li>Filling in a form that can&rsquo;t be typed into.</li>
-      <li>Signing a letter or an agreement without printing it.</li>
-      <li>Fixing a date, a name or a small typing mistake.</li>
-      <li>Marking important lines before you share a document.</li>
-      <li>Removing a blank page or putting pages in the right order.</li>
-    </ul>
-
-    <div class="ad-spot" data-spot="in-article" hidden></div>
-    <h2 id="limits">What to know before you start</h2>
-    <p>
-      <strong>Changed words may look slightly different.</strong> A PDF often holds only the letters
-      it needs, so new text uses a similar common font instead of the original one.
-    </p>
-    <p>
-      <strong>&ldquo;Cover&rdquo; hides things from view, but does not delete them.</strong> Someone
-      with the right software can still find what is underneath. Don&rsquo;t use Cover or Change text
-      to hide private details such as a citizenship or bank account number. For that, turn the page
-      into a picture after covering it, with <a href="/tools/pdf-to-jpg/">PDF to JPG</a>.
-    </p>
-    <p>
-      <strong>Scanned pages are pictures.</strong> You can write on them, sign them and cover parts,
-      but there are no words to change.
-    </p>
-
-    <h2 id="faq">Common questions</h2>
-    <p>
-      <strong>Is it free, and is there a watermark?</strong> It is free, and nothing is added to your
-      file except what you put there.
-    </p>
-    <p>
-      <strong>Is my document private?</strong> Yes. The editing happens in your browser, and the file
-      is not sent anywhere.
-    </p>
-    <p>
-      <strong>Why does &ldquo;Change text&rdquo; show strange letters?</strong> Some older Nepali
-      documents store the words in a special way, and the letters come out scrambled. Use Cover to
-      hide the line, then Text to write the new one.
-    </p>
-    <p>
-      <strong>Can it open a PDF with a password?</strong> No. Remove the password first in the
-      program that added it, if you are allowed to.
-    </p>
-    <p>
-      <strong>How do I turn a page around or join two files?</strong> Use
-      <a href="/tools/rotate-pdf/">Rotate PDF</a> and <a href="/tools/merge-pdf/">Merge PDF</a>.
-    </p>
+    <aside class="share-bar" aria-labelledby="share-bar-title" data-share>
+      <p class="share-bar__label" id="share-bar-title">Share this tool</p>
+      <div class="share-bar__list">
+        <button class="share-bar__btn share-bar__btn--text" type="button" data-share-native hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M5 12v8h14v-8"/></svg><span>Share</span></button>
+        <a class="share-bar__btn share-bar__btn--facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fsujangainju.com.np%2Ftools%2Fpdf-editor%2F" target="_blank" rel="noopener" aria-label="Share on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.5H14a4 4 0 0 0-4 4v13M6.5 11h8"/></svg></a>
+        <a class="share-bar__btn share-bar__btn--x" href="https://x.com/intent/tweet?text=Free%20PDF%20Editor%20-%20Add%20Text%2C%20Sign%2C%20Highlight%20and%20Change%20Words%0AEdit%20a%20PDF%20in%20your%20browser%3A%20add%20text%20in%20English%20or%20Nepali%2C%20change%20words%2C%20sign%2C%20highlight%2C%20add%20pictures%2C%20and%20delete%20or%20reorder%20pages.%20Nothing%20uploaded.&amp;url=https%3A%2F%2Fsujangainju.com.np%2Ftools%2Fpdf-editor%2F" target="_blank" rel="noopener" aria-label="Share on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 16M19 4L5 20"/></svg></a>
+        <a class="share-bar__btn share-bar__btn--whatsapp" href="https://wa.me/?text=Free%20PDF%20Editor%20-%20Add%20Text%2C%20Sign%2C%20Highlight%20and%20Change%20Words%0AEdit%20a%20PDF%20in%20your%20browser%3A%20add%20text%20in%20English%20or%20Nepali%2C%20change%20words%2C%20sign%2C%20highlight%2C%20add%20pictures%2C%20and%20delete%20or%20reorder%20pages.%20Nothing%20uploaded.%0Ahttps%3A%2F%2Fsujangainju.com.np%2Ftools%2Fpdf-editor%2F" target="_blank" rel="noopener" aria-label="Share on WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5zM9 8.5c0 3.5 3 6.5 6.5 6.5"/></svg></a>
+        <a class="share-bar__btn share-bar__btn--viber" href="viber://forward?text=Free%20PDF%20Editor%20-%20Add%20Text%2C%20Sign%2C%20Highlight%20and%20Change%20Words%0AEdit%20a%20PDF%20in%20your%20browser%3A%20add%20text%20in%20English%20or%20Nepali%2C%20change%20words%2C%20sign%2C%20highlight%2C%20add%20pictures%2C%20and%20delete%20or%20reorder%20pages.%20Nothing%20uploaded.%0Ahttps%3A%2F%2Fsujangainju.com.np%2Ftools%2Fpdf-editor%2F" aria-label="Share on Viber" title="Viber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10a3.5 3.5 0 0 1 3.5 3.5v6a3.5 3.5 0 0 1-3.5 3.5h-5l-4.5 4v-4H7A3.5 3.5 0 0 1 3.5 13V7A3.5 3.5 0 0 1 7 3.5zM13 7a3 3 0 0 1 3 3M9.5 7.5c0 2.5 2 4.5 4.5 4.5"/></svg></a>
+        <a class="share-bar__btn share-bar__btn--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsujangainju.com.np%2Ftools%2Fpdf-editor%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10v9M6 5.5v.01M10.5 19v-9M10.5 13.5a3.5 3.5 0 0 1 7 0V19"/></svg></a>
+        <a class="share-bar__btn share-bar__btn--reddit" href="https://www.reddit.com/submit?url=https%3A%2F%2Fsujangainju.com.np%2Ftools%2Fpdf-editor%2F&amp;title=Free%20PDF%20Editor%20-%20Add%20Text%2C%20Sign%2C%20Highlight%20and%20Change%20Words" target="_blank" rel="noopener" aria-label="Share on Reddit" title="Reddit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9c-4.4 0-8 2.4-8 5.3S7.6 19.5 12 19.5s8-2.3 8-5.2S16.4 9 12 9zM12 9l1.3-5 4.2 1.2M18.5 5.5h.01M9 13.5h.01M15 13.5h.01M9.5 16.3c1.5.9 3.5.9 5 0"/></svg></a>
+        <a class="share-bar__btn share-bar__btn--email" href="mailto:?subject=Free%20PDF%20Editor%20-%20Add%20Text%2C%20Sign%2C%20Highlight%20and%20Change%20Words&amp;body=Edit%20a%20PDF%20in%20your%20browser%3A%20add%20text%20in%20English%20or%20Nepali%2C%20change%20words%2C%20sign%2C%20highlight%2C%20add%20pictures%2C%20and%20delete%20or%20reorder%20pages.%20Nothing%20uploaded.%0A%0Ahttps%3A%2F%2Fsujangainju.com.np%2Ftools%2Fpdf-editor%2F" aria-label="Share by email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h17v13h-17zM3.5 6l8.5 7 8.5-7"/></svg></a>
+        <button class="share-bar__btn share-bar__btn--text" type="button" data-share-copy><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span aria-live="polite">Copy link</span></button>
+      </div>
+    </aside>
 
     <h2 id="related">Related tools</h2>
-    <ul class="hub-list related cat-pdf">
-      <li><a class="hub-card" href="/tools/merge-pdf/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v4a5 5 0 0 0 5 5h8M6 21v-4a5 5 0 0 1 5-5M16 9l3 3-3 3"/></svg></span><span class="hub-card__text"><strong>Merge PDF</strong><span>Join several PDFs into one</span></span></a></li>
-      <li><a class="hub-card" href="/tools/split-pdf/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h5l4-6h6M9 12l4 6h6M16 3l3 3-3 3M16 15l3 3-3 3"/></svg></span><span class="hub-card__text"><strong>Split PDF</strong><span>Pull out pages or split them all</span></span></a></li>
-      <li><a class="hub-card" href="/tools/jpg-to-pdf/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M8.5 17.5l2.5-3 1.8 1.8 1.2-1.3 1.7 2.5"/></svg></span><span class="hub-card__text"><strong>JPG to PDF</strong><span>Photos and scans into one PDF</span></span></a></li>
-      <li><a class="hub-card" href="/tools/pdf-to-jpg/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 10V4H4v14h5M7 8h4M7 11.5h2M12 13h8v7h-8zM12 18.5l2.5-2.5 1.8 1.6 1.2-1.1L20 18.5"/></svg></span><span class="hub-card__text"><strong>PDF to JPG</strong><span>Turn each page into a picture</span></span></a></li>
+    <ul class="hub-list related">
+      <li class="cat-pdf"><a class="hub-feature cat-pdf" href="/tools/merge-pdf/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v4a5 5 0 0 0 5 5h8M6 21v-4a5 5 0 0 1 5-5M16 9l3 3-3 3"/></svg></span><strong>Merge PDF</strong><span class="hub-feature__desc">Join several PDFs into one</span><span class="hub-feature__line">Drag into order, then download</span></a></li>
+      <li class="cat-pdf"><a class="hub-feature cat-pdf" href="/tools/split-pdf/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h5l4-6h6M9 12l4 6h6M16 3l3 3-3 3M16 15l3 3-3 3"/></svg></span><strong>Split PDF</strong><span class="hub-feature__desc">Pull out pages or split them all</span><span class="hub-feature__line hub-feature__line--group">PDF</span></a></li>
+      <li class="cat-pdf"><a class="hub-feature cat-pdf" href="/tools/jpg-to-pdf/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M8.5 17.5l2.5-3 1.8 1.8 1.2-1.3 1.7 2.5"/></svg></span><strong>JPG to PDF</strong><span class="hub-feature__desc">Photos and scans into one PDF</span><span class="hub-feature__line">A4, Letter or the size of each image</span></a></li>
+      <li class="cat-pdf"><a class="hub-feature cat-pdf" href="/tools/pdf-to-jpg/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 10V4H4v14h5M7 8h4M7 11.5h2M12 13h8v7h-8zM12 18.5l2.5-2.5 1.8 1.6 1.2-1.1L20 18.5"/></svg></span><strong>PDF to JPG</strong><span class="hub-feature__desc">Turn each page into a picture</span><span class="hub-feature__line hub-feature__line--group">PDF</span></a></li>
     </ul>
     <div class="ad-spot" data-spot="page-end" hidden></div>
-    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-14">14 December 2026</time>.</p>
+    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-16">16 December 2026</time>.</p>
   </main>
 
   <footer class="footer">
     <nav class="footer__links" aria-label="Footer">
       <a href="/">Tools</a>
+      <a href="/games/">Games</a>
       <a href="/me/">Portfolio</a>
       <a href="/about/">About</a>
       <a href="/contact/">Contact</a>
@@ -379,10 +410,11 @@
     <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
   </footer>
 
-  <script src="/js/main.js?v=6c845eca" defer></script>
-  <script src="/js/vendor/pdf-lib.min.js?v=6c845eca" defer></script>
-  <script src="/js/pdf-viewer.js?v=6c845eca" defer></script>
-  <script src="/js/tools/pdf-editor.js?v=6c845eca" defer></script>
+  <script src="/js/main.js?v=c4eaab60" defer></script>
+  <script src="/js/vendor/pdf-lib.min.js?v=c4eaab60" defer></script>
+  <script src="/js/pinch-zoom.js?v=c4eaab60" defer></script>
+  <script src="/js/pdf-viewer.js?v=c4eaab60" defer></script>
+  <script src="/js/tools/pdf-editor.js?v=c4eaab60" defer></script>
 </body>
 
 </html>

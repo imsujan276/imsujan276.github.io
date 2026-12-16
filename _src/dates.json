@@ -1,7 +1,7 @@
 {
  "/": {
-  "date": "2026-12-14",
-  "mark": "03fe027c9051"
+  "date": "2026-12-16",
+  "mark": "9a2afbf0de34"
  },
  "/about/": {
   "date": "2026-12-14",
@@ -10,6 +10,74 @@
  "/contact/": {
   "date": "2026-12-14",
   "mark": "90f82a3fccb7"
+ },
+ "/games/": {
+  "date": "2026-12-16",
+  "mark": "ae6e3f44407a"
+ },
+ "/games/8-ball-pool/": {
+  "date": "2026-12-16",
+  "mark": "cc524b0acfdb"
+ },
+ "/games/9-ball-pool/": {
+  "date": "2026-12-16",
+  "mark": "8ae9ef083a2c"
+ },
+ "/games/baghchal/": {
+  "date": "2026-12-16",
+  "mark": "2d99a5b21b51"
+ },
+ "/games/billiards/": {
+  "date": "2026-12-16",
+  "mark": "5e31dadb8730"
+ },
+ "/games/call-break/": {
+  "date": "2026-12-16",
+  "mark": "b24f265306ec"
+ },
+ "/games/carrom/": {
+  "date": "2026-12-16",
+  "mark": "6cb91e1b9e12"
+ },
+ "/games/chess/": {
+  "date": "2026-12-16",
+  "mark": "4ddca1a0fcba"
+ },
+ "/games/dhumbal/": {
+  "date": "2026-12-16",
+  "mark": "6d60f0fa3200"
+ },
+ "/games/kauda/": {
+  "date": "2026-12-16",
+  "mark": "e76438085227"
+ },
+ "/games/kitty/": {
+  "date": "2026-12-16",
+  "mark": "a2a4bd845466"
+ },
+ "/games/ludo/": {
+  "date": "2026-12-16",
+  "mark": "50967524e20c"
+ },
+ "/games/marriage/": {
+  "date": "2026-12-16",
+  "mark": "a4736a83a0c8"
+ },
+ "/games/snakes-and-ladders/": {
+  "date": "2026-12-16",
+  "mark": "bf31ebd8847a"
+ },
+ "/games/snooker/": {
+  "date": "2026-12-16",
+  "mark": "47acea6f46da"
+ },
+ "/games/teen-patti/": {
+  "date": "2026-12-16",
+  "mark": "48fcb796b083"
+ },
+ "/games/tic-tac-toe/": {
+  "date": "2026-12-16",
+  "mark": "955573991099"
  },
  "/me/": {
   "date": "2026-12-14",
@@ -31,29 +99,45 @@
   "date": "2026-12-15",
   "mark": "642376e04fa5"
  },
+ "/tools/": {
+  "date": "2026-12-16",
+  "mark": "9755368bc4ff"
+ },
  "/tools/age-calculator/": {
-  "date": "2026-12-14",
-  "mark": "d71c6c62274d"
+  "date": "2026-12-16",
+  "mark": "ac9351b277be"
  },
  "/tools/base64/": {
   "date": "2026-12-14",
   "mark": "4ace519b6481"
  },
  "/tools/bmi-calculator/": {
-  "date": "2026-12-14",
-  "mark": "203323fb004b"
+  "date": "2026-12-16",
+  "mark": "3165f94f4747"
  },
  "/tools/case-converter/": {
   "date": "2026-12-14",
   "mark": "7f88ede2f2da"
  },
+ "/tools/compound-interest-calculator/": {
+  "date": "2026-12-16",
+  "mark": "680f10b20ff9"
+ },
+ "/tools/days-between-dates/": {
+  "date": "2026-12-16",
+  "mark": "90541660086b"
+ },
  "/tools/dv-photo-checker/": {
   "date": "2026-12-14",
   "mark": "f46f0b3fc7d8"
  },
+ "/tools/electricity-bill-calculator-nepal/": {
+  "date": "2026-12-16",
+  "mark": "ccb19f074c51"
+ },
  "/tools/emi-calculator/": {
-  "date": "2026-12-14",
-  "mark": "36805c1c93b1"
+  "date": "2026-12-16",
+  "mark": "a530c8a11a57"
  },
  "/tools/flutter-color-converter/": {
   "date": "2026-12-14",
@@ -64,28 +148,28 @@
   "mark": "9c38952147f7"
  },
  "/tools/image-compressor/": {
-  "date": "2026-12-14",
-  "mark": "ce9b89fa985e"
+  "date": "2026-12-16",
+  "mark": "21e30714db56"
  },
  "/tools/image-converter/": {
-  "date": "2026-12-14",
-  "mark": "fe91691a6a32"
+  "date": "2026-12-16",
+  "mark": "20294da36fcd"
  },
  "/tools/image-cropper/": {
   "date": "2026-12-14",
   "mark": "b8f7ba29d5b2"
  },
  "/tools/image-resizer/": {
-  "date": "2026-12-14",
-  "mark": "dc9af20a9c8b"
+  "date": "2026-12-16",
+  "mark": "74d78513f0b9"
  },
  "/tools/image-to-base64/": {
-  "date": "2026-12-14",
-  "mark": "12ac251e3c68"
+  "date": "2026-12-16",
+  "mark": "23ff2933444c"
  },
  "/tools/income-tax-calculator-nepal/": {
-  "date": "2026-12-14",
-  "mark": "3728395fee34"
+  "date": "2026-12-16",
+  "mark": "da2da725f37e"
  },
  "/tools/jpg-to-pdf/": {
   "date": "2026-12-14",
@@ -100,8 +184,8 @@
   "mark": "65152c6769fc"
  },
  "/tools/land-area-converter/": {
-  "date": "2026-12-14",
-  "mark": "ab99582a8ca5"
+  "date": "2026-12-16",
+  "mark": "b3b79c5aaa28"
  },
  "/tools/lorem-ipsum-generator/": {
   "date": "2026-12-14",
@@ -115,21 +199,29 @@
   "date": "2026-12-14",
   "mark": "09baeb1a5698"
  },
+ "/tools/nepali-date-converter/": {
+  "date": "2026-12-16",
+  "mark": "81f90f42016d"
+ },
+ "/tools/nepali-typing/": {
+  "date": "2026-12-16",
+  "mark": "bc4b046d5b25"
+ },
  "/tools/number-to-words/": {
-  "date": "2026-12-14",
-  "mark": "641305231487"
+  "date": "2026-12-16",
+  "mark": "471083b886e4"
  },
  "/tools/passport-photo-maker/": {
   "date": "2026-12-14",
   "mark": "2aa2381195c5"
  },
  "/tools/password-generator/": {
-  "date": "2026-12-14",
-  "mark": "de618922811d"
+  "date": "2026-12-16",
+  "mark": "2d0550c8325b"
  },
  "/tools/pdf-editor/": {
-  "date": "2026-12-14",
-  "mark": "6aa6fd865386"
+  "date": "2026-12-16",
+  "mark": "d7e5dcf18f1a"
  },
  "/tools/pdf-to-jpg/": {
   "date": "2026-12-14",
@@ -143,9 +235,17 @@
   "date": "2026-12-14",
   "mark": "8b068670b985"
  },
+ "/tools/preeti-to-unicode/": {
+  "date": "2026-12-16",
+  "mark": "874d4d1cd9e7"
+ },
  "/tools/qr-code-generator/": {
   "date": "2026-12-14",
   "mark": "a00fde898b4d"
+ },
+ "/tools/random-name-picker/": {
+  "date": "2026-12-16",
+  "mark": "2753348b19a4"
  },
  "/tools/robots-txt-generator/": {
   "date": "2026-12-14",
@@ -162,6 +262,10 @@
  "/tools/seo-checker/": {
   "date": "2026-12-14",
   "mark": "befb1e1dd166"
+ },
+ "/tools/share-calculator-nepal/": {
+  "date": "2026-12-16",
+  "mark": "c870e4f6a4ef"
  },
  "/tools/sitemap-generator/": {
   "date": "2026-12-14",
@@ -204,11 +308,15 @@
   "mark": "cc90e7c0a46a"
  },
  "/tools/vat-calculator-nepal/": {
-  "date": "2026-12-14",
-  "mark": "7ec72430b3f7"
+  "date": "2026-12-16",
+  "mark": "91c1ef78317f"
+ },
+ "/tools/vehicle-tax-calculator-nepal/": {
+  "date": "2026-12-16",
+  "mark": "8eaf74b3e15b"
  },
  "/tools/word-counter/": {
-  "date": "2026-12-14",
-  "mark": "4d6eb00158df"
+  "date": "2026-12-16",
+  "mark": "84eed818d173"
  }
 }

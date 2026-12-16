@@ -1,0 +1,96 @@
+    <div class="doc__header">
+      <h1>Call Break</h1>
+    </div>
+    <p class="doc__intro">
+      Play Call Break, the card game played across Nepal. Play against the computer, or with friends
+      on one phone or computer, passing it round on each turn. Call your tricks, follow suit, use your
+      spades well and finish five rounds with the most points.
+    </p>
+
+    <form class="tool ct cb" id="call-break" novalidate onsubmit="return false">
+      <div class="ct-setup" id="cb-setup">
+        <p class="ct-setup__title">Who is playing?</p>
+        <div class="seats" id="cb-seats"></div>
+        <div class="ct-speed" id="cb-speed"></div>
+        <p class="tool__note">With more than one player, pass the device on your turn. Your cards stay
+          hidden until you tap to see them.</p>
+        <button class="btn" type="button" id="cb-start">Start game</button>
+      </div>
+
+      <div class="ct-game" id="cb-game" hidden>
+        <div class="ct-bar">
+          <span class="ct-round" id="cb-round"></span>
+          <p class="ct-status" id="cb-status" role="status" aria-live="polite"></p>
+          <div class="ct-bar__actions">
+            <button class="btn btn--sm btn--ghost" type="button" data-sfx-toggle aria-pressed="true">🔊</button>
+            <button class="btn btn--sm btn--ghost" type="button" data-vibrate-toggle aria-pressed="true">📳</button>
+            <button class="btn btn--sm btn--ghost" type="button" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+            <button class="btn btn--sm btn--ghost" type="button" id="cb-last" disabled>Last trick</button>
+            <button class="btn btn--sm btn--ghost" type="button" id="cb-new">New game</button>
+          </div>
+        </div>
+        <div class="ct-table" id="cb-table" data-drop="play">
+          <div class="ct-seats" id="cb-table-seats"></div>
+          <div class="ct-trick" id="cb-trick"></div>
+          <div class="ct-panel" id="cb-call" hidden>
+            <p class="ct-panel__title" id="cb-call-title">Your call</p>
+            <p class="ct-panel__note" id="cb-call-hint"></p>
+            <div class="ct-panel__buttons" id="cb-call-buttons"></div>
+          </div>
+          <div class="ct-panel" id="cb-summary" hidden>
+            <p class="ct-panel__title" id="cb-summary-title"></p>
+            <div class="ct-panel__list" id="cb-summary-list"></div>
+            <button class="btn btn--sm" type="button" id="cb-next">Next round</button>
+          </div>
+        </div>
+        <div class="ct-hand" id="cb-hand" aria-label="Your cards"></div>
+      </div>
+
+      <section class="ct-results" id="cb-results" aria-labelledby="cb-results-title" hidden>
+        <h2 class="ct-results__title" id="cb-results-title">Scores</h2>
+        <div class="ct-scroll" tabindex="0">
+          <table class="ct-score">
+            <thead><tr id="cb-score-head"></tr></thead>
+            <tbody id="cb-scores"></tbody>
+            <tfoot><tr id="cb-score-total"></tr></tfoot>
+          </table>
+        </div>
+      </section>
+    </form>
+
+    <h2 id="rules">How to play Call Break</h2>
+    <ul>
+      <li><strong>Deal:</strong> four players get 13 cards each. Spades (♠) are always trumps.</li>
+      <li><strong>Call:</strong> each player says how many tricks they expect to win, from 1 to 8.
+        The game suggests a number for your hand.</li>
+      <li><strong>Play:</strong> the first player leads any card. Everyone else must play the same
+        suit and must beat the best card so far if they can. If you have none of that suit, you
+        must play a spade, beating any spade already played if you can. With no spades either,
+        play any card.</li>
+      <li><strong>Winning a trick:</strong> the highest spade wins; if there is none, the highest
+        card of the suit that was led. The winner leads the next trick.</li>
+      <li><strong>Scoring:</strong> win at least your call and you score the call, plus 0.1 for each
+        extra trick (call 3, win 5: 3.2). Win fewer and you lose your call (call 4, win 2: minus 4).
+        After five rounds, the highest total wins.</li>
+    </ul>
+
+    <h2 id="tips">Tips</h2>
+    <ul>
+      <li>Count aces and kings, and spades beyond the first three. A short suit is useful too: once
+        it runs out, your spades start winning.</li>
+      <li>It is safer to call one trick too few than one too many: an extra trick is worth only 0.1,
+        but missing your call costs the whole call.</li>
+      <li>Watch which high cards have been played. A king becomes a sure winner once the ace is gone.</li>
+    </ul>
+
+    <h2 id="faq">Common questions</h2>
+    <p>
+      <strong>Why can I not play some of my cards?</strong> The rules say you must follow suit and beat
+      the best card if you can, so only the cards you are allowed to play are highlighted.
+    </p>
+    <p>
+      <strong>Can I play with friends?</strong> Yes. Before the game, set each seat to Player or
+      Computer. Two to four people can share one phone or computer: when it is your turn, the game asks
+      the others to look away and shows your cards only after you tap. Computer players fill the
+      other seats and play to make their own calls.
+    </p>
