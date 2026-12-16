@@ -208,7 +208,7 @@ export async function loadRooms() {
 // A fresh Cloudflare-like world: env with the two namespaces.
 export async function makeWorld(vars, opts) {
   const mod = await loadRooms();
-  const env = { DAILY_BUDGET: "40000", MAX_ROOMS: "20", DEV: "1", ...vars };
+  const env = { DAILY_BUDGET: "60000", MAX_ROOMS: "20", DEV: "1", ...vars };
   const o = { alarms: true, ...opts };
   env.ROOMS = new FakeNamespace(mod.Room, () => env, o);
   env.BUDGET = new FakeNamespace(mod.Budget, () => env, o);

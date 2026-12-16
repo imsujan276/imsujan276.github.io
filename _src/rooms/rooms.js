@@ -15,7 +15,7 @@
 
    Cloudflare's free plan allows 100,000 Worker requests and 100,000 Durable Object
    requests a day. The Budget object counts every request this service causes and
-   refuses everything once DAILY_BUDGET (40,000) is used, so the free limits are never
+   refuses everything once DAILY_BUDGET (60,000) is used, so the free limits are never
    reached. When anything goes wrong it refuses too. Details: README.md next to this file.
 
    Messages (JSON text):

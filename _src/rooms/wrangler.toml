@@ -42,8 +42,9 @@ new_sqlite_classes = ["Match"]
 
 [vars]
 # Operations a day (Worker and Durable Object requests counted together). The free plan
-# allows 100,000 of each a day, shared with the page opener, so stay at 40% or less.
+# allows 100,000 of each a day, shared with the page opener, so stay at 60% or less
+# (above about 70,000 the page opener and requests that are refused uncounted could run short).
 # "0" turns online play off on the server.
-DAILY_BUDGET = "40000"
+DAILY_BUDGET = "60000"
 # Rooms open at the same time.
 MAX_ROOMS = "20"

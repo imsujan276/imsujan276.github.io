@@ -31,7 +31,7 @@ not update it.
 
 Cloudflare's free plan allows 100,000 Worker requests and 100,000 Durable Object requests a
 day (reset at 00:00 UTC). The page opener in `_src/worker` uses the same Worker allowance.
-This service keeps itself to `DAILY_BUDGET` = 40,000 operations a day, 40% of each.
+This service keeps itself to `DAILY_BUDGET` = 60,000 operations a day, 60% of each.
 
 Every request the service causes is counted as one operation, Worker and Durable Object
 requests together (so the count is always at least as high as either of the two):
@@ -85,7 +85,7 @@ Other limits, all in `rooms.js`:
 ## Change the limits
 
 Edit `[vars]` in `wrangler.toml`, then run `npx wrangler@4 deploy`. Keep `DAILY_BUDGET` at
-40,000 or less while the page opener shares the free plan. The other numbers are at the top
+70,000 or less while the page opener shares the free plan (it is 60,000). The other numbers are at the top
 of `rooms.js` (chunk size, room lifetime, message size and rate).
 
 ## Turn online play off
@@ -105,7 +105,7 @@ This runs the same `rooms.js` on <http://localhost:8788> with no npm packages: a
 stand-in for Cloudflare keeps the Durable Objects in memory, runs alarms with timers and has
 its own WebSocket server. Pages on <http://localhost:4173> (`make serve PORT=4173`) use it
 automatically. To see the daily limit message, start it with `DAILY_BUDGET=200`, or open
-<http://localhost:8788/__dev/budget?set=200> while it runs (and `?set=40000` to undo).
+<http://localhost:8788/__dev/budget?set=200> while it runs (and `?set=60000` to undo).
 <http://localhost:8788/__dev/status> shows today's count. Both `/__dev` addresses exist only
 in the local server.
 
