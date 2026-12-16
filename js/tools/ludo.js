@@ -369,12 +369,12 @@
     bases.forEach(function (b, s) {
       b.classList.toggle("is-off", kinds[s] === "off");
       b.classList.toggle("is-turn", s === turn);
-      b.classList.toggle("is-you", !!online && s === myCol);
+      b.classList.toggle("is-you", isMe(s));
     });
     tokens.forEach(function (e) { e.setAttribute("aria-label", label(+e.dataset.seat, +e.dataset.token)); });
     form.classList.toggle("is-setup", phase === "setup");
     form.classList.toggle("is-playing", turn >= 0);
-    form.classList.toggle("is-online", !!online);
+    form.classList.toggle("is-online", !!online || stayed);
     $("ludo-setup").hidden = phase !== "setup";
     $("ludo-offline").hidden = lobby;
     $("ludo-online").hidden = !lobby;
@@ -398,7 +398,7 @@
     for (var s = 0; s < 4; s++) {
       if (!G.on[s]) continue;
       var li = el("li", "s" + s + (s === G.turn && !G.over ? " is-turn" : ""), list), name = el("span", "ludo-pname", li);
-      withDot(s, names[s] + (online && s === myCol ? " (you)" : ""), name);
+      withDot(s, names[s] + (isMe(s) ? " (you)" : ""), name);
       var home = G.pos[s].filter(function (p) { return p === HOME; }).length, at = G.places.indexOf(s);
       el("b", "", li).textContent = at >= 0 ? ordinal(at + 1) + " place" : (away[s] ? "Away · " : "") + home + " of 4 home";
     }
@@ -421,7 +421,7 @@
     m.hidden = !text;
   }
 
-  function who(seat) { return (online && seat === myCol ? "You" : names[seat]) + " (" + COLORS[seat] + ")"; }
+  function who(seat) { return (isMe(seat) ? "You" : names[seat]) + " (" + COLORS[seat] + ")"; }
 
   function log(text, key) {
     var l = $("ludo-log"), li = document.createElement("li");
@@ -476,6 +476,8 @@
     readSeats();
     if (kinds.filter(function (k) { return k !== "off"; }).length < 2) return;
     gameNo++;
+    stayed = false;
+    turnBoard(0);
     sfx("start");
     beginGame();
     beginTurn();
@@ -486,6 +488,7 @@
     resetTimers();
     G = null;
     phase = "setup";
+    stayed = false;
     turnBoard(0);
     message("");
     face(0);
@@ -562,7 +565,7 @@
       var m = { t: "roll", e: ++ev, s: s, v: n, h: hash() };
       if (planned !== null) m.k = planned;
       if (auto === true) m.a = 1;
-      online.send(m);
+      toAll(m);
     }
     step = { k: "rolled", n: n, kk: planned, a: auto === true ? 1 : 0 };
     phase = "rolling";
@@ -706,7 +709,7 @@
       if (announced !== mv.token) {
         var m = { t: "move", e: ++ev, s: s, k: mv.token };
         if (auto) m.a = 1;
-        online.send(m);
+        toAll(m);
       }
       announced = null;
     }
@@ -768,7 +771,7 @@
       if (window.Sfx && window.Sfx.result) window.Sfx.result(kind, board);
       else sfx(kind);
     };
-    if (online) fx(w === myCol ? "win" : "lose");
+    if (online || stayed) fx(w === myCol ? "win" : "lose");
     else if (kinds[w] === "human") fx("win");
     else if (kinds.filter(function (k) { return k === "human"; }).length === 1) fx("lose");
   }
@@ -783,7 +786,7 @@
     pending = null;
     unmark();
     var w = G.places[0];
-    status(w, (online && w === myCol ? "You win!" : names[w] + " wins!") + (isGuest() ? " " + hostName() + " can start the next game." : ""));
+    status(w, (isMe(w) ? "You win!" : names[w] + " wins!") + (isGuest() ? " " + hostName() + " can start the next game." : ""));
     if (!cheered) cheer();
     if (recorded !== gameNo) {
       recorded = gameNo;
@@ -799,7 +802,7 @@
     endEarly(G);
     log("Game ended. The rest are placed by how far their tokens got.", true);
     gameOver();
-    if (isHost()) online.send(syncMsg(true));
+    if (isHost()) toAll(syncMsg(true));
   }
 
   function results() {
@@ -907,7 +910,7 @@
     away[s] = true;
     awayWhy[s] = why || "timeout";
     log(names[s] + (why === "offline" ? " lost the connection." : why === "left" ? " left the room." : " is away.") + " The computer plays for them.", true);
-    if (isHost()) online.send({ t: "away", s: s, on: 1, w: awayWhy[s] });
+    if (isHost()) toAll({ t: "away", s: s, on: 1, w: awayWhy[s] });
     if (mine(s) && timers()) {
       var g = gen;
       awayBars[s] = window.Sfx.timer.away(form, names[s], function () {
@@ -927,7 +930,7 @@
     timeouts[s] = 0;
     log(names[s] + " is back.");
     if (awayBars[s]) { awayBars[s](); awayBars[s] = null; stackAwayBars(); }
-    if (isHost()) online.send({ t: "away", s: s, on: 0 });
+    if (isHost()) toAll({ t: "away", s: s, on: 0 });
     // Their turn, and the computer has not rolled yet: they roll themselves.
     if (G && !G.over && G.turn === s && phase === "cpu") {
       cpuTask = null;
@@ -989,11 +992,18 @@
   var online = null, lobbyUi = null, picker = null, myCol = -1;
   var col = [-1, -1, -1, -1], seatOf = [-1, -1, -1, -1];   // room seat to colour, colour to room seat
   var ev = 0, known = false, inbox = [], asked = 0, announced = null, ts = 0;
-  var ringT = null, myBar = null, people = 0;
+  var ringT = null, myBar = null, people = 0, stayed = false;   // stayed: an online game goes on here
 
   function isGuest() { return !!online && !online.isHost; }
   function isHost() { return !!online && online.isHost; }
   function mine(s) { return !online || s === myCol; }       // a person at this device plays s
+  // Host: to everyone else, but only while someone else is connected. A player who
+  // comes back asks for the whole game, so nothing is lost (and the budget is kept).
+  function toAll(m) {
+    var others = online.seats.some(function (x) { return x.type === "human" && x.seat !== online.seat && x.online && !x.left; });
+    if (others) online.send(m);
+  }
+  function isMe(s) { return (!!online || stayed) && s === myCol; }   // "You" in the texts
   function hostName() { var c = online ? col[online.hostSeat] : -1; return c >= 0 ? names[c] : "The host"; }
   function seatInfo(seat) {
     if (!online) return null;
@@ -1222,7 +1232,7 @@
       var c = from >= 0 && from < 4 ? col[from] : -1;
       if (d.t === "sync?") { if (known && G) online.send(syncMsg(), from); return; }
       if (d.t === "sync") {                        // this page was reloaded: take the game back
-        if (!known && adopt(d)) { markAbsent(); online.send(syncMsg()); }
+        if (!known && adopt(d)) { markAbsent(); toAll(syncMsg()); }
         return;
       }
       if (!known || !G || G.over || c < 0) return;
@@ -1344,7 +1354,7 @@
     beginGame();
     markAbsent(true);
     beginTurn();
-    online.send(syncMsg());
+    toAll(syncMsg());
   }
 
   function roomClosed(info) {
@@ -1374,6 +1384,7 @@
     awayWhy = ["", "", "", ""];
     timeouts = [0, 0, 0, 0];
     mode = "cpu";
+    stayed = true;
     if (picker) picker.set("cpu");
     message(text + (G.over ? "" : " The game goes on here: the computer plays for the others."));
     if (G.over) { phase = "over"; render(); return; }
@@ -1432,8 +1443,8 @@
     var go = function () { if (online) leaveRoom(); toSetup(); };
     var text = !online ? "Stop this game and start a new one?" : online.isHost ? "Leave the room? The game ends for everyone." :
       "Leave the room? The computer plays your colour.";
-    if (online) playing = true;
-    if (window.Sfx && window.Sfx.askThen) window.Sfx.askThen(playing, text, go);
+    if (online && window.Sfx && window.Sfx.ask) window.Sfx.ask(text, "Leave room").then(function (ok) { if (ok) go(); });
+    else if (window.Sfx && window.Sfx.askThen) window.Sfx.askThen(playing || !!online, text, go);
     else if (!playing || window.confirm(text)) go();
   });
   $("ludo-end").addEventListener("click", endGame);

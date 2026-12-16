@@ -2319,7 +2319,6 @@
   }
   syncSeats();
   renderResults();
-  window.__crDebug = function () { return { st: st && pack(st), phase: phase, boardNo: boardNo, gameNo: gameNo, known: known, away: away, netAway: netAway, match: match, cfg: cfg, how: how }; }; // TEMP-DEBUG
   if (roomCode) { how = "online"; enterLobby(roomCode); }
   else startGame();
   resize();

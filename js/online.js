@@ -680,7 +680,8 @@
     function doStart(r, fill) {
       var humans = r.seats.filter(function (s) { return s.type === "human" && !s.left && s.online; });
       var cpu = [];
-      if (fill) for (var k = 0; k < max; k++) if (!humans.some(function (h) { return h.seat === k; })) cpu.push(k);
+      var size = r.max || max;
+      if (fill) for (var k = 0; k < size; k++) if (!humans.some(function (h) { return h.seat === k; })) cpu.push(k);
       var config = getConfig ? getConfig() : {};
       config = Object.assign({}, config || {}, { cpu: cpu });
       r.start(config);
@@ -732,7 +733,8 @@
       var humans = r.seats.filter(function (s) { return s.type === "human" && !s.left; });
       var list = el("ul", "ol-seats");
       list.setAttribute("aria-label", "Players");
-      for (var i = 0; i < max; i++) {
+      var size = r.max || max;     // the room's size, which may differ from this page's setting
+      for (var i = 0; i < size; i++) {
         var s = null;
         for (var j = 0; j < humans.length; j++) if (humans[j].seat === i) s = humans[j];
         var li = el("li", "ol-seat" + (s ? (s.online ? "" : " is-away") : " is-empty"));
@@ -774,7 +776,7 @@
       }
 
       var ready = humans.filter(function (h) { return h.online; }).length;
-      var count = ready + (cpuFill ? max - humans.length : 0);
+      var count = ready + (cpuFill ? size - humans.length : 0);
       var hint;
       if (!r.connected) hint = "Reconnecting…";
       else if (r.quick) hint = r.isHost ? "Matched! Starting as soon as everyone is here…" : "Matched! The game starts in a moment…";
