@@ -260,3 +260,14 @@
 .ol-ways { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 4px; }
 .ol-room.is-quick .ol-share, .ol-room.is-quick .ol-link, .ol-room.is-quick .ol-room__hint { display: none; }
 @media (prefers-reduced-motion: reduce) { .ol-queue__spin { animation-duration: 3s; } }
+
+/* Wider screens: the lobby uses the whole width, Quick match and the room for friends
+   side by side as two cards. */
+.ol-quick { padding: 18px 14px; border: 1px solid var(--lightest-navy); border-radius: 14px; background: var(--navy); align-content: center; }
+@media (min-width: 720px) {
+  .ol-lobby { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .ol-lobby > * { grid-column: 1 / -1; }
+  .ol-lobby > .ol-quick { grid-column: 1; }
+  .ol-lobby > .ol-quick + .ol-or { display: none; }
+  .ol-lobby > .ol-quick ~ .ol-start { grid-column: 2; grid-row: 1; align-content: center; }
+}

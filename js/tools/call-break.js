@@ -136,9 +136,10 @@
     max: 4, min: 4, start: ["human", "cpu", "cpu", "cpu"], storageKey: "cb-seats"
   });
   var g = null;                                   // the game
+  var live = false;                               // the game screen is shown and playing
   var TT = window.Sfx && window.Sfx.timer ? window.Sfx.timer : null;
   var TURN = 20;                                  // seconds per call or card (Normal speed)
-  if (TT) TT.picker($("cb-speed"), function () { if (g && g.id && !$("cb-game").hidden) arm(); });
+  if (TT) TT.picker($("cb-speed"), function () { if (g && g.id && live) arm(); });
 
   function later(fn, ms) {
     var id = g.id;
@@ -155,11 +156,8 @@
       round: 0, totals: [0, 0, 0, 0], history: [], viewer: humans.length ? humans[0] : 0, shown: humans.length <= 1,
       step: 0, tok: 0, strikes: [0, 0, 0, 0], away: [false, false, false, false], bars: [], note: ""
     };
-    $("cb-setup").hidden = true;
-    $("cb-game").hidden = false;
     $("cb-results").hidden = false;
     newRound();
-    $("call-break").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function newRound() {
@@ -316,7 +314,7 @@
   }
 
   document.addEventListener("visibilitychange", function () {
-    if (!TT || !g || !g.id || $("cb-game").hidden) return;
+    if (!TT || !g || !g.id || !live) return;
     if (document.hidden) stopClock(); else arm();
   });
 
@@ -561,11 +559,11 @@
     else if (g.phase === "play") {
       if (g.peek && g.last) msg = "Last trick: " + g.names[leader(g.last).who] + " won it.";
       else if (g.trick.length === 4) msg = g.names[win] + " wins the trick.";
-      else if (human(g.turn)) msg = name + ": " + (g.trick.length ? "play a highlighted card." : "lead any card.");
+      else if (human(g.turn)) msg = (g.humans.length > 1 ? name + ": " : "") + (g.trick.length ? "Play a highlighted card." : "Lead any card.");
       else msg = name + " is playing…";
     } else msg = "Round over.";
     $("cb-status").textContent = (g.note ? g.note + " " : "") + msg;
-    $("cb-round").textContent = "Round " + Math.min(g.round, ROUNDS) + " of " + ROUNDS;
+    $("cb-round").textContent = "Round " + Math.min(g.round, ROUNDS) + "/" + ROUNDS;
 
     scores();
   }
@@ -634,22 +632,31 @@
     })(k);
   })();
 
-  $("cb-start").addEventListener("click", function () { dropBars(); newGame(); });
   $("cb-next").addEventListener("click", function () { if (g.round >= ROUNDS) { dropBars(); newGame(); } else newRound(); });
-  $("cb-new").addEventListener("click", function () {
-    var playing = g && g.id && (g.round > 1 || g.phase === "play") && !(g.phase === "done" && g.round >= ROUNDS);
-    var go = function () {
+
+  // Back at the setup: a clean, empty table for the next game.
+  function preview() {
+    live = false;
+    $("cb-table-seats").textContent = "";
+    $("cb-trick").textContent = "";
+    $("cb-hand").textContent = "";
+    $("cb-status").textContent = "";
+    $("cb-round").textContent = "";
+    $("cb-call").hidden = $("cb-summary").hidden = true;
+    $("cb-last").disabled = true;
+  }
+
+  window.GameStage.init($("call-break"), {
+    start: function () { live = true; dropBars(); newGame(); },
+    exit: function () {
+      live = false;
       if (g) g.id = 0;                    // stops the computer players
       stopClock();
       dropBars();
-      $("cb-game").hidden = true;
-      $("cb-setup").hidden = false;
-      $("cb-setup").scrollIntoView({ block: "center" });
-      var cover = document.querySelector("#cb-game .pass");
-      if (cover) cover.remove();
-    };
-    if (window.Sfx && window.Sfx.askThen) window.Sfx.askThen(playing, "Leave this game and start a new one?", go);
-    else if (!playing || window.confirm("Leave this game and start a new one?")) go();
+      C.leave($("cb-game"));
+    },
+    busy: function () { return !!(g && g.id && !(g.phase === "done" && g.round >= ROUNDS)); },
+    preview: preview
   });
   $("cb-last").addEventListener("click", function () {
     if (!g.last || g.peek) return;
@@ -658,5 +665,5 @@
     var id = g.id;
     setTimeout(function () { if (g.id === id) { g.peek = false; render(); } }, 2200);
   });
-  window.addEventListener("resize", function () { if (g && !$("cb-game").hidden) fit($("cb-hand"), $("cb-hand").children.length); });
+  window.addEventListener("resize", function () { if (g && live) fit($("cb-hand"), $("cb-hand").children.length); });
 })();

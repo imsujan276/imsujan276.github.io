@@ -26,16 +26,18 @@
 
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/logo192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="/logo192.png">
   <link rel="manifest" href="/manifest.json">
 
   <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/global.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/page.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/tools.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/games/game-ui.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/games/carrom.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/online.css?v=12b26f50">
+  <link rel="stylesheet" href="/css/global.css?v=a733396c">
+  <link rel="stylesheet" href="/css/page.css?v=a733396c">
+  <link rel="stylesheet" href="/css/tools.css?v=a733396c">
+  <link rel="stylesheet" href="/css/games/stage.css?v=a733396c">
+  <link rel="stylesheet" href="/css/games/game-ui.css?v=a733396c">
+  <link rel="stylesheet" href="/css/games/carrom.css?v=a733396c">
+  <link rel="stylesheet" href="/css/online.css?v=a733396c">
 
   <script>
     (function () {
@@ -51,9 +53,6 @@
   </script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-9000154121468885">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9000154121468885"
-    crossorigin="anonymous"></script>
-
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4YWZT8ERH"></script>
   <script>
@@ -74,7 +73,7 @@
         "name": "Carrom Board Online - Play the Computer or Friends",
         "description": "Play carrom free against the computer on easy, medium or hard, with friends on one device, or online on your own phones. Two players or four in teams.",
         "inLanguage": "en",
-        "dateModified": "2026-12-16",
+        "dateModified": "2026-12-21",
         "isPartOf": {
           "@id": "https://sujangainju.com.np/#website"
         },
@@ -105,10 +104,20 @@
         "url": "https://sujangainju.com.np/me/",
         "jobTitle": "Senior Software Engineer",
         "image": "https://sujangainju.com.np/assets/profile.png",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Nerd Platoon Pvt. Ltd."
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bhaktapur",
+          "addressCountry": "NP"
+        },
         "sameAs": [
           "https://github.com/imsujan276",
           "https://www.linkedin.com/in/sujan-gainju-415147114",
-          "https://pub.dev/publishers/sujangainju.com.np/packages"
+          "https://pub.dev/publishers/sujangainju.com.np/packages",
+          "https://play.google.com/store/apps/dev?id=6505221814874321222"
         ]
       },
       {
@@ -156,7 +165,7 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How strong is the computer?",
+            "name": "How strong are the bots?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Easy misses often and sometimes picks the wrong shot. Medium picks good shots with a little error. Hard tries many shots ahead on a copy of the board and rarely misses an easy one."
@@ -175,7 +184,7 @@
             "name": "Are these the official rules?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "They follow the main tournament rules in a simpler form. The turn timer can be turned off, thumb shots are fine, and the queen can be taken at any time."
+              "text": "They follow the main tournament rules in a simpler form. Time for each turn can be set to No limit, thumb shots are fine, and the queen can be taken at any time."
             }
           },
           {
@@ -191,7 +200,7 @@
             "name": "Can I play carrom online with friends?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Choose Online, create a room and send the link. Two players, or four in two teams, each on their own phone. Online rooms run on a free service with a daily limit; when it is used up you can still play the computer or friends on one device, and online play opens again after 00:00 UTC."
+              "text": "Yes. Choose Online, create a room and send the link. Two players, or four in two teams, each on their own phone. Online rooms run on a free service with a daily limit; when it is used up you can still play bots or friends on one device, and online play opens again after 00:00 UTC."
             }
           }
         ]
@@ -229,92 +238,128 @@
       <h1>Carrom (क्यारम बोर्ड)</h1>
     </div>
     <p class="doc__intro">
-      Flick the striker, sink your coins and cover the queen. Play carrom against the computer on
+      Flick the striker, sink your coins and cover the queen. Play carrom against bots on
       easy, medium or hard, with friends on one device, or online with friends on their own phones.
       Two players, or four in two teams.
     </p>
-    <div class="ad-spot" data-spot="below-intro" hidden></div>
 
     <form class="tool carrom" id="carrom" novalidate onsubmit="return false">
-      <div class="cr-modes" id="cr-modes"></div>
-      <div class="field-row cr-setup" id="cr-setup">
-        <div class="field">
-          <label for="cr-mode">Players</label>
-          <select id="cr-mode">
-            <option value="2" selected>2 players</option>
-            <option value="4">4 players, two teams</option>
-          </select>
+      <div class="g-setup" data-stage-part="setup">
+        <div class="g-opt g-opt--wide">
+          <span class="g-opt__label">How do you want to play?</span>
+          <div class="cr-modes" id="cr-modes"></div>
         </div>
-        <div class="field" id="cr-level-field">
-          <label for="cr-level">Computer level</label>
-          <select id="cr-level">
-            <option value="0">Easy</option>
-            <option value="1" selected>Medium</option>
-            <option value="2">Hard</option>
-          </select>
+
+        <div class="cr-setup" id="cr-setup">
+          <div class="g-opt" id="cr-mode-field">
+            <span class="g-opt__label" id="cr-mode-label">How many players?</span>
+            <div class="g-choices" role="radiogroup" aria-labelledby="cr-mode-label" data-for="cr-mode">
+              <label class="g-choice"><input type="radio" name="cr-mode-r" value="2"><span>2 players<small>One against one</small></span></label>
+              <label class="g-choice"><input type="radio" name="cr-mode-r" value="4"><span>4 players<small>Two teams of two</small></span></label>
+            </div>
+            <select id="cr-mode" hidden aria-hidden="true" tabindex="-1">
+              <option value="2" selected>2 players</option>
+              <option value="4">4 players, two teams</option>
+            </select>
+          </div>
+          <div class="g-opt" id="cr-level-field">
+            <span class="g-opt__label" id="cr-level-label">How good are the bots?</span>
+            <div class="g-choices" role="radiogroup" aria-labelledby="cr-level-label" data-for="cr-level">
+              <label class="g-choice"><input type="radio" name="cr-level-r" value="0"><span>Easy<small>Misses often</small></span></label>
+              <label class="g-choice"><input type="radio" name="cr-level-r" value="1"><span>Medium<small>A fair game</small></span></label>
+              <label class="g-choice"><input type="radio" name="cr-level-r" value="2"><span>Hard<small>Hard to beat</small></span></label>
+            </div>
+            <select id="cr-level" hidden aria-hidden="true" tabindex="-1">
+              <option value="0">Easy</option>
+              <option value="1" selected>Medium</option>
+              <option value="2">Hard</option>
+            </select>
+          </div>
+          <div class="g-opt" id="cr-target-field">
+            <span class="g-opt__label" id="cr-target-label">How long is the game?</span>
+            <div class="g-choices" role="radiogroup" aria-labelledby="cr-target-label" data-for="cr-target">
+              <label class="g-choice"><input type="radio" name="cr-target-r" value="1"><span>One board<small>Quickest</small></span></label>
+              <label class="g-choice"><input type="radio" name="cr-target-r" value="15"><span>First to 15<small>A few boards</small></span></label>
+              <label class="g-choice"><input type="radio" name="cr-target-r" value="25"><span>First to 25<small>Longest</small></span></label>
+            </div>
+            <span class="g-opt__help">The winner of a board scores 1 point for each coin the other side has left, and 3 for the queen.</span>
+            <select id="cr-target" hidden aria-hidden="true" tabindex="-1">
+              <option value="1" selected>One board</option>
+              <option value="15">First to 15 points</option>
+              <option value="25">First to 25 points</option>
+            </select>
+          </div>
         </div>
-        <div class="field" id="cr-target-field">
-          <label for="cr-target">Play</label>
-          <select id="cr-target">
-            <option value="1" selected>One board</option>
-            <option value="15">First to 15 points</option>
-            <option value="25">First to 25 points</option>
-          </select>
+
+        <div class="g-speed cr-speed" id="cr-speed"></div>
+
+        <div class="g-opt g-opt--wide cr-seats" id="cr-seats">
+          <span class="g-opt__label">Who plays each seat?</span>
+          <div class="g-seats cr-seat-list">
+            <div class="g-seat cr-seat">
+              <div class="g-seat__who cr-seat__name"></div>
+              <div class="g-choices g-choices--sm" role="radiogroup" aria-label="Seat 1" data-for="cr-seat-0">
+                <label class="g-choice"><input type="radio" name="cr-seat-0-r" value="human"><span>Person</span></label>
+                <label class="g-choice"><input type="radio" name="cr-seat-0-r" value="cpu"><span>Bot</span></label>
+              </div>
+              <select id="cr-seat-0" class="cr-seat__select" hidden aria-hidden="true" tabindex="-1">
+                <option value="human" selected>Person</option>
+                <option value="cpu">Bot</option>
+              </select>
+            </div>
+            <div class="g-seat cr-seat">
+              <div class="g-seat__who cr-seat__name"></div>
+              <div class="g-choices g-choices--sm" role="radiogroup" aria-label="Seat 2" data-for="cr-seat-1">
+                <label class="g-choice"><input type="radio" name="cr-seat-1-r" value="human"><span>Person</span></label>
+                <label class="g-choice"><input type="radio" name="cr-seat-1-r" value="cpu"><span>Bot</span></label>
+              </div>
+              <select id="cr-seat-1" class="cr-seat__select" hidden aria-hidden="true" tabindex="-1">
+                <option value="human">Person</option>
+                <option value="cpu" selected>Bot</option>
+              </select>
+            </div>
+            <div class="g-seat cr-seat" hidden>
+              <div class="g-seat__who cr-seat__name"></div>
+              <div class="g-choices g-choices--sm" role="radiogroup" aria-label="Seat 3" data-for="cr-seat-2">
+                <label class="g-choice"><input type="radio" name="cr-seat-2-r" value="human"><span>Person</span></label>
+                <label class="g-choice"><input type="radio" name="cr-seat-2-r" value="cpu"><span>Bot</span></label>
+              </div>
+              <select id="cr-seat-2" class="cr-seat__select" hidden aria-hidden="true" tabindex="-1">
+                <option value="human">Person</option>
+                <option value="cpu" selected>Bot</option>
+              </select>
+            </div>
+            <div class="g-seat cr-seat" hidden>
+              <div class="g-seat__who cr-seat__name"></div>
+              <div class="g-choices g-choices--sm" role="radiogroup" aria-label="Seat 4" data-for="cr-seat-3">
+                <label class="g-choice"><input type="radio" name="cr-seat-3-r" value="human"><span>Person</span></label>
+                <label class="g-choice"><input type="radio" name="cr-seat-3-r" value="cpu"><span>Bot</span></label>
+              </div>
+              <select id="cr-seat-3" class="cr-seat__select" hidden aria-hidden="true" tabindex="-1">
+                <option value="human">Person</option>
+                <option value="cpu" selected>Bot</option>
+              </select>
+            </div>
+          </div>
+          <span class="g-opt__help">Players take turns on this device. Seats opposite each other are partners in a 4-player game.</span>
         </div>
+
+        <div class="cr-online" id="cr-online" hidden></div>
+        <button class="btn g-start" type="button" id="cr-start" data-stage-start>Start game</button>
       </div>
 
-      <fieldset class="cr-seats" id="cr-seats">
-        <legend>Who plays each seat?</legend>
-        <div class="cr-seat-list">
-          <div class="cr-team cr-team--white">
-            <p class="cr-team__title"><span class="cr-team__coin" aria-hidden="true"></span><span class="cr-team__name">White</span></p>
-          <div class="cr-seat">
-            <label class="cr-seat__label visually-hidden" for="cr-seat-0">Seat 1</label>
-            <span class="cr-seat__name"></span>
-            <select id="cr-seat-0" class="cr-seat__select">
-              <option value="human" selected>Player</option>
-              <option value="cpu">Computer</option>
-            </select>
-            <div class="cr-seat__pills" role="radiogroup" aria-label="Seat 1"></div>
-          </div>
-          <div class="cr-seat" hidden>
-            <label class="cr-seat__label visually-hidden" for="cr-seat-2">Seat 3</label>
-            <span class="cr-seat__name"></span>
-            <select id="cr-seat-2" class="cr-seat__select">
-              <option value="human">Player</option>
-              <option value="cpu" selected>Computer</option>
-            </select>
-            <div class="cr-seat__pills" role="radiogroup" aria-label="Seat 3"></div>
-          </div>
-          </div>
-          <div class="cr-team cr-team--black">
-            <p class="cr-team__title"><span class="cr-team__coin" aria-hidden="true"></span><span class="cr-team__name">Black</span></p>
-          <div class="cr-seat">
-            <label class="cr-seat__label visually-hidden" for="cr-seat-1">Seat 2</label>
-            <span class="cr-seat__name"></span>
-            <select id="cr-seat-1" class="cr-seat__select">
-              <option value="human">Player</option>
-              <option value="cpu" selected>Computer</option>
-            </select>
-            <div class="cr-seat__pills" role="radiogroup" aria-label="Seat 2"></div>
-          </div>
-          <div class="cr-seat" hidden>
-            <label class="cr-seat__label visually-hidden" for="cr-seat-3">Seat 4</label>
-            <span class="cr-seat__name"></span>
-            <select id="cr-seat-3" class="cr-seat__select">
-              <option value="human">Player</option>
-              <option value="cpu" selected>Computer</option>
-            </select>
-            <div class="cr-seat__pills" role="radiogroup" aria-label="Seat 4"></div>
-          </div>
+      <div class="cr-play" id="cr-play" data-stage-part="play" data-fs-root>
+        <div class="g-bar cr-bar" id="cr-bar" data-stage-bar>
+          <p class="g-bar__status g-status cr-status" id="cr-status" role="status" aria-live="polite"></p>
+          <div class="g-bar__actions">
+            <span class="cr-chip" id="cr-chip" hidden></span>
+            <button class="btn btn--sm btn--ghost g-icon" type="button" id="cr-new" aria-label="New game" title="New game">↻</button>
+            <button type="button" class="btn btn--sm btn--ghost g-icon" data-sfx-toggle aria-pressed="true">🔊</button>
+            <button type="button" class="btn btn--sm btn--ghost g-icon" data-vibrate-toggle aria-pressed="true">📳</button>
+            <button type="button" class="btn btn--sm btn--ghost g-icon" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+            <button type="button" class="btn btn--sm btn--ghost g-exit" id="cr-exit" data-stage-exit>End game</button>
           </div>
         </div>
-      </fieldset>
-      <div class="cr-speed" id="cr-speed"></div>
-
-      <div class="cr-online" id="cr-online" hidden></div>
-
-      <div class="cr-play" id="cr-play">
         <div class="cr-board" id="cr-board">
           <canvas class="cr-canvas" id="cr-canvas" tabindex="0" role="application"
             aria-label="Carrom board. Left and right arrows move the striker, Space to aim. Then left and right aim, up and down set the power, Space shoots. Escape goes back."
@@ -328,22 +373,11 @@
 
         <div class="cr-side">
           <div class="g-players cr-players" id="cr-players"></div>
-          <p class="g-status cr-status" id="cr-status" role="status" aria-live="polite"></p>
           <p class="cr-note" id="cr-note" role="status" hidden></p>
           <div class="cr-meter">
             <span class="cr-meter__label" id="cr-power-label">Power</span>
             <div class="cr-power" id="cr-power" role="meter" aria-labelledby="cr-power-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
           </div>
-          <div class="g-actions cr-actions">
-            <button class="btn btn--sm" type="button" id="cr-new">New game</button>
-            <span class="cr-chip" id="cr-chip" hidden></span>
-            <button class="btn btn--sm btn--ghost" type="button" id="cr-leave" hidden>Leave room</button>
-            <button type="button" class="btn btn--sm btn--ghost" data-sfx-toggle aria-pressed="true">🔊</button>
-            <button type="button" class="btn btn--sm btn--ghost" data-vibrate-toggle aria-pressed="true">📳</button>
-            <button type="button" class="btn btn--sm btn--ghost" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
-          </div>
-          <p class="cr-keys">Keys: click the board, then <kbd>←</kbd> <kbd>→</kbd> move the striker and <kbd>Space</kbd> aims;
-            <kbd>←</kbd> <kbd>→</kbd> turn, <kbd>↑</kbd> <kbd>↓</kbd> power, <kbd>Space</kbd> shoots. Hold <kbd>Shift</kbd> for small steps.</p>
         </div>
       </div>
 
@@ -362,15 +396,14 @@
         </div>
       </div>
     </form>
-    <div class="ad-spot" data-spot="below-tool" hidden></div>
     <div class="doc__body">
       <div class="doc__article">
 
       <h2 id="how-to-play">How to play</h2>
       <ul>
-        <li>Choose how to play: the computer, friends on this device, or online. Then choose 2
+        <li>Choose how to play: against bots, with friends on this device, or online. Then choose 2
           players, or 4 players in two teams with partners sitting opposite. With friends on one
-          device, make each seat a player or the computer and take turns.</li>
+          device, make each seat a person or a bot and take turns.</li>
         <li>Your baseline glows when it is your turn. Drag the striker left or right along it to
           place it. It cannot sit on a coin.</li>
         <li>Then pull back from the striker, like a slingshot. The dotted line shows where it will
@@ -387,16 +420,15 @@
         <li>Choose Online, pick 2 or 4 players and tap Create room. You get a 4-letter room code and
           a link to send by WhatsApp, Viber or any other app.</li>
         <li>Friends open the link, or choose Online on this page and type the code. Players join in
-          seat order. The host can fill empty seats with computers, choose the level and the length
+          seat order. The host can fill empty seats with bots, choose the level and the length
           of the game, and taps Start game.</li>
         <li>Each phone shows its own baseline at the bottom. In four-player games your partner sits
           opposite you.</li>
-        <li>The host's phone runs the rules, the computers and the turn timers, so every phone sees the
-          same board. If someone's connection drops, the computer shoots for them until they are back.
+        <li>The host's phone runs the rules, the bots and the turn timers, so every phone sees the
+          same board. If someone's connection drops, a bot shoots for them until they are back.
           If the host leaves, the room closes and the game can go on with everyone on one device.</li>
       </ul>
 
-      <div class="ad-spot" data-spot="in-article" hidden></div>
       <h2 id="rules">Rules</h2>
       <ul>
         <li><strong>The coins:</strong> 9 white, 9 black and the red queen start in the middle.
@@ -450,7 +482,7 @@
 
       <h2 id="faq">Common questions</h2>
       <p>
-        <strong>How strong is the computer?</strong> Easy misses often and sometimes picks the
+        <strong>How strong are the bots?</strong> Easy misses often and sometimes picks the
         wrong shot. Medium picks good shots with a little error. Hard tries many shots ahead on a
         copy of the board and rarely misses an easy one.
       </p>
@@ -461,7 +493,7 @@
       </p>
       <p>
         <strong>Are these the official rules?</strong> They follow the main tournament rules in a
-        simpler form. The turn timer can be turned off, thumb shots are fine, and the queen can be taken at
+        simpler form. Time for each turn can be set to No limit, thumb shots are fine, and the queen can be taken at
         any time.
       </p>
       <p>
@@ -472,7 +504,7 @@
       <p>
         <strong>Can I play carrom online with friends?</strong> Yes. Choose Online, create a room and
         send the link. Two players, or four in two teams, each on their own phone. Online rooms run on
-        a free service with a daily limit; when it is used up you can still play the computer or
+        a free service with a daily limit; when it is used up you can still play bots or
         friends on one device, and online play opens again after 00:00 UTC.
       </p>
       </div>
@@ -506,13 +538,12 @@
 
     <h2 id="related">Related tools</h2>
     <ul class="hub-list related">
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/8-ball-pool/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.4a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM12 10.8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></span><strong>8-Ball Pool</strong><span class="hub-feature__desc">Solids, stripes and the black 8</span><span class="hub-feature__line">2 players or computer</span></a></li>
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/9-ball-pool/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM4.3 8.5h15.4M4.3 15.5h15.4M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></span><strong>9-Ball Pool</strong><span class="hub-feature__desc">Lowest ball first, sink the 9</span><span class="hub-feature__line">2 players or computer</span></a></li>
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/snooker/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zM9.6 9a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zM14.4 9a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zM4 20.5l7-4.5M18 17.5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6z"/></svg></span><strong>Snooker</strong><span class="hub-feature__desc">Red, colour, red: build a break</span><span class="hub-feature__line">2 players or computer</span></a></li>
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/billiards/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM8 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM16 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 13.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></span><strong>3-Cushion Billiards</strong><span class="hub-feature__desc">Three balls, three cushions, no pockets</span><span class="hub-feature__line">2 players or computer</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/8-ball-pool/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.4a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM12 10.8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></span><strong>8-Ball Pool</strong><span class="hub-feature__desc">Solids, stripes and the black 8</span><span class="hub-feature__line">2 players or bots</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/9-ball-pool/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM4.3 8.5h15.4M4.3 15.5h15.4M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></span><strong>9-Ball Pool</strong><span class="hub-feature__desc">Lowest ball first, sink the 9</span><span class="hub-feature__line">2 players or bots</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/snooker/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zM9.6 9a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zM14.4 9a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zM4 20.5l7-4.5M18 17.5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6z"/></svg></span><strong>Snooker</strong><span class="hub-feature__desc">Red, colour, red: build a break</span><span class="hub-feature__line">2 players or bots</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/billiards/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM8 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM16 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 13.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></span><strong>3-Cushion Billiards</strong><span class="hub-feature__desc">Three balls, three cushions, no pockets</span><span class="hub-feature__line">2 players or bots</span></a></li>
     </ul>
-    <div class="ad-spot" data-spot="page-end" hidden></div>
-    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-16">16 December 2026</time>.</p>
+    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-21">21 December 2026</time>.</p>
   </main>
 
   <footer class="footer">
@@ -528,11 +559,12 @@
     <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
   </footer>
 
-  <script src="/js/main.js?v=12b26f50" defer></script>
-  <script src="/js/sfx.js?v=12b26f50" defer></script>
-  <script src="/js/online.js?v=12b26f50" defer></script>
-  <script src="/js/game-ui.js?v=12b26f50" defer></script>
-  <script src="/js/tools/carrom.js?v=12b26f50" defer></script>
+  <script src="/js/main.js?v=a733396c" defer></script>
+  <script src="/js/sfx.js?v=a733396c" defer></script>
+  <script src="/js/online.js?v=a733396c" defer></script>
+  <script src="/js/game-ui.js?v=a733396c" defer></script>
+  <script src="/js/game-stage.js?v=a733396c" defer></script>
+  <script src="/js/tools/carrom.js?v=a733396c" defer></script>
 </body>
 
 </html>

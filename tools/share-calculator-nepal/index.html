@@ -25,13 +25,14 @@
 
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/logo192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="/logo192.png">
   <link rel="manifest" href="/manifest.json">
 
   <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/global.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/page.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/tools.css?v=12b26f50">
+  <link rel="stylesheet" href="/css/global.css?v=a733396c">
+  <link rel="stylesheet" href="/css/page.css?v=a733396c">
+  <link rel="stylesheet" href="/css/tools.css?v=a733396c">
 
   <script>
     (function () {
@@ -70,7 +71,7 @@
         "name": "NEPSE Share Calculator (Nepal) - Buy, Sell, Fees and CGT",
         "description": "Work out the cost of buying NEPSE shares or what you get from selling, after broker commission, SEBON fee, DP charge and capital gains tax.",
         "inLanguage": "en",
-        "dateModified": "2026-12-16",
+        "dateModified": "2026-12-21",
         "isPartOf": {
           "@id": "https://sujangainju.com.np/#website"
         },
@@ -101,10 +102,20 @@
         "url": "https://sujangainju.com.np/me/",
         "jobTitle": "Senior Software Engineer",
         "image": "https://sujangainju.com.np/assets/profile.png",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Nerd Platoon Pvt. Ltd."
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bhaktapur",
+          "addressCountry": "NP"
+        },
         "sameAs": [
           "https://github.com/imsujan276",
           "https://www.linkedin.com/in/sujan-gainju-415147114",
-          "https://pub.dev/publishers/sujangainju.com.np/packages"
+          "https://pub.dev/publishers/sujangainju.com.np/packages",
+          "https://play.google.com/store/apps/dev?id=6505221814874321222"
         ]
       },
       {
@@ -150,6 +161,14 @@
           "@id": "https://sujangainju.com.np/tools/share-calculator-nepal/"
         },
         "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this an official NEPSE calculator, or investment advice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Neither. It is an independent tool, not connected to NEPSE, SEBON, CDSC or any broker. It works out fees and tax from published rates as an estimate; your broker's bill shows the exact amount. It does not tell you what to buy or sell."
+            }
+          },
           {
             "@type": "Question",
             "name": "What price should I enter when selling shares I got from an IPO or bonus?",
@@ -385,6 +404,9 @@
 
       <h2 id="faq">Common questions</h2>
       <p>
+        <strong>Is this an official NEPSE calculator, or investment advice?</strong> Neither. It is an independent tool, not connected to NEPSE, SEBON, CDSC or any broker. It works out fees and tax from published rates as an estimate; your broker's bill shows the exact amount. It does not tell you what to buy or sell.
+      </p>
+      <p>
         <strong>What price should I enter when selling shares I got from an IPO or bonus?</strong>
         Enter your WACC from Meroshare: Rs. 100 for IPO shares, and the adjusted cost Meroshare shows
         once bonus shares are added.
@@ -433,7 +455,7 @@
       <li class="cat-finance"><a class="hub-feature cat-finance" href="/tools/emi-calculator/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg></span><strong>EMI Calculator</strong><span class="hub-feature__desc">Monthly loan payment and total interest</span><span class="hub-feature__line">With a year-by-year schedule</span></a></li>
     </ul>
     <div class="ad-spot" data-spot="page-end" hidden></div>
-    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-16">16 December 2026</time>.</p>
+    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-21">21 December 2026</time>.</p>
   </main>
 
   <footer class="footer">
@@ -449,8 +471,8 @@
     <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
   </footer>
 
-  <script src="/js/main.js?v=12b26f50" defer></script>
-  <script src="/js/tools/share-calculator.js?v=12b26f50" defer></script>
+  <script src="/js/main.js?v=a733396c" defer></script>
+  <script src="/js/tools/share-calculator.js?v=a733396c" defer></script>
 </body>
 
 </html>

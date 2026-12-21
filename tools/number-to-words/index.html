@@ -25,13 +25,14 @@
 
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/logo192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="/logo192.png">
   <link rel="manifest" href="/manifest.json">
 
   <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/global.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/page.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/tools.css?v=12b26f50">
+  <link rel="stylesheet" href="/css/global.css?v=a733396c">
+  <link rel="stylesheet" href="/css/page.css?v=a733396c">
+  <link rel="stylesheet" href="/css/tools.css?v=a733396c">
 
   <script>
     (function () {
@@ -70,7 +71,7 @@
         "name": "Number to Words - Nepali and English, in Rupees",
         "description": "Turn any number or rupee amount into words in English and Nepali, with lakh and crore. Ready to copy for cheques, vouchers and bills.",
         "inLanguage": "en",
-        "dateModified": "2026-12-16",
+        "dateModified": "2026-12-21",
         "isPartOf": {
           "@id": "https://sujangainju.com.np/#website"
         },
@@ -101,10 +102,20 @@
         "url": "https://sujangainju.com.np/me/",
         "jobTitle": "Senior Software Engineer",
         "image": "https://sujangainju.com.np/assets/profile.png",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Nerd Platoon Pvt. Ltd."
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bhaktapur",
+          "addressCountry": "NP"
+        },
         "sameAs": [
           "https://github.com/imsujan276",
           "https://www.linkedin.com/in/sujan-gainju-415147114",
-          "https://pub.dev/publishers/sujangainju.com.np/packages"
+          "https://pub.dev/publishers/sujangainju.com.np/packages",
+          "https://play.google.com/store/apps/dev?id=6505221814874321222"
         ]
       },
       {
@@ -289,6 +300,21 @@
         </table>
       </div>
 
+      <h2 id="commas">Where the commas go</h2>
+      <p>
+        In Nepal and India, the last three digits are grouped together and every group after that has
+        two digits: 12,34,567. The international way groups every three digits: 1,234,567. It is the
+        same number, read as &ldquo;twelve lakh thirty-four thousand five hundred sixty-seven&rdquo; or
+        &ldquo;one million two hundred thirty-four thousand five hundred sixty-seven&rdquo;. Banks in
+        Nepal usually expect the lakh and crore form on cheques and forms.
+      </p>
+      <h2 id="paisa">Writing paisa</h2>
+      <p>
+        For an amount with paisa, write the rupees first and the paisa after, then end with
+        &ldquo;Only&rdquo;. Rs. 1,250.75 becomes &ldquo;Rupees One Thousand Two Hundred Fifty and
+        Seventy-Five Paisa Only&rdquo;. In figures, always give the paisa two digits: write 1,250.05,
+        not 1,250.5, when you mean five paisa.
+      </p>
       <h2 id="faq">Common questions</h2>
       <p>
         <strong>How many zeros are in 1 lakh and 1 crore?</strong> One lakh has 5 zeros (1,00,000) and
@@ -320,6 +346,8 @@
           <li><a href="#how-to-use">How to use it</a></li>
           <li><a href="#cheque">Writing an amount on a cheque</a></li>
           <li><a href="#names">Lakh and crore, million and billion</a></li>
+          <li><a href="#commas">Where the commas go</a></li>
+          <li><a href="#paisa">Writing paisa</a></li>
           <li><a href="#faq">Common questions</a></li>
         </ol>
       </nav>
@@ -348,7 +376,7 @@
       <li class="cat-converters"><a class="hub-feature cat-converters" href="/tools/nepali-typing/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v11H3zM7 11h.01M11 11h.01M15 11h.01M8 15h8"/></svg></span><strong>Nepali Typing</strong><span class="hub-feature__desc">Type in English, get Nepali</span><span class="hub-feature__line">Type namaste, get नमस्ते</span></a></li>
     </ul>
     <div class="ad-spot" data-spot="page-end" hidden></div>
-    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-16">16 December 2026</time>.</p>
+    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-21">21 December 2026</time>.</p>
   </main>
 
   <footer class="footer">
@@ -364,8 +392,8 @@
     <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
   </footer>
 
-  <script src="/js/main.js?v=12b26f50" defer></script>
-  <script src="/js/tools/number-words.js?v=12b26f50" defer></script>
+  <script src="/js/main.js?v=a733396c" defer></script>
+  <script src="/js/tools/number-words.js?v=a733396c" defer></script>
 </body>
 
 </html>

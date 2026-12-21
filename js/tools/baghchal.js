@@ -161,8 +161,9 @@
 
   var results = UI.results($("bc-results"), { key: "bc-results", draws: false, col: "Moves" });
 
-  function mode() { return $("bc-mode").value; }               // goat, tiger or two
-  function level() { return +$("bc-level").value; }
+  function pick(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ""; }
+  function mode() { return pick("bc-mode") || "goat"; }        // goat, tiger or two
+  function level() { return +(pick("bc-level") || 1); }
   function computerSide() { return mode() === "goat" ? TIGER : mode() === "tiger" ? GOAT : 0; }
 
   // Turn timers: a person who runs out of time gets an easy move made for them;
@@ -176,10 +177,10 @@
     var m = mode(), mine = m === "tiger" ? TIGER : GOAT, other = mine === GOAT ? TIGER : GOAT;
     side = {};
     side[mine] = { name: "Player 1", type: "human", seat: 0, color: SIDE[mine].color, piece: mine };
-    side[other] = { name: m === "two" ? "Player 2" : "Computer 1", type: m === "two" ? "human" : "cpu", seat: 1, color: SIDE[other].color, piece: other };
+    side[other] = { name: m === "two" ? "Player 2" : "Bot 1", type: m === "two" ? "human" : "cpu", seat: 1, color: SIDE[other].color, piece: other };
     side.order = [mine, other];
     results.players([side[mine], side[other]]);
-    $("bc-level").disabled = m === "two";
+    $("bc-level-opt").hidden = m === "two";
   }
 
   function who(piece) { return side[piece].name + " (" + SIDE[piece].word + ")"; }
@@ -257,7 +258,7 @@
         (targets[i] ? (jumps[i] ? ", jump here to take a goat" : ", can move here") : ""));
     });
     $("bc-left").textContent = GOATS - state.placed;
-    $("bc-taken").textContent = state.taken + " of " + WIN_TAKEN;
+    $("bc-taken").textContent = state.taken + "/" + WIN_TAKEN;
     // How many moves the tigers have: the goats try to bring this to zero.
     var t = copy(state);
     t.turn = TIGER;
@@ -265,18 +266,18 @@
     $("bc-undo").disabled = !history.length || busy || !!w;
     renderPlayers(w);
 
-    var msg, cls = "", turnName = who(state.turn);
+    var msg, cls = "", turnName = solo() ? "Your turn" : side[state.turn].name;
     if (w) {
-      msg = side[w].name + " wins! " + (w === GOAT ? "The tigers are trapped." : state.taken >= WIN_TAKEN ? "Five goats taken." : "The goats cannot move.");
+      msg = side[w].name + " wins! " + (w === GOAT ? "Tigers trapped." : state.taken >= WIN_TAKEN ? "5 goats taken." : "Goats stuck.");
       cls = side[w].type === "cpu" ? "is-lost" : "is-over";
     } else if (busy) { msg = side[state.turn].name + " is thinking…"; cls = "is-thinking"; }
     else if (placing) msg = turnName + ": place a goat";
-    else if (picked >= 0) msg = turnName + ": tap a green dot";
+    else if (picked >= 0) msg = turnName + ": pick a green dot";
     else msg = turnName + ": move a " + SIDE[state.turn].one;
     if (note && !w) msg = note + " " + msg;
     var st = $("bc-status");
     st.textContent = msg;
-    st.className = "g-status bc-status " + cls;
+    st.className = "g-bar__status g-status bc-status " + cls;
     boardEl.classList.toggle("is-over", !!w);
     boardEl.classList.toggle("is-waiting", busy);
   }
@@ -339,7 +340,7 @@
       var m = bestMove(state, 0);
       if (!m) return;
       picked = -1;
-      note = "Time up: auto move for " + name + "." + (gone ? " " + name + " is away." : "");
+      note = "Time up: auto move." + (gone ? " " + name + " is away." : "");
       go(m, true);
     });
   }
@@ -399,14 +400,25 @@
 
   $("bc-new").addEventListener("click", function () {
     if (!inProgress()) { newGame(); return; }
-    UI.ask($("bc-actions"), "Start a new game? This one will not count.", "Yes, new game", newGame);
+    UI.ask($("bc-bar"), "Start a new game? This one will not count.", "Yes, new game", newGame);
   });
-  var lastMode = mode();
-  $("bc-mode").addEventListener("change", function () {
-    var go2 = function () { lastMode = mode(); newGame(); };
-    if (!inProgress()) { go2(); return; }
-    UI.ask($("bc-actions"), "Change players? This game will not count.", "Yes, change", go2, function () { $("bc-mode").value = lastMode; });
-  });
+
+  // The starting position under the setup: no turn starts, no timer, no sound.
+  function preview() {
+    clearTimeout(timer);
+    clock.stop();
+    note = "";
+    busy = false;
+    state = start();
+    history = [];
+    picked = -1;
+    last = null;
+    players();
+    render();
+  }
+
+  // Players only change in the setup, so the preview follows the choice.
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="bc-mode"]'), function (r) { r.addEventListener("change", preview); });
   $("bc-undo").addEventListener("click", function () {
     if (!history.length || busy || winner(state)) return;
     // Against the computer, take back its move too.
@@ -421,5 +433,11 @@
     nextTurn();
   });
   clock.picker($("bc-speed"));
-  newGame();
+
+  window.GameStage.init($("baghchal"), {
+    start: newGame,
+    exit: function () { clearTimeout(timer); clock.stop(); busy = false; UI.endTurn(); },
+    busy: inProgress,
+    preview: preview
+  });
 })();

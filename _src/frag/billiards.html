@@ -3,65 +3,72 @@
     </div>
     <p class="doc__intro">
       No pockets, three balls: hit both of the other balls with your own, after three cushions. Play
-      3-cushion billiards against the computer on easy, medium or hard, or with a friend on one device.
-      A free game, where touching both balls is enough, is there for an easier start.
+      3-cushion billiards against a bot on easy, medium or hard, or with a friend on one device.
+      The easier rules, where touching both balls is enough, are there for a gentler start.
     </p>
 
     <form class="tool cue cue--carom" id="cue-game" novalidate onsubmit="return false">
-      <div class="cue-setup">
-        <fieldset class="cue-seats">
-          <legend>Who plays?</legend>
-          <div class="cue-seat">
-            <label class="cue-seat__label" for="cue-seat-0">Seat 1</label>
-            <select id="cue-seat-0">
-              <option value="human" selected>Player</option>
-              <option value="cpu">Computer</option>
-            </select>
-            <span class="cue-seat__name"></span>
+      <div class="g-setup cue-setup" data-stage-part="setup">
+        <div class="g-opt g-opt--wide">
+          <span class="g-opt__label">Who plays?</span>
+          <div class="g-seats">
+            <div class="g-seat" id="cue-seat-0">
+              <div class="g-seat__who"><span class="cue-seat__av"></span><strong class="cue-seat__name">Player 1</strong><small>White ball</small></div>
+              <div class="g-choices g-choices--sm" role="radiogroup" aria-label="Seat 1">
+                <label class="g-choice"><input type="radio" name="cue-seat-0" value="human" checked><span>Person</span></label>
+                <label class="g-choice"><input type="radio" name="cue-seat-0" value="cpu"><span>Bot</span></label>
+              </div>
+            </div>
+            <div class="g-seat" id="cue-seat-1">
+              <div class="g-seat__who"><span class="cue-seat__av"></span><strong class="cue-seat__name">Bot 1</strong><small>Yellow ball</small></div>
+              <div class="g-choices g-choices--sm" role="radiogroup" aria-label="Seat 2">
+                <label class="g-choice"><input type="radio" name="cue-seat-1" value="human"><span>Person</span></label>
+                <label class="g-choice"><input type="radio" name="cue-seat-1" value="cpu" checked><span>Bot</span></label>
+              </div>
+            </div>
           </div>
-          <div class="cue-seat">
-            <label class="cue-seat__label" for="cue-seat-1">Seat 2</label>
-            <select id="cue-seat-1">
-              <option value="human">Player</option>
-              <option value="cpu" selected>Computer</option>
-            </select>
-            <span class="cue-seat__name"></span>
-          </div>
-        </fieldset>
-        <div class="field">
-          <label for="cue-level">Level</label>
-          <select id="cue-level">
-            <option value="0">Easy</option>
-            <option value="1" selected>Medium</option>
-            <option value="2">Hard</option>
-          </select>
+          <span class="g-opt__help">Pick Person for each friend playing on this device, or Bot for a computer player.</span>
         </div>
-        <div class="field">
-          <label for="cue-opt">Game</label>
-          <select id="cue-opt">
-            <option value="three-5">3-cushion, first to 5</option>
-            <option value="three-10" selected>3-cushion, first to 10</option>
-            <option value="three-15">3-cushion, first to 15</option>
-            <option value="free-5">Free game, first to 5</option>
-            <option value="free-10">Free game, first to 10</option>
-            <option value="free-15">Free game, first to 15</option>
-          </select>
+        <div class="g-opt" id="cue-level-opt">
+          <span class="g-opt__label" id="cue-level-label">How good is the bot?</span>
+          <div class="g-choices" role="radiogroup" aria-labelledby="cue-level-label">
+            <label class="g-choice"><input type="radio" name="cue-level" value="0"><span>Easy<small>Misses often</small></span></label>
+            <label class="g-choice"><input type="radio" name="cue-level" value="1" checked><span>Medium<small>A fair game</small></span></label>
+            <label class="g-choice"><input type="radio" name="cue-level" value="2"><span>Hard<small>Rarely misses</small></span></label>
+          </div>
+        </div>
+        <div class="g-opt cue-pair">
+          <span class="g-opt__label" id="cue-mode-label">Which rules?</span>
+          <div class="g-choices" role="radiogroup" aria-labelledby="cue-mode-label">
+            <label class="g-choice"><input type="radio" name="cue-mode" value="free"><span>Easier<small>Hit both other balls to score</small></span></label>
+            <label class="g-choice"><input type="radio" name="cue-mode" value="three" checked><span>3-cushion<small>Also touch the table edge 3 times first</small></span></label>
+          </div>
+        </div>
+        <div class="g-opt">
+          <span class="g-opt__label" id="cue-opt-label">Points to win</span>
+          <div class="g-choices" role="radiogroup" aria-labelledby="cue-opt-label">
+            <label class="g-choice"><input type="radio" name="cue-opt" value="5"><span>5<small>Quick</small></span></label>
+            <label class="g-choice"><input type="radio" name="cue-opt" value="10" checked><span>10<small>Normal</small></span></label>
+            <label class="g-choice"><input type="radio" name="cue-opt" value="15"><span>15<small>Long</small></span></label>
+          </div>
         </div>
         <div class="cue-timer" id="cue-timer"></div>
+        <button class="btn g-start" type="button" data-stage-start>Start game</button>
       </div>
 
-      <div class="cue-play" id="cue-play" data-fs-root data-fs-landscape>
-        <div class="cue-bar">
-          <div class="g-players cue-players" id="cue-players"></div>
-          <div class="g-actions cue-actions">
-            <button class="btn btn--sm" type="button" id="cue-new">New game</button>
-            <button type="button" class="btn btn--sm btn--ghost" data-sfx-toggle aria-pressed="true">🔊</button>
-            <button type="button" class="btn btn--sm btn--ghost" data-vibrate-toggle aria-pressed="true">📳</button>
-            <button type="button" class="btn btn--sm btn--ghost" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+      <div class="cue-play" id="cue-play" data-stage-part="play" data-fs-root data-fs-landscape>
+        <div class="g-bar cue-bar" id="cue-bar" data-stage-bar>
+          <p class="g-bar__status cue-status" id="cue-status" role="status" aria-live="polite"></p>
+          <div class="g-bar__actions">
+            <button class="btn btn--sm btn--ghost g-icon" type="button" id="cue-new" aria-label="New game" title="New game">↻</button>
+            <button type="button" class="btn btn--sm btn--ghost g-icon" data-sfx-toggle aria-pressed="true">🔊</button>
+            <button type="button" class="btn btn--sm btn--ghost g-icon" data-vibrate-toggle aria-pressed="true">📳</button>
+            <button type="button" class="btn btn--sm btn--ghost g-icon" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+            <button type="button" class="btn btn--sm btn--ghost g-exit" data-stage-exit>End game</button>
           </div>
         </div>
+        <div class="g-players cue-players" id="cue-players"></div>
         <p class="cue-extra" id="cue-extra"></p>
-        <p class="g-status cue-status" id="cue-status" role="status" aria-live="polite"></p>
         <div class="cue-main">
           <div class="cue-stage" id="cue-stage">
             <canvas class="cue-canvas" id="cue-canvas" tabindex="0" role="application"
@@ -92,7 +99,7 @@
 
     <h2 id="how-to-play">How to play</h2>
     <ul>
-      <li>Make each seat a player or the computer. Friends take turns on the same device. The player's chip shows which ball is theirs.</li>
+      <li>Choose Person or Bot for each seat: play a bot, play a friend on the same device, or watch two bots play. The player's chip shows which ball is theirs.</li>
       <li><strong>Aim:</strong> drag anywhere on the table and the cue turns around the cue ball.
         Drag far from the ball for fine control, or tap a ball to aim straight at it.</li>
       <li><strong>Shoot:</strong> pull the power bar beside the table down and let go. You can also
@@ -108,7 +115,7 @@
 
     <h2 id="rules">Rules</h2>
     <ul>
-      <li><strong>The balls:</strong> seat 1 always plays the white ball and seat 2 the yellow. The red
+      <li><strong>The balls:</strong> the first player always plays the white ball and the second the yellow. The red
         belongs to nobody. Your own ball is the only one you strike.</li>
       <li><strong>Scoring a point:</strong> your ball must touch both other balls, and touch the
         cushions at least three times before it touches the second ball. Cushions before the first
@@ -139,7 +146,7 @@
       table: your ball probably touched the second ball before its third cushion.
     </p>
     <p>
-      <strong>How strong is the computer?</strong> It tries shots all round its ball on a copy of the
+      <strong>How strong is the bot?</strong> It tries shots all round its ball on a copy of the
       table. Easy tries only a few and often misses. Hard tries many more and with less error, so it
       finds points much more often.
     </p>

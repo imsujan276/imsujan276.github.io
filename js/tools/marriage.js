@@ -694,12 +694,13 @@
   });
   var g = null;                                // the session
   var st = null;                               // the round (engine state)
+  var live = false;                            // the game screen is shown and playing
   var sortBy = "suit";
   try { sortBy = localStorage.getItem("mr-sort") === "rank" ? "rank" : "suit"; } catch (e) { sortBy = "suit"; }
 
   var TT = window.Sfx && window.Sfx.timer ? window.Sfx.timer : null;
   var TURN = 30;                               // seconds per turn, draw and discard together (Normal speed)
-  if (TT) TT.picker($("mr-speed"), function () { if (g && g.id && !$("mr-game").hidden) arm(); });
+  if (TT) TT.picker($("mr-speed"), function () { if (g && g.id && live) arm(); });
 
   function later(fn, ms) {
     var id = g.id;
@@ -728,11 +729,8 @@
       viewer: humans.length ? humans[0] : 0, shown: humans.length <= 1,
       step: 0, tok: 0, strikes: types.map(function () { return 0; }), away: types.map(function () { return false; }), bars: [], tnote: ""
     };
-    $("mr-setup").hidden = true;
-    $("mr-game").hidden = false;
     $("mr-results").hidden = false;
     startRound();
-    $("marriage").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function startRound() {
@@ -878,7 +876,7 @@
   }
 
   document.addEventListener("visibilitychange", function () {
-    if (!TT || !g || !g.id || $("mr-game").hidden) return;
+    if (!TT || !g || !g.id || !live) return;
     if (document.hidden) stopClock(); else arm();
   });
 
@@ -1243,8 +1241,10 @@
     tools(mine);
     help(mine);
 
-    var who = st.phase === "over" ? "Round over." : human(st.turn) ? g.names[st.turn] + "'s turn." : g.names[st.turn] + " is playing…";
-    var tail = g.note.indexOf(g.names[st.turn] + " ") === 0 ? "" : human(st.turn) ? " " + g.names[st.turn] + "'s turn." : " " + g.names[st.turn] + " is playing…";
+    // One short line: the last move, else whose turn it is (the seat glows too).
+    var mineTurn = human(st.turn) ? (g.humans.length > 1 ? g.names[st.turn] + "'s turn." : "Your turn.") : g.names[st.turn] + " is playing…";
+    var who = st.phase === "over" ? "Round over." : mineTurn;
+    var tail = g.note.indexOf(g.names[st.turn] + " ") === 0 || !human(st.turn) ? "" : " " + mineTurn;
     $("mr-status").textContent = (g.tnote && st.phase !== "over" ? g.tnote + " " : "") + (g.note && st.phase !== "over" ? g.note + tail : who);
     $("mr-round").textContent = "Round " + g.round;
     scores();
@@ -1536,7 +1536,6 @@
     sc.scrollTop = sc.scrollHeight;
   }
 
-  $("mr-start").addEventListener("click", function () { dropBars(); newGame(); });
   $("mr-next").addEventListener("click", startRound);
   $("mr-deck").addEventListener("click", takeDeck);
   $("mr-discard").addEventListener("click", takePile);
@@ -1553,20 +1552,17 @@
     C.sfx("tap");
     render();
   });
-  $("mr-new").addEventListener("click", function () {
-    var playing = !!(g && st && st.phase !== "over" && st.turnNo > 0);
-    var go = function () {
+  window.GameStage.init($("marriage"), {
+    start: function () { live = true; dropBars(); newGame(); },
+    exit: function () {
+      live = false;
       if (g) g.id = 0;                    // stops the computer players
       stopClock();
       dropBars();
       buzzEnd();
-      $("mr-game").hidden = true;
-      $("mr-setup").hidden = false;
-      var cover = document.querySelector("#mr-game .pass");
-      if (cover) cover.remove();
-    };
-    if (window.Sfx && window.Sfx.askThen) window.Sfx.askThen(playing, "Leave this game and start a new one?", go);
-    else if (!playing || window.confirm("Leave this game and start a new one?")) go();
+      C.leave($("mr-game"));
+    },
+    busy: function () { return !!(g && g.id); }
   });
-  window.addEventListener("resize", function () { if (g && st && !$("mr-game").hidden) render(); });
+  window.addEventListener("resize", function () { if (g && st && live) render(); });
 })();

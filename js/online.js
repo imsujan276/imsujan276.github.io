@@ -115,7 +115,7 @@
     var p = 0, c = 0;
     return list.slice().sort(function (a, b) { return a.seat - b.seat; }).map(function (s) {
       return { seat: s.seat, type: s.type, online: s.type === "cpu" ? true : !!s.online, left: !!s.left,
-        name: s.type === "cpu" ? "Computer " + (++c) : "Player " + (++p) };
+        name: s.type === "cpu" ? "Bot " + (++c) : "Player " + (++p) };
     });
   }
 
@@ -388,7 +388,7 @@
     o = o || {};
     var labels = o.labels || {}, lines = o.lines || {};
     var modes = [
-      { id: "cpu", title: labels.cpu || "Computer", line: lines.cpu || "Play against the computer." },
+      { id: "cpu", title: labels.cpu || "Bots", line: lines.cpu || "Play against bots." },
       { id: "local", title: labels.local || "Friends on this device", line: lines.local || "Take turns on one phone or computer." },
       { id: "online", title: labels.online || "Online", line: lines.online || "Friends join from their own phones with a room code." }
     ].filter(function (m) { return (m.id !== "cpu" || o.allowCpu !== false) && (m.id !== "online" || enabled()); });
@@ -477,7 +477,7 @@
     function otherWays(box, waitingText) {
       var row = el("div", "ol-ways");
       if (o.onComputer) {
-        var cpu = el("button", "btn btn--sm", "Play the computer");
+        var cpu = el("button", "btn btn--sm", "Play the bots");
         cpu.type = "button";
         cpu.addEventListener("click", function () { stopHunt(); o.onComputer(); });
         row.appendChild(cpu);
@@ -753,7 +753,7 @@
           }
         } else {
           li.appendChild(avatar(cpuFill ? "cpu" : "human", i));
-          li.appendChild(el("span", "ol-seat__name", cpuFill ? "Computer" : "Waiting for a player…"));
+          li.appendChild(el("span", "ol-seat__name", cpuFill ? "Bot" : "Waiting for a player…"));
         }
         list.appendChild(li);
       }
@@ -766,7 +766,7 @@
         box2.checked = cpuFill;
         box2.addEventListener("change", function () { cpuFill = box2.checked; showRoom(); });
         lab.appendChild(box2);
-        lab.appendChild(document.createTextNode(" Fill empty seats with computers"));
+        lab.appendChild(document.createTextNode(" Fill empty seats with bots"));
         wrap.appendChild(lab);
       }
       if (r.isHost && o.options) {

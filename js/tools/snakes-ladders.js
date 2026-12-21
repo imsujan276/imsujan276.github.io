@@ -126,14 +126,14 @@
     var box = $("sl-seats");
     types.forEach(function (t, i) {
       var row = document.createElement("div");
-      row.className = "sl-seat";
-      row.innerHTML = '<span class="sl-seat__who"></span><span class="sl-seat__opts" role="radiogroup"></span>';
+      row.className = "g-seat";
+      row.innerHTML = '<div class="g-seat__who"></div><div class="g-choices g-choices--sm" role="radiogroup"></div>';
       row.lastChild.setAttribute("aria-label", "Seat " + (i + 1));
-      var opts = [["human", "Player"], ["cpu", "Computer"]];
-      if (i >= 2) opts.push(["off", "Empty"]);
+      var opts = [["human", "Person"], ["cpu", "Bot"]];
+      if (i >= 2) opts.push(["off", "Nobody"]);
       opts.forEach(function (o) {
         var l = document.createElement("label");
-        l.className = "sl-seat__opt";
+        l.className = "g-choice";
         l.innerHTML = '<input type="radio"><span></span>';
         l.firstChild.name = "sl-seat-" + i;
         l.firstChild.value = o[0];
@@ -152,29 +152,25 @@
       Array.prototype.forEach.call(row.querySelectorAll("input"), function (inp) { inp.checked = inp.value === types[i]; });
       var whoEl = row.firstChild;
       whoEl.textContent = "";
-      if (types[i] === "off") whoEl.appendChild(document.createTextNode("Seat " + (i + 1)));
+      var name = document.createElement("strong"), seat = document.createElement("small");
+      seat.textContent = "Seat " + (i + 1);
+      if (types[i] === "off") name.textContent = "Empty";
       else {
         whoEl.appendChild(UI.avatar(types[i], i, COLORS[i]));
-        whoEl.appendChild(document.createTextNode(nms[k++]));
+        name.textContent = nms[k++];
       }
+      whoEl.appendChild(name);
+      whoEl.appendChild(seat);
       row.classList.toggle("is-off", types[i] === "off");
     });
   }
 
+  // Seats only change in the setup, so the preview follows the choice.
   function changeSeat(i, t) {
-    var before = types.slice();
     types[i] = t;
-    var apply = function () {
-      try { localStorage.setItem(KEY, JSON.stringify(types)); } catch (e) { /* private mode */ }
-      syncSeats();
-      setup();
-    };
-    if (!inProgress()) { apply(); return; }
+    try { localStorage.setItem(KEY, JSON.stringify(types)); } catch (e) { /* private mode */ }
     syncSeats();
-    UI.ask($("sl-actions"), "Start a new game with these players?", "Yes, new game", apply, function () {
-      types = before;
-      syncSeats();
-    });
+    preview();
   }
 
   /* --- The game ------------------------------------------------------------------- */
@@ -192,7 +188,8 @@
   // "Time up" in front of the status while a timed-out roll plays out.
   function tag() { return auto ? "Time up: auto roll. " : ""; }
 
-  function setup() {
+  // Players and counters back at the start, with nothing running.
+  function reset() {
     gen++;
     clock.reset();
     auto = false;
@@ -219,9 +216,20 @@
     $("sl-log").textContent = "";
     UI.endTurn();
     die(0);
+  }
+
+  function setup() {
+    reset();
     render();
     UI.sfx("start");
     next();
+  }
+
+  // The board under the setup: counters at the start, no turn, timer or sound.
+  function preview() {
+    reset();
+    clock.stop();
+    render();
   }
 
   function inProgress() { return !over && players.some(function (p) { return p.rolls > 0; }); }
@@ -279,9 +287,10 @@
     btn.disabled = !over && (busy || bot);
     if (over) return;
     if (busy) return;
-    st.className = "g-status sl-status" + (bot ? " is-thinking" : "");
-    if (again) st.textContent = bot ? me.name + " rolled a 6 and goes again…" : me.name + ": a 6! Roll again";
-    else st.textContent = bot ? me.name + " is rolling…" : me.name + ": your turn";
+    st.className = "g-bar__status g-status sl-status" + (bot ? " is-thinking" : "");
+    var mine = solo() ? "Your" : me.name + "'s";
+    if (again) st.textContent = bot ? me.name + " rolled a 6: again…" : "A 6! " + mine + " turn again";
+    else st.textContent = bot ? me.name + " is rolling…" : mine + " turn";
   }
 
   function log(text) {
@@ -322,7 +331,7 @@
       die(n);
       p.rolls++;
       var m = move(p.pos, n), st = $("sl-status");
-      st.className = "g-status sl-status";
+      st.className = "g-bar__status g-status sl-status";
       st.textContent = tag() + p.name + " rolled " + n;
       if (m.stuck) {
         log(p.name + " rolled " + n + ": needs " + (100 - p.pos) + " to finish" + (auto ? " (time up)" : ""));
@@ -375,7 +384,7 @@
       UI.result(p.cpu && humans ? "lose" : "win", boardEl);
       var st = $("sl-status");
       st.textContent = p.name + " wins!";
-      st.className = "g-status sl-status " + (p.cpu && humans ? "is-lost" : "is-over");
+      st.className = "g-bar__status g-status sl-status " + (p.cpu && humans ? "is-lost" : "is-over");
       return;
     }
     if (n !== 6) {
@@ -401,7 +410,7 @@
     clock.person(p.seat, p.name, TURN_SECONDS, solo(), function (gone) {
       if (id !== turnId || busy || over) return;
       auto = true;
-      if (gone) log(p.name + " is away: the computer rolls for them");
+      if (gone) log(p.name + " is away: a bot rolls for them");
       roll();
     });
   }
@@ -421,9 +430,15 @@
   });
   $("sl-new").addEventListener("click", function () {
     if (!inProgress()) { setup(); return; }
-    UI.ask($("sl-actions"), "Start a new game? This one will not count.", "Yes, new game", setup);
+    UI.ask($("sl-bar"), "Start a new game? This one will not count.", "Yes, new game", setup);
   });
   clock.picker($("sl-speed"));
   syncSeats();
-  setup();
+
+  window.GameStage.init($("snakes-ladders"), {
+    start: setup,
+    exit: function () { gen++; turnId++; clock.stop(); busy = false; over = true; UI.endTurn(); },
+    busy: inProgress,
+    preview: preview
+  });
 })();

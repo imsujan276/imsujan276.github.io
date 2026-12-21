@@ -294,9 +294,10 @@
     max: 6, min: 2, start: ["human", "cpu", "cpu", "cpu", "off", "off"], storageKey: "dh-seats"
   });
   var g = null;
+  var live = false;                               // the game screen is shown and playing
   var TT = window.Sfx && window.Sfx.timer ? window.Sfx.timer : null;
   var TURN = 25;                                  // seconds per turn, throw and pick together (Normal speed)
-  if (TT) TT.picker($("dh-speed"), function () { if (g && g.id && !$("dh-game").hidden) arm(); });
+  if (TT) TT.picker($("dh-speed"), function () { if (g && g.id && live) arm(); });
 
   function later(fn, ms) {
     var id = g.id;
@@ -328,12 +329,9 @@
       history: [], round: 0, first: rand(types.length), viewer: humans.length ? humans[0] : 0, shown: humans.length <= 1,
       step: 0, tok: 0, strikes: types.map(function () { return 0; }), away: types.map(function () { return false; }), bars: [], note: ""
     };
-    $("dh-setup").hidden = true;
-    $("dh-game").hidden = false;
     $("dh-results").hidden = false;
     $("dh-layer").textContent = "";
     startRound();
-    $("dhumbal").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function startRound() {
@@ -478,7 +476,7 @@
   }
 
   document.addEventListener("visibilitychange", function () {
-    if (!TT || !g || !g.id || $("dh-game").hidden) return;
+    if (!TT || !g || !g.id || !live) return;
     if (document.hidden) stopClock(); else arm();
   });
 
@@ -939,9 +937,10 @@
     // Status.
     var msg = "", who = g.names[st.turn];
     if (g.phase === "play") {
-      if (mine() && !st.pending) msg = sel.length && !kd ? "Not valid: throw one card, a set or a run of 3+."
-        : sel.length ? who + ": tap Throw, or change your cards." : who + ": select cards to throw" + (canShow(st, me) ? ", or call Show." : ".");
-      else if (mine()) msg = who + ": pick up a card from the deck or from " + (st.last.who < 0 ? "the first card." : g.names[st.last.who] + "'s throw.");
+      var you = g.humans.length > 1 ? who + ": " : "";
+      if (mine() && !st.pending) msg = sel.length && !kd ? "Throw one card, a set or a run of 3+."
+        : sel.length ? you + "Tap Throw." : you + "Pick cards to throw" + (canShow(st, me) ? " or Show." : ".");
+      else if (mine()) msg = you + "Pick up from the deck or the last throw.";
       else if (human(st.turn)) msg = "Waiting for " + who + "…";
       else msg = g.msg || who + " is playing…";
     } else msg = g.msg;
@@ -999,7 +998,6 @@
     sc.scrollTop = sc.scrollHeight;
   }
 
-  $("dh-start").addEventListener("click", function () { dropBars(); newGame(); });
   $("dh-throw").addEventListener("click", throwSel);
   $("dh-show").addEventListener("click", function () { if (mine() && canShow(g.st, g.viewer)) call(g.viewer); });
   $("dh-deck").addEventListener("click", function () { humanPick(null); });
@@ -1008,20 +1006,16 @@
     if (!g || g.phase !== "done") return;
     if (g.over) { dropBars(); newGame(); } else startRound();
   });
-  $("dh-new").addEventListener("click", function () {
-    var playing = !!(g && g.id && !g.over && (g.round > 1 || g.st.turns > 0));
-    var go = function () {
+  window.GameStage.init($("dhumbal"), {
+    start: function () { live = true; dropBars(); newGame(); },
+    exit: function () {
+      live = false;
       if (g) g.id = 0;                    // stops the computer players
       stopClock();
       dropBars();
-      if (window.Sfx && window.Sfx.endTurn) window.Sfx.endTurn();
-      $("dh-game").hidden = true;
-      $("dh-setup").hidden = false;
-      var cover = document.querySelector("#dh-game .pass");
-      if (cover) cover.remove();
-    };
-    if (window.Sfx && window.Sfx.askThen) window.Sfx.askThen(playing, "Leave this game and start a new one?", go);
-    else if (!playing || window.confirm("Leave this game and start a new one?")) go();
+      C.leave($("dh-game"));
+    },
+    busy: function () { return !!(g && g.id && !g.over); }
   });
-  window.addEventListener("resize", function () { if (g && g.id && !$("dh-game").hidden) render(true); });
+  window.addEventListener("resize", function () { if (g && g.id && live) render(true); });
 })();

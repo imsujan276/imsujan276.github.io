@@ -144,19 +144,25 @@
     return n + " to shoot the " + c + (st.mode === "free" ? ": touch both other balls." : ": touch both balls, with 3 cushions before the second.");
   }
 
+  // One short line for the game bar: whose shot, the cue ball and the rule.
+  function short(st, names) {
+    var n = names[st.turn], c = NAME[cueOf(st)];
+    if (st.isBreak) return n + " to break · " + c;
+    return n + " · " + c + (st.mode === "free" ? " · both balls" : " · 3 cushions");
+  }
+
   var rules = {
     id: "billiards", unit: "Game", kind: "carom", table: T, look: look,
     newRack: newRack, targets: targets, apply: apply, score: score, cands: cands, judge: judge,
     simOpts: function (c) { c.cueIdx = c.cueIdx == null ? 0 : c.cueIdx; return simOpts(c); },
-    cueOf: cueOf, players: players, status: status,
+    cueOf: cueOf, players: players, status: status, short: short,
     extra: function (st) { return "Innings " + Math.max(st.innings[0], st.innings[1]) + " · Run " + st.run + (st.best[0] || st.best[1] ? " · Best run " + Math.max(st.best[0], st.best[1]) : ""); },
     isOn: function () { return true; },
     aimAt: function (st) { return st.isBreak ? 2 : null; },
     detail: function (st) { return st.scores[0] + "-" + st.scores[1]; },
     race: function () { return 1; },
     sims: [40, 140, 320],
-    col: "Score",
-    help: "Drag on the table to aim. Pull the power bar down and let go to shoot."
+    col: "Score"
   };
 
   if (typeof module !== "undefined") { module.exports = rules; return; }

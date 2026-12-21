@@ -26,15 +26,17 @@
 
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/logo192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="/logo192.png">
   <link rel="manifest" href="/manifest.json">
 
   <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/global.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/page.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/tools.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/games/chess.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/online.css?v=12b26f50">
+  <link rel="stylesheet" href="/css/global.css?v=a733396c">
+  <link rel="stylesheet" href="/css/page.css?v=a733396c">
+  <link rel="stylesheet" href="/css/tools.css?v=a733396c">
+  <link rel="stylesheet" href="/css/games/stage.css?v=a733396c">
+  <link rel="stylesheet" href="/css/games/chess.css?v=a733396c">
+  <link rel="stylesheet" href="/css/online.css?v=a733396c">
 
   <script>
     (function () {
@@ -50,9 +52,6 @@
   </script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-9000154121468885">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9000154121468885"
-    crossorigin="anonymous"></script>
-
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4YWZT8ERH"></script>
   <script>
@@ -73,7 +72,7 @@
         "name": "Chess Online - Play the Computer or a Friend Free",
         "description": "Play chess free against the computer on easy, medium or hard, with a friend on one device, or online with a friend on another phone. Chess clock included.",
         "inLanguage": "en",
-        "dateModified": "2026-12-16",
+        "dateModified": "2026-12-21",
         "isPartOf": {
           "@id": "https://sujangainju.com.np/#website"
         },
@@ -104,10 +103,20 @@
         "url": "https://sujangainju.com.np/me/",
         "jobTitle": "Senior Software Engineer",
         "image": "https://sujangainju.com.np/assets/profile.png",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Nerd Platoon Pvt. Ltd."
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bhaktapur",
+          "addressCountry": "NP"
+        },
         "sameAs": [
           "https://github.com/imsujan276",
           "https://www.linkedin.com/in/sujan-gainju-415147114",
-          "https://pub.dev/publishers/sujangainju.com.np/packages"
+          "https://pub.dev/publishers/sujangainju.com.np/packages",
+          "https://play.google.com/store/apps/dev?id=6505221814874321222"
         ]
       },
       {
@@ -155,7 +164,7 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How strong is the computer?",
+            "name": "How strong is the bot?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Easy makes mistakes on purpose and suits beginners. Medium plays sensibly but can be caught by a trap. Hard looks several moves ahead and gives most club players a real game."
@@ -182,7 +191,7 @@
             "name": "Why does online play sometimes say it has reached today's limit?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Online rooms run on a free service with a daily limit. When it is used up, you can still play the computer or a friend on one device, and online play opens again after 00:00 UTC."
+              "text": "Online rooms run on a free service with a daily limit. When it is used up, you can still play the bot or a friend on one device, and online play opens again after 00:00 UTC."
             }
           },
           {
@@ -228,52 +237,68 @@
       <h1>Chess</h1>
     </div>
     <p class="doc__intro">
-      Play chess free in your browser. Take on the computer at easy, medium or hard, play a
+      Play chess free in your browser. Take on a chess bot at easy, medium or hard, play a
       friend on the same device, or play online with a friend on another phone. Every rule is
       built in, from castling to en passant.
     </p>
-    <div class="ad-spot" data-spot="below-intro" hidden></div>
 
     <form class="tool chess" id="chess" novalidate onsubmit="return false">
-      <div class="chess-modes" id="ch-modes"></div>
-      <div class="field-row chess-setup" id="ch-setup">
-        <div class="field" id="ch-level-field">
-          <label for="ch-level">Computer level</label>
-          <select id="ch-level">
-            <option value="0">Easy</option>
-            <option value="1" selected>Medium</option>
-            <option value="2">Hard</option>
-          </select>
+      <div class="g-setup chess-setup-box" data-stage-part="setup">
+        <div class="g-opt g-opt--wide">
+          <span class="g-opt__label">How do you want to play?</span>
+          <div class="chess-modes" id="ch-modes"></div>
         </div>
-        <div class="field">
-          <label for="ch-colour">Player 1 plays</label>
-          <select id="ch-colour">
-            <option value="w" selected>White</option>
-            <option value="b">Black</option>
-            <option value="r">Random colour</option>
-          </select>
+        <div class="g-opt" id="ch-level-opt">
+          <span class="g-opt__label" id="ch-level-label">How good is the bot?</span>
+          <div class="g-choices" role="radiogroup" aria-labelledby="ch-level-label">
+            <label class="g-choice"><input type="radio" name="ch-level" value="0"><span>Easy<small>Good for beginners</small></span></label>
+            <label class="g-choice"><input type="radio" name="ch-level" value="1" checked><span>Medium<small>A fair game</small></span></label>
+            <label class="g-choice"><input type="radio" name="ch-level" value="2"><span>Hard<small>Tough to beat</small></span></label>
+          </div>
         </div>
-        <div class="field" id="ch-clock-field">
-          <label for="ch-clock">Clock</label>
-          <select id="ch-clock">
-            <option value="0" selected>No clock</option>
-            <option value="180">3 min each</option>
-            <option value="300">5 min each</option>
-            <option value="600">10 min each</option>
-          </select>
+        <div class="g-opt" id="ch-colour-opt">
+          <span class="g-opt__label" id="ch-colour-label">Which colour do you want?</span>
+          <div class="g-choices" role="radiogroup" aria-labelledby="ch-colour-label">
+            <label class="g-choice"><input type="radio" name="ch-colour" value="w" checked><span>White<small>Moves first</small></span></label>
+            <label class="g-choice"><input type="radio" name="ch-colour" value="b"><span>Black<small>Moves second</small></span></label>
+            <label class="g-choice"><input type="radio" name="ch-colour" value="r"><span>Either<small>Picked for you</small></span></label>
+          </div>
         </div>
+        <div class="g-opt" id="ch-flip-opt" hidden>
+          <span class="g-opt__label" id="ch-flip-label">Turn the board for each player?</span>
+          <div class="g-choices" role="radiogroup" aria-labelledby="ch-flip-label">
+            <label class="g-choice"><input type="radio" name="ch-flip-each" value="1" checked><span>Yes<small>Each player sees their own pieces at the bottom</small></span></label>
+            <label class="g-choice"><input type="radio" name="ch-flip-each" value="0"><span>No<small>Best if you sit opposite each other</small></span></label>
+          </div>
+        </div>
+        <div class="g-opt g-opt--wide" id="ch-clock-opt">
+          <span class="g-opt__label" id="ch-clock-label">Use a chess clock?</span>
+          <div class="g-choices chess-clock-choices" role="radiogroup" aria-labelledby="ch-clock-label">
+            <label class="g-choice"><input type="radio" name="ch-clock" value="0" checked><span>No clock<small>Take your time</small></span></label>
+            <label class="g-choice"><input type="radio" name="ch-clock" value="180"><span>3 minutes<small>Quick game</small></span></label>
+            <label class="g-choice"><input type="radio" name="ch-clock" value="300"><span>5 minutes<small>Brisk game</small></span></label>
+            <label class="g-choice"><input type="radio" name="ch-clock" value="600"><span>10 minutes<small>Relaxed game</small></span></label>
+          </div>
+          <span class="g-opt__help">Each player gets this much time for all their moves. Run out and you lose.</span>
+        </div>
+        <div class="chess-online g-opt--wide" id="ch-online" hidden></div>
+        <button class="btn g-start" type="button" id="ch-start" data-stage-start>Start game</button>
       </div>
-      <label class="check chess-flip-each" id="ch-flip-field" hidden>
-        <input type="checkbox" id="ch-flip-each" checked> Turn the board round for each player
-      </label>
 
-      <div class="chess-online" id="ch-online" hidden></div>
-
-      <div class="chess-play" id="ch-play">
+      <div class="chess-play" id="ch-play" data-stage-part="play" data-fs-root>
         <div class="chess-main">
-          <div class="chess-head">
-            <p class="chess-status" id="ch-status" role="status" aria-live="polite"></p>
+          <div class="g-bar chess-bar" id="ch-bar" data-stage-bar>
+            <p class="g-bar__status chess-status" id="ch-status" role="status" aria-live="polite"></p>
             <span class="chess-chip" id="ch-chip" hidden></span>
+            <div class="g-bar__actions">
+              <button class="btn btn--sm btn--ghost g-icon" type="button" id="ch-new" aria-label="New game" title="New game">↻</button>
+              <button class="btn btn--sm btn--ghost g-icon" type="button" id="ch-undo" aria-label="Undo" title="Undo" disabled>↶</button>
+              <button class="btn btn--sm btn--ghost g-icon" type="button" id="ch-flip" aria-label="Flip board" title="Flip board">⇅</button>
+              <button type="button" class="btn btn--sm btn--ghost g-icon" data-sfx-toggle aria-pressed="true">&#128266;</button>
+              <button type="button" class="btn btn--sm btn--ghost g-icon" data-vibrate-toggle aria-pressed="true">&#128243;</button>
+              <button type="button" class="btn btn--sm btn--ghost g-icon" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+              <button type="button" class="btn btn--sm btn--ghost g-exit" id="ch-exit" data-stage-exit>End game</button>
+            </div>
           </div>
           <p class="chess-note" id="ch-note" role="status" hidden></p>
           <div class="chess-player" id="ch-top"><span class="chess-player__name"></span><span class="chess-clock" hidden></span></div>
@@ -290,15 +315,7 @@
             <div class="chess-files" id="ch-files" aria-hidden="true"></div>
           </div>
           <div class="chess-player" id="ch-bottom"><span class="chess-player__name"></span><span class="chess-clock" hidden></span></div>
-          <div class="tool__actions chess-actions">
-            <button class="btn btn--sm" type="button" id="ch-new">New game</button>
-            <button class="btn btn--sm btn--ghost" type="button" id="ch-undo" disabled>Undo</button>
-            <button class="btn btn--sm btn--ghost" type="button" id="ch-flip" aria-label="Flip board">Flip<span class="chess-wide"> board</span></button>
-            <button type="button" class="btn btn--sm btn--ghost chess-sound" data-sfx-toggle aria-pressed="true">&#128266;</button>
-            <button type="button" class="btn btn--sm btn--ghost chess-sound" data-vibrate-toggle aria-pressed="true">&#128243;</button>
-            <button type="button" class="btn btn--sm btn--ghost chess-sound" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
-          </div>
-          <div class="tool__actions chess-actions chess-online-actions">
+          <div class="tool__actions chess-actions chess-online-actions" data-stage-bar>
             <button class="btn btn--sm btn--ghost" type="button" id="ch-draw" hidden>Offer draw</button>
             <button class="btn btn--sm btn--ghost" type="button" id="ch-resign" hidden>Resign</button>
             <button class="btn btn--sm" type="button" id="ch-claim" hidden>Claim the win</button>
@@ -312,7 +329,7 @@
             </div>
           </div>
           <div class="chess-confirm" id="ch-confirm" role="alertdialog" aria-label="Start a new game?" hidden>
-            <p>End this game and start a new one?</p>
+            <p>Start a new game? This one will not count.</p>
             <div class="chess-confirm__buttons">
               <button class="btn btn--sm" type="button" id="ch-yes">Yes, new game</button>
               <button class="btn btn--sm btn--ghost" type="button" id="ch-no">Keep playing</button>
@@ -325,28 +342,28 @@
             <p class="chess-panel__title">Moves</p>
             <div class="chess-moves" id="ch-moves" aria-label="Moves played"></div>
           </div>
-          <div class="chess-panel">
-            <p class="chess-panel__title">Games this session</p>
-            <dl class="stats chess-score" id="ch-score"></dl>
-            <ol class="chess-results" id="ch-results"></ol>
-          </div>
         </div>
       </div>
+
+      <div class="chess-panel chess-session" id="ch-session">
+        <p class="chess-panel__title">Games this session</p>
+        <dl class="stats chess-score" id="ch-score"></dl>
+        <ol class="chess-results" id="ch-results"></ol>
+      </div>
     </form>
-    <div class="ad-spot" data-spot="below-tool" hidden></div>
     <div class="doc__body">
       <div class="doc__article">
 
       <h2 id="how-to-play">How to play</h2>
       <ul>
-        <li>Choose how to play: the computer, two players on this device, or online. Against the
-          computer, pick a level and the colour Player 1 plays. White always moves first.</li>
+        <li>Choose how to play: a bot, two players on this device, or online. Against the
+          bot, choose how good it is and which colour you want. White always moves first.</li>
         <li>Tap one of your pieces to see where it can go. Dots mark empty squares and rings mark
           pieces you can take. Tap a marked square to move there. You can also drag a piece.</li>
         <li>Only legal moves are allowed, so you cannot leave your king in check by mistake.</li>
-        <li>Undo takes back your last move, and the computer's reply too. New game starts again.</li>
+        <li>Undo takes back your last move, and the bot's reply too. New game starts again.</li>
         <li>With two players, the board can turn round after each move so each player sees their
-          own pieces at the bottom. Untick the box if you sit opposite each other.</li>
+          own pieces at the bottom. Choose No if you sit opposite each other.</li>
         <li>Pick a clock of 3, 5 or 10 minutes for each player, or play without one. A player whose
           time runs out loses, unless the other side has too few pieces left to checkmate: then it
           is a draw.</li>
@@ -364,7 +381,6 @@
           back within a minute, you can claim the win.</li>
       </ul>
 
-      <div class="ad-spot" data-spot="in-article" hidden></div>
       <h2 id="rules">The special rules</h2>
       <ul>
         <li><strong>Check and checkmate:</strong> a king that is attacked is in check, and the player
@@ -396,7 +412,7 @@
 
       <h2 id="faq">Common questions</h2>
       <p>
-        <strong>How strong is the computer?</strong> Easy makes mistakes on purpose and suits
+        <strong>How strong is the bot?</strong> Easy makes mistakes on purpose and suits
         beginners. Medium plays sensibly but can be caught by a trap. Hard looks several moves ahead
         and gives most club players a real game.
       </p>
@@ -412,7 +428,7 @@
       <p>
         <strong>Why does online play sometimes say it has reached today's limit?</strong> Online
         rooms run on a free service with a daily limit. When it is used up, you can still play the
-        computer or a friend on one device, and online play opens again after 00:00 UTC.
+        bot or a friend on one device, and online play opens again after 00:00 UTC.
       </p>
       <p>
         <strong>What is chess called in Nepali?</strong> It is called buddhichal, which means a game
@@ -448,13 +464,12 @@
 
     <h2 id="related">Related tools</h2>
     <ul class="hub-list related">
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/ludo/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6zM9 9h6v6H9z"/></svg></span><strong>Ludo</strong><span class="hub-feature__desc">Race your four tokens home</span><span class="hub-feature__line">2 to 4 players, online or computer</span></a></li>
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/dhumbal/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h8v13H4zM17 5v11M14 13l3 3 3-3"/></svg></span><strong>Dhumbal</strong><span class="hub-feature__desc">Keep your hand total lowest</span><span class="hub-feature__line">2 to 6 players or computers</span></a></li>
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/marriage/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h8v13H3zM8 4h8v3M13 3h8v13h-5"/></svg></span><strong>Marriage</strong><span class="hub-feature__desc">Nepal&#x27;s 21-card rummy game</span><span class="hub-feature__line">2 to 5 players or computers</span></a></li>
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/kauda/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 0 6.5 4 6.5 9s-2.5 9-6.5 9-6.5-4-6.5-9S8 3 12 3zM12 6.5v11M10 9.5h-1M10 12h-1.2M10 14.5h-1M14 9.5h1M14 12h1.2M14 14.5h1"/></svg></span><strong>Kauda</strong><span class="hub-feature__desc">Tihar&#x27;s 16 cowrie shell game</span><span class="hub-feature__line">2 to 6 players or computers</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/ludo/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6zM9 9h6v6H9z"/></svg></span><strong>Ludo</strong><span class="hub-feature__desc">Race your four tokens home</span><span class="hub-feature__line">2 to 4 players, online or bots</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/dhumbal/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h8v13H4zM17 5v11M14 13l3 3 3-3"/></svg></span><strong>Dhumbal</strong><span class="hub-feature__desc">Keep your hand total lowest</span><span class="hub-feature__line">2 to 6 players or bots</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/marriage/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h8v13H3zM8 4h8v3M13 3h8v13h-5"/></svg></span><strong>Marriage</strong><span class="hub-feature__desc">Nepal&#x27;s 21-card rummy game</span><span class="hub-feature__line">2 to 5 players or bots</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/kauda/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 0 6.5 4 6.5 9s-2.5 9-6.5 9-6.5-4-6.5-9S8 3 12 3zM12 6.5v11M10 9.5h-1M10 12h-1.2M10 14.5h-1M14 9.5h1M14 12h1.2M14 14.5h1"/></svg></span><strong>Kauda</strong><span class="hub-feature__desc">Tihar&#x27;s 16 cowrie shell game</span><span class="hub-feature__line">2 to 6 players or bots</span></a></li>
     </ul>
-    <div class="ad-spot" data-spot="page-end" hidden></div>
-    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-16">16 December 2026</time>.</p>
+    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-21">21 December 2026</time>.</p>
   </main>
 
   <footer class="footer">
@@ -470,10 +485,11 @@
     <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
   </footer>
 
-  <script src="/js/main.js?v=12b26f50" defer></script>
-  <script src="/js/sfx.js?v=12b26f50" defer></script>
-  <script src="/js/online.js?v=12b26f50" defer></script>
-  <script src="/js/tools/chess.js?v=12b26f50" defer></script>
+  <script src="/js/main.js?v=a733396c" defer></script>
+  <script src="/js/sfx.js?v=a733396c" defer></script>
+  <script src="/js/online.js?v=a733396c" defer></script>
+  <script src="/js/game-stage.js?v=a733396c" defer></script>
+  <script src="/js/tools/chess.js?v=a733396c" defer></script>
 </body>
 
 </html>

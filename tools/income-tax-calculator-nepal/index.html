@@ -25,13 +25,14 @@
 
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/logo192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="/logo192.png">
   <link rel="manifest" href="/manifest.json">
 
   <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/global.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/page.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/tools.css?v=12b26f50">
+  <link rel="stylesheet" href="/css/global.css?v=a733396c">
+  <link rel="stylesheet" href="/css/page.css?v=a733396c">
+  <link rel="stylesheet" href="/css/tools.css?v=a733396c">
 
   <script>
     (function () {
@@ -70,7 +71,7 @@
         "name": "Income Tax Calculator (Nepal) - 2083/84, Single and Married",
         "description": "Calculate income tax on your salary in Nepal for 2083/84 or 2082/83, single or married, with SSF, EPF, CIT and insurance deductions. See tax by band.",
         "inLanguage": "en",
-        "dateModified": "2026-12-16",
+        "dateModified": "2026-12-21",
         "isPartOf": {
           "@id": "https://sujangainju.com.np/#website"
         },
@@ -101,10 +102,20 @@
         "url": "https://sujangainju.com.np/me/",
         "jobTitle": "Senior Software Engineer",
         "image": "https://sujangainju.com.np/assets/profile.png",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Nerd Platoon Pvt. Ltd."
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bhaktapur",
+          "addressCountry": "NP"
+        },
         "sameAs": [
           "https://github.com/imsujan276",
           "https://www.linkedin.com/in/sujan-gainju-415147114",
-          "https://pub.dev/publishers/sujangainju.com.np/packages"
+          "https://pub.dev/publishers/sujangainju.com.np/packages",
+          "https://play.google.com/store/apps/dev?id=6505221814874321222"
         ]
       },
       {
@@ -150,6 +161,14 @@
           "@id": "https://sujangainju.com.np/tools/income-tax-calculator-nepal/"
         },
         "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this an official tax calculator, or tax advice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Neither. It is an independent tool and is not connected to the Inland Revenue Department. It applies the published rates to common cases as an estimate; confirm your tax with your employer, a tax adviser or the Inland Revenue Department."
+            }
+          },
           {
             "@type": "Question",
             "name": "How much tax do I pay on a salary of Rs. 1,00,000 a month?",
@@ -435,6 +454,9 @@
 
       <h2 id="faq">Common questions</h2>
       <p>
+        <strong>Is this an official tax calculator, or tax advice?</strong> Neither. It is an independent tool and is not connected to the Inland Revenue Department. It applies the published rates to common cases as an estimate; confirm your tax with your employer, a tax adviser or the Inland Revenue Department.
+      </p>
+      <p>
         <strong>How much tax do I pay on a salary of Rs. 1,00,000 a month?</strong> In 2083/84, Rs.
         30,000 a year, or Rs. 2,500 a month, if you have nothing to deduct. The yearly income is Rs.
         12,00,000: 1% on the first Rs. 10,00,000 is Rs. 10,000, and 10% on the next Rs. 2,00,000 is
@@ -506,7 +528,7 @@
       <li class="cat-finance"><a class="hub-feature cat-finance" href="/tools/share-calculator-nepal/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8M15 8h5v5"/></svg></span><strong>Share Calculator (Nepal)</strong><span class="hub-feature__desc">NEPSE buy and sell, with every fee</span><span class="hub-feature__line">Commission, SEBON, DP and tax</span></a></li>
     </ul>
     <div class="ad-spot" data-spot="page-end" hidden></div>
-    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-16">16 December 2026</time>.</p>
+    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-21">21 December 2026</time>.</p>
   </main>
 
   <footer class="footer">
@@ -522,8 +544,8 @@
     <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
   </footer>
 
-  <script src="/js/main.js?v=12b26f50" defer></script>
-  <script src="/js/tools/income-tax.js?v=12b26f50" defer></script>
+  <script src="/js/main.js?v=a733396c" defer></script>
+  <script src="/js/tools/income-tax.js?v=a733396c" defer></script>
 </body>
 
 </html>

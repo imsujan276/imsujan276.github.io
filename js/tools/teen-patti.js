@@ -231,9 +231,10 @@
     max: 6, min: 2, start: ["human", "cpu", "cpu", "cpu", "off", "off"], storageKey: "tp-seats"
   });
   var g = null;
+  var live = false;                               // the game screen is shown and playing
   var TT = window.Sfx && window.Sfx.timer ? window.Sfx.timer : null;
   var TURN = 20;                                  // seconds per turn (Normal speed)
-  if (TT) TT.picker($("tp-speed"), function () { if (g && g.id && !$("tp-game").hidden) arm(); });
+  if (TT) TT.picker($("tp-speed"), function () { if (g && g.id && live) arm(); });
 
   function later(fn, ms) {
     var id = g.id;
@@ -262,11 +263,8 @@
       chips: types.map(function () { return START; }), history: [], round: 0, dealer: types.length - 1,
       viewer: humans.length ? humans[0] : 0, shown: humans.length <= 1, over: false,
       step: 0, tok: 0, strikes: types.map(function () { return 0; }), away: types.map(function () { return false; }), bars: [], tnote: "" };
-    $("tp-setup").hidden = true;
-    $("tp-game").hidden = false;
     $("tp-results").hidden = false;
     newRound();
-    $("teen-patti").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function newRound() {
@@ -276,7 +274,7 @@
     g.minds = g.types.map(function () { return mind(); });
     g.fresh = true;
     g.phase = "play";
-    g.note = "Everyone puts " + BOOT + " in the pot.";
+    g.note = "Boot " + BOOT + " each.";
     $("tp-summary").hidden = true;
     dealSound();
     step();
@@ -413,7 +411,7 @@
   }
 
   document.addEventListener("visibilitychange", function () {
-    if (!TT || !g || !g.id || $("tp-game").hidden) return;
+    if (!TT || !g || !g.id || !live) return;
     if (document.hidden) stopClock(); else arm();
   });
 
@@ -437,7 +435,7 @@
     if (a === "see") {
       act(g.r, i, "see");
       C.sfx("flip");
-      g.note = g.names[i] + " looks at their cards.";
+      g.note = g.names[i] + " sees their cards.";
       render();
       cpuTurn(i, function () { cpuMove(i); }, T.see);
       return;
@@ -454,14 +452,14 @@
     var nm = g.names[i];
     if (a === "see") {
       C.sfx("flip");
-      g.note = nm + " looks at their cards.";
+      g.note = nm + " sees their cards.";
       render();
       return;
     }
     if (ev.amount) chipFly(i);
     if (a === "pack") { g.note = nm + " packs."; C.sfx("discard"); }
     else if (a === "chaal") {
-      g.note = ev.allIn ? nm + " puts in their last " + fmt(ev.amount) + " chips: everyone shows." : nm + ": chaal " + fmt(ev.amount) + (ev.blind ? " (blind)." : ".");
+      g.note = ev.allIn ? nm + " is all in: everyone shows." : nm + ": chaal " + fmt(ev.amount) + (ev.blind ? " (blind)." : ".");
       C.sfx("chips");
     } else if (a === "double") { g.note = nm + " doubles: " + fmt(ev.amount) + (ev.blind ? " (blind)." : "."); C.sfx("chips"); }
     else if (a === "side") { g.note = nm + " asks " + g.names[ev.to] + " for a side show."; C.sfx("chips"); }
@@ -480,7 +478,7 @@
     var ev = answer(r, yes);
     var a = g.names[p.from], b = g.names[p.to];
     if (yes) {
-      g.note = a + " and " + b + " compare cards: " + g.names[ev.loser] + " packs.";
+      g.note = "Side show: " + g.names[ev.loser] + " packs.";
       // With one person at the device, they see the other hand of their side show.
       if (g.humans.length === 1) {
         if (human(p.from)) r.peek[p.to] = true;
@@ -592,7 +590,7 @@
 
   function render() {
     var r = g.r, n = g.n, v = g.viewer;
-    $("tp-round").textContent = "Round " + g.round + " of " + ROUNDS;
+    $("tp-round").textContent = "Round " + g.round + "/" + ROUNDS;
     var res = r.result, winners = res ? res.winners : [];
     g.up = g.upNow || {};
     g.upNow = {};
@@ -702,11 +700,12 @@
     }
 
     // Status.
-    var msg = g.note ? g.note + " " : "";
+    // One short line: the last move, or whose turn it is (the seat glows too).
+    var you = function (i) { return g.humans.length > 1 ? g.names[i] + ": " : ""; }, msg;
     if (r.over) msg = g.note && g.phase === "done" ? g.note : "Round over.";
-    else if (r.pending) msg += human(r.pending.to) ? g.names[r.pending.to] + ": accept or refuse." : g.names[r.pending.to] + " is thinking…";
-    else if (human(r.turn)) msg += g.names[r.turn] + ": your turn.";
-    else msg += g.names[r.turn] + " is thinking…";
+    else if (r.pending && human(r.pending.to)) msg = you(r.pending.to) + "side show? Accept or refuse.";
+    else if (!r.pending && human(r.turn)) msg = (g.note ? g.note + " " : "") + you(r.turn) + "Your turn.";
+    else msg = g.note || g.names[r.pending ? r.pending.to : r.turn] + " is thinking…";
     $("tp-status").textContent = (g.tnote ? g.tnote + " " : "") + msg;
 
     g.fresh = false;
@@ -760,25 +759,40 @@
       sideAnswer(id === "tp-accept");
     });
   });
-  $("tp-start").addEventListener("click", function () { dropBars(); newGame(); });
   $("tp-next").addEventListener("click", function () { if (g.over) { dropBars(); newGame(); } else newRound(); });
-  $("tp-new").addEventListener("click", function () {
-    var playing = !!(g && g.id && !g.over && (g.round > 1 || (g.r && !g.r.over)));
-    var go = function () {
+  // Back at the setup: a clean, empty table for the next game.
+  function preview() {
+    live = false;
+    $("tp-table-seats").textContent = "";
+    $("tp-mid").textContent = "";
+    $("tp-hand").textContent = "";
+    $("tp-mine").textContent = "";
+    $("tp-status").textContent = "";
+    $("tp-round").textContent = "";
+    $("tp-pot").querySelector(".tp-stack").textContent = "";
+    $("tp-pot-amount").textContent = "Pot 0";
+    $("tp-pot-stake").textContent = "Stake " + fmt(BOOT);
+    $("tp-pot-limit").textContent = " · limit " + fmt(LIMIT);
+    $("tp-ask").hidden = $("tp-summary").hidden = true;
+    ["tp-see", "tp-pack", "tp-chaal", "tp-double", "tp-side", "tp-show"].forEach(function (id) { $(id).disabled = true; });
+  }
+
+  window.GameStage.init($("teen-patti"), {
+    start: function () { live = true; dropBars(); newGame(); },
+    exit: function () {
+      live = false;
       if (g) g.id = 0;                    // stops the computer players
       stopClock();
       dropBars();
-      $("tp-game").hidden = true;
-      $("tp-setup").hidden = false;
-      var cover = document.querySelector("#tp-game .pass");
-      if (cover) cover.remove();
-    };
-    if (window.Sfx && window.Sfx.askThen) window.Sfx.askThen(playing, "Leave this game and start a new one?", go);
-    else if (!playing || window.confirm("Leave this game and start a new one?")) go();
+      C.leave($("tp-game"));
+    },
+    busy: function () { return !!(g && g.id && !g.over); },
+    preview: preview
   });
+
   var resizeTimer = 0;
   window.addEventListener("resize", function () {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () { if (g && g.id && g.r && !$("tp-game").hidden) render(); }, 120);
+    resizeTimer = setTimeout(function () { if (g && g.id && g.r && live) render(); }, 120);
   });
 })();

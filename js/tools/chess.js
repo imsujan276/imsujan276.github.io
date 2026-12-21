@@ -718,6 +718,7 @@
   var online = null, lobbyUi = null, picker = null, mySide = 0, whiteSeat = 0, gameNo = 0, known = true;
   var oppAway = 0, oppLeft = false, awayTimer = 0, drawOffered = false;
   var lobbyColour = "r", lobbyClock = null;
+  var stage = null, roomCode = "";   // the setup / game screens (js/game-stage.js)
 
   // Clock: milliseconds left for White and Black, the side whose clock runs (0, 1 or -1)
   // and when it started.
@@ -732,12 +733,20 @@
     squares.push(btn);
   }
 
-  function level() { return +$("ch-level").value; }
-  function flipEach() { return $("ch-flip-each").checked; }
+  // The setup's choices are radio buttons: read, set and watch them by name.
+  function radios(name) { return Array.prototype.slice.call(document.querySelectorAll('input[name="' + name + '"]')); }
+  function pick(name) { var r = radios(name).filter(function (x) { return x.checked; })[0]; return r ? r.value : ""; }
+  function setPick(name, v) { radios(name).forEach(function (x) { x.checked = x.value === String(v); }); }
+  function onPick(name, fn) { radios(name).forEach(function (x) { x.addEventListener("change", fn); }); }
+  var CLOCK_OPTIONS = '<option value="0">No clock</option><option value="180">3 minutes each</option>' +
+    '<option value="300">5 minutes each</option><option value="600">10 minutes each</option>';
+
+  function level() { return +pick("ch-level"); }
+  function flipEach() { return pick("ch-flip-each") === "1"; }
   function seatOf(c) { return c ? 1 - whiteSeat : whiteSeat; }
   function player(c) {
     if (mode === "online") return "Player " + (seatOf(c) + 1);
-    return mode === "cpu" ? (c === p1Colour ? "Player 1" : "Computer 1") : (c === p1Colour ? "Player 1" : "Player 2");
+    return mode === "cpu" ? (c === p1Colour ? "Player 1" : "Bot 1") : (c === p1Colour ? "Player 1" : "Player 2");
   }
   function label(c) { return player(c) + " (" + COLOURS[c >> 3] + ")"; }
   function cpuTurn() { return mode === "cpu" && !over && pos.side !== p1Colour; }
@@ -885,13 +894,13 @@
     var msg, away = mode === "online" && online && !over && (oppLeft || oppAway);
     if (over) msg = overText();
     else if (mode === "online" && online && !online.connected) msg = "Reconnecting…";
-    else if (away) msg = oppLeft ? player(mySide ^ BLACK) + " left the room. You can claim the win." :
-      "Waiting for " + player(mySide ^ BLACK) + " to reconnect…" + (claimable() ? " You can claim the win." : "");
+    else if (away) msg = oppLeft ? "Opponent left · claim the win" :
+      "Waiting for opponent…" + (claimable() ? " · claim the win" : "");
     else if (thinking) msg = player(pos.side) + " is thinking…";
-    else if (mode === "online" && pos.side === mySide) msg = "Your move (" + COLOURS[mySide >> 3] + ")" + (checkSq >= 0 ? ". Check!" : ".");
-    else msg = label(pos.side) + " to move" + (checkSq >= 0 ? ". Check!" : ".");
+    else if (mode !== "two" && personHere(pos.side)) msg = (checkSq >= 0 ? "Check! " : "") + "Your move";
+    else msg = (checkSq >= 0 ? "Check! " : "") + COLOURS[pos.side >> 3] + " to move";
     statusEl.textContent = msg;
-    statusEl.className = "chess-status" + (over ? " is-over" : checkSq >= 0 ? " is-check" : thinking || away ? " is-thinking" : "");
+    statusEl.className = "g-bar__status chess-status" + (over ? " is-over" : checkSq >= 0 ? " is-check" : thinking || away ? " is-thinking" : "");
     boardEl.classList.toggle("is-over", !!over);
 
     renderMoves();
@@ -903,12 +912,12 @@
   }
 
   function overText() {
-    if (over.result === "checkmate") return "Checkmate. " + label(over.winner) + " wins.";
     if (DRAWS[over.result]) return DRAWS[over.result];
-    var loser = label(over.winner ^ BLACK), winner = label(over.winner);
-    if (over.result === "resign") return loser + " resigned. " + winner + " wins.";
-    if (over.result === "timeout") return loser + " ran out of time. " + winner + " wins.";
-    return loser + " left the game. " + winner + " wins.";
+    var winner = player(over.winner) + " wins";
+    if (over.result === "checkmate") return "Checkmate · " + winner;
+    if (over.result === "resign") return "Resigned · " + winner;
+    if (over.result === "timeout") return "Time up · " + winner;
+    return "Opponent left · " + winner;
   }
 
   // The two name bars, with the clocks: the bottom one is the side nearest you.
@@ -946,7 +955,7 @@
   }
 
   function renderResults() {
-    var a = mode === "cpu" ? "Computer 1" : "Player 2", count = function (w) { return results.filter(function (r) { return r.winner === w; }).length; };
+    var a = mode === "cpu" ? "Bot 1" : "Player 2", count = function (w) { return results.filter(function (r) { return r.winner === w; }).length; };
     scoreEl.innerHTML =
       '<div class="stat"><dt>Player 1</dt><dd>' + count("Player 1") + "</dd></div>" +
       '<div class="stat"><dt>Draws</dt><dd>' + count(null) + "</dd></div>" +
@@ -958,7 +967,7 @@
 
   function record() {
     var moves = Math.ceil(pos.n / 2), lvl = mode === "cpu" ? ", " + LEVEL_NAMES[level()] : "";
-    var name = function (c) { return player(c) + " (" + COLOURS[c >> 3] + (player(c) === "Computer 1" ? lvl : "") + ")"; };
+    var name = function (c) { return player(c) + " (" + COLOURS[c >> 3] + (player(c) === "Bot 1" ? lvl : "") + ")"; };
     var text, winner = null;
     if (over.winner !== null && over.winner !== undefined) {
       winner = player(over.winner);
@@ -1251,11 +1260,13 @@
   // Show the fields and buttons of the chosen mode.
   function showMode() {
     var on = mode === "online";
-    $("ch-setup").hidden = on;
-    $("ch-level-field").hidden = mode !== "cpu";
-    $("ch-flip-field").hidden = mode !== "two";
+    $("ch-level-opt").hidden = mode !== "cpu";
+    $("ch-colour-opt").hidden = on;
+    $("ch-clock-opt").hidden = on;
+    $("ch-flip-opt").hidden = mode !== "two";
+    $("ch-colour-label").textContent = mode === "two" ? "Which colour does Player 1 take?" : "Which colour do you want?";
     $("ch-online").hidden = !on || !!online;
-    $("ch-play").hidden = on && !online;
+    $("ch-start").hidden = on;
     undoBtn.hidden = on;
   }
 
@@ -1269,11 +1280,13 @@
     confirmEl.hidden = true;
     chosen = applied.mode;
     if (picker) picker.set(chosen === "two" ? "local" : chosen);
-    $("ch-colour").value = applied.colour;
-    $("ch-clock").value = String(applied.clock);
+    setPick("ch-colour", applied.colour);
+    setPick("ch-clock", applied.clock);
   }
 
-  function newGame() {
+  // A fresh game with the chosen settings. quiet: only the preview under the setup,
+  // so the computer does not move yet.
+  function newGame(quiet) {
     clearTimeout(timer);
     clearTimeout(watchdog);
     token++;
@@ -1285,7 +1298,7 @@
     note("");
     if (chosen !== "online" && (online || (lobbyUi && lobbyUi.room()))) leaveRoom();   // leaving online play
     mode = chosen;
-    var c = $("ch-colour").value, clk = mode === "online" ? 0 : +$("ch-clock").value;
+    var c = pick("ch-colour"), clk = mode === "online" ? 0 : +pick("ch-clock");
     applied = { mode: mode, colour: c, clock: clk };
     p1Colour = c === "r" ? (Math.random() < 0.5 ? 0 : BLACK) : c === "b" ? BLACK : 0;
     pos = fromFen(START);
@@ -1293,12 +1306,36 @@
     sans = []; selected = -1; over = null; recorded = false;
     legal = legalMoves(pos);
     clockReset(clk);
-    if (mode === "online") { enterLobby(); return; }
+    if (mode === "online") {
+      var code = roomCode;
+      roomCode = "";
+      enterLobby(code);
+      orient();
+      renderResults();
+      render();
+      return;
+    }
     showMode();
     orient();
     renderResults();
     render();
-    if (cpuTurn()) computerMove();
+    if (!quiet && cpuTurn()) computerMove();
+  }
+  function preview() { newGame(true); }
+
+  // Exit: the computer, the clock and online play stop. The setup comes back.
+  function stopGame() {
+    clearTimeout(timer);
+    clearTimeout(watchdog);
+    token++;
+    thinking = false;
+    clockStop();
+    closePromo();
+    hideAsk();
+    confirmEl.hidden = true;
+    note("");
+    if (online || (lobbyUi && lobbyUi.room())) leaveRoom();
+    if (window.Sfx && window.Sfx.endTurn) window.Sfx.endTurn();
   }
 
   /* --- Online ------------------------------------------------------------------------ */
@@ -1313,8 +1350,8 @@
         options: lobbyOptions,
         onStart: startOnline,
         onLeave: function () { online = null; showMode(); },
-        onOffline: function () { chosen = "two"; if (picker) picker.set("local"); $("ch-clock").value = String(clockPref("two")); newGame(); },
-        onComputer: function () { chosen = "cpu"; if (picker) picker.set("cpu"); $("ch-clock").value = String(clockPref("cpu")); newGame(); }
+        onOffline: function () { chosen = "two"; if (picker) picker.set("local"); setPick("ch-clock", clockPref("two")); preview(); },
+        onComputer: function () { chosen = "cpu"; if (picker) picker.set("cpu"); setPick("ch-clock", clockPref("cpu")); preview(); }
       });
     } else lobbyUi.show();
   }
@@ -1326,7 +1363,7 @@
       '<div class="field-row chess-online-opts">' +
       '<div class="field"><label for="ch-o-colour">You play</label><select id="ch-o-colour">' +
       '<option value="w">White</option><option value="b">Black</option><option value="r">Random colour</option></select></div>' +
-      '<div class="field"><label for="ch-o-clock">Clock</label><select id="ch-o-clock">' + $("ch-clock").innerHTML + "</select></div></div>";
+      '<div class="field"><label for="ch-o-clock">Clock</label><select id="ch-o-clock">' + CLOCK_OPTIONS + "</select></div></div>";
     var colour = box.querySelector("#ch-o-colour"), clock = box.querySelector("#ch-o-clock");
     colour.value = lobbyColour;
     clock.value = String(lobbyClock);
@@ -1358,6 +1395,7 @@
     known = !resumed;
     if (resumed) room.send({ type: "sync?" });
     onSeats();
+    if (stage) stage.play();
   }
 
   function beginOnline(white, secs, g) {
@@ -1524,12 +1562,13 @@
     applied = { mode: "two", colour: applied.colour, clock: 0 };
     p1Colour = whiteSeat === 0 ? 0 : BLACK;
     if (picker) picker.set("local");
-    $("ch-flip-each").checked = false;
+    setPick("ch-flip-each", "0");
     oppAway = 0; oppLeft = false;
     hideAsk();
     showMode();
     note(info.text + (over ? "" : " The game goes on here, on this device."));
     render();
+    if (over && stage && stage.playing()) stage.setup();
   }
 
   function leaveRoom() {
@@ -1549,10 +1588,15 @@
 
   function renderOnlineButtons() {
     var on = mode === "online" && !!online;
-    $("ch-draw").hidden = $("ch-resign").hidden = $("ch-leave").hidden = !on;
+    var exitBtn = $("ch-exit");
+    exitBtn.textContent = on ? "Leave game" : "End game";
+    exitBtn.toggleAttribute("data-leave-online", on);
+    $("ch-draw").hidden = $("ch-resign").hidden = !on;
+    $("ch-leave").hidden = true;          // Exit in the game bar leaves the room
     $("ch-chip").hidden = !on;
     $("ch-claim").hidden = !on || !!over || !claimable();
-    newBtn.textContent = on ? "Rematch" : "New game";
+    newBtn.title = on ? "Rematch" : "New game";
+    newBtn.setAttribute("aria-label", newBtn.title);
     newBtn.disabled = on && !over;
     if (!on) return;
     $("ch-draw").disabled = !!over || drawOffered || !online.connected || pos.n < 2;
@@ -1580,7 +1624,7 @@
     endGame("abandon", mySide);
   });
   $("ch-leave").addEventListener("click", function () {
-    var go = function () { leaveRoom(); note(""); enterLobby(); };
+    var go = function () { stopGame(); if (stage) stage.setup(); };
     if (inProgress()) ask("Leave the room? The game ends for both of you.", "Leave room", "Stay", go);
     else go();
   });
@@ -1594,34 +1638,36 @@
     }
     askNewGame();
   });
-  $("ch-yes").addEventListener("click", newGame);
+  $("ch-yes").addEventListener("click", function () { newGame(); });
   $("ch-no").addEventListener("click", keepPlaying);
   undoBtn.addEventListener("click", undo);
   $("ch-flip").addEventListener("click", function () { flipped = !flipped; render(); });
-  $("ch-colour").addEventListener("change", askNewGame);
-  $("ch-clock").addEventListener("change", function () { saveClockPref(chosen, $("ch-clock").value); askNewGame(); });
-  $("ch-flip-each").addEventListener("change", function () { orient(); render(); });
+  onPick("ch-colour", preview);
+  onPick("ch-clock", function () { saveClockPref(chosen, pick("ch-clock")); preview(); });
+  onPick("ch-flip-each", function () { orient(); render(); });
 
   // How to play: the computer, two people here, or online.
-  var roomCode = window.Online ? window.Online.roomFromUrl() : "";
+  roomCode = window.Online ? window.Online.roomFromUrl() : "";
   if (window.Online) {
     picker = window.Online.modePicker($("ch-modes"), {
       game: "chess",
       value: roomCode ? "online" : "cpu",
-      labels: { local: "Two players on this device" },
-      lines: { cpu: "Easy, medium or hard.", local: "Take turns on one phone or computer.", online: "A friend joins from another phone with a room code." },
+      labels: { cpu: "Play a bot", local: "Two people, one device", online: "Online with a friend" },
+      lines: { cpu: "You against a chess bot.", local: "Take turns on this phone or computer.", online: "Your friend plays on their own phone." },
       onChoose: function (m) {
         chosen = m === "local" ? "two" : m;
-        if (chosen !== "online") $("ch-clock").value = String(clockPref(chosen));
-        askNewGame();
+        if (chosen !== "online") setPick("ch-clock", clockPref(chosen));
+        preview();
       }
     });
   }
-  $("ch-clock").value = String(clockPref("cpu"));
-  if (roomCode) {
-    chosen = mode = "online";
-    pos = fromFen(START);
-    legal = legalMoves(pos);
-    enterLobby(roomCode);
-  } else newGame();
+  setPick("ch-clock", clockPref("cpu"));
+  if (roomCode) chosen = "online";
+
+  stage = window.GameStage.init($("chess"), {
+    start: function () { newGame(); },
+    exit: stopGame,
+    busy: function () { return inProgress() || (mode === "online" && !!online && !over); },
+    preview: preview
+  });
 })();

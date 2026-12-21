@@ -1,13 +1,33 @@
 /* Tic-Tac-Toe (/games/tic-tac-toe/). Loaded only on that page, after game-ui.css. */
 
-.ttt .field-row { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
-.doc .tool.ttt > .ttt-players { margin-bottom: 12px; }
-.doc .tool.ttt > .ttt-status { margin-bottom: 12px; font-size: 18px; }
+.doc .tool > .ttt-play[data-stage-part] { max-width: 560px; margin: 0 auto 18px; }
+.doc .tool .ttt-play > .ttt-board { width: min(100%, 420px); }
+
+/* Wide screens: a big board with the bar and players beside it. */
+@media (min-width: 860px) {
+  .doc .tool > .ttt-play[data-stage-part]:not(.fx-max) {
+    display: grid;
+    grid-template-columns: minmax(0, 460px) minmax(240px, 300px);
+    grid-template-areas: "board bar" "board players" "board .";
+    grid-template-rows: auto auto 1fr;
+    justify-content: center;
+    column-gap: 28px;
+    row-gap: 14px;
+    max-width: none;
+  }
+  .ttt-play:not(.fx-max) > .g-bar { grid-area: bar; flex-wrap: wrap; margin: 0; }
+  .doc .tool .ttt-play:not(.fx-max) > .g-bar .g-bar__status { flex-basis: 100%; font-size: 20px; white-space: normal; }
+  .doc .tool .ttt-play:not(.fx-max) > .ttt-players { grid-area: players; flex-direction: column; align-items: stretch; margin: 0; }
+  .doc .tool .ttt-play:not(.fx-max) > .ttt-board { grid-area: board; width: 100%; margin: 0; }
+  .ttt-play:not(.fx-max) .g-ask { grid-column: 2; }
+}
+.doc .tool .ttt-play > .ttt-players { margin-bottom: 12px; }
+.doc .tool .ttt-status { text-align: left; }
 .ttt-player--x .g-player__badge { color: #7cc8ff; font-weight: 700; }
 .ttt-player--o .g-player__badge { color: #ff9ad5; font-weight: 700; }
 
 .ttt-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: min(100%, 360px); }
-.doc .tool.ttt > .ttt-board { margin: 0 auto 18px; }
+.doc .tool .ttt-play > .ttt-board { margin: 0 auto 18px; }
 .ttt-cell {
   aspect-ratio: 1;
   border: 0;
@@ -42,8 +62,8 @@
 @keyframes ttt-pop { from { transform: scale(0.85); } }
 @keyframes ttt-win { 50% { transform: scale(1.06); } }
 
-.doc .tool.ttt > .g-results,
-.doc .tool.ttt > .g-ask { max-width: 520px; margin-left: auto; margin-right: auto; }
+.doc .tool.ttt > #ttt-results { max-width: 520px; margin: 0 auto; }
+.doc .tool .ttt-play .g-ask { margin: 0 0 10px; }
 
 @media (prefers-reduced-motion: reduce) {
   .ttt-cell, .ttt-cell.is-last, .ttt-cell.is-win { animation: none; transition: none; }
@@ -57,21 +77,16 @@
 [data-theme="light"] .ttt-cell.is-o:disabled,
 [data-theme="light"] .ttt-player--o .g-player__badge { color: #b8287a; }
 
-/* Full screen: players, status, a big board and buttons, centred. */
-.ttt.fx-max { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
-.doc .tool.ttt.fx-max > * { width: min(100%, 560px); margin: 0; }
-.ttt.fx-max > .field-row, .ttt.fx-max > .ttt-speed, .ttt.fx-max > #ttt-results { display: none; }
-.doc .tool.ttt.fx-max > .ttt-board { width: min(100%, calc(100dvh - 230px), 560px); min-width: 210px; }
-.ttt.fx-max .ttt-cell { font-size: clamp(40px, 12vmin, 96px); }
+/* Full screen: the bar on top, then the players and a big board, centred. */
+.ttt-play.fx-max { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; max-width: none; margin: 0; }
+.doc .tool .ttt-play.fx-max > * { width: min(100%, 560px); margin: 0; }
+.doc .tool .ttt-play.fx-max > .ttt-board { width: min(100%, calc(100dvh - 190px), 560px); min-width: 210px; }
+.ttt-play.fx-max .ttt-cell { font-size: clamp(40px, 12vmin, 96px); }
 
 /* Full screen on a phone turned sideways: board on the left, the rest on the right. */
 @media only screen and (orientation: landscape) and (max-height: 520px) {
-  .ttt.fx-max { display: grid; grid-template-columns: calc(100dvh - 24px) minmax(200px, 300px); grid-auto-rows: min-content; align-content: center; justify-content: center; column-gap: 18px; row-gap: 8px; }
-  .doc .tool.ttt.fx-max > * { grid-column: 2; width: 100%; }
-  .doc .tool.ttt.fx-max > .ttt-board { grid-column: 1; grid-row: 1 / span 6; width: 100%; min-width: 0; }
-}
-
-@media only screen and (orientation: landscape) and (max-height: 520px) {
-  .ttt.fx-max .g-actions .btn { min-height: 36px; padding: 4px 10px; font-size: 14px; }
-  .doc .tool.ttt.fx-max .g-status { font-size: 15px; margin: 0; }
+  .ttt-play.fx-max { display: grid; grid-template-columns: calc(100dvh - 24px) minmax(220px, 320px); grid-auto-rows: min-content; align-content: center; justify-content: center; column-gap: 18px; row-gap: 8px; }
+  .doc .tool .ttt-play.fx-max > * { grid-column: 2; width: 100%; }
+  .doc .tool .ttt-play.fx-max > .ttt-board { grid-column: 1; grid-row: 1 / span 6; width: 100%; min-width: 0; }
+  .ttt-play.fx-max .g-bar { flex-wrap: wrap; }
 }

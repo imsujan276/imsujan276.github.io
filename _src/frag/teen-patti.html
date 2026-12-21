@@ -4,29 +4,33 @@
     <p class="doc__intro">
       Play Teen Patti, the three-card game played across Nepal at Tihar and family gatherings. Play
       blind or look at your cards, chaal, double, ask for a side show or a show, and win the pot. Play
-      against the computer or with friends on one phone or computer, for 2 to 6 players. Points only,
-      just for fun.
+      against bots or with friends on one phone or computer, for 2 to 6 players.
+    </p>
+    <p class="doc__intro">
+      <strong>Points only.</strong> There is no real money here: nothing to pay, nothing to buy, no
+      prizes, and the chips cannot be cashed out or traded. Each game starts again from 1,000 chips.
     </p>
 
     <form class="tool ct tp" id="teen-patti" novalidate onsubmit="return false">
-      <div class="ct-setup" id="tp-setup">
-        <p class="ct-setup__title">Who is playing?</p>
-        <div class="seats" id="tp-seats"></div>
-        <div class="ct-speed" id="tp-speed"></div>
-        <p class="tool__note">Two to six players. Everyone starts with 1,000 chips. With more than one
-          person, pass the device on your turn: your cards stay hidden until you tap.</p>
-        <button class="btn" type="button" id="tp-start">Start game</button>
+      <div class="ct-setup g-setup" id="tp-setup" data-stage-part="setup">
+        <p class="g-setup__note">Two to six players. Everyone starts with 1,000 chips. If two or more people share this device, pass it on your turn: your cards stay hidden until you tap.</p>
+        <div class="g-opt g-opt--wide">
+          <span class="g-opt__label">Who is playing?</span>
+          <div class="g-seats" id="tp-seats"></div>
+        </div>
+        <div class="ct-speed g-opt--wide" id="tp-speed"></div>
+        <button class="btn g-start" type="button" id="tp-start" data-stage-start>Start game</button>
       </div>
 
-      <div class="ct-game" id="tp-game" hidden>
-        <div class="ct-bar">
+      <div class="ct-game" id="tp-game" data-stage-part="play">
+        <div class="ct-bar" data-stage-bar>
           <span class="ct-round" id="tp-round"></span>
           <p class="ct-status" id="tp-status" role="status" aria-live="polite"></p>
           <div class="ct-bar__actions">
-            <button class="btn btn--sm btn--ghost" type="button" data-sfx-toggle aria-pressed="true">🔊</button>
-            <button class="btn btn--sm btn--ghost" type="button" data-vibrate-toggle aria-pressed="true">📳</button>
-            <button class="btn btn--sm btn--ghost" type="button" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
-            <button class="btn btn--sm btn--ghost" type="button" id="tp-new">New game</button>
+            <button class="btn btn--sm btn--ghost g-icon" type="button" data-sfx-toggle aria-pressed="true">🔊</button>
+            <button class="btn btn--sm btn--ghost g-icon" type="button" data-vibrate-toggle aria-pressed="true">📳</button>
+            <button class="btn btn--sm btn--ghost g-icon" type="button" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+            <button class="btn btn--sm btn--ghost g-exit" type="button" id="tp-new" data-stage-exit>End game</button>
           </div>
         </div>
         <div class="ct-table" id="tp-table">
@@ -160,7 +164,7 @@
 
     <h2 id="faq">Common questions</h2>
     <p>
-      <strong>Can I play Teen Patti with friends?</strong> Yes. Set each seat to Player or Computer
+      <strong>Can I play Teen Patti with friends?</strong> Yes. Set each seat to Person or Bot
       before the game. Two to six people can share one phone or computer. The game hides your cards
       and asks you to pass the device before each person's turn.
     </p>
@@ -175,5 +179,6 @@
     </p>
     <p>
       <strong>Is this played for money?</strong> No. This is a free game for fun, with points only.
-      The chips have no value.
+      The chips have no value: you cannot buy more, win prizes with them, or turn them into money.
+      Nothing is paid or collected on this website.
     </p>

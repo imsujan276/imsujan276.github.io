@@ -412,6 +412,7 @@ def page(path, title, desc, frag, active, tool=None, back=None, wide=False, scri
 
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/logo192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="/logo192.png">
   <link rel="manifest" href="/manifest.json">
 
@@ -488,8 +489,11 @@ POPULAR = ["nepali-date-converter", "preeti-to-unicode", "nepali-typing", "incom
 PERSON = {"@type": "Person", "@id": SITE + "/#sujan", "name": "Sujan Gainju", "url": SITE + "/me/",
           "jobTitle": "Senior Software Engineer",
           "image": SITE + "/assets/profile.png",
+          "worksFor": {"@type": "Organization", "name": "Nerd Platoon Pvt. Ltd."},
+          "address": {"@type": "PostalAddress", "addressLocality": "Bhaktapur", "addressCountry": "NP"},
           "sameAs": ["https://github.com/imsujan276", "https://www.linkedin.com/in/sujan-gainju-415147114",
-                     "https://pub.dev/publishers/sujangainju.com.np/packages"]}
+                     "https://pub.dev/publishers/sujangainju.com.np/packages",
+                     "https://play.google.com/store/apps/dev?id=6505221814874321222"]}
 WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": NAME,
            "alternateName": ["sujangainju.com.np"], "inLanguage": "en", "publisher": {"@id": SITE + "/#sujan"}}
 

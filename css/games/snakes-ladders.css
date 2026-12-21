@@ -1,6 +1,8 @@
 /* Snakes and Ladders (/games/snakes-and-ladders/). Loaded only on that page,
    after game-ui.css. */
 
+.doc .tool > .sl-play[data-stage-part] { margin: 18px 0 0; }
+.doc .tool .sl-play .g-ask { margin: 0 0 10px; }
 .sl-layout { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 24px; align-items: start; }
 .sl-side { display: grid; gap: 14px; min-width: 0; }
 
@@ -122,45 +124,10 @@
 .doc .tool ol.sl-log li::before { content: none; }
 .doc .tool ol.sl-log li:first-child { color: var(--lightest-slate); font-weight: 600; }
 
-.sl .g-actions { justify-content: flex-start; }
-
-/* Seat setup: Player, Computer or Empty for each seat. ---------------------------- */
-
-.tool fieldset.sl-seats { margin: 0; }
-.tool .sl-seats legend { margin-bottom: 8px; font-size: 17px; }
-.sl-seats__list { display: grid; gap: 6px; }
-.sl-seat {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 6px 5px 8px;
-  border: 1px solid var(--lightest-navy);
-  border-radius: 12px;
-  background: var(--navy);
-}
-.sl-seat.is-off { opacity: 0.75; }
-.sl-seat__who { display: flex; align-items: center; gap: 7px; min-width: 0; overflow: hidden; color: var(--lightest-slate); font-size: 14px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
-.sl-seat.is-off .sl-seat__who { color: var(--slate); font-weight: 400; padding-left: 4px; }
-.sl-seat__who .gav { width: 26px; height: 26px; }
-.sl-seat__who .gav svg { width: 17px; height: 17px; }
-.sl-seat__opts { display: flex; gap: 4px; }
-.sl-seat__opt { position: relative; }
-.sl-seat__opt input { position: absolute; opacity: 0; pointer-events: none; }
-.sl-seat__opt span {
-  display: inline-flex;
-  align-items: center;
-  min-height: 34px;
-  padding: 0 10px;
-  border: 1px solid var(--lightest-navy);
-  border-radius: 999px;
-  color: var(--light-slate);
-  font-size: 14px;
-  cursor: pointer;
-}
-.sl-seat__opt input:checked + span { border-color: var(--green-bright); background: var(--green-bright); color: var(--on-accent); font-weight: 600; }
-.sl-seat__opt input:focus-visible + span { outline: 2px solid var(--green-bright); outline-offset: 2px; }
-.sl-speed.fx-speed { margin: 12px 0 0; }
+.sl-speed.fx-speed { margin: 0; }
+.doc .tool.sl > #sl-results { margin: 16px 0 0; }
+/* Only two cards, so the turn time also takes the whole row. */
+.doc .tool.sl .g-setup > .fx-speed { grid-column: 1 / -1; }
 
 /* Phones and narrow screens -------------------------------------------------------
    One screen for a turn: the players, the board, then the status and the die
@@ -169,14 +136,9 @@
   .sl-layout { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
   .sl-side { display: contents; }
   .doc .tool ul.sl-players { order: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-  .sl-board { order: 2; width: min(100%, calc(100svh - 290px)); min-width: min(100%, 300px); align-self: center; }
-  .doc .tool .sl-status { order: 3; min-height: 1.35em; font-size: 16px; text-align: center; }
-  .sl-dice { order: 4; justify-content: center; }
-  .sl-log-box { order: 5; }
-  .sl-actions { order: 6; }
-  .g-ask { order: 6; }
-  .sl-seats { order: 7; }
-  #sl-results { order: 8; }
+  .sl-board { order: 2; width: min(100%, calc(100svh - 280px)); min-width: min(100%, 300px); align-self: center; }
+  .sl-dice { order: 3; justify-content: center; }
+  .sl-log-box { order: 4; }
 }
 
 @media only screen and (max-width: 560px) {
@@ -191,52 +153,63 @@
   .sl-dice .btn { min-height: 48px; font-size: 17px; }
   .sl-die { width: 48px; height: 48px; padding: 6px; }
   .sl-die i { width: 9px; height: 9px; }
-  .sl-seat__opt span { padding: 0 8px; }
-  .sl-seat { gap: 6px; }
   .sl .g-results { padding: 10px; }
 }
 
-@media only screen and (max-width: 420px) {
-  .sl-seat { gap: 4px; padding-left: 6px; }
-  .sl-seat__who { gap: 5px; }
-  .sl-seat__who .gav { width: 24px; height: 24px; }
-  .sl-seat__who .gav svg { width: 16px; height: 16px; }
-  .sl-seat__opts { gap: 3px; }
-  .sl-seat__opt span { padding: 0 7px; font-size: 13px; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .sl-token, .sl-token.is-hopping { transition: none; }
   .sl-token.is-turn, .sl-die.is-rolling { animation: none; }
 }
 
-/* Full screen: the board fills the height, players and the die beside it. */
-.sl.fx-max { display: flex; flex-direction: column; justify-content: center; }
-.sl.fx-max .sl-layout { width: 100%; grid-template-columns: minmax(0, calc(100dvh - 40px)) minmax(240px, 320px); justify-content: center; align-items: center; }
-.sl.fx-max .sl-seats, .sl.fx-max #sl-results, .sl.fx-max .sl-log-box { display: none; }
+/* Full screen: the bar on top, the board as tall as fits, players and the die beside it. */
+.sl-play.fx-max { display: flex; flex-direction: column; justify-content: center; }
+.sl-play.fx-max .sl-layout { width: 100%; grid-template-columns: minmax(0, calc(100dvh - 90px)) minmax(240px, 320px); justify-content: center; align-items: center; }
+.sl-play.fx-max .sl-log-box { display: none; }
 @media only screen and (max-width: 860px) {
-  .sl.fx-max { justify-content: safe center; }
-  .sl.fx-max .sl-layout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .sl.fx-max .sl-board { width: min(100%, calc(100dvh - 230px)); margin: 0 auto; }
+  .sl-play.fx-max { justify-content: safe center; }
+  .sl-play.fx-max .sl-layout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .sl-play.fx-max .sl-board { width: min(100%, calc(100dvh - 230px)); margin: 0 auto; }
 }
 
-/* Full screen on a phone turned sideways: board on the left, players and the die on the right. */
+/* Full screen on a phone turned sideways: board on the left, the bar, players and the die on the right. */
 @media only screen and (orientation: landscape) and (max-height: 520px) {
-  .sl.fx-max { justify-content: center; }
-  .sl.fx-max .sl-layout { display: grid; grid-template-columns: calc(100dvh - 24px) minmax(200px, 300px); grid-auto-rows: min-content; align-content: center; justify-content: center; column-gap: 16px; row-gap: 8px; }
-  .sl.fx-max .sl-side { display: contents; }
-  .sl.fx-max .sl-side > * { grid-column: 2; }
-  .sl.fx-max .sl-board { grid-column: 1; grid-row: 1 / span 8; width: 100%; min-width: 0; align-self: center; }
-  .doc .tool .sl.fx-max ul.sl-players, .sl.fx-max ul.sl-players { grid-template-columns: minmax(0, 1fr); }
+  .sl-play.fx-max { display: grid; grid-template-columns: calc(100dvh - 24px) minmax(220px, 320px); grid-template-rows: auto minmax(0, 1fr); align-content: center; justify-content: center; column-gap: 16px; row-gap: 8px; }
+  .sl-play.fx-max .g-bar { grid-column: 2; grid-row: 1; flex-wrap: wrap; margin: 0; }
+  .sl-play.fx-max .sl-layout { display: contents; }
+  .sl-play.fx-max .sl-board { grid-column: 1; grid-row: 1 / span 2; width: 100%; min-width: 0; align-self: center; }
+  .sl-play.fx-max .sl-side { grid-column: 2; grid-row: 2; display: grid; gap: 8px; align-content: start; }
 }
 
 /* Focused (full screen or sideways): players as small chips, a slim die row. */
 @media only screen and (orientation: landscape) and (max-height: 520px) {
-  .doc .tool .sl.fx-max ul.sl-players, .sl.fx-max ul.sl-players { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
-  .sl.fx-max .sl-players > li { padding: 3px 6px; min-height: 0; font-size: 13px; }
-  .sl.fx-max .sl-players .g-avatar, .sl.fx-max .sl-players .avatar { width: 24px; height: 24px; }
-  .sl.fx-max .sl-dice .btn { min-height: 40px; font-size: 15px; }
-  .sl.fx-max .sl-die { width: 40px; height: 40px; }
-  .sl.fx-max .g-actions .btn { min-height: 34px; padding: 4px 10px; font-size: 13px; }
-  .doc .tool .sl.fx-max .sl-status { font-size: 14px; margin: 0; }
+  .doc .tool .sl-play.fx-max ul.sl-players { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .doc .tool .sl-play.fx-max .sl-players > li { padding: 3px 6px; min-height: 0; font-size: 13px; }
+  .sl-play.fx-max .sl-players .gav { width: 24px; height: 24px; }
+  .sl-play.fx-max .sl-dice .btn { min-height: 40px; font-size: 15px; }
+  .sl-play.fx-max .sl-die { width: 40px; height: 40px; }
+  .doc .tool .sl-play.fx-max .sl-status { font-size: 14px; }
+}
+
+/* Wide screens: the board as big as the window allows, the bar over board and side. */
+@media only screen and (min-width: 861px) {
+  .doc .tool > .sl-play[data-stage-part] { --sl-size: clamp(380px, calc(100svh - 190px), 660px); max-width: calc(var(--sl-size) + 362px); margin: 12px auto 0; }
+  .sl-play .sl-layout { grid-template-columns: var(--sl-size) minmax(260px, 340px); justify-content: center; gap: 22px; }
+  .sl-play .sl-dice .btn { max-width: none; }
+  .doc .tool > .sl-play[data-stage-part].fx-max { --sl-size: clamp(320px, calc(100dvh - 90px), 960px); }
+  .sl-play.fx-max .sl-layout { grid-template-columns: var(--sl-size) minmax(260px, 340px); align-items: start; }
+  .sl-play.fx-max .g-bar { width: 100%; max-width: calc(var(--sl-size) + 362px); margin-left: auto; margin-right: auto; }
+}
+
+/* Phones: each seat on one line (name, then Person / Bot / Nobody), so all four fit. */
+@media only screen and (max-width: 560px) {
+  .sl .g-seats { gap: 6px; }
+  .sl .g-seat { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); align-items: center; gap: 6px; padding: 6px 6px 6px 8px; }
+  .sl .g-seat__who { gap: 6px; }
+  .sl .g-seat__who .gav { width: 26px; height: 26px; }
+  .sl .g-seat__who .gav svg { width: 17px; height: 17px; }
+  .sl .g-seat__who strong { font-size: 14px; }
+  .sl .g-seat__who small { display: none; }
+  .sl .g-seat .g-choices--sm { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; }
+  .sl .g-seat .g-choices--sm .g-choice > span { min-height: 36px; padding: 4px 2px; font-size: 13px; }
 }

@@ -25,13 +25,14 @@
 
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/logo192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="/logo192.png">
   <link rel="manifest" href="/manifest.json">
 
   <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/global.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/page.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/tools.css?v=12b26f50">
+  <link rel="stylesheet" href="/css/global.css?v=a733396c">
+  <link rel="stylesheet" href="/css/page.css?v=a733396c">
+  <link rel="stylesheet" href="/css/tools.css?v=a733396c">
 
   <script>
     (function () {
@@ -70,7 +71,7 @@
         "name": "VAT Calculator (Nepal) - Add or Remove 13% VAT",
         "description": "Add Nepal's 13% VAT to a price or take it out of a VAT-inclusive amount. Shows the price before VAT, the VAT and the total, with formulas and examples.",
         "inLanguage": "en",
-        "dateModified": "2026-12-16",
+        "dateModified": "2026-12-21",
         "isPartOf": {
           "@id": "https://sujangainju.com.np/#website"
         },
@@ -101,10 +102,20 @@
         "url": "https://sujangainju.com.np/me/",
         "jobTitle": "Senior Software Engineer",
         "image": "https://sujangainju.com.np/assets/profile.png",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Nerd Platoon Pvt. Ltd."
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bhaktapur",
+          "addressCountry": "NP"
+        },
         "sameAs": [
           "https://github.com/imsujan276",
           "https://www.linkedin.com/in/sujan-gainju-415147114",
-          "https://pub.dev/publishers/sujangainju.com.np/packages"
+          "https://pub.dev/publishers/sujangainju.com.np/packages",
+          "https://play.google.com/store/apps/dev?id=6505221814874321222"
         ]
       },
       {
@@ -150,6 +161,14 @@
           "@id": "https://sujangainju.com.np/tools/vat-calculator-nepal/"
         },
         "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this an official VAT calculator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It is an independent tool and is not connected to the Inland Revenue Department. It adds or removes 13% VAT as an estimate; your invoice or the tax office decides the final figure."
+            }
+          },
           {
             "@type": "Question",
             "name": "How do I take 13% VAT out of a total?",
@@ -317,6 +336,9 @@
 
       <h2 id="faq">Common questions</h2>
       <p>
+        <strong>Is this an official VAT calculator?</strong> No. It is an independent tool and is not connected to the Inland Revenue Department. It adds or removes 13% VAT as an estimate; your invoice or the tax office decides the final figure.
+      </p>
+      <p>
         <strong>How do I take 13% VAT out of a total?</strong> Divide the total by 1.13. For a bill of
         Rs. 1,130, the price before VAT is 1,130 &divide; 1.13 = Rs. 1,000 and the VAT is Rs. 130.
         Taking 13% off the total gives the wrong answer.
@@ -370,7 +392,7 @@
       <li class="cat-finance"><a class="hub-feature cat-finance" href="/tools/vehicle-tax-calculator-nepal/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5h11l1.5 5M4 16h16v3H4zM7 19v2M17 19v2M7.5 13.5h.01M16.5 13.5h.01"/></svg></span><strong>Vehicle Tax (Nepal)</strong><span class="hub-feature__desc">Bike and car tax in every province</span><span class="hub-feature__line">Fiscal year 2083/84</span></a></li>
     </ul>
     <div class="ad-spot" data-spot="page-end" hidden></div>
-    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-16">16 December 2026</time>.</p>
+    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-21">21 December 2026</time>.</p>
   </main>
 
   <footer class="footer">
@@ -386,8 +408,8 @@
     <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
   </footer>
 
-  <script src="/js/main.js?v=12b26f50" defer></script>
-  <script src="/js/tools/vat.js?v=12b26f50" defer></script>
+  <script src="/js/main.js?v=a733396c" defer></script>
+  <script src="/js/tools/vat.js?v=a733396c" defer></script>
 </body>
 
 </html>

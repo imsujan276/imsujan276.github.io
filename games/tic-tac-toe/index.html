@@ -25,15 +25,17 @@
 
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/logo192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="/logo192.png">
   <link rel="manifest" href="/manifest.json">
 
   <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/global.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/page.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/tools.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/games/game-ui.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/games/tic-tac-toe.css?v=12b26f50">
+  <link rel="stylesheet" href="/css/global.css?v=a733396c">
+  <link rel="stylesheet" href="/css/page.css?v=a733396c">
+  <link rel="stylesheet" href="/css/tools.css?v=a733396c">
+  <link rel="stylesheet" href="/css/games/stage.css?v=a733396c">
+  <link rel="stylesheet" href="/css/games/game-ui.css?v=a733396c">
+  <link rel="stylesheet" href="/css/games/tic-tac-toe.css?v=a733396c">
 
   <script>
     (function () {
@@ -49,9 +51,6 @@
   </script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-9000154121468885">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9000154121468885"
-    crossorigin="anonymous"></script>
-
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4YWZT8ERH"></script>
   <script>
@@ -72,7 +71,7 @@
         "name": "Tic-Tac-Toe Online - Play Katti Free in Nepal",
         "description": "Play tic-tac-toe (katti) free against the computer on easy, medium or an unbeatable hard level, or with a friend on the same device.",
         "inLanguage": "en",
-        "dateModified": "2026-12-16",
+        "dateModified": "2026-12-21",
         "isPartOf": {
           "@id": "https://sujangainju.com.np/#website"
         },
@@ -103,10 +102,20 @@
         "url": "https://sujangainju.com.np/me/",
         "jobTitle": "Senior Software Engineer",
         "image": "https://sujangainju.com.np/assets/profile.png",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Nerd Platoon Pvt. Ltd."
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bhaktapur",
+          "addressCountry": "NP"
+        },
         "sameAs": [
           "https://github.com/imsujan276",
           "https://www.linkedin.com/in/sujan-gainju-415147114",
-          "https://pub.dev/publishers/sujangainju.com.np/packages"
+          "https://pub.dev/publishers/sujangainju.com.np/packages",
+          "https://play.google.com/store/apps/dev?id=6505221814874321222"
         ]
       },
       {
@@ -157,7 +166,7 @@
             "name": "Can I play with a friend?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Choose Player 1 (X) vs Player 2 (O) and take turns tapping the board on the same phone or computer. The results list keeps count of who won each game until you close the page."
+              "text": "Yes. Choose Two people and take turns tapping the board on the same phone or computer. The results list keeps count of who won each game until you close the page."
             }
           },
           {
@@ -203,43 +212,49 @@
       <h1>Tic-Tac-Toe (Katti)</h1>
     </div>
     <p class="doc__intro">
-      Get three in a row before the computer does, or play a friend on the same device. On Hard, the
+      Get three in a row before the bot does, or play a friend on the same device. On Hard, the
       best you can do is a draw.
     </p>
-    <div class="ad-spot" data-spot="below-intro" hidden></div>
 
     <form class="tool ttt" id="tic-tac-toe" novalidate onsubmit="return false">
-      <div class="field-row">
-        <div class="field">
-          <label for="ttt-mode">Players</label>
-          <select id="ttt-mode">
-            <option value="x" selected>Player 1 (X) vs Computer 1 (O)</option>
-            <option value="o">Player 1 (O) vs Computer 1 (X)</option>
-            <option value="two">Player 1 (X) vs Player 2 (O)</option>
-          </select>
+      <div class="g-setup" data-stage-part="setup">
+        <div class="g-opt g-opt--wide">
+          <span class="g-opt__label" id="ttt-mode-label">Who plays?</span>
+          <div class="g-choices" role="radiogroup" aria-labelledby="ttt-mode-label">
+            <label class="g-choice"><input type="radio" name="ttt-mode" value="x" checked><span>You vs the bot<small>You are X and go first</small></span></label>
+            <label class="g-choice"><input type="radio" name="ttt-mode" value="o"><span>You vs the bot<small>You are O, the bot starts</small></span></label>
+            <label class="g-choice"><input type="radio" name="ttt-mode" value="two"><span>Two people<small>Take turns on this device</small></span></label>
+          </div>
         </div>
-        <div class="field">
-          <label for="ttt-level">Computer level</label>
-          <select id="ttt-level">
-            <option value="0">Easy</option>
-            <option value="1" selected>Medium</option>
-            <option value="2">Hard (cannot be beaten)</option>
-          </select>
+        <div class="g-opt" id="ttt-level-opt">
+          <span class="g-opt__label" id="ttt-level-label">How good is the bot?</span>
+          <div class="g-choices" role="radiogroup" aria-labelledby="ttt-level-label">
+            <label class="g-choice"><input type="radio" name="ttt-level" value="0"><span>Easy<small>Makes mistakes</small></span></label>
+            <label class="g-choice"><input type="radio" name="ttt-level" value="1" checked><span>Medium<small>A fair game</small></span></label>
+            <label class="g-choice"><input type="radio" name="ttt-level" value="2"><span>Hard<small>Never loses</small></span></label>
+          </div>
         </div>
+        <div class="g-speed ttt-speed" id="ttt-speed"></div>
+        <button class="btn g-start" type="button" data-stage-start>Start game</button>
       </div>
-      <div class="g-speed ttt-speed" id="ttt-speed"></div>
-      <div class="g-players ttt-players" id="ttt-players"></div>
-      <p class="g-status ttt-status" id="ttt-status" role="status" aria-live="polite"></p>
-      <div class="ttt-board" id="ttt-board" role="group" aria-label="Board"></div>
-      <div class="g-actions ttt-actions" id="ttt-actions">
-        <button class="btn btn--sm" type="button" id="ttt-new">New game</button>
-        <button type="button" class="btn btn--sm btn--ghost" data-sfx-toggle aria-pressed="true">🔊</button>
-        <button type="button" class="btn btn--sm btn--ghost" data-vibrate-toggle aria-pressed="true">📳</button>
-        <button type="button" class="btn btn--sm btn--ghost" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+
+      <div class="ttt-play" id="ttt-play" data-stage-part="play" data-fs-root>
+        <div class="g-bar" id="ttt-bar" data-stage-bar>
+          <p class="g-bar__status ttt-status" id="ttt-status" role="status" aria-live="polite"></p>
+          <div class="g-bar__actions">
+            <button class="btn btn--sm btn--ghost g-icon" type="button" id="ttt-new" aria-label="New game" title="New game">↻</button>
+            <button type="button" class="btn btn--sm btn--ghost g-icon" data-sfx-toggle aria-pressed="true">🔊</button>
+            <button type="button" class="btn btn--sm btn--ghost g-icon" data-vibrate-toggle aria-pressed="true">📳</button>
+            <button type="button" class="btn btn--sm btn--ghost g-icon" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+            <button type="button" class="btn btn--sm btn--ghost g-exit" data-stage-exit>End game</button>
+          </div>
+        </div>
+        <div class="g-players ttt-players" id="ttt-players"></div>
+        <div class="ttt-board" id="ttt-board" role="group" aria-label="Board"></div>
       </div>
+
       <div id="ttt-results"></div>
     </form>
-    <div class="ad-spot" data-spot="below-tool" hidden></div>
     <div class="doc__body">
       <div class="doc__article">
 
@@ -259,10 +274,9 @@
           player can block only one.</li>
       </ul>
 
-      <div class="ad-spot" data-spot="in-article" hidden></div>
       <h2 id="faq">Common questions</h2>
       <p>
-        <strong>Can I play with a friend?</strong> Yes. Choose Player 1 (X) vs Player 2 (O) and take
+        <strong>Can I play with a friend?</strong> Yes. Choose Two people and take
         turns tapping the board on the same phone or computer. The results list keeps count of who
         won each game until you close the page.
       </p>
@@ -298,13 +312,12 @@
 
     <h2 id="related">Related tools</h2>
     <ul class="hub-list related">
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/kitty/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7v11H4zM13 4h7v11h-7z"/></svg></span><strong>Kitty</strong><span class="hub-feature__desc">Nepal&#x27;s nine-card game</span><span class="hub-feature__line">2 to 5 players, online or computer</span></a></li>
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/chess/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a2.5 2.5 0 0 0-1.6 4.4A3.5 3.5 0 0 0 9 10.5c0 1 .4 1.9 1 2.5-1.6.9-3 3-3 6.5h10c0-3.5-1.4-5.6-3-6.5.6-.6 1-1.5 1-2.5a3.5 3.5 0 0 0-1.4-3.1A2.5 2.5 0 0 0 12 3zM5.5 21h13"/></svg></span><strong>Chess</strong><span class="hub-feature__desc">The classic game of kings</span><span class="hub-feature__line">2 players, online or computer</span></a></li>
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/ludo/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6zM9 9h6v6H9z"/></svg></span><strong>Ludo</strong><span class="hub-feature__desc">Race your four tokens home</span><span class="hub-feature__line">2 to 4 players, online or computer</span></a></li>
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/dhumbal/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h8v13H4zM17 5v11M14 13l3 3 3-3"/></svg></span><strong>Dhumbal</strong><span class="hub-feature__desc">Keep your hand total lowest</span><span class="hub-feature__line">2 to 6 players or computers</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/kitty/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7v11H4zM13 4h7v11h-7z"/></svg></span><strong>Kitty</strong><span class="hub-feature__desc">Nepal&#x27;s nine-card game</span><span class="hub-feature__line">2 to 5 players, online or bots</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/chess/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a2.5 2.5 0 0 0-1.6 4.4A3.5 3.5 0 0 0 9 10.5c0 1 .4 1.9 1 2.5-1.6.9-3 3-3 6.5h10c0-3.5-1.4-5.6-3-6.5.6-.6 1-1.5 1-2.5a3.5 3.5 0 0 0-1.4-3.1A2.5 2.5 0 0 0 12 3zM5.5 21h13"/></svg></span><strong>Chess</strong><span class="hub-feature__desc">The classic game of kings</span><span class="hub-feature__line">2 players, online or bots</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/ludo/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6zM9 9h6v6H9z"/></svg></span><strong>Ludo</strong><span class="hub-feature__desc">Race your four tokens home</span><span class="hub-feature__line">2 to 4 players, online or bots</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/dhumbal/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h8v13H4zM17 5v11M14 13l3 3 3-3"/></svg></span><strong>Dhumbal</strong><span class="hub-feature__desc">Keep your hand total lowest</span><span class="hub-feature__line">2 to 6 players or bots</span></a></li>
     </ul>
-    <div class="ad-spot" data-spot="page-end" hidden></div>
-    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-16">16 December 2026</time>.</p>
+    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-21">21 December 2026</time>.</p>
   </main>
 
   <footer class="footer">
@@ -320,10 +333,11 @@
     <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
   </footer>
 
-  <script src="/js/main.js?v=12b26f50" defer></script>
-  <script src="/js/sfx.js?v=12b26f50" defer></script>
-  <script src="/js/game-ui.js?v=12b26f50" defer></script>
-  <script src="/js/tools/tic-tac-toe.js?v=12b26f50" defer></script>
+  <script src="/js/main.js?v=a733396c" defer></script>
+  <script src="/js/sfx.js?v=a733396c" defer></script>
+  <script src="/js/game-ui.js?v=a733396c" defer></script>
+  <script src="/js/game-stage.js?v=a733396c" defer></script>
+  <script src="/js/tools/tic-tac-toe.js?v=a733396c" defer></script>
 </body>
 
 </html>

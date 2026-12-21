@@ -1,7 +1,7 @@
 /* Shared pieces for the board games (Bagh-Chal, Tic-Tac-Toe, Snakes and Ladders).
 
    window.GameUI gives:
-   - names(types): ["human", "cpu", "human"] -> ["Player 1", "Computer 1", "Player 2"];
+   - names(types): ["human", "cpu", "human"] -> ["Player 1", "Bot 1", "Player 2"];
    - avatar(type, seat, color): a small round SVG avatar, a person for players
      and a robot for computers;
    - player(info): a player label (avatar, short name and a small badge);
@@ -25,7 +25,7 @@
 
   function names(types) {
     var p = 0, c = 0;
-    return types.map(function (t) { return t === "cpu" ? "Computer " + (++c) : "Player " + (++p); });
+    return types.map(function (t) { return t === "cpu" ? "Bot " + (++c) : "Player " + (++p); });
   }
 
   function avatar(type, seat, color) {

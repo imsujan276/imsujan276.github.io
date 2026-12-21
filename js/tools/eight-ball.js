@@ -171,18 +171,25 @@
     return n + (st.hand ? " has ball in hand, " : " to shoot, ") + what + ".";
   }
 
+  // One short line for the game bar: whose shot and what they are on.
+  function short(st, names) {
+    var n = names[st.turn];
+    if (st.isBreak) return n + " to break";
+    var g = st.groups ? st.groups[st.turn] : null, l = g ? left(st.balls, g).length : 1;
+    return n + (st.hand ? " · ball in hand" : "") + " · " + (!g ? "open table" : l ? g : "the 8");
+  }
+
   var rules = {
     id: "eight-ball", unit: "Rack", kind: "pool", table: T, look: look,
     newRack: newRack, targets: targets, apply: apply, score: score, breakShot: breakShot, place: place,
-    cueOf: function () { return 0; }, players: players, status: status,
+    cueOf: function () { return 0; }, players: players, status: status, short: short,
     isOn: function (st, id) {
       if (st.isBreak) return true;
       var t = targets(st);
       return t.indexOf(id) >= 0;
     },
     race: function (opt) { return parseInt(opt, 10) || 1; },
-    col: "Racks",
-    help: "Drag on the table to aim. Pull the power bar down and let go to shoot."
+    col: "Racks"
   };
 
   if (typeof module !== "undefined") { module.exports = rules; return; }

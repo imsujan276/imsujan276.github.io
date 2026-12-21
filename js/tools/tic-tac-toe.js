@@ -66,7 +66,8 @@
 
   var results = UI.results($("ttt-results"), { key: "ttt-results", draws: true, col: "Moves" });
 
-  function mode() { return $("ttt-mode").value; }            // x, o or two
+  function pick(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ""; }
+  function mode() { return pick("ttt-mode") || "x"; }            // x, o or two
   function cpu() { return mode() === "x" ? "O" : mode() === "o" ? "X" : ""; }
 
   // Turn timers: a person who runs out of time gets an easy move made for them;
@@ -81,10 +82,10 @@
     side = {};
     side[me] = { name: "Player 1", type: "human", seat: 0, color: MARK_COLOR[me] };
     side[other] = m === "two" ? { name: "Player 2", type: "human", seat: 1, color: MARK_COLOR[other] }
-      : { name: "Computer 1", type: "cpu", seat: 1, color: MARK_COLOR[other] };
+      : { name: "Bot 1", type: "cpu", seat: 1, color: MARK_COLOR[other] };
     order = [me, other];
     results.players([side[me], side[other]]);
-    $("ttt-level").disabled = m === "two";
+    $("ttt-level-opt").hidden = m === "two";
   }
 
   function who(mark) { return side[mark].name + " (" + mark + ")"; }
@@ -119,10 +120,10 @@
     if (w && w.who === "draw") { msg = "It's a draw."; cls = "is-over"; }
     else if (w) { msg = side[w.who].name + " wins!"; cls = side[w.who].type === "cpu" ? "is-lost" : "is-over"; }
     else if (isCpu(turn)) { msg = side[turn].name + " is thinking…"; cls = "is-thinking"; }
-    else msg = who(turn) + ": your turn";
+    else msg = solo() ? "Your turn (" + turn + ")" : side[turn].name + "'s turn (" + turn + ")";
     if (note && !w) msg = note + " " + msg;
     st.textContent = msg;
-    st.className = "g-status ttt-status " + cls;
+    st.className = "g-bar__status g-status ttt-status " + cls;
   }
 
   function finish(w) {
@@ -167,7 +168,7 @@
   // A seat that is away plays at the easy level, like a timed-out move.
   function computer() {
     clearTimeout(timer);
-    var mark = turn, level = mark === cpu() ? +$("ttt-level").value : 0;
+    var mark = turn, level = mark === cpu() ? +(pick("ttt-level") || 1) : 0;
     var move = function () {
       clearTimeout(timer);
       if (over || turn !== mark || !isCpu(mark)) return;
@@ -181,7 +182,7 @@
     var mark = turn, name = side[mark].name;
     clock.person(mark, name, TURN_SECONDS, solo(), function (gone) {
       if (over || turn !== mark) return;
-      note = "Time up: auto move for " + name + "." + (gone ? " " + name + " is away." : "");
+      note = "Time up: auto move." + (gone ? " " + name + " is away." : "");
       play(computerMove(board, mark, 0), true);
     });
   }
@@ -224,15 +225,31 @@
 
   $("ttt-new").addEventListener("click", function () {
     if (!inProgress()) { newGame(true); return; }
-    UI.ask($("ttt-actions"), "Start a new game? This one will not count.", "Yes, new game", function () { newGame(true); });
+    UI.ask($("ttt-bar"), "Start a new game? This one will not count.", "Yes, new game", function () { newGame(true); });
   });
-  var lastMode = mode();
-  $("ttt-mode").addEventListener("change", function () {
-    var start = function () { lastMode = mode(); starter = "X"; newGame(false); };
-    if (!inProgress()) { start(); return; }
-    UI.ask($("ttt-actions"), "Change players? This game will not count.", "Yes, change", start, function () { $("ttt-mode").value = lastMode; });
-  });
-  // A new level applies from the computer's next move; the game goes on.
+
+  // The empty board under the setup: no turn starts, no timer, no sound.
+  function preview() {
+    clearTimeout(timer);
+    clock.stop();
+    note = "";
+    board = ["", "", "", "", "", "", "", "", ""];
+    turn = starter = "X";
+    over = false;
+    last = -1;
+    moves = 0;
+    players();
+    render();
+  }
+
+  // Players only change in the setup, so the preview follows the choice.
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="ttt-mode"]'), function (r) { r.addEventListener("change", preview); });
   clock.picker($("ttt-speed"));
-  newGame(false);
+
+  window.GameStage.init($("tic-tac-toe"), {
+    start: function () { starter = "X"; newGame(false); },
+    exit: function () { clearTimeout(timer); clock.stop(); over = true; UI.endTurn(); },
+    busy: inProgress,
+    preview: preview
+  });
 })();

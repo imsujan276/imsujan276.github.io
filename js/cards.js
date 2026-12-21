@@ -2,8 +2,8 @@
 
    window.Cards gives:
    - a 52-card deck, a fair shuffle and card elements;
-   - the seat setup ("Player" or "Computer" for each seat) and the names that
-     go with it: people are "Player 1", "Player 2"…, computers "Computer 1"…;
+   - the seat setup ("Person" or "Bot" for each seat) and the names that
+     go with it: people are "Player 1", "Player 2"…, bots "Bot 1"…;
    - seat positions round an oval table, turned so that the person holding
      the device always sits at the bottom;
    - a cover to pass the device between people, so nobody sees another
@@ -67,38 +67,40 @@
 
   /* --- Seats ------------------------------------------------------------------- */
 
-  // types: ["human", "cpu", …] → ["Player 1", "Computer 1", …]
+  // types: ["human", "cpu", …] → ["Player 1", "Bot 1", …]
   function names(types) {
     var p = 0, c = 0;
-    return types.map(function (t) { return t === "human" ? "Player " + (++p) : "Computer " + (++c); });
+    return types.map(function (t) { return t === "human" ? "Player " + (++p) : "Bot " + (++c); });
   }
 
-  // Seat setup inside `box`: a row per seat with Player / Computer (and Off when
-  // the game allows fewer players). opts: { min, max, start: ["human","cpu",…],
-  // storageKey, onChange(types) }.
+  // Seat setup inside `box` (a .g-seats grid): a tile per seat with Person / Bot
+  // (and Empty when the game allows fewer players). opts: { min, max,
+  // start: ["human","cpu",…], storageKey, onChange(types) }.
   function setup(box, opts) {
     var max = opts.max, min = opts.min || max;
     var saved = null;
     try { saved = JSON.parse(localStorage.getItem(opts.storageKey) || "null"); } catch (e) { saved = null; }
     var types = Array.isArray(saved) && saved.length === max ? saved : opts.start.slice();
     box.textContent = "";
+    box.classList.add("g-seats");
     var rows = [];
     for (var i = 0; i < max; i++) (function (i) {
       var row = document.createElement("div");
-      row.className = "seats__row";
-      var label = document.createElement("span");
-      label.className = "seats__seat";
-      label.textContent = "Seat " + (i + 1);
-      row.appendChild(label);
+      row.className = "g-seat";
+      var who = document.createElement("div");
+      who.className = "g-seat__who";
+      who.innerHTML = "<span class=\"g-seat__av\"></span><strong></strong><small></small>";
+      who.lastChild.textContent = "Seat " + (i + 1);
+      row.appendChild(who);
       var group = document.createElement("div");
-      group.className = "seats__options";
+      group.className = "g-choices g-choices--sm";
       group.setAttribute("role", "radiogroup");
       group.setAttribute("aria-label", "Seat " + (i + 1));
-      var choices = [["human", "Player"], ["cpu", "Computer"]];
+      var choices = [["human", "Person"], ["cpu", "Bot"]];
       if (i >= min) choices.push(["off", "Empty"]);
       choices.forEach(function (ch) {
         var l = document.createElement("label");
-        l.className = "seats__opt";
+        l.className = "g-choice";
         l.innerHTML = '<input type="radio"><span></span>';
         var input = l.firstChild;
         input.name = (opts.storageKey || "seats") + "-" + i;
@@ -117,9 +119,6 @@
         group.appendChild(l);
       });
       row.appendChild(group);
-      var nm = document.createElement("span");
-      nm.className = "seats__name";
-      row.appendChild(nm);
       box.appendChild(row);
       rows.push(row);
     })(i);
@@ -129,12 +128,10 @@
       var nms = names(on), k = 0;
       rows.forEach(function (row, i) {
         Array.prototype.forEach.call(row.querySelectorAll("input"), function (inp) { inp.checked = inp.value === types[i]; });
-        var nmEl = row.querySelector(".seats__name");
-        nmEl.textContent = "";
-        if (types[i] !== "off") {
-          nmEl.appendChild(avatar(types[i], i));
-          nmEl.appendChild(document.createTextNode(nms[k++]));
-        }
+        var av = row.querySelector(".g-seat__av"), nm = row.querySelector(".g-seat__who strong");
+        av.textContent = "";
+        if (types[i] !== "off") { av.appendChild(avatar(types[i], i)); nm.textContent = nms[k++]; }
+        else nm.textContent = "Nobody";
         row.classList.toggle("is-off", types[i] === "off");
       });
       try { localStorage.setItem(opts.storageKey, JSON.stringify(types)); } catch (e) { /* private mode */ }
@@ -389,9 +386,18 @@
     else hint();
   }
 
+  /* --- Leaving a game (js/game-stage.js) -------------------------------------------
+     leave(game): removes a "pass the device" cover and stops turn reminders. */
+
+  function leave(game) {
+    Array.prototype.forEach.call(game.querySelectorAll(".pass"), function (c) { c.remove(); });
+    if (window.Sfx && window.Sfx.endTurn) window.Sfx.endTurn();
+  }
+
   window.Cards = {
     SUITS: SUITS, SYMBOL: SYMBOL, RANK: RANK, deck: deck, shuffle: shuffle, random: random,
     name: name, longName: longName, rankText: rankText, cardEl: cardEl, backEl: backEl,
-    names: names, setup: setup, place: place, seatAt: seatAt, fit: fit, dragSort: dragSort, move: move, narrow: narrow, under: under, avatar: avatar, seatEl: seatEl, sfx: sfx, result: result, fly: fly, gather: gather, pass: pass
+    names: names, setup: setup, place: place, seatAt: seatAt, fit: fit, dragSort: dragSort, move: move, narrow: narrow, under: under, avatar: avatar, seatEl: seatEl, sfx: sfx, result: result, fly: fly, gather: gather, pass: pass,
+    leave: leave
   };
 })();

@@ -149,15 +149,21 @@
     return n + (st.hand ? " has ball in hand. " : " to shoot. ") + "Hit the " + lowest(st.balls) + " first.";
   }
 
+  // One short line for the game bar: whose shot and the ball to hit first.
+  function short(st, names) {
+    var n = names[st.turn];
+    if (st.isBreak) return n + " to break";
+    return n + (st.hand ? " · ball in hand" : "") + " · hit the " + lowest(st.balls);
+  }
+
   var rules = {
     id: "nine-ball", unit: "Rack", kind: "pool", table: T, look: look,
     newRack: newRack, targets: targets, apply: apply, score: score, breakShot: breakShot, place: place, extraCands: extraCands,
-    cueOf: function () { return 0; }, players: players, status: status,
+    cueOf: function () { return 0; }, players: players, status: status, short: short,
     extra: function (st) { return { text: "On the table:", balls: onTable(st.balls) }; },
     isOn: function (st, id) { return id === lowest(st.balls); },
     race: function (opt) { return parseInt(opt, 10) || 1; },
-    col: "Racks",
-    help: "Drag on the table to aim. Pull the power bar down and let go to shoot."
+    col: "Racks"
   };
 
   if (typeof module !== "undefined") { module.exports = rules; return; }

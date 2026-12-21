@@ -4,8 +4,12 @@
     <p class="doc__intro">
       Kauda is the cowrie-shell game families play at Tihar. Sixteen shells are thrown, and the number
       that land mouth up decides which of four spots wins. This version is for points only: everyone
-      starts with 100 points. Play against the computer or with friends on one phone or computer, for
+      starts with 100 points. Play against bots or with friends on one phone or computer, for
       2 to 6 players.
+    </p>
+    <p class="doc__intro">
+      <strong>Points only.</strong> There is no real money here: nothing to pay, nothing to buy, no
+      prizes, and points cannot be cashed out or traded. Each game starts again from 100 points.
     </p>
 
     <svg class="kd-defs" width="0" height="0" aria-hidden="true" focusable="false">
@@ -36,32 +40,34 @@
     </svg>
 
     <form class="tool ct kd" id="kauda" novalidate onsubmit="return false">
-      <div class="ct-setup" id="kd-setup">
-        <p class="ct-setup__title">Who is playing?</p>
-        <div class="seats" id="kd-seats-setup"></div>
-        <div class="kd-speed" id="kd-speed"></div>
-        <div class="field kd-length">
-          <label for="kd-length">Game length</label>
-          <select id="kd-length">
-            <option value="2">Short: everyone throws twice</option>
-            <option value="3" selected>Normal: everyone throws three times</option>
-            <option value="5">Long: everyone throws five times</option>
-          </select>
+      <div class="ct-setup g-setup" id="kd-setup" data-stage-part="setup">
+        <p class="g-setup__note">Two to six players. Everyone starts with 100 points.</p>
+        <div class="g-opt g-opt--wide">
+          <span class="g-opt__label">Who is playing?</span>
+          <div class="g-seats" id="kd-seats-setup"></div>
         </div>
-        <p class="tool__note">Two to six players. Each shell lands mouth up or mouth down with an even
-          chance, using your browser's secure random numbers.</p>
-        <button class="btn" type="button" id="kd-start">Start game</button>
+        <div class="g-opt">
+          <span class="g-opt__label" id="kd-length-label">How long should the game be?</span>
+          <div class="g-choices" role="radiogroup" aria-labelledby="kd-length-label">
+            <label class="g-choice"><input type="radio" name="kd-length" value="2"><span>Short<small>Everyone throws twice</small></span></label>
+            <label class="g-choice"><input type="radio" name="kd-length" value="3" checked><span>Normal<small>Everyone throws 3 times</small></span></label>
+            <label class="g-choice"><input type="radio" name="kd-length" value="5"><span>Long<small>Everyone throws 5 times</small></span></label>
+          </div>
+          <span class="g-opt__help">The shells land fairly: each one has the same chance to land mouth up or down.</span>
+        </div>
+        <div class="kd-speed" id="kd-speed"></div>
+        <button class="btn g-start" type="button" id="kd-start" data-stage-start>Start game</button>
       </div>
 
-      <div class="ct-game" id="kd-game" hidden>
-        <div class="ct-bar">
+      <div class="ct-game" id="kd-game" data-stage-part="play">
+        <div class="ct-bar" data-stage-bar>
           <span class="ct-round" id="kd-round"></span>
           <p class="ct-status" id="kd-status" role="status" aria-live="polite"></p>
           <div class="ct-bar__actions">
-            <button class="btn btn--sm btn--ghost" type="button" data-sfx-toggle aria-pressed="true">🔊</button>
-            <button class="btn btn--sm btn--ghost" type="button" data-vibrate-toggle aria-pressed="true">📳</button>
-            <button class="btn btn--sm btn--ghost" type="button" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
-            <button class="btn btn--sm btn--ghost" type="button" id="kd-new">New game</button>
+            <button class="btn btn--sm btn--ghost g-icon" type="button" data-sfx-toggle aria-pressed="true">🔊</button>
+            <button class="btn btn--sm btn--ghost g-icon" type="button" data-vibrate-toggle aria-pressed="true">📳</button>
+            <button class="btn btn--sm btn--ghost g-icon" type="button" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+            <button class="btn btn--sm btn--ghost g-exit" type="button" id="kd-new" data-stage-exit>End game</button>
           </div>
         </div>
         <div class="ct-table kd-table" id="kd-table">
@@ -173,9 +179,11 @@
       because it has five winning counts, including 0 and 16.
     </p>
     <p>
-      <strong>Can I play with friends?</strong> Yes. Set each seat to Player or Computer before you start.
+      <strong>Can I play with friends?</strong> Yes. Set each seat to Person or Bot before you start.
       Everything is on the mat for all to see, so you simply take turns on one device.
     </p>
     <p>
       <strong>Is this played for money?</strong> No. This is a free game for fun, with points only.
+      Points have no value: you cannot buy more, win prizes with them, or turn them into money.
+      Nothing is paid or collected on this website.
     </p>

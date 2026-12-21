@@ -25,15 +25,17 @@
 
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/logo192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="/logo192.png">
   <link rel="manifest" href="/manifest.json">
 
   <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/global.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/page.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/tools.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/games/game-ui.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/games/baghchal.css?v=12b26f50">
+  <link rel="stylesheet" href="/css/global.css?v=a733396c">
+  <link rel="stylesheet" href="/css/page.css?v=a733396c">
+  <link rel="stylesheet" href="/css/tools.css?v=a733396c">
+  <link rel="stylesheet" href="/css/games/stage.css?v=a733396c">
+  <link rel="stylesheet" href="/css/games/game-ui.css?v=a733396c">
+  <link rel="stylesheet" href="/css/games/baghchal.css?v=a733396c">
 
   <script>
     (function () {
@@ -49,9 +51,6 @@
   </script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-9000154121468885">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9000154121468885"
-    crossorigin="anonymous"></script>
-
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4YWZT8ERH"></script>
   <script>
@@ -72,7 +71,7 @@
         "name": "Bagh-Chal Online - Nepal's Tigers and Goats Game",
         "description": "Play Bagh-Chal, the traditional Nepali board game of tigers and goats, free in your browser against the computer or a friend. Easy, medium and hard.",
         "inLanguage": "en",
-        "dateModified": "2026-12-16",
+        "dateModified": "2026-12-21",
         "isPartOf": {
           "@id": "https://sujangainju.com.np/#website"
         },
@@ -103,10 +102,20 @@
         "url": "https://sujangainju.com.np/me/",
         "jobTitle": "Senior Software Engineer",
         "image": "https://sujangainju.com.np/assets/profile.png",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Nerd Platoon Pvt. Ltd."
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bhaktapur",
+          "addressCountry": "NP"
+        },
         "sameAs": [
           "https://github.com/imsujan276",
           "https://www.linkedin.com/in/sujan-gainju-415147114",
-          "https://pub.dev/publishers/sujangainju.com.np/packages"
+          "https://pub.dev/publishers/sujangainju.com.np/packages",
+          "https://play.google.com/store/apps/dev?id=6505221814874321222"
         ]
       },
       {
@@ -154,7 +163,7 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How strong is the computer?",
+            "name": "How strong is the bot?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "On Easy it often makes careless moves. On Hard it looks five moves ahead and is a real challenge for most players."
@@ -165,7 +174,7 @@
             "name": "Can I take back a move?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Press Take back. Against the computer it also takes back the computer's reply, so it is your turn again."
+              "text": "Yes. Press the take back button (↶) above the board. Against the bot it also takes back the bot's reply, so it is your turn again."
             }
           },
           {
@@ -173,7 +182,7 @@
             "name": "Can I play with a friend?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Under Player 1 plays, choose Goats vs Player 2 (Tigers) and pass the phone or share the screen. The results list counts each player's wins until you close the page."
+              "text": "Yes. Under “Who plays?”, choose Two people, press Start game and pass the phone between you. The results list counts each player's wins until you close the page."
             }
           },
           {
@@ -220,51 +229,54 @@
     </div>
     <p class="doc__intro">
       Play Nepal's traditional board game in your browser. Lead the goats and trap the tigers, or
-      play the tigers and hunt the goats. Play against the computer or with a friend on one device.
+      play the tigers and hunt the goats. Play against a bot or with a friend on one device.
     </p>
-    <div class="ad-spot" data-spot="below-intro" hidden></div>
 
     <form class="tool bc" id="baghchal" novalidate onsubmit="return false">
-      <div class="field-row">
-        <div class="field">
-          <label for="bc-mode">Player 1 plays</label>
-          <select id="bc-mode">
-            <option value="goat" selected>Goats vs Computer 1</option>
-            <option value="tiger">Tigers vs Computer 1</option>
-            <option value="two">Goats vs Player 2 (Tigers)</option>
-          </select>
+      <div class="g-setup" data-stage-part="setup">
+        <div class="g-opt g-opt--wide">
+          <span class="g-opt__label" id="bc-mode-label">Who plays?</span>
+          <div class="g-choices bc-who" role="radiogroup" aria-labelledby="bc-mode-label">
+            <label class="g-choice"><input type="radio" name="bc-mode" value="goat" checked><span>🐐 You are the goats<small>A bot plays the tigers</small></span></label>
+            <label class="g-choice"><input type="radio" name="bc-mode" value="tiger"><span>🐯 You are the tigers<small>A bot plays the goats</small></span></label>
+            <label class="g-choice"><input type="radio" name="bc-mode" value="two"><span>Two people<small>Goats and tigers on this device</small></span></label>
+          </div>
         </div>
-        <div class="field">
-          <label for="bc-level">Computer level</label>
-          <select id="bc-level">
-            <option value="0">Easy</option>
-            <option value="1" selected>Medium</option>
-            <option value="2">Hard</option>
-          </select>
+        <div class="g-opt" id="bc-level-opt">
+          <span class="g-opt__label" id="bc-level-label">How good is the bot?</span>
+          <div class="g-choices bc-levels" role="radiogroup" aria-labelledby="bc-level-label">
+            <label class="g-choice"><input type="radio" name="bc-level" value="0"><span>Easy<small>Good for learning</small></span></label>
+            <label class="g-choice"><input type="radio" name="bc-level" value="1" checked><span>Medium<small>A fair game</small></span></label>
+            <label class="g-choice"><input type="radio" name="bc-level" value="2"><span>Hard<small>Thinks ahead</small></span></label>
+          </div>
         </div>
+        <div class="g-speed bc-speed" id="bc-speed"></div>
+        <button class="btn g-start" type="button" data-stage-start>Start game</button>
       </div>
-      <div class="g-speed bc-speed" id="bc-speed"></div>
 
-      <div class="g-players bc-players" id="bc-players"></div>
-      <p class="g-status bc-status" id="bc-status" role="status" aria-live="polite"></p>
-      <div class="bc-board" id="bc-board" role="group" aria-label="Bagh-Chal board"></div>
-
-      <dl class="stats bc-stats">
-        <div class="stat"><dt>Goats to place</dt><dd id="bc-left">20</dd></div>
-        <div class="stat stat--accent"><dt>Goats taken</dt><dd id="bc-taken">0 of 5</dd></div>
-        <div class="stat"><dt>Tiger moves</dt><dd id="bc-free">-</dd></div>
-      </dl>
-
-      <div class="g-actions bc-actions" id="bc-actions">
-        <button class="btn btn--sm" type="button" id="bc-new">New game</button>
-        <button class="btn btn--sm btn--ghost" type="button" id="bc-undo" disabled>Take back</button>
-        <button type="button" class="btn btn--sm btn--ghost" data-sfx-toggle aria-pressed="true">🔊</button>
-        <button type="button" class="btn btn--sm btn--ghost" data-vibrate-toggle aria-pressed="true">📳</button>
-        <button type="button" class="btn btn--sm btn--ghost" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+      <div class="bc-play" id="bc-play" data-stage-part="play" data-fs-root>
+        <div class="g-bar" id="bc-bar" data-stage-bar>
+          <p class="g-bar__status bc-status" id="bc-status" role="status" aria-live="polite"></p>
+          <div class="g-bar__actions">
+            <button class="btn btn--sm btn--ghost g-icon" type="button" id="bc-new" aria-label="New game" title="New game">↻</button>
+            <button class="btn btn--sm btn--ghost g-icon" type="button" id="bc-undo" aria-label="Take back" title="Take back" disabled>↶</button>
+            <button type="button" class="btn btn--sm btn--ghost g-icon" data-sfx-toggle aria-pressed="true">🔊</button>
+            <button type="button" class="btn btn--sm btn--ghost g-icon" data-vibrate-toggle aria-pressed="true">📳</button>
+            <button type="button" class="btn btn--sm btn--ghost g-icon" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+            <button type="button" class="btn btn--sm btn--ghost g-exit" data-stage-exit>End game</button>
+          </div>
+        </div>
+        <div class="g-players bc-players" id="bc-players"></div>
+        <div class="bc-board" id="bc-board" role="group" aria-label="Bagh-Chal board"></div>
+        <dl class="bc-stats">
+          <div class="bc-stat"><dt>🐐 To place</dt><dd id="bc-left">20</dd></div>
+          <div class="bc-stat bc-stat--accent"><dt>🐐 Taken</dt><dd id="bc-taken">0/5</dd></div>
+          <div class="bc-stat"><dt>🐯 Moves</dt><dd id="bc-free">-</dd></div>
+        </dl>
       </div>
+
       <div id="bc-results"></div>
     </form>
-    <div class="ad-spot" data-spot="below-tool" hidden></div>
     <div class="doc__body">
       <div class="doc__article">
 
@@ -291,12 +303,11 @@
           patient while placing: most goats are lost in the first twenty moves.</li>
         <li><strong>As the tigers,</strong> stay in the middle where you have the most lines, keep
           the tigers apart, and look for two goats you can threaten at once.</li>
-        <li>&ldquo;Tiger moves&rdquo; shows how close the goats are to winning: they need to bring
+        <li>&ldquo;🐯 Moves&rdquo; under the board shows how close the goats are to winning: they need to bring
           it to zero. Green dots on the board show where the piece you picked can go, and a red ring
           marks a jump that takes a goat.</li>
       </ul>
 
-      <div class="ad-spot" data-spot="in-article" hidden></div>
       <h2 id="history">About the game</h2>
       <p>
         Bagh-Chal (बाघचाल, &ldquo;the moves of the tiger&rdquo;) has been played in Nepal for
@@ -308,16 +319,16 @@
 
       <h2 id="faq">Common questions</h2>
       <p>
-        <strong>How strong is the computer?</strong> On Easy it often makes careless moves. On Hard it
+        <strong>How strong is the bot?</strong> On Easy it often makes careless moves. On Hard it
         looks five moves ahead and is a real challenge for most players.
       </p>
       <p>
-        <strong>Can I take back a move?</strong> Yes. Press Take back. Against the computer it also
-        takes back the computer's reply, so it is your turn again.
+        <strong>Can I take back a move?</strong> Yes. Press the take back button (↶) above the board. Against the bot it also
+        takes back the bot's reply, so it is your turn again.
       </p>
       <p>
-        <strong>Can I play with a friend?</strong> Yes. Under Player 1 plays, choose Goats vs Player 2
-        (Tigers) and pass the phone or share the screen. The results list counts each player's wins until you
+        <strong>Can I play with a friend?</strong> Yes. Under &ldquo;Who plays?&rdquo;, choose Two people,
+        press Start game and pass the phone between you. The results list counts each player's wins until you
         close the page.
       </p>
       <p>
@@ -353,13 +364,12 @@
 
     <h2 id="related">Related tools</h2>
     <ul class="hub-list related">
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/call-break/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM11.5 9c-1.5 2-3 3-3 4.5a1.5 1.5 0 0 0 3 .3V15h1v-1.2a1.5 1.5 0 0 0 3-.3c0-1.5-1.5-2.5-3-4.5z"/></svg></span><strong>Call Break</strong><span class="hub-feature__desc">Nepal&#x27;s favourite card game</span><span class="hub-feature__line">4 players or computers</span></a></li>
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/snakes-and-ladders/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M13 3v18M7 7h6M7 12h6M7 17h6M17 4c3 2-2 4 1 6s-2 4 1 6"/></svg></span><strong>Snakes and Ladders</strong><span class="hub-feature__desc">साँप सिँढी, for 2 to 4 players</span><span class="hub-feature__line">2 to 4 players or computers</span></a></li>
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/tic-tac-toe/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v16M15 4v16M4 9h16M4 15h16"/></svg></span><strong>Tic-Tac-Toe</strong><span class="hub-feature__desc">Katti: three in a row</span><span class="hub-feature__line">2 players or computer</span></a></li>
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/kitty/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7v11H4zM13 4h7v11h-7z"/></svg></span><strong>Kitty</strong><span class="hub-feature__desc">Nepal&#x27;s nine-card game</span><span class="hub-feature__line">2 to 5 players, online or computer</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/call-break/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM11.5 9c-1.5 2-3 3-3 4.5a1.5 1.5 0 0 0 3 .3V15h1v-1.2a1.5 1.5 0 0 0 3-.3c0-1.5-1.5-2.5-3-4.5z"/></svg></span><strong>Call Break</strong><span class="hub-feature__desc">Nepal&#x27;s favourite card game</span><span class="hub-feature__line">4 players or bots</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/snakes-and-ladders/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M13 3v18M7 7h6M7 12h6M7 17h6M17 4c3 2-2 4 1 6s-2 4 1 6"/></svg></span><strong>Snakes and Ladders</strong><span class="hub-feature__desc">साँप सिँढी, for 2 to 4 players</span><span class="hub-feature__line">2 to 4 players or bots</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/tic-tac-toe/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v16M15 4v16M4 9h16M4 15h16"/></svg></span><strong>Tic-Tac-Toe</strong><span class="hub-feature__desc">Katti: three in a row</span><span class="hub-feature__line">2 players or bots</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/kitty/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7v11H4zM13 4h7v11h-7z"/></svg></span><strong>Kitty</strong><span class="hub-feature__desc">Nepal&#x27;s nine-card game</span><span class="hub-feature__line">2 to 5 players, online or bots</span></a></li>
     </ul>
-    <div class="ad-spot" data-spot="page-end" hidden></div>
-    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-16">16 December 2026</time>.</p>
+    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-21">21 December 2026</time>.</p>
   </main>
 
   <footer class="footer">
@@ -375,10 +385,11 @@
     <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
   </footer>
 
-  <script src="/js/main.js?v=12b26f50" defer></script>
-  <script src="/js/sfx.js?v=12b26f50" defer></script>
-  <script src="/js/game-ui.js?v=12b26f50" defer></script>
-  <script src="/js/tools/baghchal.js?v=12b26f50" defer></script>
+  <script src="/js/main.js?v=a733396c" defer></script>
+  <script src="/js/sfx.js?v=a733396c" defer></script>
+  <script src="/js/game-ui.js?v=a733396c" defer></script>
+  <script src="/js/game-stage.js?v=a733396c" defer></script>
+  <script src="/js/tools/baghchal.js?v=a733396c" defer></script>
 </body>
 
 </html>

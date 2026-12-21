@@ -6,8 +6,6 @@
 .ct-game > .kd-controls { grid-row: 4; }
 
 .kd-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-.kd .kd-length { margin: 0 0 12px; }
-.kd .kd-length select { width: 100%; }
 
 .kd {
   --tiya: #ef8a80;

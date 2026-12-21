@@ -25,13 +25,14 @@
 
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/logo192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="/logo192.png">
   <link rel="manifest" href="/manifest.json">
 
   <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/global.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/page.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/tools.css?v=12b26f50">
+  <link rel="stylesheet" href="/css/global.css?v=a733396c">
+  <link rel="stylesheet" href="/css/page.css?v=a733396c">
+  <link rel="stylesheet" href="/css/tools.css?v=a733396c">
 
   <script>
     (function () {
@@ -70,7 +71,7 @@
         "name": "Electricity Bill Calculator (Nepal) - NEA Bijuli Bill",
         "description": "Work out your NEA electricity bill from units or meter readings for 5, 15, 30 and 60 ampere meters, with slab rates and the new 1% VAT above 150 units.",
         "inLanguage": "en",
-        "dateModified": "2026-12-16",
+        "dateModified": "2026-12-21",
         "isPartOf": {
           "@id": "https://sujangainju.com.np/#website"
         },
@@ -101,10 +102,20 @@
         "url": "https://sujangainju.com.np/me/",
         "jobTitle": "Senior Software Engineer",
         "image": "https://sujangainju.com.np/assets/profile.png",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Nerd Platoon Pvt. Ltd."
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bhaktapur",
+          "addressCountry": "NP"
+        },
         "sameAs": [
           "https://github.com/imsujan276",
           "https://www.linkedin.com/in/sujan-gainju-415147114",
-          "https://pub.dev/publishers/sujangainju.com.np/packages"
+          "https://pub.dev/publishers/sujangainju.com.np/packages",
+          "https://play.google.com/store/apps/dev?id=6505221814874321222"
         ]
       },
       {
@@ -150,6 +161,14 @@
           "@id": "https://sujangainju.com.np/tools/electricity-bill-calculator-nepal/"
         },
         "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this an official NEA calculator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It is an independent tool and is not connected to Nepal Electricity Authority. It uses NEA's published household tariff to estimate a bill; the amount on your NEA bill or in the NEA app is the one to pay."
+            }
+          },
           {
             "@type": "Question",
             "name": "Why is my bill higher than the units times the rate?",
@@ -570,6 +589,9 @@
 
       <h2 id="faq">Common questions</h2>
       <p>
+        <strong>Is this an official NEA calculator?</strong> No. It is an independent tool and is not connected to Nepal Electricity Authority. It uses NEA's published household tariff to estimate a bill; the amount on your NEA bill or in the NEA app is the one to pay.
+      </p>
+      <p>
         <strong>Why is my bill higher than the units times the rate?</strong> Because of the minimum
         charge, which is added every month whatever you use, and because later units cost more than the
         first ones.
@@ -626,7 +648,7 @@
       <li class="cat-finance"><a class="hub-feature cat-finance" href="/tools/vat-calculator-nepal/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11V4h7l11 11-7 7L3 11zM7.5 8.5h.01"/></svg></span><strong>VAT Calculator (Nepal)</strong><span class="hub-feature__desc">Add or remove 13% VAT from a price</span><span class="hub-feature__line hub-feature__line--group">Finance</span></a></li>
     </ul>
     <div class="ad-spot" data-spot="page-end" hidden></div>
-    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-16">16 December 2026</time>.</p>
+    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-21">21 December 2026</time>.</p>
   </main>
 
   <footer class="footer">
@@ -642,8 +664,8 @@
     <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
   </footer>
 
-  <script src="/js/main.js?v=12b26f50" defer></script>
-  <script src="/js/tools/electricity-bill.js?v=12b26f50" defer></script>
+  <script src="/js/main.js?v=a733396c" defer></script>
+  <script src="/js/tools/electricity-bill.js?v=a733396c" defer></script>
 </body>
 
 </html>

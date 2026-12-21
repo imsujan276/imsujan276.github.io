@@ -27,28 +27,36 @@
 
 .ludo [hidden] { display: none !important; }
 
-/* Layout: board on the left, players and log on the right. */
+/* The setup (choices and Start) on top, the game screen below it: during the
+   setup a dimmed preview, after Start the bar, the board and the players. */
+.doc .tool > .ludo-play[data-stage-part] { max-width: 900px; margin: 18px auto 0; }
+.doc .tool:not(.qr-tool) > .ludo-after { max-width: 640px; margin: 18px auto 0; }
+.doc .tool > .ludo-after:has(> [hidden]:only-child) { display: none; }
+.fx-max .ludo-after { display: none; }
+
+/* Board on the left, players and the die on the right. */
 .ludo-layout {
   display: grid;
-  grid-template-columns: minmax(0, 560px) minmax(250px, 1fr);
-  gap: 28px;
+  grid-template-columns: minmax(0, 560px) minmax(220px, 300px);
+  justify-content: center;
+  gap: 20px;
   align-items: start;
 }
-.ludo-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.ludo-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-
-.doc .tool .ludo-status {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 2.9em;
-  margin: 0;
-  color: var(--lightest-slate);
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.35;
-  scroll-margin-top: calc(var(--nav-height) + 12px);
+.ludo-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+/* On a computer the side column is as tall as the board: players at the top, the
+   die and Roll at the bottom, level with the board's lower edge. */
+@media only screen and (min-width: 861px) {
+  .ludo-layout { align-items: stretch; }
+  .ludo-side { justify-content: flex-start; }
+  .ludo-side > .ludo-dice { order: 3; margin-top: auto; }
+  .ludo-side > #ludo-log-wrap { order: 2; }
+  .doc .tool .ludo-side .ludo-players li { padding: 10px 12px; }
+  .ludo-side .ludo-die { width: 72px; height: 72px; }
+  .ludo-side .ludo-roll { min-height: 72px; font-size: 22px; }
 }
+.ludo-play .ludo-msg { margin: 0 0 8px; }
+
+.doc .tool .ludo-status .ludo-dot { margin-right: 8px; vertical-align: 0; }
 
 /* The board ------------------------------------------------------------- */
 
@@ -211,30 +219,16 @@
   50% { transform: rotate(14deg) translateY(-4px); }
   100% { transform: rotate(-10deg) translateY(0); }
 }
-.ludo-roll { flex: 1; max-width: 240px; min-height: 56px; font-size: 20px; touch-action: manipulation; }
-.ludo-sound { flex: none; min-width: 48px; min-height: 48px; padding: 6px 10px; font-size: 20px; }
+.ludo-roll { flex: 1; min-height: 56px; font-size: 20px; touch-action: manipulation; }
 .ludo-roll:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
 
 /* Setup, players, log, results ------------------------------------------- */
 
-.ludo .ludo-setup fieldset { margin: 0 0 10px; }
-.ludo-seat {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(128px, 1.2fr);
-  grid-template-areas: "colour choice" "name choice";
-  align-items: center;
-  gap: 0 10px;
-  margin: 0 0 10px;
-}
-.ludo-seat label { grid-area: colour; }
-.ludo-seat select { grid-area: choice; width: 100%; }
-.ludo-seat__name { grid-area: name; padding-left: 21px; }
-.ludo-seat label { display: flex; align-items: center; gap: 8px; color: var(--lightest-slate); font-size: 16px; font-weight: 600; }
-.doc .tool .ludo-seat select { height: 42px; font-size: 16px; }
-.ludo-seat__name { color: var(--slate); font-size: 14px; }
-.doc .tool .ludo-note { margin: 0 0 12px; color: var(--slate); font-size: 15px; }
+/* Setup: the shared seat tiles (.g-seat in stage.css), with each colour's stripe. */
+.ludo-setup .ludo-msg { grid-column: 1 / -1; margin: 0; }
+.ludo-seat.g-seat { border-left: 5px solid var(--c); }
+.ludo-chipdot { flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--c); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.3); }
 #ludo-start:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
-
 .ludo-dot {
   display: inline-block;
   flex: none;
@@ -267,8 +261,9 @@
 .ludo-pname { display: flex; align-items: center; gap: 8px; color: var(--lightest-slate); }
 .ludo-players b { margin-left: auto; color: var(--slate); font-size: 14px; font-weight: 400; }
 
-.ludo-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
+#ludo-log-wrap > summary { cursor: pointer; }
+#ludo-log-wrap[open] > summary { margin-bottom: 6px; }
 .doc .tool .ludo-label {
   margin: 0 0 6px;
   color: var(--slate);
@@ -297,23 +292,22 @@
 .doc .tool .ludo-results th { font-size: 13px; }
 .ludo-results td .ludo-dot { margin-right: 6px; }
 
-/* Phones and tablets: status, board and die first, the rest below. Before a
-   game starts the seat choices come first. */
+/* Phones and tablets: the board, then the die, then the players as small chips. */
 @media only screen and (max-width: 860px) {
-  .ludo-layout { display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
+  .ludo-layout { display: flex; flex-direction: column; align-items: center; gap: 10px; }
   .ludo-side { display: contents; }
-  .ludo-main { order: 1; align-items: center; }
-  .doc .tool .ludo-status { align-self: stretch; }
-  .ludo-dice { align-self: stretch; justify-content: center; }
-  .ludo-setup { order: 0; }
-  .ludo-players { order: 2; }
-  .ludo-actions { order: 3; }
-  #ludo-log-wrap { order: 4; }
-  #ludo-results { order: 5; }
+  .ludo-board { order: 1; }
+  .ludo-dice { order: 2; align-self: stretch; justify-content: center; }
+  .doc .tool .ludo-players { order: 3; align-self: stretch; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .doc .tool .ludo-players li { gap: 6px; min-width: 0; padding: 6px 8px; font-size: 14px; }
+  .ludo-players .ludo-pname { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ludo-players .ludo-pname .ludo-dot { margin-right: 6px; }
+  .ludo-players b { flex: none; font-size: 13px; white-space: nowrap; }
+  #ludo-log-wrap { order: 4; align-self: stretch; }
 }
+
 @media only screen and (max-width: 560px) {
   .tool.ludo { padding: 10px; }
-  .doc .tool .ludo-status { font-size: 16px; min-height: 2.8em; }
   .ludo-board { border-radius: 10px; }
   .ludo-base.s0 { border-radius: 10px 0 0 0; }
   .ludo-base.s1 { border-radius: 0 10px 0 0; }
@@ -321,7 +315,6 @@
   .ludo-base.s3 { border-radius: 0 0 0 10px; }
   .ludo-token { border-width: 1.5px; }
   .ludo-cell.is-start::after { border-width: 1.5px; }
-  .ludo-seat { grid-template-columns: 82px minmax(0, 1fr) 92px; gap: 8px; }
   .ludo-die { width: 58px; height: 58px; padding: 9px; }
 }
 
@@ -334,53 +327,50 @@
   .ludo-die.is-rolling { animation: none; }
 }
 
-/* Full screen: the board as big as the screen allows, players and Roll beside it. */
-.ludo.fx-max { display: flex; flex-direction: column; justify-content: center; }
-.ludo.fx-max .ludo-layout { width: 100%; grid-template-columns: minmax(0, calc(100dvh - 140px)) minmax(240px, 320px); justify-content: center; }
-.ludo.fx-max #ludo-log-wrap, .ludo.fx-max #ludo-results { display: none; }
+/* Full screen: the bar on top, the board as big as the screen allows, players
+   and the die beside it (below it on a narrow screen). */
+.ludo-play.fx-max { display: flex; flex-direction: column; }
+.ludo-play.fx-max .ludo-layout { flex: 1; width: 100%; grid-template-columns: minmax(0, calc(100dvh - 110px)) minmax(220px, 300px); align-content: center; }
+.ludo-play.fx-max #ludo-log-wrap { display: none; }
+.ludo-play.fx-max .ludo-board { width: 100%; }
+.ludo-play.fx-max .ludo-side { align-self: center; }
 @media only screen and (max-width: 860px) {
-  .ludo.fx-max { justify-content: safe center; }
-  .ludo.fx-max .ludo-layout { grid-template-columns: minmax(0, 1fr); }
-  .ludo.fx-max .ludo-main { width: min(100%, calc(100dvh - 150px)); margin: 0 auto; }
+  .ludo-play.fx-max .ludo-layout { justify-content: safe center; }
+  .ludo-play.fx-max .ludo-board { width: min(100%, calc(100dvh - 250px)); }
 }
 
 /* Full screen on a phone turned sideways: board on the left, everything else on the right. */
 @media only screen and (orientation: landscape) and (max-height: 520px) {
-  .ludo.fx-max { justify-content: center; }
-  .ludo.fx-max .ludo-layout { display: grid; grid-template-columns: calc(100dvh - 24px) minmax(200px, 300px); grid-auto-rows: min-content; align-content: center; justify-content: center; column-gap: 16px; row-gap: 8px; }
-  .ludo.fx-max .ludo-main, .ludo.fx-max .ludo-side { display: contents; }
-  .ludo.fx-max .ludo-main > *, .ludo.fx-max .ludo-side > * { grid-column: 2; }
-  .ludo.fx-max .ludo-main > .ludo-board { grid-column: 1; grid-row: 1 / span 8; width: 100%; align-self: center; }
-  .ludo.fx-max .ludo-roll { min-height: 44px; font-size: 17px; }
-}
-
-/* Focused (full screen or sideways): players as small chips, a slim Roll row. */
-@media only screen and (orientation: landscape) and (max-height: 520px) {
-  .doc .tool .ludo.fx-max .ludo-players { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
-  .ludo.fx-max .ludo-players > li { padding: 3px 6px; min-height: 0; font-size: 13px; }
-  .ludo.fx-max .ludo-roll { min-height: 40px; font-size: 16px; }
-  .ludo.fx-max .ludo-die { width: 40px; height: 40px; }
-  .ludo.fx-max .ludo-actions .btn { min-height: 34px; padding: 4px 10px; font-size: 13px; }
-  .doc .tool .ludo.fx-max .ludo-status { font-size: 14px; margin: 0; }
+  .ludo-play.fx-max { display: grid; grid-template-columns: calc(100dvh - 24px) minmax(220px, 320px); grid-template-rows: auto auto minmax(0, 1fr); column-gap: 16px; align-content: center; justify-content: center; }
+  .ludo-play.fx-max > .g-bar, .ludo-play.fx-max > .ludo-msg { grid-column: 2; }
+  .ludo-play.fx-max .ludo-layout, .ludo-play.fx-max .ludo-side { display: contents; }
+  .ludo-play.fx-max .ludo-board { grid-column: 1; grid-row: 1 / span 5; width: 100%; align-self: center; }
+  .ludo-play.fx-max .ludo-side > * { grid-column: 2; }
+  .ludo-play.fx-max > .g-bar { flex-wrap: wrap; margin: 0; }
+  .doc .tool .ludo-play.fx-max .ludo-players { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .ludo-play.fx-max .ludo-players > li { padding: 3px 6px; min-height: 0; font-size: 13px; }
+  .ludo-play.fx-max .ludo-roll { min-height: 40px; font-size: 16px; }
+  .ludo-play.fx-max .ludo-die { width: 40px; height: 40px; }
+  .doc .tool .ludo-play.fx-max .ludo-msg { padding: 4px 8px; font-size: 13px; }
 }
 
 /* Turn timers -------------------------------------------------------------
    The ring (drawn by js/sfx.js) sits in the middle of the current player's
    yard, between the four token spots, with the seconds inside it. */
-.ludo .ludo-speed { grid-template-columns: minmax(0, 1fr); }
+.doc .tool .ludo-setup > .ludo-speed { grid-column: 1 / -1; }   /* alone in its row, so across it */
 .ludo-yard > .fx-timer { --fx-tw: 34px; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 .ludo-yard > .fx-timer .fx-timer__n { right: auto; bottom: auto; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 @media only screen and (max-width: 560px) {
   .ludo-yard > .fx-timer { --fx-tw: 28px; }
 }
 @media only screen and (orientation: landscape) and (max-height: 520px) {
-  .ludo.fx-max .ludo-yard > .fx-timer { --fx-tw: 26px; }
+  .ludo-play.fx-max .ludo-yard > .fx-timer { --fx-tw: 26px; }
 }
 
 /* Online -------------------------------------------------------------------
    How to play (the mode cards), the room lobby in the side column, a note
    line above the board and the connection label beside the buttons. */
-.ludo-modes .ol-modes { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.ludo-modes .ol-modes { grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 8px; }
 .ludo-online .ol-lobby { width: 100%; margin: 0 0 8px; }
 .doc .tool .ludo-msg {
   margin: 0;
@@ -393,7 +383,6 @@
   line-height: 1.45;
 }
 .ludo-chip { display: inline-flex; align-items: center; }
-.ludo-actions .ludo-chip { margin-right: auto; }
 /* Your colour: a ring round your base. */
 .ludo.is-online .ludo-base.is-you { box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.55); }
 
@@ -402,10 +391,4 @@
 .ludo-board.is-turned { rotate: var(--rot, 0deg); }
 .ludo-board.is-turned .ludo-yard > .fx-timer { transform: translate(-50%, -50%) rotate(calc(var(--rot, 0deg) * -1)); }
 
-@media only screen and (max-width: 860px) {
-  .ludo-modes .ol-modes { grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); }
-}
-.ludo.fx-max .ludo-modes { display: none; }
-@media only screen and (orientation: landscape) and (max-height: 520px) {
-  .doc .tool .ludo.fx-max .ludo-msg { padding: 4px 8px; font-size: 13px; }
-}
+

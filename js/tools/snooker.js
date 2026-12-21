@@ -210,17 +210,23 @@
     return n + (st.hand ? " plays from the D, on " : " to play ") + on + "." + (canConcede(st) ? " " + n + " needs snookers and can concede." : "");
   }
 
+  // One short line for the game bar: whose shot and the ball on.
+  function short(st, names) {
+    var n = names[st.turn];
+    if (st.isBreak) return n + " to break off";
+    return n + (st.hand ? " · from the D" : "") + " · on " + onName(st);
+  }
+
   var rules = {
     id: "snooker", unit: "Frame", kind: "snooker", table: T, look: look,
     newRack: newRack, targets: onSet, apply: apply, score: score, place: place,
-    cueOf: function () { return 0; }, players: players, status: status, extra: extra,
+    cueOf: function () { return 0; }, players: players, status: status, short: short, extra: extra,
     canConcede: canConcede, concede: concede, remaining: remaining,
     cpuConcede: function (st) { return canConcede(st) && reds(st.balls).length === 0; },
     isOn: function (st, id) { return onSet(st).indexOf(id) >= 0; },
     detail: function (st) { return st.scores[0] + "-" + st.scores[1]; },
     race: function () { return 1; },
-    col: "Score",
-    help: "Drag on the table to aim. Pull the power bar down and let go to shoot."
+    col: "Score"
   };
 
   if (typeof module !== "undefined") { module.exports = rules; return; }

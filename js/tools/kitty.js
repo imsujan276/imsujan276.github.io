@@ -133,7 +133,7 @@
   var C = window.Cards;
   var TARGET = 5;                                   // points to win the game
 
-  // The seat setup for playing on this device: "Computer" and "Friends on this
+  // The seat setup for playing on this device: "Against bots" and "Friends on this
   // device" each remember their own seats.
   var SEAT_SETUPS = {
     cpu: { start: ["human", "cpu", "cpu", "cpu", "off"], storageKey: "kt-seats" },
@@ -158,12 +158,18 @@
   function good(i) { return net ? i === g.viewer : human(i); }
   function falses() { return g.types.map(function () { return false; }); }
 
+  // In an online room the button leaves the room; js/game-stage.js words its question to match.
+  function exitLabel() {
+    var b = $("kt-new");
+    b.textContent = net ? "Leave game" : "End game";
+    b.toggleAttribute("data-leave-online", !!net);
+  }
+
+  // The game screen (js/game-stage.js hides the setup and the room lobby).
+  var stage = null;
   function showGame() {
-    $("kt-modes").hidden = true;
-    $("kt-setup").hidden = true;
-    $("kt-online").hidden = true;
-    $("kt-game").hidden = false;
     $("kt-results").hidden = false;
+    if (stage && !stage.playing()) stage.play();
   }
 
   // types: given online (by the host); otherwise the seat setup's.
@@ -185,7 +191,6 @@
     }
     showGame();
     newRound();
-    $("kitty").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function newRound() {
@@ -698,18 +703,18 @@
     var msg = "";
     if (g.phase === "arrange" && net) {
       var waiting = g.names.filter(function (_, i) { return !g.groups[i]; });
-      msg = arranging ? "Tap cards to make three hands of three." + (waiting.length === 1 ? " Everyone else is ready." : "") :
+      msg = arranging ? "Make three hands of three." + (waiting.length === 1 ? " Others are ready." : "") :
         waiting.length ? "Waiting for " + waiting.join(", ") + "…" : "Everyone is ready.";
     } else if (g.phase === "arrange") {
       var ready = g.names.filter(function (_, i) { return g.groups[i] && i !== g.viewer; });
-      msg = arranging && !g.covered ? g.names[g.viewer] + ": tap cards to make three hands of three." +
-        (ready.length === g.n - 1 ? " Everyone else is ready." : "") : "Waiting for " + g.names[g.viewer] + "…";
+      msg = arranging && !g.covered ? (g.humans.length > 1 ? g.names[g.viewer] + ": m" : "M") + "ake three hands of three." +
+        (ready.length === g.n - 1 ? " Others are ready." : "") : "Waiting for " + g.names[g.viewer] + "…";
     }
     else if (g.phase === "show") {
       msg = g.showWinners.length > g.show ? showText(g.show) + "." : "Show " + (g.show + 1) + ": turning the cards…";
     } else if (g.phase === "done") msg = "Round over.";
     $("kt-status").textContent = (g.note ? g.note + " " : "") + msg;
-    $("kt-new").textContent = net ? "Leave room" : "New game";
+    exitLabel();
 
     tracker();
     results();
@@ -1324,7 +1329,7 @@
     ["kt-table-seats", "kt-mid", "kt-hand", "kt-round"].forEach(function (id) { $(id).textContent = ""; });
     $("kt-tools").hidden = $("kt-shows").hidden = $("kt-summary").hidden = $("kt-results").hidden = true;
     $("kt-status").textContent = "Waiting for Player 1 to deal…";
-    $("kt-new").textContent = "Leave room";
+    exitLabel();
   }
 
   function endNet() {
@@ -1334,20 +1339,19 @@
     if (net.bar) net.bar();
     net = null;
     $("kt-chip").hidden = true;
+    exitLabel();
   }
 
   function showSetup() {
     stopTurnTimer();
     clearAway();
     if (g) g.id = 0;
-    var cover = document.querySelector("#kt-game .pass");
-    if (cover) cover.remove();
-    $("kt-game").hidden = true;
+    C.leave($("kt-game"));
     $("kt-modes").hidden = false;
     $("kt-setup").hidden = mode === "online";
     $("kt-online").hidden = mode !== "online";
     if (mode === "online" && lobbyUi) lobbyUi.show();
-    $("kitty").scrollIntoView({ block: "start" });
+    if (stage && stage.playing()) stage.setup();
   }
 
   function leaveOnline() {
@@ -1386,14 +1390,13 @@
     g.resume = true;
     render();
     $("kt-summary-title").textContent = "The room has closed";
-    $("kt-summary-note").textContent = info.text + " You can go on here against the computer.";
+    $("kt-summary-note").textContent = info.text + " You can go on here against bots.";
     $("kt-summary-shows").textContent = "";
     $("kt-next").textContent = "Go on here";
     $("kt-next").disabled = false;
     $("kt-summary").hidden = false;
   }
 
-  $("kt-start").addEventListener("click", function () { newGame(); });
   if (timers()) window.Sfx.timer.picker($("kt-speed"), function () { if (clock) runTurnTimer(); });
   $("kt-best").addEventListener("click", function () { if (g && g.work) best(); });
   $("kt-clear").addEventListener("click", function () {
@@ -1424,16 +1427,11 @@
     else showLater(g.revealed < g.n ? flipNext : decide, FLIP_GAP);
     tracker();
   });
-  $("kt-new").addEventListener("click", function () {
-    var ask = window.Sfx && window.Sfx.askThen ? window.Sfx.askThen : function (on, q, go) { if (!on || window.confirm(q)) go(); };
-    if (net) {
-      var q = net.host ? "Leave the room? The game ends for everyone." : "Leave the room? The computer plays for you.";
-      if (window.Sfx && window.Sfx.ask) window.Sfx.ask(q, "Leave room").then(function (ok) { if (ok && net) leaveOnline(); });
-      else if (window.confirm(q)) leaveOnline();
-      return;
-    }
-    var playing = !!(g && g.id && g.round > 1 && !g.over);
-    ask(playing, "Leave this game and start a new one?", showSetup);
+  // Start and Exit. Online, Exit leaves the room (the host's leaving ends it for everyone).
+  stage = window.GameStage.init($("kitty"), {
+    start: function () { newGame(); },
+    exit: function () { if (net) leaveOnline(); else showSetup(); },
+    busy: function () { return !!net || !!(g && g.id && !g.over); }
   });
 
   // How to play: the computer, friends on this device, or online.
@@ -1442,7 +1440,8 @@
     picker = window.Online.modePicker($("kt-modes"), {
       game: "kitty",
       value: roomCode ? "online" : "cpu",
-      lines: { cpu: "You against 1 to 4 computers.", local: "2 to 5 people take turns on one phone or computer.", online: "Friends join from their own phones with a room code." },
+      labels: { cpu: "Against bots", local: "Friends on this device", online: "Friends online" },
+      lines: { cpu: "You against 1 to 4 bots.", local: "2 to 5 people take turns on one phone or computer.", online: "Friends join from their own phones with a room code." },
       onChoose: setMode
     });
   }

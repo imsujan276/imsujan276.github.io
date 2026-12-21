@@ -4,28 +4,29 @@
     <p class="doc__intro">
       Play Dhumbal, the quick card game of Nepal also known as Jhyap. Throw away your high cards,
       keep your hand total low and call Show when you think you have the lowest hand. Play against
-      the computer or with friends on one phone or computer, for 2 to 6 players.
+      bots or with friends on one phone or computer, for 2 to 6 players.
     </p>
 
     <form class="tool ct dh" id="dhumbal" novalidate onsubmit="return false">
-      <div class="ct-setup" id="dh-setup">
-        <p class="ct-setup__title">Who is playing?</p>
-        <div class="seats" id="dh-seats"></div>
-        <div class="ct-speed" id="dh-speed"></div>
-        <p class="tool__note">Two to six players. With more than one person, pass the device on your
-          turn. Your cards stay hidden until you tap to see them.</p>
-        <button class="btn" type="button" id="dh-start">Start game</button>
+      <div class="ct-setup g-setup" id="dh-setup" data-stage-part="setup">
+        <p class="g-setup__note">Two to six players. If two or more people share this device, pass it on your turn: your cards stay hidden until you tap.</p>
+        <div class="g-opt g-opt--wide">
+          <span class="g-opt__label">Who is playing?</span>
+          <div class="g-seats" id="dh-seats"></div>
+        </div>
+        <div class="ct-speed g-opt--wide" id="dh-speed"></div>
+        <button class="btn g-start" type="button" id="dh-start" data-stage-start>Start game</button>
       </div>
 
-      <div class="ct-game" id="dh-game" hidden>
-        <div class="ct-bar">
+      <div class="ct-game" id="dh-game" data-stage-part="play">
+        <div class="ct-bar" data-stage-bar>
           <span class="ct-round" id="dh-round"></span>
           <p class="ct-status" id="dh-status" role="status" aria-live="polite"></p>
           <div class="ct-bar__actions">
-            <button class="btn btn--sm btn--ghost" type="button" data-sfx-toggle aria-pressed="true">🔊</button>
-            <button class="btn btn--sm btn--ghost" type="button" data-vibrate-toggle aria-pressed="true">📳</button>
-            <button class="btn btn--sm btn--ghost" type="button" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
-            <button class="btn btn--sm btn--ghost" type="button" id="dh-new">New game</button>
+            <button class="btn btn--sm btn--ghost g-icon" type="button" data-sfx-toggle aria-pressed="true">🔊</button>
+            <button class="btn btn--sm btn--ghost g-icon" type="button" data-vibrate-toggle aria-pressed="true">📳</button>
+            <button class="btn btn--sm btn--ghost g-icon" type="button" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+            <button class="btn btn--sm btn--ghost g-exit" type="button" id="dh-new" data-stage-exit>End game</button>
           </div>
         </div>
         <div class="ct-table" id="dh-table" data-drop="play">
@@ -137,7 +138,7 @@
       Jhyap in others. It is very close to the game Yaniv played in other countries.
     </p>
     <p>
-      <strong>Can I play with friends?</strong> Yes. Set each seat to Player or Computer before the
+      <strong>Can I play with friends?</strong> Yes. Set each seat to Person or Bot before the
       game. Up to six people can share one phone or computer: when it is your turn, the game asks the
       others to look away and shows your cards only after you tap.
     </p>

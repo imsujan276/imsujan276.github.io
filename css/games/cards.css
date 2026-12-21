@@ -1,46 +1,30 @@
-/* Card games (Call Break, Kitty): seat setup, the table, cards, passing the
+/* Card games (Teen Patti, Kauda, Call Break, Dhumbal, Kitty, Marriage): seat setup, the table, cards, passing the
    device and the scores. Loaded only on the card game pages. */
 
 /* Seat setup ------------------------------------------------------------------ */
 
-.doc .tool .ct-setup {
-  max-width: 560px;
-  margin: 0 auto;
-}
-.doc .tool .ct-setup__title { margin: 0 0 12px; color: var(--lightest-slate); font-size: 20px; font-weight: 700; }
-.seats { display: grid; gap: 8px; margin: 0 0 14px; }
-.seats__row {
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) 140px;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border: 1px solid var(--lightest-navy);
-  border-radius: 12px;
-  background: var(--navy);
-}
-.seats__row.is-off { opacity: 0.65; }
-.seats__seat { color: var(--slate); font-size: 14px; }
-.seats__options { display: flex; flex-wrap: wrap; gap: 6px; }
-.seats__opt { position: relative; }
-.seats__opt input { position: absolute; opacity: 0; pointer-events: none; }
-.seats__opt span {
-  display: inline-block;
-  min-height: 34px;
-  padding: 6px 12px;
-  border: 1px solid var(--lightest-navy);
-  border-radius: 999px;
-  color: var(--light-slate);
-  font-size: 14px;
-  line-height: 20px;
-  cursor: pointer;
-}
-.seats__opt input:checked + span { border-color: var(--green-bright); background: var(--green-bright); color: var(--on-accent); font-weight: 600; }
-.seats__opt input:focus-visible + span { outline: 2px solid var(--green-bright); outline-offset: 2px; }
-.seats__name { display: flex; align-items: center; justify-content: flex-end; gap: 8px; color: var(--lightest-slate); font-size: 14px; font-weight: 600; }
-.seats__name .avatar { width: 28px; height: 28px; }
-.seats__name .avatar svg { width: 18px; height: 18px; }
+.doc .tool .ct-setup[hidden], .doc .tool .kt-online[hidden] { display: none; }
+/* Seat tiles (.g-seats) come from css/games/stage.css; avatars are drawn here. */
+.g-seat__av:empty { display: none; }
+.g-seat__av .avatar { width: 30px; height: 30px; }
+.g-seat__av .avatar svg { width: 20px; height: 20px; }
 .ct-setup .btn { width: 100%; justify-content: center; }
+/* Kitty: the seat choices sit inside the setup, so the numbers carry on 1, 2, 3. */
+.doc .tool .kt-start .ct-setup { counter-reset: none; }
+/* Phones: each seat on one line (name, then Person / Bot / Empty), so all six fit. */
+@media only screen and (max-width: 560px) {
+  .ct .g-seats { gap: 6px; }
+  .ct .g-seat { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 6px 8px; }
+  .ct .g-seat__who small { display: none; }
+  .ct .g-seat__who { gap: 8px; }
+  .ct .g-seat__av .avatar { width: 26px; height: 26px; }
+  .ct .g-seat__av .avatar svg { width: 17px; height: 17px; }
+  .ct .g-seat .g-choices--sm { display: flex; gap: 4px; }
+  .ct .g-seat .g-choices--sm .g-choice > span { min-height: 36px; padding: 4px 8px; font-size: 13px; }
+}
+@media only screen and (max-width: 420px) {
+  .ct .g-seat__av { display: none; }
+}
 
 /* The game: fits one screen, so the table and your cards are seen together. */
 
@@ -58,13 +42,37 @@
 .ct-game > .ct-rotate { grid-row: 2; }
 .ct-game > .ct-table { grid-row: 3; }
 .ct-game > .ct-hand, .ct-game > .kt-bottom, .ct-game > .ct-bottom { grid-row: 4; }
-.ct-bar__actions [data-fullscreen] { min-width: 40px; justify-content: center; font-size: 16px; }
 .doc .tool.ct { min-width: 0; overflow-x: clip; }
-.ct-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
-.ct-round { color: var(--slate); font-size: 14px; }
-.doc .tool .ct-status { flex: 1; min-width: 180px; margin: 0; color: var(--lightest-slate); font-size: 16px; font-weight: 600; }
-.ct-bar__actions { display: flex; gap: 6px; }
-.ct-bar__actions [data-sfx-toggle] { min-width: 40px; justify-content: center; font-size: 16px; }
+
+/* The game bar: the round, one short status line, then small icon buttons. */
+.ct-bar { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; min-height: 44px; }
+.ct-round {
+  flex: none;
+  padding: 3px 10px;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 999px;
+  color: var(--light-slate);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ct-round:empty { display: none; }
+.doc .tool .ct-status {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--lightest-slate);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ct-bar__actions { display: flex; flex: none; align-items: center; gap: 6px; margin-left: auto; }
+
+/* The setup: the option cards use the width, with Start at the end. */
+.doc .tool .ct-setup { margin-bottom: 18px; }
 .doc .tool .ct-status.is-warn { color: var(--warn); animation: ct-shake 0.35s; }
 @keyframes ct-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 .ct-results[hidden] { display: none; }
@@ -278,20 +286,17 @@ html.ct-dragging, html.ct-dragging * { cursor: grabbing !important; user-select:
   .card__corner { left: 3px; top: 3px; }
   .card__suit { right: 4px; bottom: 3px; }
   .ct-game { gap: 8px; height: clamp(470px, calc(100svh - var(--nav-height, 62px) - 34px), 760px); }
-  .doc .tool .ct-status { font-size: 15px; min-width: 100%; order: 3; }
-  .ct-bar__actions { display: flex; flex: 1 1 100%; gap: 4px; margin-left: 0; order: 2; }
-  .ct-bar__actions .btn { min-height: 36px; padding: 4px 8px; font-size: 13px; white-space: nowrap; }
-  .ct-bar__actions [data-sfx-toggle], .ct-bar__actions [data-vibrate-toggle], .ct-bar__actions [data-fullscreen] { flex: none; min-width: 38px; font-size: 15px; }
-  .ct-bar__actions .btn:not([data-sfx-toggle]):not([data-vibrate-toggle]):not([data-fullscreen]) { flex: 1 1 0; justify-content: center; }
-  .ct-round { order: 1; }
+  .ct-bar { flex-wrap: wrap; gap: 4px 6px; min-height: 0; }
+  .doc .tool .ct-status { order: 3; flex: 1 1 100%; font-size: 15px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .ct-bar__actions { gap: 4px; }
+  .ct-round { padding: 2px 7px; font-size: 12px; }
+  .doc .tool .ct-bar__actions .g-icon { min-width: 34px; min-height: 34px; padding: 0 6px; font-size: 14px; }
+  .doc .tool .ct-bar__actions .g-exit { min-width: 0; min-height: 34px; padding: 0 9px; font-size: 13px; white-space: nowrap; }
   .ct-seat { gap: 5px; padding: 3px 8px 3px 3px; max-width: 46%; }
   .ct-seat strong, .ct-seat__badge { font-size: 13px; }
   .avatar { width: 28px; height: 28px; }
   .avatar svg { width: 18px; height: 18px; }
   .ct-table { border-radius: 16px; }
-  .seats__row { grid-template-columns: 1fr auto; }
-  .seats__seat { display: none; }
-  .seats__name { grid-column: 1; grid-row: 1; justify-content: flex-start; }
 }
 
 [data-theme="light"] .ct-panel { box-shadow: 0 20px 40px -12px rgba(20, 40, 80, 0.35); }
@@ -428,10 +433,11 @@ html.ct-locked, html.ct-locked body { overflow: hidden; }
   .ct { --cw: 40px; --ch: 56px; }
   .ct-game { gap: 6px; height: calc(100svh - var(--nav-height, 62px) - 10px); min-height: 300px; }
   .ct-game.is-max, .ct-game:fullscreen { min-height: 0; }
-  .ct-bar { flex-wrap: nowrap; gap: 8px; }
-  .doc .tool .ct-status { order: 0; min-width: 0; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ct-round { font-size: 13px; white-space: nowrap; }
+  .ct-bar { flex-wrap: nowrap; gap: 8px; min-height: 0; }
+  .doc .tool .ct-status { order: 0; flex: 1; font-size: 14px; }
+  .ct-round { font-size: 12px; padding: 2px 8px; }
   .ct-bar .btn--sm { min-height: 34px; padding: 4px 10px; font-size: 14px; }
+  .doc .tool .ct-bar__actions .g-icon { min-width: 34px; min-height: 34px; padding: 0 6px; }
   .ct-table { border-radius: 14px; }
   .ct-seat { padding: 2px 8px 2px 2px; }
   .ct-seat strong, .ct-seat__badge { font-size: 13px; }
@@ -560,9 +566,9 @@ html.ct-locked, html.ct-locked body { overflow: hidden; }
 }
 
 /* Kitty online */
-.kt-modes { max-width: 560px; margin: 0 auto; }
+.doc .tool .kt-modes { max-width: none; margin: 0; }
 .kt-modes[hidden], .kt-online[hidden], .kt-chip[hidden], .kt-o-size[hidden] { display: none; }
-.kt-online { max-width: 560px; margin: 0 auto; }
+.doc .tool .kt-online { max-width: none; margin: 0; }
 .kt-online .ol-options { display: grid; gap: 10px; }
 .kt-o-size { display: grid; grid-template-columns: auto 90px; align-items: center; justify-content: start; gap: 10px; margin: 0; }
 .doc .tool .kt-o-size label { margin: 0; }

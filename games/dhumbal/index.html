@@ -25,15 +25,17 @@
 
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/logo192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="/logo192.png">
   <link rel="manifest" href="/manifest.json">
 
   <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/global.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/page.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/tools.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/games/cards.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/games/dhumbal.css?v=12b26f50">
+  <link rel="stylesheet" href="/css/global.css?v=a733396c">
+  <link rel="stylesheet" href="/css/page.css?v=a733396c">
+  <link rel="stylesheet" href="/css/tools.css?v=a733396c">
+  <link rel="stylesheet" href="/css/games/stage.css?v=a733396c">
+  <link rel="stylesheet" href="/css/games/cards.css?v=a733396c">
+  <link rel="stylesheet" href="/css/games/dhumbal.css?v=a733396c">
 
   <script>
     (function () {
@@ -49,9 +51,6 @@
   </script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-9000154121468885">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9000154121468885"
-    crossorigin="anonymous"></script>
-
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4YWZT8ERH"></script>
   <script>
@@ -72,7 +71,7 @@
         "name": "Dhumbal Card Game Online - Play Jhyap Free in Nepal",
         "description": "Play Dhumbal (Jhyap), the five-card game of Nepal, free against the computer or friends on one device. Throw high cards, keep your total low, call Show.",
         "inLanguage": "en",
-        "dateModified": "2026-12-16",
+        "dateModified": "2026-12-21",
         "isPartOf": {
           "@id": "https://sujangainju.com.np/#website"
         },
@@ -103,10 +102,20 @@
         "url": "https://sujangainju.com.np/me/",
         "jobTitle": "Senior Software Engineer",
         "image": "https://sujangainju.com.np/assets/profile.png",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Nerd Platoon Pvt. Ltd."
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bhaktapur",
+          "addressCountry": "NP"
+        },
         "sameAs": [
           "https://github.com/imsujan276",
           "https://www.linkedin.com/in/sujan-gainju-415147114",
-          "https://pub.dev/publishers/sujangainju.com.np/packages"
+          "https://pub.dev/publishers/sujangainju.com.np/packages",
+          "https://play.google.com/store/apps/dev?id=6505221814874321222"
         ]
       },
       {
@@ -165,7 +174,7 @@
             "name": "Can I play with friends?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Set each seat to Player or Computer before the game. Up to six people can share one phone or computer: when it is your turn, the game asks the others to look away and shows your cards only after you tap."
+              "text": "Yes. Set each seat to Person or Bot before the game. Up to six people can share one phone or computer: when it is your turn, the game asks the others to look away and shows your cards only after you tap."
             }
           },
           {
@@ -229,29 +238,29 @@
     <p class="doc__intro">
       Play Dhumbal, the quick card game of Nepal also known as Jhyap. Throw away your high cards,
       keep your hand total low and call Show when you think you have the lowest hand. Play against
-      the computer or with friends on one phone or computer, for 2 to 6 players.
+      bots or with friends on one phone or computer, for 2 to 6 players.
     </p>
-    <div class="ad-spot" data-spot="below-intro" hidden></div>
 
     <form class="tool ct dh" id="dhumbal" novalidate onsubmit="return false">
-      <div class="ct-setup" id="dh-setup">
-        <p class="ct-setup__title">Who is playing?</p>
-        <div class="seats" id="dh-seats"></div>
-        <div class="ct-speed" id="dh-speed"></div>
-        <p class="tool__note">Two to six players. With more than one person, pass the device on your
-          turn. Your cards stay hidden until you tap to see them.</p>
-        <button class="btn" type="button" id="dh-start">Start game</button>
+      <div class="ct-setup g-setup" id="dh-setup" data-stage-part="setup">
+        <p class="g-setup__note">Two to six players. If two or more people share this device, pass it on your turn: your cards stay hidden until you tap.</p>
+        <div class="g-opt g-opt--wide">
+          <span class="g-opt__label">Who is playing?</span>
+          <div class="g-seats" id="dh-seats"></div>
+        </div>
+        <div class="ct-speed g-opt--wide" id="dh-speed"></div>
+        <button class="btn g-start" type="button" id="dh-start" data-stage-start>Start game</button>
       </div>
 
-      <div class="ct-game" id="dh-game" hidden>
-        <div class="ct-bar">
+      <div class="ct-game" id="dh-game" data-stage-part="play">
+        <div class="ct-bar" data-stage-bar>
           <span class="ct-round" id="dh-round"></span>
           <p class="ct-status" id="dh-status" role="status" aria-live="polite"></p>
           <div class="ct-bar__actions">
-            <button class="btn btn--sm btn--ghost" type="button" data-sfx-toggle aria-pressed="true">🔊</button>
-            <button class="btn btn--sm btn--ghost" type="button" data-vibrate-toggle aria-pressed="true">📳</button>
-            <button class="btn btn--sm btn--ghost" type="button" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
-            <button class="btn btn--sm btn--ghost" type="button" id="dh-new">New game</button>
+            <button class="btn btn--sm btn--ghost g-icon" type="button" data-sfx-toggle aria-pressed="true">🔊</button>
+            <button class="btn btn--sm btn--ghost g-icon" type="button" data-vibrate-toggle aria-pressed="true">📳</button>
+            <button class="btn btn--sm btn--ghost g-icon" type="button" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+            <button class="btn btn--sm btn--ghost g-exit" type="button" id="dh-new" data-stage-exit>End game</button>
           </div>
         </div>
         <div class="ct-table" id="dh-table" data-drop="play">
@@ -293,7 +302,6 @@
         </div>
       </section>
     </form>
-    <div class="ad-spot" data-spot="below-tool" hidden></div>
     <div class="doc__body">
       <div class="doc__article">
 
@@ -346,7 +354,6 @@
         above.
       </p>
 
-      <div class="ad-spot" data-spot="in-article" hidden></div>
       <h2 id="tips">Tips</h2>
       <ul>
         <li>Throw your kings and queens early. A high card left in your hand when someone shows costs
@@ -367,7 +374,7 @@
         Jhyap in others. It is very close to the game Yaniv played in other countries.
       </p>
       <p>
-        <strong>Can I play with friends?</strong> Yes. Set each seat to Player or Computer before the
+        <strong>Can I play with friends?</strong> Yes. Set each seat to Person or Bot before the
         game. Up to six people can share one phone or computer: when it is your turn, the game asks the
         others to look away and shows your cards only after you tap.
       </p>
@@ -411,13 +418,12 @@
 
     <h2 id="related">Related tools</h2>
     <ul class="hub-list related">
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/marriage/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h8v13H3zM8 4h8v3M13 3h8v13h-5"/></svg></span><strong>Marriage</strong><span class="hub-feature__desc">Nepal&#x27;s 21-card rummy game</span><span class="hub-feature__line">2 to 5 players or computers</span></a></li>
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/kauda/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 0 6.5 4 6.5 9s-2.5 9-6.5 9-6.5-4-6.5-9S8 3 12 3zM12 6.5v11M10 9.5h-1M10 12h-1.2M10 14.5h-1M14 9.5h1M14 12h1.2M14 14.5h1"/></svg></span><strong>Kauda</strong><span class="hub-feature__desc">Tihar&#x27;s 16 cowrie shell game</span><span class="hub-feature__line">2 to 6 players or computers</span></a></li>
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/teen-patti/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6v12H3zM9 5h6v12H9zM15 7h6v12h-6z"/></svg></span><strong>Teen Patti</strong><span class="hub-feature__desc">Nepal&#x27;s three-card game</span><span class="hub-feature__line">2 to 6 players or computers</span></a></li>
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/carrom/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 4l3 3M20 4l-3 3M4 20l3-3M20 20l-3-3M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM8 18h8"/></svg></span><strong>Carrom</strong><span class="hub-feature__desc">Flick, pocket and cover the queen</span><span class="hub-feature__line">2 to 4 players, online or computer</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/marriage/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h8v13H3zM8 4h8v3M13 3h8v13h-5"/></svg></span><strong>Marriage</strong><span class="hub-feature__desc">Nepal&#x27;s 21-card rummy game</span><span class="hub-feature__line">2 to 5 players or bots</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/kauda/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 0 6.5 4 6.5 9s-2.5 9-6.5 9-6.5-4-6.5-9S8 3 12 3zM12 6.5v11M10 9.5h-1M10 12h-1.2M10 14.5h-1M14 9.5h1M14 12h1.2M14 14.5h1"/></svg></span><strong>Kauda</strong><span class="hub-feature__desc">Tihar&#x27;s 16 cowrie shell game</span><span class="hub-feature__line">2 to 6 players or bots</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/teen-patti/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6v12H3zM9 5h6v12H9zM15 7h6v12h-6z"/></svg></span><strong>Teen Patti</strong><span class="hub-feature__desc">Nepal&#x27;s three-card game</span><span class="hub-feature__line">2 to 6 players or bots</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/carrom/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 4l3 3M20 4l-3 3M4 20l3-3M20 20l-3-3M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM8 18h8"/></svg></span><strong>Carrom</strong><span class="hub-feature__desc">Flick, pocket and cover the queen</span><span class="hub-feature__line">2 to 4 players, online or bots</span></a></li>
     </ul>
-    <div class="ad-spot" data-spot="page-end" hidden></div>
-    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-16">16 December 2026</time>.</p>
+    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-21">21 December 2026</time>.</p>
   </main>
 
   <footer class="footer">
@@ -433,10 +439,11 @@
     <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
   </footer>
 
-  <script src="/js/main.js?v=12b26f50" defer></script>
-  <script src="/js/sfx.js?v=12b26f50" defer></script>
-  <script src="/js/cards.js?v=12b26f50" defer></script>
-  <script src="/js/tools/dhumbal.js?v=12b26f50" defer></script>
+  <script src="/js/main.js?v=a733396c" defer></script>
+  <script src="/js/sfx.js?v=a733396c" defer></script>
+  <script src="/js/cards.js?v=a733396c" defer></script>
+  <script src="/js/game-stage.js?v=a733396c" defer></script>
+  <script src="/js/tools/dhumbal.js?v=a733396c" defer></script>
 </body>
 
 </html>

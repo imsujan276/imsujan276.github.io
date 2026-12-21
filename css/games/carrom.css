@@ -2,74 +2,48 @@
 
 .carrom [hidden] { display: none !important; }
 
-.tool.carrom .field-row.cr-setup {
-  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
-  margin-bottom: 12px;
-}
+/* The setup cards (css/games/stage.css): this group joins the grid directly. */
+.doc .tool .g-setup > .cr-setup { display: contents; }
+.doc .tool .g-setup > .cr-online { grid-column: 1 / -1; }
+.cr-modes .ol-modes { margin: 0; }
 
-/* Seats ---------------------------------------------------------------------------- */
-
-.cr-seats { margin: 0 0 18px; padding: 0; border: 0; min-width: 0; }
-.doc .tool .cr-seats legend { margin-bottom: 10px; padding: 0; color: var(--light-slate); font-size: 15px; font-weight: 600; }
-.cr-seat-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.cr-team {
-  display: grid;
-  gap: 8px;
-  align-content: start;
-  padding: 10px 12px 12px;
-  border: 1px solid var(--lightest-navy);
-  border-radius: 14px;
-  background: var(--navy);
-}
-.doc .tool .cr-team__title { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--lightest-slate); font-size: 14px; font-weight: 700; }
-.cr-team__coin { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.4); }
-.cr-team--white .cr-team__coin { background: radial-gradient(circle at 35% 35%, #fffdf6, #e6dcc4); }
-.cr-team--black .cr-team__coin { background: radial-gradient(circle at 35% 35%, #4a4a4a, #111); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25); }
-.cr-seat { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
-.cr-seat[hidden] { display: none; }
-.cr-seat__name { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
-.cr-seat__name > span { display: grid; line-height: 1.2; min-width: 0; }
-.cr-seat__name strong { color: var(--lightest-slate); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cr-seat__name small { color: var(--slate); font-size: 13px; }
+/* Seats (the shared .g-seats grid): the side's coin before White / Black. */
+.cr-seat__side { display: inline-flex; align-items: center; gap: 6px; }
+.cr-seat__side::before { content: ""; width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.4); }
+.cr-seat__side--white::before { background: radial-gradient(circle at 35% 35%, #fffdf6, #e6dcc4); }
+.cr-seat__side--black::before { background: radial-gradient(circle at 35% 35%, #4a4a4a, #111); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25); }
 .cr-seat__name .gav { flex: none; width: 30px; height: 30px; }
 .cr-seat__name .gav svg { width: 19px; height: 19px; }
-.doc .tool .cr-seat select.cr-seat__select { position: absolute; left: 0; top: 0; width: 1px; min-width: 0; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; overflow: hidden; }
-.cr-seat__pills { display: inline-flex; flex: none; padding: 3px; border: 1px solid var(--lightest-navy); border-radius: 999px; background: var(--light-navy); }
-.cr-pill {
-  min-height: 32px;
-  padding: 4px 11px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--light-slate);
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-}
-.cr-pill.is-on { background: var(--green-bright); color: var(--on-accent); font-weight: 700; }
-.cr-pill:focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
-@media only screen and (max-width: 640px) {
-  .cr-seat-list { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .cr-pill { padding: 4px 8px; }
-  .cr-seat { gap: 6px; }
-  .cr-seat__name { gap: 6px; }
-  .cr-seat__name .gav { width: 26px; height: 26px; }
-}
 
 /* Board and side panel ---------------------------------------------------------------- */
 
+/* The game: the bar across the top, the board, and the players beside or under it. */
 .cr-play {
   display: grid;
-  grid-template-columns: minmax(0, 620px) minmax(240px, 1fr);
-  gap: 22px;
+  /* The board as big as the window allows, with a slim info column beside it. */
+  grid-template-columns: minmax(0, min(780px, calc(100svh - 150px))) minmax(240px, 300px);
+  grid-template-areas: "bar bar" "board side";
+  justify-content: center;
+  column-gap: 18px;
+  row-gap: 10px;
   align-items: start;
   margin-bottom: 20px;
+}
+.cr-play > .g-bar { grid-area: bar; margin: 0; flex-wrap: wrap; }
+.cr-play > .cr-board { grid-area: board; }
+.cr-play > .cr-side { grid-area: side; }
+.doc .tool .cr-play .g-bar__status {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  min-height: 0;
+  text-align: left;
+  white-space: normal;
 }
 
 .cr-board {
   position: relative;
   width: 100%;
-  max-width: 620px;
   aspect-ratio: 1;
   margin: 0 auto;
   border-radius: 18px;
@@ -107,11 +81,14 @@
 .doc .tool .cr-panel__title { margin: 0 0 6px; color: var(--green-bright); font-size: 19px; font-weight: 700; line-height: 1.3; }
 .doc .tool .cr-panel__text { margin: 0 0 14px; color: var(--light-slate); font-size: 15px; line-height: 1.45; }
 
-.cr-side { display: grid; gap: 12px; min-width: 0; }
+.cr-side { display: grid; gap: 10px; min-width: 0; padding: 12px; border: 1px solid var(--lightest-navy); border-radius: 16px; background: var(--navy); }
 .cr-players { justify-content: flex-start; }
+@media only screen and (min-width: 901px) {
+  .cr-players { flex-direction: column; flex-wrap: nowrap; }
+  .cr-players .g-player { width: 100%; }
+}
 .cr-player { min-width: 0; }
 .cr-player .g-player__text { min-width: 0; }
-.doc .tool .cr-status { margin: 0; text-align: left; font-size: 16px; min-height: 3em; }
 
 .cr-meter { display: flex; align-items: center; gap: 10px; }
 .cr-meter__label { color: var(--light-slate); font-size: 14px; font-weight: 600; }
@@ -131,21 +108,6 @@
   background: linear-gradient(90deg, #1f9d6b, #ffb300 60%, #e53935);
   background-size: 300px 100%;
 }
-.cr-actions { justify-content: flex-start; }
-.tool .cr-actions [data-fullscreen] { min-width: 44px; font-size: 18px; }
-.doc .tool .cr-keys { margin: 0; color: var(--slate); font-size: 13px; line-height: 1.6; }
-.cr-keys kbd {
-  display: inline-block;
-  min-width: 1.6em;
-  padding: 0 4px;
-  border: 1px solid var(--lightest-navy);
-  border-radius: 5px;
-  background: var(--navy);
-  color: var(--light-slate);
-  font: inherit;
-  text-align: center;
-}
-
 /* Results -------------------------------------------------------------------------- */
 
 .doc .tool .cr-table td:first-child, .doc .tool .cr-table th:first-child { width: 4.2em; }
@@ -170,9 +132,11 @@
   .cr-score { white-space: normal; }
 }
 
-/* Narrow screens: the controls go under the board. */
+/* Narrow screens: the players and power go under the board. */
 @media only screen and (max-width: 900px) {
-  .cr-play { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .cr-play { grid-template-columns: minmax(0, 1fr); grid-template-areas: "bar" "board" "side"; }
+  .cr-players { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .cr-players .g-player { width: 100%; }
   .cr-board { max-width: 600px; }
   .cr-side { max-width: 600px; width: 100%; margin: 0 auto; }
 }
@@ -182,55 +146,55 @@
   .cr-players .gav { width: 28px; height: 28px; }
   .cr-players .gav svg { width: 18px; height: 18px; }
   .cr-players .g-player strong { font-size: 14px; }
-  .doc .tool .cr-status { font-size: 15px; }
-  .cr-keys { display: none; }
 }
 
-/* Full screen: the board as big as the screen allows, the controls beside it on
-   wide screens and under it on tall ones. */
-.carrom.fx-max { display: flex; flex-direction: column; justify-content: center; }
-.carrom.fx-max .cr-setup, .carrom.fx-max .cr-seats, .carrom.fx-max .cr-results, .carrom.fx-max .cr-keys { display: none; }
-.carrom.fx-max .cr-play {
-  width: 100%;
-  margin: 0;
-  grid-template-columns: minmax(0, min(calc(100dvh - 28px), calc(100vw - 344px))) minmax(240px, 300px);
+
+/* Full screen: the bar on top and the board as big as the screen allows, the
+   players beside it on wide screens and under it on tall ones. */
+.doc .tool .cr-play.fx-max {
+  grid-template-columns: minmax(0, min(calc(100dvh - 96px), calc(100vw - 344px))) minmax(240px, 300px);
   justify-content: center;
+  align-content: center;
   align-items: center;
 }
-.carrom.fx-max .cr-board { max-width: none; }
-.doc .tool.carrom.fx-max > .cr-play { margin: 0; }
+.cr-play.fx-max > .g-bar { width: 100%; }
+.cr-play.fx-max .cr-board { max-width: none; }
 @media (orientation: portrait), (max-aspect-ratio: 5/4) {
-  .carrom.fx-max .cr-play { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .carrom.fx-max .cr-board { width: min(100%, calc(100dvh - 230px)); }
-  .carrom.fx-max .cr-side { width: min(100%, 600px); max-width: none; margin: 0 auto; gap: 8px; }
-  .carrom.fx-max .cr-status { min-height: 2.6em; }
+  .doc .tool .cr-play.fx-max { grid-template-columns: minmax(0, min(100%, calc(100dvh - 250px))); grid-template-areas: "bar" "board" "side"; row-gap: 8px; }
+  .cr-play.fx-max .cr-side { gap: 8px; }
 }
+/* A phone turned sideways: the board on the left, the bar and players on the right. */
 @media (orientation: landscape) and (max-height: 560px) {
-  .carrom.fx-max .cr-play { grid-template-columns: minmax(0, calc(100dvh - 28px)) minmax(220px, 300px); gap: 14px; }
-  .carrom.fx-max .cr-side { gap: 6px; }
-  .carrom.fx-max .cr-players { gap: 4px; }
-  .carrom.fx-max .cr-players .g-player { width: 100%; padding: 3px 8px 3px 3px; gap: 6px; }
-  .carrom.fx-max .cr-players .gav { width: 24px; height: 24px; }
-  .carrom.fx-max .cr-players .gav svg { width: 16px; height: 16px; }
-  .carrom.fx-max .cr-players .g-player strong { font-size: 13px; }
-  .doc .tool.carrom.fx-max .cr-status { min-height: 0; font-size: 14px; line-height: 1.3; }
+  .doc .tool .cr-play.fx-max {
+    grid-template-columns: minmax(0, calc(100dvh - 28px)) minmax(220px, 300px);
+    grid-template-areas: "board bar" "board side";
+    grid-template-rows: auto 1fr;
+    column-gap: 14px;
+    row-gap: 6px;
+    align-items: start;
+  }
+  .cr-play.fx-max > .cr-board { align-self: center; }
+  .cr-play.fx-max .g-bar__actions { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+  .doc .tool .cr-play.fx-max .g-bar__status { order: 2; flex-basis: 100%; font-size: 14px; }
+  .cr-play.fx-max .cr-side { gap: 6px; }
+  .cr-play.fx-max .cr-players { gap: 4px; }
+  .cr-play.fx-max .cr-players .g-player { width: 100%; padding: 3px 8px 3px 3px; gap: 6px; }
+  .cr-play.fx-max .cr-players .gav { width: 24px; height: 24px; }
+  .cr-play.fx-max .cr-players .gav svg { width: 16px; height: 16px; }
+  .cr-play.fx-max .cr-players .g-player strong { font-size: 13px; }
 }
-
 /* Turn timers: the ring (drawn by js/sfx.js) sits round the avatar of the
    current player's chip, which has 6px of padding before the avatar. */
 .cr-player { position: relative; }
 .cr-player .fx-timer { --fx-tw: 34px; left: 1px; }
-.carrom .cr-speed { grid-template-columns: minmax(0, 1fr); margin: -6px 0 18px; }
-.carrom.fx-max .cr-speed { display: none; }
 @media only screen and (max-width: 480px) {
   .cr-players .cr-player .fx-timer { --fx-tw: 28px; left: -1px; }
 }
 @media (orientation: landscape) and (max-height: 560px) {
-  .carrom.fx-max .cr-players .cr-player .fx-timer { --fx-tw: 24px; left: -2px; }
+  .cr-play.fx-max .cr-players .cr-player .fx-timer { --fx-tw: 24px; left: -2px; }
 }
 
 /* Online: the lobby, the room's settings, the connection label and notes. */
-.carrom .cr-online { margin: 0 0 18px; }
 .tool .field-row.cr-online-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .cr-chip { display: inline-flex; }
 .doc .tool .cr-note {
@@ -243,9 +207,8 @@
   font-size: 14px;
   line-height: 1.45;
 }
-.carrom.fx-max .cr-modes, .carrom.fx-max .cr-online { display: none; }
 @media (orientation: landscape) and (max-height: 560px) {
-  .doc .tool.carrom.fx-max .cr-note { padding: 4px 8px; font-size: 13px; line-height: 1.3; }
+  .doc .tool .cr-play.fx-max .cr-note { padding: 4px 8px; font-size: 13px; line-height: 1.3; }
 }
 
 @media (prefers-reduced-motion: reduce) {

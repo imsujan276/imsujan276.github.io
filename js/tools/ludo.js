@@ -206,7 +206,8 @@
   /* The page ------------------------------------------------------------- */
 
   var $ = function (id) { return document.getElementById(id); };
-  var form = $("ludo"), boardEl = $("ludo-board");
+  var form = $("ludo"), boardEl = $("ludo-board"), playEl = $("ludo-play");
+  var stage = null;                               // GameStage: the setup, or the game screen
   if (!boardEl) return;
 
   var HOP = 120, CPU_ROLL = 750, CPU_MOVE = 700, AUTO = 600, PASS = 1300;
@@ -293,12 +294,19 @@
 
   /* Seats and names ------------------------------------------------------ */
 
+  // Each colour's choice: "human" (a person), "cpu" or "off" (nobody).
+  function seatVal(i) { var r = form.querySelector('input[name="ludo-seat-' + i + '"]:checked'); return r ? r.value : "off"; }
   function readSeats() {
-    kinds = [0, 1, 2, 3].map(function (i) { return $("ludo-seat-" + i).value; });
+    kinds = [0, 1, 2, 3].map(seatVal);
     var h = 0, c = 0;
-    names = kinds.map(function (k) { return k === "human" ? "Player " + (++h) : k === "cpu" ? "Computer " + (++c) : ""; });
+    names = kinds.map(function (k) { return k === "human" ? "Player " + (++h) : k === "cpu" ? "Bot " + (++c) : ""; });
   }
-  function setSeats(list) { list.forEach(function (k, i) { $("ludo-seat-" + i).value = k; }); }
+  function setSeats(list) {
+    list.forEach(function (k, i) {
+      var r = form.querySelector('input[name="ludo-seat-' + i + '"][value="' + k + '"]');
+      if (r) r.checked = true;
+    });
+  }
 
   function dot(seat) {
     var d = document.createElement("span");
@@ -316,10 +324,11 @@
     var count = 0;
     kinds.forEach(function (k, i) {
       $("ludo-name-" + i).textContent = names[i] || "Not playing";
+      form.querySelector(".ludo-seat.s" + i).classList.toggle("is-off", k === "off");
       if (k !== "off") count++;
     });
     $("ludo-start").disabled = count < 2;
-    $("ludo-setup-note").textContent = count < 2 ? "Turn on at least 2 seats to play." : count + " players.";
+    $("ludo-setup-note").textContent = count < 2 ? "Choose a person or a bot for at least 2 colours." : count + " players. Any mix of people and bots works.";
     if (phase === "setup") {
       if (mode === "online") kinds = ["human", "human", "human", "human"];   // the room decides
       G = null;
@@ -375,17 +384,18 @@
     form.classList.toggle("is-setup", phase === "setup");
     form.classList.toggle("is-playing", turn >= 0);
     form.classList.toggle("is-online", !!online || stayed);
-    $("ludo-setup").hidden = phase !== "setup";
     $("ludo-offline").hidden = lobby;
-    $("ludo-online").hidden = !lobby;
-    $("ludo-players").hidden = phase === "setup";
-    $("ludo-actions").hidden = phase === "setup";
+    $("ludo-speed").hidden = lobby;                // online, the room has its own timer choice
+    $("ludo-start").hidden = lobby;                // online, the room's Start begins the game
+    $("ludo-online-opt").hidden = !lobby;
     $("ludo-end").hidden = !(G && !G.over && G.places.length) || isGuest();
-    $("ludo-new").textContent = online ? "Leave room" : "New game";
+    var exitBtn = $("ludo-exit");             // online it leaves the room; offline it ends the game
+    exitBtn.textContent = online ? "Leave game" : "End game";
+    exitBtn.toggleAttribute("data-leave-online", !!online);
     $("ludo-chip").hidden = !online;
     var rollBtn = $("ludo-roll");
-    rollBtn.textContent = phase === "setup" ? "Start game" : phase === "over" ? "Play again" : "Roll";
-    rollBtn.disabled = phase === "setup" ? lobby || $("ludo-start").disabled : !(myRoll || (phase === "over" && !isGuest()));
+    rollBtn.textContent = phase === "over" ? "Play again" : "Roll";
+    rollBtn.disabled = phase === "setup" || !(myRoll || (phase === "over" && !isGuest()));
     $("ludo-die").disabled = !myRoll;
     $("ludo-die").className = "ludo-die" + (turn >= 0 ? " s" + turn : "") + (myRoll ? " is-ready" : "");
     players();
@@ -394,13 +404,21 @@
   function players() {
     var list = $("ludo-players");
     list.textContent = "";
-    if (!G) return;
+    if (!G) {
+      kinds.forEach(function (k, q) {
+        if (k === "off" || !names[q]) return;
+        var row = el("li", "s" + q, list);
+        withDot(q, names[q], el("span", "ludo-pname", row));
+        el("b", "", row).textContent = "0/4 home";
+      });
+      return;
+    }
     for (var s = 0; s < 4; s++) {
       if (!G.on[s]) continue;
       var li = el("li", "s" + s + (s === G.turn && !G.over ? " is-turn" : ""), list), name = el("span", "ludo-pname", li);
       withDot(s, names[s] + (isMe(s) ? " (you)" : ""), name);
       var home = G.pos[s].filter(function (p) { return p === HOME; }).length, at = G.places.indexOf(s);
-      el("b", "", li).textContent = at >= 0 ? ordinal(at + 1) + " place" : (away[s] ? "Away · " : "") + home + " of 4 home";
+      el("b", "", li).textContent = at >= 0 ? ordinal(at + 1) + " place" : (away[s] ? "Away · " : "") + home + "/4 home";
     }
   }
 
@@ -416,12 +434,17 @@
 
   // A line above the board for things like "The host left".
   function message(text) {
-    var m = $("ludo-msg");
-    m.textContent = text || "";
-    m.hidden = !text;
+    var m = $("ludo-msg"), sm = $("ludo-setup-msg"), inSetup = !(stage && stage.playing());
+    m.textContent = inSetup ? "" : text || "";
+    m.hidden = inSetup || !text;
+    sm.textContent = inSetup ? text || "" : "";
+    sm.hidden = !inSetup || !text;
   }
 
-  function who(seat) { return (isMe(seat) ? "You" : names[seat]) + " (" + COLORS[seat] + ")"; }
+  // "You" for the person at this device (online, or one person against computers).
+  function you(seat) { return isMe(seat) || (!online && !stayed && solo() && kinds[seat] === "human"); }
+  function who(seat) { return you(seat) ? "You" : names[seat]; }
+  function rollText(seat) { return you(seat) ? "Your roll" : names[seat] + (mine(seat) ? ": your roll" : " to roll"); }
 
   function log(text, key) {
     var l = $("ludo-log"), li = document.createElement("li");
@@ -461,7 +484,6 @@
     log("New game: " + names.filter(Boolean).join(", ") + ".");
     phase = "turn";
     render();
-    toBoard();
   }
 
   // On a phone, bring the board into view.
@@ -492,7 +514,9 @@
     turnBoard(0);
     message("");
     face(0);
-    status(-1, mode === "online" ? "Create a room or join one. The host starts the game." : "Choose who plays each colour, then press Start game.");
+    status(-1, "");
+    unmark();
+    pending = null;
     setupPreview();
   }
 
@@ -510,7 +534,7 @@
       cpuStep(doRoll, CPU_ROLL);
     } else {
       phase = "roll";
-      status(s, who(s) + (mine(s) ? ": roll the die" : " to roll"));
+      status(s, rollText(s));
       render();
       if (mine(s)) {
         if (window.Sfx && window.Sfx.turn) window.Sfx.turn({ el: document.getElementById("ludo-roll") });
@@ -529,7 +553,7 @@
     if (isGuest()) {
       online.send({ t: "roll" }, "host");
       phase = "asked";
-      status(G.turn, who(G.turn) + ": rolling…");
+      status(G.turn, "Rolling…");
       render();
       return;
     }
@@ -587,7 +611,7 @@
       planned = null;
       step = { k: "pass", n: n, f: 1 };
       log(names[s] + " rolled three 6s in a row and lost the turn.", true);
-      status(s, names[s] + " rolled a third 6: turn over");
+      status(s, who(s) + " rolled a third 6: turn over");
       phase = "wait";
       render();
       later(function () { finish(n, null, true); }, PASS);
@@ -597,7 +621,7 @@
       planned = null;
       step = { k: "pass", n: n };
       log(names[s] + " rolled " + n + ": no move.");
-      status(s, names[s] + " rolled " + n + ": no move possible" + (n === 6 ? ", rolls again" : ""));
+      status(s, who(s) + " rolled " + n + ": no move" + (n === 6 ? ", roll again" : ""));
       phase = "wait";
       render();
       later(function () { finish(n, null, false); }, PASS);
@@ -632,7 +656,7 @@
         pending = { seat: s, roll: n, moves: all, auto: auto };
         render();
         if (mine(s)) mark(all);
-        status(s, mine(s) ? who(s) + " rolled " + n + ": moving your only move" : names[s] + " rolled " + n + ": one move");
+        status(s, who(s) + " rolled " + n + ": one move");
         later(go, AUTO);
       }
       return;
@@ -643,11 +667,11 @@
       phase = "pick";
       render();
       mark(all);
-      status(s, who(s) + " rolled " + n + ": tap a token to move");
+      status(s, who(s) + " rolled " + n + ": tap a token");
     } else {
       phase = isGuest() ? "wait" : "pick";      // the host waits for the other device's pick
       render();
-      status(s, who(s) + " rolled " + n + ": choosing a token…");
+      status(s, names[s] + " rolled " + n + ": choosing…");
     }
     if (isGuest()) { ring(s, left); pump(); } else startTurnTimer(s, "pick");
   }
@@ -691,7 +715,7 @@
       phase = "sent";
       unmark();
       stopRing();
-      status(pending.seat, who(pending.seat) + " is moving…");
+      status(pending.seat, "Moving…");
       render();
       return;
     }
@@ -786,7 +810,7 @@
     pending = null;
     unmark();
     var w = G.places[0];
-    status(w, (isMe(w) ? "You win!" : names[w] + " wins!") + (isGuest() ? " " + hostName() + " can start the next game." : ""));
+    status(w, (you(w) ? "You win!" : names[w] + " wins!") + (isGuest() ? " Next game: " + hostName() + "." : ""));
     if (!cheered) cheer();
     if (recorded !== gameNo) {
       recorded = gameNo;
@@ -909,11 +933,11 @@
     if (away[s] || (!timers() && !online)) return;
     away[s] = true;
     awayWhy[s] = why || "timeout";
-    log(names[s] + (why === "offline" ? " lost the connection." : why === "left" ? " left the room." : " is away.") + " The computer plays for them.", true);
+    log(names[s] + (why === "offline" ? " lost the connection." : why === "left" ? " left the room." : " is away.") + " A bot plays for them.", true);
     if (isHost()) toAll({ t: "away", s: s, on: 1, w: awayWhy[s] });
     if (mine(s) && timers()) {
       var g = gen;
-      awayBars[s] = window.Sfx.timer.away(form, names[s], function () {
+      awayBars[s] = window.Sfx.timer.away(playEl, names[s], function () {
         awayBars[s] = null;
         stackAwayBars();
         if (g === gen) comeBack(s);
@@ -941,7 +965,7 @@
 
   // Several people away: their bars sit one above another.
   function stackAwayBars() {
-    Array.prototype.forEach.call(form.querySelectorAll(".fx-away"), function (b, k) {
+    Array.prototype.forEach.call(playEl.querySelectorAll(".fx-away"), function (b, k) {
       b.style.bottom = (16 + k * 58) + "px";
     });
   }
@@ -1046,7 +1070,7 @@
   // This guest is away (timed out three times): "I'm back" tells the host.
   function myAway(on) {
     if (on && !myBar && timers() && isGuest()) {
-      myBar = window.Sfx.timer.away(form, names[myCol] + " (you)", function () {
+      myBar = window.Sfx.timer.away(playEl, names[myCol] + " (you)", function () {
         myBar = null;
         stackAwayBars();
         if (isGuest()) online.send({ t: "back" }, "host");
@@ -1155,13 +1179,13 @@
   function guestTurn(s, left) {
     if (s === myCol && !away[s]) {
       phase = "roll";
-      status(s, who(s) + ": roll the die");
+      status(s, rollText(s));
       render();
       if (window.Sfx && window.Sfx.turn) window.Sfx.turn({ el: document.getElementById("ludo-roll") });
       if (s !== lastTurn) sfx("turn");
     } else {
       phase = "cpu";
-      status(s, isCpu(s) ? names[s] + " is rolling…" : who(s) + " to roll");
+      status(s, isCpu(s) ? names[s] + " is rolling…" : rollText(s));
       render();
     }
     lastTurn = s;
@@ -1214,7 +1238,7 @@
     if (!(s >= 0 && s <= 3) || !G) return;
     var was = away[s];
     away[s] = on;
-    if (on && !was) log(names[s] + (why === "offline" ? " lost the connection." : why === "left" ? " left the room." : " is away.") + " The computer plays for them.", true);
+    if (on && !was) log(names[s] + (why === "offline" ? " lost the connection." : why === "left" ? " left the room." : " is away.") + " A bot plays for them.", true);
     if (!on && was) log(names[s] + " is back.");
     if (s === myCol) {
       myAway(on && why === "timeout");
@@ -1316,6 +1340,7 @@
     phase = "turn";
     message("");
     face(0);
+    if (stage && !stage.playing()) stage.play();
     if (room.isHost && !resumed) { hostNewGame(1); return; }
     status(-1, room.isHost ? "Getting the game back…" : "Starting the game…");
     render();
@@ -1365,7 +1390,7 @@
     myAway(false);
     if (info.reason === "left") return;
     sfx("notify");
-    if (!G || phase === "setup") { toSetup(); message(info.text); return; }
+    if (!G || phase === "setup") { if (stage && stage.playing()) stage.setup(); else toSetup(); message(info.text); return; }
     goOffline(info.text);
   }
 
@@ -1386,7 +1411,7 @@
     mode = "cpu";
     stayed = true;
     if (picker) picker.set("cpu");
-    message(text + (G.over ? "" : " The game goes on here: the computer plays for the others."));
+    message(text + (G.over ? "" : " Bots now play for the others."));
     if (G.over) { phase = "over"; render(); return; }
     phase = "turn";
     render();
@@ -1413,7 +1438,7 @@
         onStart: startOnline,
         onLeave: function () { online = null; },
         onOffline: function () { chooseMode("local"); },
-        onComputer: function () { chooseMode("cpu"); startGame(); }
+        onComputer: function () { chooseMode("cpu"); startGame(); if (stage) stage.play(); }
       });
     } else lobbyUi.show();
   }
@@ -1421,7 +1446,7 @@
   // How to play: computers, friends on this device, or online.
   function chooseMode(m) {
     if (online || (lobbyUi && lobbyUi.room())) leaveRoom();
-    if (mode !== "online") presets[mode] = [0, 1, 2, 3].map(function (i) { return $("ludo-seat-" + i).value; });
+    if (mode !== "online") presets[mode] = [0, 1, 2, 3].map(seatVal);
     mode = m;
     if (picker) picker.set(m);
     if (m !== "online") setSeats(presets[m]);
@@ -1437,18 +1462,8 @@
     else if (phase === "roll") personRoll();
   });
   $("ludo-die").addEventListener("click", function () { if (phase === "roll") personRoll(); });
-  $("ludo-start").addEventListener("click", startGame);
-  $("ludo-new").addEventListener("click", function () {
-    var playing = !!(G && !G.over);
-    var go = function () { if (online) leaveRoom(); toSetup(); };
-    var text = !online ? "Stop this game and start a new one?" : online.isHost ? "Leave the room? The game ends for everyone." :
-      "Leave the room? The computer plays your colour.";
-    if (online && window.Sfx && window.Sfx.ask) window.Sfx.ask(text, "Leave room").then(function (ok) { if (ok) go(); });
-    else if (window.Sfx && window.Sfx.askThen) window.Sfx.askThen(playing || !!online, text, go);
-    else if (!playing || window.confirm(text)) go();
-  });
   $("ludo-end").addEventListener("click", endGame);
-  for (var i = 0; i < 4; i++) $("ludo-seat-" + i).addEventListener("change", setupPreview);
+  Array.prototype.forEach.call(form.querySelectorAll('input[name^="ludo-seat-"]'), function (r) { r.addEventListener("change", setupPreview); });
 
   // A tap on a token, or anywhere on its square or in its base, moves it.
   boardEl.addEventListener("click", function (evt) {
@@ -1489,13 +1504,27 @@
     picker = window.Online.modePicker($("ludo-modes"), {
       game: "ludo",
       value: roomCode ? "online" : "cpu",
-      lines: { cpu: "Up to three computer players.", local: "Take turns on one phone or computer.", online: "Friends join from their own phones with a room code." },
+      lines: { cpu: "You against up to three bots.", local: "Friends take turns on this phone or computer.", online: "Friends play on their own phones with a room code." },
       onChoose: chooseMode
     });
   }
-  if (roomCode) {
-    mode = "online";
-    toSetup();
-    enterLobby(roomCode);
-  } else toSetup();
+  if (roomCode) mode = "online";
+
+  // The setup first, with the board as a preview; the game screen after Start.
+  stage = window.GameStage.init(form, {
+    start: startGame,
+    // Leaving: online, the room is left; offline, the game stops here.
+    exit: function () {
+      if (online || (lobbyUi && lobbyUi.room())) leaveRoom();
+      gen++;
+      resetTimers();
+      stopRing();
+      unmark();
+      if (window.Sfx && window.Sfx.endTurn) window.Sfx.endTurn();
+      if (stayed) { stayed = false; mode = "cpu"; if (picker) picker.set("cpu"); setSeats(presets.cpu); }
+    },
+    busy: function () { return !!online || !!(G && !G.over); },
+    preview: toSetup
+  });
+  if (roomCode) enterLobby(roomCode);
 })();

@@ -3,29 +3,30 @@
     </div>
     <p class="doc__intro">
       Play Marriage, the 21-card rummy game loved across Nepal, especially at Tihar. Build pure
-      sequences to see the maal, use your jokers, and finish first to collect points. Play against the
-      computer or with friends on one phone or computer, for 2 to 5 players.
+      sequences to see the maal, use your jokers, and finish first to collect points. Play against
+      bots or with friends on one phone or computer, for 2 to 5 players.
     </p>
 
     <form class="tool ct mr" id="marriage" novalidate onsubmit="return false">
-      <div class="ct-setup" id="mr-setup">
-        <p class="ct-setup__title">Who is playing?</p>
-        <div class="seats" id="mr-seats"></div>
-        <div class="ct-speed" id="mr-speed"></div>
-        <p class="tool__note">Two to five players. With more than one person, pass the device on your turn.
-          Your cards stay hidden until you tap to see them.</p>
-        <button class="btn" type="button" id="mr-start">Start game</button>
+      <div class="ct-setup g-setup" id="mr-setup" data-stage-part="setup">
+        <p class="g-setup__note">Two to five players. If two or more people share this device, pass it on your turn: your cards stay hidden until you tap.</p>
+        <div class="g-opt g-opt--wide">
+          <span class="g-opt__label">Who is playing?</span>
+          <div class="g-seats" id="mr-seats"></div>
+        </div>
+        <div class="ct-speed g-opt--wide" id="mr-speed"></div>
+        <button class="btn g-start" type="button" id="mr-start" data-stage-start>Start game</button>
       </div>
 
-      <div class="ct-game" id="mr-game" hidden>
-        <div class="ct-bar">
+      <div class="ct-game" id="mr-game" data-stage-part="play">
+        <div class="ct-bar" data-stage-bar>
           <span class="ct-round" id="mr-round"></span>
           <p class="ct-status" id="mr-status" role="status" aria-live="polite"></p>
           <div class="ct-bar__actions">
-            <button class="btn btn--sm btn--ghost" type="button" data-sfx-toggle aria-pressed="true">🔊</button>
-            <button class="btn btn--sm btn--ghost" type="button" data-vibrate-toggle aria-pressed="true">📳</button>
-            <button class="btn btn--sm btn--ghost" type="button" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
-            <button class="btn btn--sm btn--ghost" type="button" id="mr-new">New game</button>
+            <button class="btn btn--sm btn--ghost g-icon" type="button" data-sfx-toggle aria-pressed="true">🔊</button>
+            <button class="btn btn--sm btn--ghost g-icon" type="button" data-vibrate-toggle aria-pressed="true">📳</button>
+            <button class="btn btn--sm btn--ghost g-icon" type="button" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+            <button class="btn btn--sm btn--ghost g-exit" type="button" id="mr-new" data-stage-exit>End game</button>
           </div>
         </div>
         <div class="ct-table" id="mr-table">
@@ -169,8 +170,8 @@
       zero.
     </p>
     <p>
-      Example with 3 players: the winner has no maal, Computer 1 has seen the maal with 7 points, and
-      Computer 2 has not seen it. The total is 7. Computer 1 scores 3 × 7 − 7 − 3 = +11. Computer 2
+      Example with 3 players: the winner has no maal, Bot 1 has seen the maal with 7 points, and
+      Bot 2 has not seen it. The total is 7. Bot 1 scores 3 × 7 − 7 − 3 = +11. Bot 2
       scores 0 − 7 − 10 = −17. The winner scores +6.
     </p>
     <p>
@@ -194,8 +195,8 @@
 
     <h2 id="faq">Common questions</h2>
     <p>
-      <strong>How many people can play Marriage here?</strong> Two to five. Set each seat to Player,
-      Computer or Empty before the game. People share one phone or computer, and the game hides each
+      <strong>How many people can play Marriage here?</strong> Two to five. Set each seat to Person,
+      Bot or Empty before the game. People share one phone or computer, and the game hides each
       hand before passing the device on.
     </p>
     <p>

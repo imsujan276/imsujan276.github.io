@@ -563,7 +563,7 @@
      against the computer, Normal otherwise. Kept in localStorage "turn-speed".
      timer.away(host, name, onBack) shows "Player 2 is away · I'm back". */
 
-  var SPEEDS = [["auto", "Auto"], ["off", "Off"], ["relaxed", "Relaxed"], ["normal", "Normal"], ["fast", "Fast"]];
+  var SPEEDS = [["auto", "Auto"], ["off", "No limit"], ["relaxed", "Slow"], ["normal", "Normal"], ["fast", "Fast"]];
   var active = null;
 
   function speed() {
@@ -627,7 +627,7 @@
   function picker(box, onChange) {
     if (!box) return;
     box.classList.add("fx-speed");
-    box.innerHTML = '<span class="fx-speed__label">Turn timer</span><div class="fx-speed__opts" role="radiogroup" aria-label="Turn timer"></div>' +
+    box.innerHTML = '<span class="fx-speed__label">Time for each turn</span><div class="fx-speed__opts" role="radiogroup" aria-label="Time for each turn"></div>' +
       '<span class="fx-speed__note"></span>';
     var opts = box.querySelector(".fx-speed__opts");
     function sync() {
@@ -638,11 +638,11 @@
         b.setAttribute("aria-checked", on ? "true" : "false");
       });
       box.querySelector(".fx-speed__note").textContent = {
-        auto: "Off against the computer, normal with friends.",
-        off: "No time limit.",
-        relaxed: "Twice the usual time.",
-        normal: "The usual time for each turn.",
-        fast: "Half the usual time."
+        auto: "No limit when you play a bot. Normal time when friends play.",
+        off: "Take as long as you like on every turn.",
+        relaxed: "Twice the normal time, for a calm game.",
+        normal: "A countdown on each turn. If it runs out, a move is made for you.",
+        fast: "Half the normal time, for a quick game."
       }[v];
     }
     SPEEDS.forEach(function (s) {
@@ -669,7 +669,7 @@
     bar.className = "fx-away";
     bar.setAttribute("role", "status");
     bar.innerHTML = '<span></span><button type="button" class="btn btn--sm">I\'m back</button>';
-    bar.firstChild.textContent = name + " is away. The computer is playing for them.";
+    bar.firstChild.textContent = name + " is away. A bot is playing for them.";
     bar.querySelector("button").addEventListener("click", function () {
       bar.remove();
       play("back");

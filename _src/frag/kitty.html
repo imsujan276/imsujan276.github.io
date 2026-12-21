@@ -3,32 +3,38 @@
     </div>
     <p class="doc__intro">
       Play Kitty, the nine-card game loved across Nepal. Arrange your nine cards into three hands of
-      three, then win two of the three shows. Play against the computer, with friends on one phone
+      three, then win two of the three shows. Play against bots, with friends on one phone
       or computer, or online with friends on their own phones, for 2 to 5 players.
     </p>
 
     <form class="tool ct kt" id="kitty" novalidate onsubmit="return false">
-      <div class="kt-modes" id="kt-modes"></div>
-      <div class="ct-setup" id="kt-setup">
-        <p class="ct-setup__title">Who is playing?</p>
-        <div class="seats" id="kt-seats"></div>
-        <div class="kt-speed" id="kt-speed"></div>
-        <p class="tool__note">Two to five players. With more than one person, each arranges their cards in
-          turn while the others look away.</p>
-        <button class="btn" type="button" id="kt-start">Start game</button>
+      <div class="kt-start g-setup" data-stage-part="setup">
+        <div class="g-opt g-opt--wide">
+          <span class="g-opt__label">How do you want to play?</span>
+          <div class="kt-modes" id="kt-modes"></div>
+        </div>
+        <div class="ct-setup g-setup g-opt--wide" id="kt-setup">
+          <p class="g-setup__note">Two to five players. If two or more people share this device, each one arranges their cards while the others look away.</p>
+          <div class="g-opt g-opt--wide">
+            <span class="g-opt__label">Who is playing?</span>
+            <div class="g-seats" id="kt-seats"></div>
+          </div>
+          <div class="kt-speed g-opt--wide" id="kt-speed"></div>
+          <button class="btn g-start" type="button" id="kt-start" data-stage-start>Start game</button>
+        </div>
+        <div class="kt-online g-opt--wide" id="kt-online" hidden></div>
       </div>
-      <div class="kt-online" id="kt-online" hidden></div>
 
-      <div class="ct-game" id="kt-game" hidden>
-        <div class="ct-bar">
+      <div class="ct-game" id="kt-game" data-stage-part="play">
+        <div class="ct-bar" data-stage-bar>
           <span class="ct-round" id="kt-round"></span>
           <span class="kt-chip" id="kt-chip" hidden></span>
           <p class="ct-status" id="kt-status" role="status" aria-live="polite"></p>
           <div class="ct-bar__actions">
-            <button class="btn btn--sm btn--ghost" type="button" data-sfx-toggle aria-pressed="true">🔊</button>
-            <button class="btn btn--sm btn--ghost" type="button" data-vibrate-toggle aria-pressed="true">📳</button>
-            <button class="btn btn--sm btn--ghost" type="button" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
-            <button class="btn btn--sm btn--ghost" type="button" id="kt-new">New game</button>
+            <button class="btn btn--sm btn--ghost g-icon" type="button" data-sfx-toggle aria-pressed="true">🔊</button>
+            <button class="btn btn--sm btn--ghost g-icon" type="button" data-vibrate-toggle aria-pressed="true">📳</button>
+            <button class="btn btn--sm btn--ghost g-icon" type="button" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+            <button class="btn btn--sm btn--ghost g-exit" type="button" id="kt-new" data-stage-exit>End game</button>
           </div>
         </div>
         <div class="ct-table" id="kt-table">
@@ -93,12 +99,12 @@
       <li>Choose Online and tap Create room. You get a 4-letter room code and a link to send by
         WhatsApp, Viber or any other app. Up to five people can join.</li>
       <li>Friends open the link, or choose Online on this page and type the code. Tick the box to fill
-        empty seats with computers, pick how many players sit at the table and tap Start game.</li>
+        empty seats with bots, pick how many players sit at the table and tap Start game.</li>
       <li>Everyone gets their own nine cards on their own phone and arranges them at the same time.
         The others only see who is ready. When everyone is ready, the shows are turned over on every
         phone together.</li>
-      <li>If someone loses the connection, the computer arranges their cards until they come back. If
-        the player who made the room leaves, the room closes and you can go on against the computer.</li>
+      <li>If someone loses the connection, a bot arranges their cards until they come back. If
+        the player who made the room leaves, the room closes and you can go on against bots.</li>
     </ul>
 
     <h2 id="hands">Hands, from best to worst</h2>
@@ -135,7 +141,7 @@
 
     <h2 id="faq">Common questions</h2>
     <p>
-      <strong>Can I play Kitty with friends?</strong> Yes. Set each seat to Player or Computer before
+      <strong>Can I play Kitty with friends?</strong> Yes. Set each seat to Person or Bot before
       the game. Two to five people can share one phone or computer: each arranges their cards in turn,
       and the game hides them before passing the device on. Or choose Online, and each friend plays
       on their own phone with a room code.
@@ -147,7 +153,7 @@
     </p>
     <p>
       <strong>Why does online play sometimes say it has reached today's limit?</strong> Online rooms
-      run on a free service with a daily limit. When it is used up, you can still play the computer or
+      run on a free service with a daily limit. When it is used up, you can still play against bots or
       friends on one device, and online play opens again after 00:00 UTC.
     </p>
     <p>

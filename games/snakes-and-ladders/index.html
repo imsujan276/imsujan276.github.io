@@ -25,15 +25,17 @@
 
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/logo192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="/logo192.png">
   <link rel="manifest" href="/manifest.json">
 
   <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/global.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/page.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/tools.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/games/game-ui.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/games/snakes-ladders.css?v=12b26f50">
+  <link rel="stylesheet" href="/css/global.css?v=a733396c">
+  <link rel="stylesheet" href="/css/page.css?v=a733396c">
+  <link rel="stylesheet" href="/css/tools.css?v=a733396c">
+  <link rel="stylesheet" href="/css/games/stage.css?v=a733396c">
+  <link rel="stylesheet" href="/css/games/game-ui.css?v=a733396c">
+  <link rel="stylesheet" href="/css/games/snakes-ladders.css?v=a733396c">
 
   <script>
     (function () {
@@ -49,9 +51,6 @@
   </script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-9000154121468885">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9000154121468885"
-    crossorigin="anonymous"></script>
-
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4YWZT8ERH"></script>
   <script>
@@ -72,7 +71,7 @@
         "name": "Snakes and Ladders Online - Sap Sidi Game for Nepal",
         "description": "Play snakes and ladders (साँप सिँढी) free in your browser with up to three computer players or friends on one device. Roll a 6 to go again.",
         "inLanguage": "en",
-        "dateModified": "2026-12-16",
+        "dateModified": "2026-12-21",
         "isPartOf": {
           "@id": "https://sujangainju.com.np/#website"
         },
@@ -103,10 +102,20 @@
         "url": "https://sujangainju.com.np/me/",
         "jobTitle": "Senior Software Engineer",
         "image": "https://sujangainju.com.np/assets/profile.png",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Nerd Platoon Pvt. Ltd."
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bhaktapur",
+          "addressCountry": "NP"
+        },
         "sameAs": [
           "https://github.com/imsujan276",
           "https://www.linkedin.com/in/sujan-gainju-415147114",
-          "https://pub.dev/publishers/sujangainju.com.np/packages"
+          "https://pub.dev/publishers/sujangainju.com.np/packages",
+          "https://play.google.com/store/apps/dev?id=6505221814874321222"
         ]
       },
       {
@@ -165,7 +174,7 @@
             "name": "Can I play with friends on one phone?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Under “Seats”, set each seat to Player or Computer, or leave seats 3 and 4 empty. Then pass the phone round, each player pressing Roll on their turn."
+              "text": "Yes. Under “Who is playing?”, set each seat to Person or Bot, or set seats 3 and 4 to Nobody. Then pass the phone round, each player pressing Roll on their turn."
             }
           }
         ]
@@ -204,39 +213,48 @@
     </div>
     <p class="doc__intro">
       Roll the die, climb the ladders, dodge the snakes and be the first to reach 100. Play with up to
-      three computer players, or pass the phone around with friends.
+      three bots, or pass the phone around with friends.
     </p>
-    <div class="ad-spot" data-spot="below-intro" hidden></div>
 
     <form class="tool sl" id="snakes-ladders" novalidate onsubmit="return false">
-      <div class="sl-layout">
-        <div class="sl-board" id="sl-board" role="img" aria-label="Snakes and ladders board"></div>
-        <div class="sl-side">
-          <ul class="sl-players" id="sl-players" aria-label="Players"></ul>
-          <p class="g-status sl-status" id="sl-status" role="status" aria-live="polite"></p>
-          <div class="sl-dice">
-            <span class="sl-die" id="sl-die" role="img" aria-label="Die: not rolled yet"></span>
-            <button class="btn" type="button" id="sl-roll">Roll the die</button>
+      <div class="g-setup" data-stage-part="setup">
+        <div class="g-opt g-opt--wide">
+          <span class="g-opt__label">Who is playing?</span>
+          <div class="g-seats" id="sl-seats"></div>
+          <span class="g-opt__help">2 to 4 players. Each seat is a person or a bot; seats 3 and 4 can stay empty. People take turns on this device.</span>
+        </div>
+        <div class="g-speed sl-speed" id="sl-speed"></div>
+        <button class="btn g-start" type="button" data-stage-start>Start game</button>
+      </div>
+
+      <div class="sl-play" id="sl-play" data-stage-part="play" data-fs-root>
+        <div class="g-bar" id="sl-bar" data-stage-bar>
+          <p class="g-bar__status sl-status" id="sl-status" role="status" aria-live="polite"></p>
+          <div class="g-bar__actions">
+            <button class="btn btn--sm btn--ghost g-icon" type="button" id="sl-new" aria-label="New game" title="New game">↻</button>
+            <button type="button" class="btn btn--sm btn--ghost g-icon" data-sfx-toggle aria-pressed="true">🔊</button>
+            <button type="button" class="btn btn--sm btn--ghost g-icon" data-vibrate-toggle aria-pressed="true">📳</button>
+            <button type="button" class="btn btn--sm btn--ghost g-icon" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+            <button type="button" class="btn btn--sm btn--ghost g-exit" data-stage-exit>End game</button>
           </div>
-          <div class="sl-log-box" tabindex="0" role="region" aria-label="Last moves">
-            <ol class="sl-log" id="sl-log"></ol>
+        </div>
+        <div class="sl-layout">
+          <div class="sl-board" id="sl-board" role="img" aria-label="Snakes and ladders board"></div>
+          <div class="sl-side">
+            <ul class="sl-players" id="sl-players" aria-label="Players"></ul>
+            <div class="sl-dice">
+              <span class="sl-die" id="sl-die" role="img" aria-label="Die: not rolled yet"></span>
+              <button class="btn" type="button" id="sl-roll">Roll the die</button>
+            </div>
+            <div class="sl-log-box" tabindex="0" role="region" aria-label="Last moves">
+              <ol class="sl-log" id="sl-log"></ol>
+            </div>
           </div>
-          <div class="g-actions sl-actions" id="sl-actions">
-            <button class="btn btn--sm btn--ghost" type="button" id="sl-new">New game</button>
-            <button type="button" class="btn btn--sm btn--ghost" data-sfx-toggle aria-pressed="true">🔊</button>
-            <button type="button" class="btn btn--sm btn--ghost" data-vibrate-toggle aria-pressed="true">📳</button>
-            <button type="button" class="btn btn--sm btn--ghost" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
-          </div>
-          <fieldset class="sl-seats">
-            <legend>Seats</legend>
-            <div class="sl-seats__list" id="sl-seats"></div>
-            <div class="g-speed sl-speed" id="sl-speed"></div>
-          </fieldset>
-          <div id="sl-results"></div>
         </div>
       </div>
+
+      <div id="sl-results"></div>
     </form>
-    <div class="ad-spot" data-spot="below-tool" hidden></div>
     <div class="doc__body">
       <div class="doc__article">
 
@@ -257,15 +275,14 @@
         and during festivals. It is pure luck, so it is a fair game for players of any age.
       </p>
 
-      <div class="ad-spot" data-spot="in-article" hidden></div>
       <h2 id="faq">Common questions</h2>
       <p>
         <strong>Is the die fair?</strong> Yes. Each roll uses your browser's secure random number
         generator, so every number from 1 to 6 is equally likely.
       </p>
       <p>
-        <strong>Can I play with friends on one phone?</strong> Yes. Under &ldquo;Seats&rdquo;, set each
-        seat to Player or Computer, or leave seats 3 and 4 empty. Then pass
+        <strong>Can I play with friends on one phone?</strong> Yes. Under &ldquo;Who is playing?&rdquo;, set each
+        seat to Person or Bot, or set seats 3 and 4 to Nobody. Then pass
         the phone round, each player pressing Roll on their turn.
       </p>
       </div>
@@ -296,13 +313,12 @@
 
     <h2 id="related">Related tools</h2>
     <ul class="hub-list related">
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/tic-tac-toe/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v16M15 4v16M4 9h16M4 15h16"/></svg></span><strong>Tic-Tac-Toe</strong><span class="hub-feature__desc">Katti: three in a row</span><span class="hub-feature__line">2 players or computer</span></a></li>
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/kitty/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7v11H4zM13 4h7v11h-7z"/></svg></span><strong>Kitty</strong><span class="hub-feature__desc">Nepal&#x27;s nine-card game</span><span class="hub-feature__line">2 to 5 players, online or computer</span></a></li>
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/chess/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a2.5 2.5 0 0 0-1.6 4.4A3.5 3.5 0 0 0 9 10.5c0 1 .4 1.9 1 2.5-1.6.9-3 3-3 6.5h10c0-3.5-1.4-5.6-3-6.5.6-.6 1-1.5 1-2.5a3.5 3.5 0 0 0-1.4-3.1A2.5 2.5 0 0 0 12 3zM5.5 21h13"/></svg></span><strong>Chess</strong><span class="hub-feature__desc">The classic game of kings</span><span class="hub-feature__line">2 players, online or computer</span></a></li>
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/ludo/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6zM9 9h6v6H9z"/></svg></span><strong>Ludo</strong><span class="hub-feature__desc">Race your four tokens home</span><span class="hub-feature__line">2 to 4 players, online or computer</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/tic-tac-toe/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v16M15 4v16M4 9h16M4 15h16"/></svg></span><strong>Tic-Tac-Toe</strong><span class="hub-feature__desc">Katti: three in a row</span><span class="hub-feature__line">2 players or bots</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/kitty/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7v11H4zM13 4h7v11h-7z"/></svg></span><strong>Kitty</strong><span class="hub-feature__desc">Nepal&#x27;s nine-card game</span><span class="hub-feature__line">2 to 5 players, online or bots</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/chess/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a2.5 2.5 0 0 0-1.6 4.4A3.5 3.5 0 0 0 9 10.5c0 1 .4 1.9 1 2.5-1.6.9-3 3-3 6.5h10c0-3.5-1.4-5.6-3-6.5.6-.6 1-1.5 1-2.5a3.5 3.5 0 0 0-1.4-3.1A2.5 2.5 0 0 0 12 3zM5.5 21h13"/></svg></span><strong>Chess</strong><span class="hub-feature__desc">The classic game of kings</span><span class="hub-feature__line">2 players, online or bots</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/ludo/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6zM9 9h6v6H9z"/></svg></span><strong>Ludo</strong><span class="hub-feature__desc">Race your four tokens home</span><span class="hub-feature__line">2 to 4 players, online or bots</span></a></li>
     </ul>
-    <div class="ad-spot" data-spot="page-end" hidden></div>
-    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-16">16 December 2026</time>.</p>
+    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-21">21 December 2026</time>.</p>
   </main>
 
   <footer class="footer">
@@ -318,10 +334,11 @@
     <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
   </footer>
 
-  <script src="/js/main.js?v=12b26f50" defer></script>
-  <script src="/js/sfx.js?v=12b26f50" defer></script>
-  <script src="/js/game-ui.js?v=12b26f50" defer></script>
-  <script src="/js/tools/snakes-ladders.js?v=12b26f50" defer></script>
+  <script src="/js/main.js?v=a733396c" defer></script>
+  <script src="/js/sfx.js?v=a733396c" defer></script>
+  <script src="/js/game-ui.js?v=a733396c" defer></script>
+  <script src="/js/game-stage.js?v=a733396c" defer></script>
+  <script src="/js/tools/snakes-ladders.js?v=a733396c" defer></script>
 </body>
 
 </html>

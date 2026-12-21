@@ -275,33 +275,7 @@
 .doc .tool .chess-confirm p { margin: 0 0 10px; color: var(--lightest-slate); font-size: 16px; }
 .chess-confirm__buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 
-/* Full screen: just the board, its status and buttons; moves beside it on wide screens. */
-.chess.fx-max { display: flex; flex-direction: column; justify-content: center; }
-.chess.fx-max .chess-setup { display: none; }
-.chess.fx-max .chess-play { width: 100%; grid-template-columns: minmax(0, calc(100dvh - 150px)) minmax(220px, 300px); justify-content: center; }
-@media only screen and (max-width: 900px) {
-  .chess.fx-max .chess-play { grid-template-columns: minmax(0, 1fr); }
-  .chess.fx-max .chess-main { width: min(100%, calc(100dvh - 170px)); margin: 0 auto; }
-  .chess.fx-max .chess-side { display: none; }
-}
-
-/* Full screen on a phone turned sideways: board on the left, status and buttons on the right. */
-@media only screen and (orientation: landscape) and (max-height: 520px) {
-  .chess.fx-max .chess-play { grid-template-columns: minmax(0, 1fr); }
-  .chess.fx-max .chess-side { display: none; }
-  .chess.fx-max .chess-main {
-    display: grid; width: auto; margin: 0 auto; column-gap: 16px; align-content: center;
-    grid-template-columns: calc(100dvh - 30px) minmax(150px, 240px); grid-template-rows: auto auto 1fr;
-  }
-  .chess.fx-max .chess-frame { grid-column: 1; grid-row: 1 / span 3; }
-  .chess.fx-max .chess-status { grid-column: 2; grid-row: 1; align-self: end; text-align: left; }
-  .chess.fx-max .chess-actions { grid-column: 2; grid-row: 2; flex-wrap: wrap; justify-content: flex-start; }
-  .chess.fx-max .chess-confirm { grid-column: 2; grid-row: 3; }
-}
-
-/* Status with the online label beside it, and a note line (room closed, draw offered). */
-.chess-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; margin: 0 0 8px; }
-.doc .tool .chess-head .chess-status { margin: 0; }
+/* A note line (room closed, draw offered). */
 .chess-chip { display: inline-flex; }
 .doc .tool .chess-note {
   width: min(100%, 580px);
@@ -369,15 +343,118 @@
   .chess .chess-online-actions .btn { flex: 1 1 40%; }
 }
 
-@media only screen and (orientation: landscape) and (max-height: 520px) {
-  .chess.fx-max .chess-main { grid-template-rows: auto auto auto auto auto 1fr; }
-  .chess.fx-max .chess-frame { grid-row: 1 / span 6; }
-  .chess.fx-max .chess-head { grid-column: 2; grid-row: 1; justify-content: flex-start; }
-  .chess.fx-max .chess-note { grid-column: 2; grid-row: 2; }
-  .chess.fx-max #ch-top { grid-column: 2; grid-row: 3; }
-  .chess.fx-max #ch-bottom { grid-column: 2; grid-row: 4; }
-  .chess.fx-max .chess-actions { grid-column: 2; grid-row: 5; }
-  .chess.fx-max .chess-online-actions { grid-column: 2; grid-row: 6; align-self: start; }
-  .chess.fx-max .chess-confirm { grid-column: 2; grid-row: 6; }
+
+/* Setup, then the game screen (js/game-stage.js) ------------------------------------ */
+
+.doc .tool > .chess-play[data-stage-part]:not(.fx-max) { margin: 18px 0 0; }
+.doc .tool > .chess-session.chess-panel { max-width: 640px; margin: 18px auto 0; }
+.chess-play.g-preview::after { left: min(50%, 290px); top: min(50%, 320px); }
+
+/* The game bar: a short status, the online label and small buttons. */
+.chess-bar { width: min(100%, 580px); margin: 0 auto 6px; }
+.doc .tool .chess-bar .chess-status { margin: 0; text-align: left; font-size: 16px; }
+.chess-bar .chess-chip { flex: none; }
+.chess .g-bar__actions .g-icon { font-size: 17px; }
+.chess .chess-online-actions { justify-content: center; }
+@media only screen and (max-width: 560px) {
+  .chess-bar { flex-wrap: wrap; }
+  .chess-bar .g-bar__actions { width: 100%; justify-content: space-between; }
+  .chess .chess-online-actions .btn { flex: 1 1 40%; }
 }
-.chess.fx-max .chess-modes, .chess.fx-max .chess-online { display: none; }
+
+/* Full screen: the bar on top and the board as large as fits; moves beside it on wide screens. */
+.chess-play.fx-max {
+  grid-template-columns: minmax(0, min(calc(100dvh - 180px), 860px)) minmax(220px, 300px);
+  justify-content: center;
+  align-content: center;
+  gap: 20px;
+}
+.chess-play.fx-max .chess-main > * { width: 100%; }
+.chess-play.fx-max .chess-frame { width: 100%; }
+.chess-play.fx-max .chess-moves { max-height: calc(100dvh - 120px); }
+@media only screen and (max-width: 900px) {
+  .chess-play.fx-max { grid-template-columns: minmax(0, 1fr); }
+  .chess-play.fx-max .chess-main { width: min(100%, calc(100dvh - 200px)); margin: 0 auto; }
+  .chess-play.fx-max .chess-side { display: none; }
+}
+@media only screen and (max-width: 560px) {
+  .chess-play.fx-max .chess-main { width: min(100%, calc(100dvh - 250px)); }
+}
+
+/* Full screen on a phone turned sideways: board on the left, the bar and players on the right. */
+@media only screen and (orientation: landscape) and (max-height: 520px) {
+  .chess-play.fx-max { grid-template-columns: minmax(0, 1fr); }
+  .chess-play.fx-max .chess-side { display: none; }
+  .chess-play.fx-max .chess-main {
+    display: grid;
+    width: auto;
+    margin: 0 auto;
+    column-gap: 16px;
+    align-content: center;
+    grid-template-columns: calc(100dvh - 40px) minmax(200px, 300px);
+    grid-auto-rows: min-content;
+  }
+  .chess-play.fx-max .chess-main > * { grid-column: 2; width: 100%; }
+  .chess-play.fx-max .chess-frame { grid-column: 1; grid-row: 1 / span 8; }
+  .chess-play.fx-max .chess-bar { flex-wrap: wrap; }
+  .chess-play.fx-max .chess-bar .g-bar__actions { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+}
+
+/* Setup: short lists for level and colour, so no choice sits alone on a row. */
+.chess-setup-box #ch-level-opt .g-choices,
+.chess-setup-box #ch-colour-opt .g-choices { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.chess-setup-box #ch-level-opt .g-choice > span,
+.chess-setup-box #ch-colour-opt .g-choice > span {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  min-height: 44px;
+  padding: 8px 30px 8px 14px;
+  text-align: left;
+}
+.chess-setup-box #ch-level-opt .g-choice small,
+.chess-setup-box #ch-colour-opt .g-choice small { text-align: right; }
+.chess-setup-box #ch-online { grid-column: 1 / -1; }
+.chess-setup-box .chess-modes { margin: 0; }
+
+/* Games this session: across the full width, scores beside the list. */
+.doc .tool > .chess-session.chess-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 18px;
+  max-width: none;
+  margin: 18px 0 0;
+}
+.doc .tool .chess-session .chess-panel__title { grid-column: 1 / -1; }
+.chess-session .chess-score { margin: 0; }
+.chess-session .chess-results { max-height: 120px; }
+@media only screen and (max-width: 700px) {
+  .doc .tool > .chess-session.chess-panel { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
+}
+
+/* Game screen: the board as big as the screen allows, moves filling the side. */
+.chess-play {
+  grid-template-columns: minmax(0, min(720px, calc(100svh - var(--nav-height, 62px) - 170px))) minmax(240px, 1fr);
+  align-items: stretch;
+}
+.chess-play:not(.fx-max) .chess-main > * { width: 100%; }
+.chess-play:not(.fx-max) .chess-frame { width: 100%; }
+.chess-side { align-content: stretch; }
+.chess-side .chess-panel { display: flex; flex-direction: column; min-height: 0; }
+.chess-side .chess-moves { flex: 1 1 auto; max-height: none; min-height: 120px; }
+.chess-play:not(.fx-max) .chess-side .chess-panel { max-height: calc(100svh - var(--nav-height, 62px) - 40px); }
+@media only screen and (max-width: 900px) {
+  .chess-play { grid-template-columns: minmax(0, 1fr); }
+  .chess-play:not(.fx-max) .chess-main { width: min(100%, 640px); margin: 0 auto; }
+  .chess-side { width: min(100%, 640px); margin: 0 auto; }
+  .chess-side .chess-moves { max-height: 180px; }
+}
+@media only screen and (max-width: 900px) {
+  .chess-side .chess-moves { flex: none; min-height: 0; max-height: 140px; }
+}
+@media only screen and (max-width: 560px) {
+  .chess-bar .g-bar__actions { gap: 4px; }
+  .doc .tool .chess-bar .g-icon { flex: 1 1 0; min-width: 0; padding: 0 4px; }
+  .doc .tool .chess-bar .g-exit { flex: none; padding: 0 10px; white-space: nowrap; }
+}

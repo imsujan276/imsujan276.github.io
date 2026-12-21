@@ -25,14 +25,16 @@
 
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/logo192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="/logo192.png">
   <link rel="manifest" href="/manifest.json">
 
   <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/global.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/page.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/tools.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/games/cards.css?v=12b26f50">
+  <link rel="stylesheet" href="/css/global.css?v=a733396c">
+  <link rel="stylesheet" href="/css/page.css?v=a733396c">
+  <link rel="stylesheet" href="/css/tools.css?v=a733396c">
+  <link rel="stylesheet" href="/css/games/stage.css?v=a733396c">
+  <link rel="stylesheet" href="/css/games/cards.css?v=a733396c">
 
   <script>
     (function () {
@@ -48,9 +50,6 @@
   </script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-9000154121468885">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9000154121468885"
-    crossorigin="anonymous"></script>
-
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4YWZT8ERH"></script>
   <script>
@@ -71,7 +70,7 @@
         "name": "Call Break Online - Play Nepal's Card Game Free",
         "description": "Play Call Break, the favourite card game of Nepal, free against the computer or friends on one device. Call your tricks, trump with spades, win five rounds.",
         "inLanguage": "en",
-        "dateModified": "2026-12-16",
+        "dateModified": "2026-12-21",
         "isPartOf": {
           "@id": "https://sujangainju.com.np/#website"
         },
@@ -102,10 +101,20 @@
         "url": "https://sujangainju.com.np/me/",
         "jobTitle": "Senior Software Engineer",
         "image": "https://sujangainju.com.np/assets/profile.png",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Nerd Platoon Pvt. Ltd."
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bhaktapur",
+          "addressCountry": "NP"
+        },
         "sameAs": [
           "https://github.com/imsujan276",
           "https://www.linkedin.com/in/sujan-gainju-415147114",
-          "https://pub.dev/publishers/sujangainju.com.np/packages"
+          "https://pub.dev/publishers/sujangainju.com.np/packages",
+          "https://play.google.com/store/apps/dev?id=6505221814874321222"
         ]
       },
       {
@@ -164,7 +173,7 @@
             "name": "Can I play with friends?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Before the game, set each seat to Player or Computer. Two to four people can share one phone or computer: when it is your turn, the game asks the others to look away and shows your cards only after you tap. Computer players fill the other seats and play to make their own calls."
+              "text": "Yes. Before the game, set each seat to Person or Bot. Two to four people can share one phone or computer: when it is your turn, the game asks the others to look away and shows your cards only after you tap. Bots fill the other seats and play to make their own calls."
             }
           }
         ]
@@ -202,32 +211,32 @@
       <h1>Call Break</h1>
     </div>
     <p class="doc__intro">
-      Play Call Break, the card game played across Nepal. Play against the computer, or with friends
+      Play Call Break, the card game played across Nepal. Play against bots, or with friends
       on one phone or computer, passing it round on each turn. Call your tricks, follow suit, use your
       spades well and finish five rounds with the most points.
     </p>
-    <div class="ad-spot" data-spot="below-intro" hidden></div>
 
     <form class="tool ct cb" id="call-break" novalidate onsubmit="return false">
-      <div class="ct-setup" id="cb-setup">
-        <p class="ct-setup__title">Who is playing?</p>
-        <div class="seats" id="cb-seats"></div>
-        <div class="ct-speed" id="cb-speed"></div>
-        <p class="tool__note">With more than one player, pass the device on your turn. Your cards stay
-          hidden until you tap to see them.</p>
-        <button class="btn" type="button" id="cb-start">Start game</button>
+      <div class="ct-setup g-setup" id="cb-setup" data-stage-part="setup">
+        <p class="g-setup__note">Four players. If two or more people share this device, pass it on your turn: your cards stay hidden until you tap.</p>
+        <div class="g-opt g-opt--wide">
+          <span class="g-opt__label">Who is playing?</span>
+          <div class="g-seats" id="cb-seats"></div>
+        </div>
+        <div class="ct-speed g-opt--wide" id="cb-speed"></div>
+        <button class="btn g-start" type="button" id="cb-start" data-stage-start>Start game</button>
       </div>
 
-      <div class="ct-game" id="cb-game" hidden>
-        <div class="ct-bar">
+      <div class="ct-game" id="cb-game" data-stage-part="play">
+        <div class="ct-bar" data-stage-bar>
           <span class="ct-round" id="cb-round"></span>
           <p class="ct-status" id="cb-status" role="status" aria-live="polite"></p>
           <div class="ct-bar__actions">
-            <button class="btn btn--sm btn--ghost" type="button" data-sfx-toggle aria-pressed="true">🔊</button>
-            <button class="btn btn--sm btn--ghost" type="button" data-vibrate-toggle aria-pressed="true">📳</button>
-            <button class="btn btn--sm btn--ghost" type="button" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
-            <button class="btn btn--sm btn--ghost" type="button" id="cb-last" disabled>Last trick</button>
-            <button class="btn btn--sm btn--ghost" type="button" id="cb-new">New game</button>
+            <button class="btn btn--sm btn--ghost g-icon" type="button" data-sfx-toggle aria-pressed="true">🔊</button>
+            <button class="btn btn--sm btn--ghost g-icon" type="button" data-vibrate-toggle aria-pressed="true">📳</button>
+            <button class="btn btn--sm btn--ghost g-icon" type="button" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+            <button class="btn btn--sm btn--ghost g-icon" type="button" id="cb-last" disabled aria-label="Last trick" title="Last trick">Last</button>
+            <button class="btn btn--sm btn--ghost g-exit" type="button" id="cb-new" data-stage-exit>End game</button>
           </div>
         </div>
         <div class="ct-table" id="cb-table" data-drop="play">
@@ -258,7 +267,6 @@
         </div>
       </section>
     </form>
-    <div class="ad-spot" data-spot="below-tool" hidden></div>
     <div class="doc__body">
       <div class="doc__article">
 
@@ -287,16 +295,15 @@
         <li>Watch which high cards have been played. A king becomes a sure winner once the ace is gone.</li>
       </ul>
 
-      <div class="ad-spot" data-spot="in-article" hidden></div>
       <h2 id="faq">Common questions</h2>
       <p>
         <strong>Why can I not play some of my cards?</strong> The rules say you must follow suit and beat
         the best card if you can, so only the cards you are allowed to play are highlighted.
       </p>
       <p>
-        <strong>Can I play with friends?</strong> Yes. Before the game, set each seat to Player or
-        Computer. Two to four people can share one phone or computer: when it is your turn, the game asks
-        the others to look away and shows your cards only after you tap. Computer players fill the
+        <strong>Can I play with friends?</strong> Yes. Before the game, set each seat to Person or
+        Bot. Two to four people can share one phone or computer: when it is your turn, the game asks
+        the others to look away and shows your cards only after you tap. Bots fill the
         other seats and play to make their own calls.
       </p>
       </div>
@@ -327,13 +334,12 @@
 
     <h2 id="related">Related tools</h2>
     <ul class="hub-list related">
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/snakes-and-ladders/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M13 3v18M7 7h6M7 12h6M7 17h6M17 4c3 2-2 4 1 6s-2 4 1 6"/></svg></span><strong>Snakes and Ladders</strong><span class="hub-feature__desc">साँप सिँढी, for 2 to 4 players</span><span class="hub-feature__line">2 to 4 players or computers</span></a></li>
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/tic-tac-toe/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v16M15 4v16M4 9h16M4 15h16"/></svg></span><strong>Tic-Tac-Toe</strong><span class="hub-feature__desc">Katti: three in a row</span><span class="hub-feature__line">2 players or computer</span></a></li>
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/kitty/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7v11H4zM13 4h7v11h-7z"/></svg></span><strong>Kitty</strong><span class="hub-feature__desc">Nepal&#x27;s nine-card game</span><span class="hub-feature__line">2 to 5 players, online or computer</span></a></li>
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/chess/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a2.5 2.5 0 0 0-1.6 4.4A3.5 3.5 0 0 0 9 10.5c0 1 .4 1.9 1 2.5-1.6.9-3 3-3 6.5h10c0-3.5-1.4-5.6-3-6.5.6-.6 1-1.5 1-2.5a3.5 3.5 0 0 0-1.4-3.1A2.5 2.5 0 0 0 12 3zM5.5 21h13"/></svg></span><strong>Chess</strong><span class="hub-feature__desc">The classic game of kings</span><span class="hub-feature__line">2 players, online or computer</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/snakes-and-ladders/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M13 3v18M7 7h6M7 12h6M7 17h6M17 4c3 2-2 4 1 6s-2 4 1 6"/></svg></span><strong>Snakes and Ladders</strong><span class="hub-feature__desc">साँप सिँढी, for 2 to 4 players</span><span class="hub-feature__line">2 to 4 players or bots</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/tic-tac-toe/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v16M15 4v16M4 9h16M4 15h16"/></svg></span><strong>Tic-Tac-Toe</strong><span class="hub-feature__desc">Katti: three in a row</span><span class="hub-feature__line">2 players or bots</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/kitty/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7v11H4zM13 4h7v11h-7z"/></svg></span><strong>Kitty</strong><span class="hub-feature__desc">Nepal&#x27;s nine-card game</span><span class="hub-feature__line">2 to 5 players, online or bots</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/chess/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a2.5 2.5 0 0 0-1.6 4.4A3.5 3.5 0 0 0 9 10.5c0 1 .4 1.9 1 2.5-1.6.9-3 3-3 6.5h10c0-3.5-1.4-5.6-3-6.5.6-.6 1-1.5 1-2.5a3.5 3.5 0 0 0-1.4-3.1A2.5 2.5 0 0 0 12 3zM5.5 21h13"/></svg></span><strong>Chess</strong><span class="hub-feature__desc">The classic game of kings</span><span class="hub-feature__line">2 players, online or bots</span></a></li>
     </ul>
-    <div class="ad-spot" data-spot="page-end" hidden></div>
-    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-16">16 December 2026</time>.</p>
+    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-21">21 December 2026</time>.</p>
   </main>
 
   <footer class="footer">
@@ -349,10 +355,11 @@
     <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
   </footer>
 
-  <script src="/js/main.js?v=12b26f50" defer></script>
-  <script src="/js/sfx.js?v=12b26f50" defer></script>
-  <script src="/js/cards.js?v=12b26f50" defer></script>
-  <script src="/js/tools/call-break.js?v=12b26f50" defer></script>
+  <script src="/js/main.js?v=a733396c" defer></script>
+  <script src="/js/sfx.js?v=a733396c" defer></script>
+  <script src="/js/cards.js?v=a733396c" defer></script>
+  <script src="/js/game-stage.js?v=a733396c" defer></script>
+  <script src="/js/tools/call-break.js?v=a733396c" defer></script>
 </body>
 
 </html>

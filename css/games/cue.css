@@ -5,33 +5,39 @@
 
 /* Setup ------------------------------------------------------------------------------ */
 
-.cue-setup {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 18px;
-  align-items: end;
-  margin-bottom: 16px;
+/* The setup uses the shared option cards in css/games/stage.css; only the seat
+   avatars need sizing here. The table shows only after Start. */
+/* Cards come in pairs on wide screens (stage.css). Pool and snooker have three
+   cards after "Who plays?": the turn time takes the whole row, and when no bot
+   plays (level hidden) the length card does too. Billiards has four: they pair up,
+   and the turn time takes the row only when the level is hidden. */
+.doc .tool.cue--pool .cue-setup > .cue-timer,
+.doc .tool.cue--snooker .cue-setup > .cue-timer,
+.doc .tool .cue-setup > #cue-level-opt[hidden] + .g-opt:not(.cue-pair),
+.doc .tool.cue--carom .cue-setup > #cue-level-opt[hidden] ~ .cue-timer { grid-column: 1 / -1; }
+
+/* Two seats: they share the row instead of leaving empty columns. */
+.cue-setup .g-seats { grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); }
+.cue-seat__av { display: inline-flex; }
+.cue-seat__av .gav { width: 30px; height: 30px; }
+.cue-seat__av .gav svg { width: 19px; height: 19px; }
+
+/* Play area: one slim bar (a short status line and icon buttons), the players,
+   then the table with the spin and power column. */
+
+.cue-play { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; min-width: 0; }
+.doc .tool .cue-bar { margin: 0; }
+.cue-players { justify-content: flex-start; min-width: 0; }
+
+/* Wide screens: the players and the bar share one top row, so the table gets the height. */
+@media (min-width: 760px) {
+  .cue-play { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); column-gap: 14px; row-gap: 8px; }
+  .cue-play > .cue-players { grid-column: 1; grid-row: 1; flex-wrap: nowrap; }
+  .cue-play > .cue-bar { grid-column: 2; grid-row: 1; min-height: 0; }
+  .cue-play > .cue-extra { grid-column: 1 / -1; grid-row: 2; }
+  .cue-play > .cue-main { grid-column: 1 / -1; grid-row: 3; }
 }
-.tool .cue-seats { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; padding: 0; border: 0; min-width: 0; }
-.doc .tool .cue-seats legend { margin-bottom: 8px; padding: 0; color: var(--light-slate); font-size: 15px; font-weight: 600; }
-.cue-seat { display: grid; grid-template-columns: auto 140px 8.5em; align-items: center; gap: 10px; }
-.cue-seat__label { color: var(--lightest-slate); font-size: 15px; font-weight: 600; white-space: nowrap; }
-.doc .tool .cue-seat select { height: 40px; min-width: 0; font-size: 15px; }
-.cue-seat__name { display: inline-flex; align-items: center; gap: 6px; color: var(--slate); font-size: 14px; white-space: nowrap; }
-.cue-seat__name .gav { width: 26px; height: 26px; }
-.cue-seat__name .gav svg { width: 17px; height: 17px; }
-.cue-setup .field { margin: 0; }
-.cue-setup .cue-timer { grid-column: 1 / -1; margin: 0; }
-.doc .tool .cue-setup select { height: 40px; font-size: 15px; }
-
-/* Play area: players and buttons, status, then the table with the spin and power column. */
-
-.cue-play { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; min-width: 0; }
-.cue-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
-.cue-players { justify-content: flex-start; flex: 1 1 auto; min-width: 0; }
-.cue-actions { justify-content: flex-end; gap: 6px; }
-.tool .cue-actions .btn--sm { min-height: 38px; }
-.tool .cue-actions [data-fullscreen] { min-width: 44px; font-size: 18px; }
+.doc .tool .cue-concede { min-height: 40px; padding: 0 12px; font-size: 14px; }
 .cue-player { flex-wrap: wrap; row-gap: 3px; padding-right: 12px; }
 .cue-player .g-player__text { min-width: 0; }
 .cue-balls { display: flex; flex-wrap: wrap; gap: 2px; max-width: 150px; }
@@ -50,7 +56,7 @@
   line-height: 1;
 }
 .cue-mini.is-stripe { background: radial-gradient(circle at 50% 50%, #fff 0 34%, transparent 36%), linear-gradient(#f6f3ea 0 22%, var(--c) 22% 78%, #f6f3ea 78%); }
-.doc .tool .cue-status { margin: 0; min-height: 2.7em; text-align: left; font-size: 16px; line-height: 1.35; }
+.doc .tool .cue-status { margin: 0; min-height: 0; text-align: left; }
 
 .cue-main { display: flex; gap: 10px; align-items: stretch; min-width: 0; }
 .cue-stage { position: relative; flex: 1 1 auto; min-width: 0; display: flex; justify-content: center; align-items: center; }
@@ -135,6 +141,29 @@
 }
 .cue-power.is-on { border-color: var(--warn); }
 
+/* A note over the table about the last shot; it fades on its own. */
+.doc .tool .cue-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  z-index: 3;
+  width: max-content;
+  max-width: min(90%, 480px);
+  margin: 0;
+  padding: 7px 14px;
+  transform: translateX(-50%);
+  border-radius: 12px;
+  background: rgba(8, 16, 28, 0.82);
+  color: #f1f5fb;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  pointer-events: none;
+}
+.cue-toast.is-in { animation: cue-toast 0.25s ease-out; }
+@keyframes cue-toast { from { opacity: 0; transform: translate(-50%, 6px); } }
+
 /* The end of a rack: a panel over the table. */
 .cue-panel {
   position: absolute;
@@ -174,8 +203,8 @@
   .cue-players .gav svg { width: 17px; height: 17px; }
   .cue-players .g-player strong { font-size: 14px; }
   .cue-mini { width: 15px; height: 15px; font-size: 8px; }
-  .doc .tool .cue-status { font-size: 14px; min-height: 2.8em; }
-  .tool .cue-actions .btn--sm { padding-left: 10px; padding-right: 10px; }
+  .doc .tool .cue-concede { padding: 0 8px; }
+  .doc .tool .cue-toast { bottom: 8px; font-size: 13px; }
   .cue-canvas { border-radius: 10px; }
 }
 
@@ -198,10 +227,13 @@
 .cue-play.fx-max .cue-main { flex: 1 1 auto; min-height: 0; }
 .cue-play.fx-max .cue-stage { align-self: stretch; min-height: 0; overflow: hidden; }
 .cue-play.fx-max .cue-canvas { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
-.cue-play.fx-max .cue-status { min-height: 0; }
+/* A phone on its side: the players and the bar share one slim top row. */
 @media (orientation: landscape) and (max-height: 560px) {
-  .cue-play.fx-max { gap: 4px; }
-  .cue-play.fx-max .cue-bar { flex-wrap: nowrap; }
+  .cue-play.fx-max { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); column-gap: 10px; row-gap: 4px; }
+  .cue-play.fx-max > .cue-players { grid-column: 1; grid-row: 1; }
+  .cue-play.fx-max > .cue-bar { grid-column: 2; grid-row: 1; min-height: 36px; }
+  .cue-play.fx-max > .cue-extra { grid-column: 1 / -1; grid-row: 2; font-size: 12px; }
+  .cue-play.fx-max > .cue-main { grid-column: 1 / -1; grid-row: 3; }
   .cue-play.fx-max .cue-players { flex-wrap: nowrap; gap: 4px; overflow: hidden; }
   .cue-play.fx-max .cue-players .g-player { padding: 2px 8px 2px 2px; gap: 5px; flex-wrap: nowrap; }
   .cue-play.fx-max .cue-players .gav { width: 24px; height: 24px; }
@@ -210,11 +242,10 @@
   .cue-play.fx-max .g-player__badge { font-size: 12px; }
   .cue-play.fx-max .cue-balls { flex-wrap: nowrap; }
   .cue-play.fx-max .cue-mini { width: 13px; height: 13px; font-size: 7px; }
-  .doc .tool .cue-play.fx-max .cue-status { font-size: 13px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tool .cue-play.fx-max .cue-actions .btn--sm { min-height: 34px; padding-left: 8px; padding-right: 8px; font-size: 14px; }
-  .tool .cue-play.fx-max .cue-actions [data-fullscreen],
-  .tool .cue-play.fx-max .cue-actions [data-sfx-toggle],
-  .tool .cue-play.fx-max .cue-actions [data-vibrate-toggle] { min-width: 36px; font-size: 16px; }
+  .doc .tool .cue-play.fx-max .cue-status { font-size: 13px; line-height: 1.25; }
+  .doc .tool .cue-play.fx-max .g-icon,
+  .doc .tool .cue-play.fx-max .g-exit,
+  .doc .tool .cue-play.fx-max .cue-concede { min-width: 34px; min-height: 34px; padding: 0 8px; font-size: 14px; }
   .cue-play.fx-max .cue-side { width: 50px; }
   .cue-play.fx-max .cue-spin { width: 42px; height: 42px; }
   .cue-play.fx-max .cue-side__label { font-size: 11px; }

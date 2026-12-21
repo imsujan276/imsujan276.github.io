@@ -2,39 +2,47 @@
       <h1>Tic-Tac-Toe (Katti)</h1>
     </div>
     <p class="doc__intro">
-      Get three in a row before the computer does, or play a friend on the same device. On Hard, the
+      Get three in a row before the bot does, or play a friend on the same device. On Hard, the
       best you can do is a draw.
     </p>
 
     <form class="tool ttt" id="tic-tac-toe" novalidate onsubmit="return false">
-      <div class="field-row">
-        <div class="field">
-          <label for="ttt-mode">Players</label>
-          <select id="ttt-mode">
-            <option value="x" selected>Player 1 (X) vs Computer 1 (O)</option>
-            <option value="o">Player 1 (O) vs Computer 1 (X)</option>
-            <option value="two">Player 1 (X) vs Player 2 (O)</option>
-          </select>
+      <div class="g-setup" data-stage-part="setup">
+        <div class="g-opt g-opt--wide">
+          <span class="g-opt__label" id="ttt-mode-label">Who plays?</span>
+          <div class="g-choices" role="radiogroup" aria-labelledby="ttt-mode-label">
+            <label class="g-choice"><input type="radio" name="ttt-mode" value="x" checked><span>You vs the bot<small>You are X and go first</small></span></label>
+            <label class="g-choice"><input type="radio" name="ttt-mode" value="o"><span>You vs the bot<small>You are O, the bot starts</small></span></label>
+            <label class="g-choice"><input type="radio" name="ttt-mode" value="two"><span>Two people<small>Take turns on this device</small></span></label>
+          </div>
         </div>
-        <div class="field">
-          <label for="ttt-level">Computer level</label>
-          <select id="ttt-level">
-            <option value="0">Easy</option>
-            <option value="1" selected>Medium</option>
-            <option value="2">Hard (cannot be beaten)</option>
-          </select>
+        <div class="g-opt" id="ttt-level-opt">
+          <span class="g-opt__label" id="ttt-level-label">How good is the bot?</span>
+          <div class="g-choices" role="radiogroup" aria-labelledby="ttt-level-label">
+            <label class="g-choice"><input type="radio" name="ttt-level" value="0"><span>Easy<small>Makes mistakes</small></span></label>
+            <label class="g-choice"><input type="radio" name="ttt-level" value="1" checked><span>Medium<small>A fair game</small></span></label>
+            <label class="g-choice"><input type="radio" name="ttt-level" value="2"><span>Hard<small>Never loses</small></span></label>
+          </div>
         </div>
+        <div class="g-speed ttt-speed" id="ttt-speed"></div>
+        <button class="btn g-start" type="button" data-stage-start>Start game</button>
       </div>
-      <div class="g-speed ttt-speed" id="ttt-speed"></div>
-      <div class="g-players ttt-players" id="ttt-players"></div>
-      <p class="g-status ttt-status" id="ttt-status" role="status" aria-live="polite"></p>
-      <div class="ttt-board" id="ttt-board" role="group" aria-label="Board"></div>
-      <div class="g-actions ttt-actions" id="ttt-actions">
-        <button class="btn btn--sm" type="button" id="ttt-new">New game</button>
-        <button type="button" class="btn btn--sm btn--ghost" data-sfx-toggle aria-pressed="true">🔊</button>
-        <button type="button" class="btn btn--sm btn--ghost" data-vibrate-toggle aria-pressed="true">📳</button>
-        <button type="button" class="btn btn--sm btn--ghost" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+
+      <div class="ttt-play" id="ttt-play" data-stage-part="play" data-fs-root>
+        <div class="g-bar" id="ttt-bar" data-stage-bar>
+          <p class="g-bar__status ttt-status" id="ttt-status" role="status" aria-live="polite"></p>
+          <div class="g-bar__actions">
+            <button class="btn btn--sm btn--ghost g-icon" type="button" id="ttt-new" aria-label="New game" title="New game">↻</button>
+            <button type="button" class="btn btn--sm btn--ghost g-icon" data-sfx-toggle aria-pressed="true">🔊</button>
+            <button type="button" class="btn btn--sm btn--ghost g-icon" data-vibrate-toggle aria-pressed="true">📳</button>
+            <button type="button" class="btn btn--sm btn--ghost g-icon" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+            <button type="button" class="btn btn--sm btn--ghost g-exit" data-stage-exit>End game</button>
+          </div>
+        </div>
+        <div class="g-players ttt-players" id="ttt-players"></div>
+        <div class="ttt-board" id="ttt-board" role="group" aria-label="Board"></div>
       </div>
+
       <div id="ttt-results"></div>
     </form>
 
@@ -56,7 +64,7 @@
 
     <h2 id="faq">Common questions</h2>
     <p>
-      <strong>Can I play with a friend?</strong> Yes. Choose Player 1 (X) vs Player 2 (O) and take
+      <strong>Can I play with a friend?</strong> Yes. Choose Two people and take
       turns tapping the board on the same phone or computer. The results list keeps count of who
       won each game until you close the page.
     </p>

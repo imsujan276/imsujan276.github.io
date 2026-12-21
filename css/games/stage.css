@@ -1,0 +1,272 @@
+/* Start and exit for every game (js/game-stage.js), and the clean game bar.
+   Loaded on all game pages. */
+
+/* Whatever a part's own display is, [hidden] wins. */
+.doc .tool [data-stage-part][hidden],
+.doc .tool [data-stage-bar][hidden] { display: none !important; }
+
+/* The setup: plain option cards that use the full width, then a big Start. -------
+   <div class="g-setup" data-stage-part="setup">
+     <div class="g-opt">                         one question per card
+       <span class="g-opt__label">Who plays?</span>
+       <div class="g-choices" role="radiogroup">  big tappable choices
+         <label class="g-choice"><input type="radio" name="x" value="a" checked>
+           <span>You vs computer<small>You go first</small></span></label>
+       </div>
+       <span class="g-opt__help">One short sentence in everyday words.</span>
+     </div>
+     <div class="g-opt g-opt--wide">…</div>      a card across the whole row
+     <button class="btn g-start" data-stage-start>Start game</button>
+   </div> */
+
+.doc .tool > .g-setup[data-stage-part],
+.doc .tool .g-setup {
+  counter-reset: g-step;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 14px;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+}
+.doc .tool .g-setup > * { margin: 0; min-width: 0; }
+.doc .tool .g-setup__title { grid-column: 1 / -1; margin: 0; color: var(--lightest-slate); font-size: 20px; font-weight: 700; }
+/* A short note about the game, across the row, like "Two to six players". */
+.doc .tool .g-setup__note {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--green-bright);
+  border-radius: 0 10px 10px 0;
+  background: color-mix(in srgb, var(--green-bright) 7%, transparent);
+  color: var(--light-slate);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* Two even columns on wider screens; a card marked --wide takes the whole row. */
+@media (min-width: 720px) {
+  .doc .tool > .g-setup[data-stage-part], .doc .tool .g-setup { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* One question per card, numbered 1, 2, 3 so the order is clear. */
+.g-opt,
+.doc .tool .g-setup > .fx-speed {
+  counter-increment: g-step;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 16px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--light-navy) 85%, transparent), var(--navy));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+.g-opt--wide, .g-setup > .g-start, .g-setup > .g-results { grid-column: 1 / -1; }
+.doc .tool .g-opt__label,
+.doc .tool .g-setup .fx-speed__label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--lightest-slate);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.doc .tool .g-opt__label::before,
+.doc .tool .g-setup .fx-speed__label::before {
+  content: counter(g-step);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--green-bright);
+  color: var(--on-accent, #0a192f);
+  font-size: 13px;
+  font-weight: 800;
+}
+.doc .tool .g-opt__help,
+.doc .tool .g-setup .fx-speed__note { margin: 0; color: var(--slate); font-size: 14px; line-height: 1.4; }
+.g-opt[hidden] { display: none; }
+.doc .tool .g-opt select { width: 100%; }
+
+/* Choices: big buttons that are easy to tap, with an optional second line. */
+.g-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100px, 100%), 1fr)); gap: 8px; }
+.g-choice { position: relative; min-width: 0; }
+.g-choice input { position: absolute; opacity: 0; pointer-events: none; }
+.g-choice > span {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  height: 100%;
+  min-height: 50px;
+  padding: 9px 12px;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 12px;
+  background: var(--light-navy);
+  color: var(--lightest-slate);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s, transform 0.1s;
+}
+.g-choice > span:active { transform: scale(0.98); }
+.g-choice > span small { color: var(--slate); font-size: 13px; font-weight: 400; }
+.g-choice > span:hover { border-color: color-mix(in srgb, var(--green-bright) 60%, var(--lightest-navy)); }
+.g-choice input:checked + span {
+  border-color: var(--green-bright);
+  background: color-mix(in srgb, var(--green-bright) 14%, var(--light-navy));
+  box-shadow: inset 0 0 0 1px var(--green-bright);
+}
+.g-choice input:checked + span::after {
+  content: "✓";
+  position: absolute;
+  top: 5px;
+  right: 7px;
+  color: var(--green-bright);
+  font-size: 12px;
+  font-weight: 800;
+}
+.g-choice input:checked + span small { color: var(--light-slate); }
+.g-choice input:focus-visible + span { outline: 2px solid var(--green-bright); outline-offset: 2px; }
+.g-choice input:disabled + span { opacity: 0.5; cursor: not-allowed; }
+
+/* Seats: a grid of tiles that fills the row (2 or 3 across on a computer).
+   <div class="g-seats">
+     <div class="g-seat [is-off]">
+       <div class="g-seat__who">[avatar] <strong>Player 1</strong><small>Seat 1</small></div>
+       <div class="g-choices g-choices--sm" role="radiogroup">…Person / Computer / Nobody…</div>
+     </div>
+   </div> */
+.g-seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 10px; }
+.g-seat {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 14px;
+  background: var(--light-navy);
+  transition: opacity 0.15s, border-color 0.15s;
+}
+.g-seat.is-off { opacity: 0.6; border-style: dashed; }
+.g-seat__who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.g-seat__who strong { overflow: hidden; color: var(--lightest-slate); font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+.g-seat__who small { margin-left: auto; color: var(--slate); font-size: 13px; }
+.g-choices--sm { grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 6px; }
+.g-choices--sm .g-choice > span { min-height: 38px; padding: 6px 8px; border-radius: 10px; font-size: 14px; background: var(--navy); }
+.g-choices--sm .g-choice input:checked + span::after { content: none; }
+
+/* The turn timer drawn by js/sfx.js, sized like the other choices. */
+.doc .tool .g-setup .fx-speed__opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); width: 100%; border-radius: 12px; }
+.doc .tool .g-setup .fx-speed__opt { min-height: 42px; padding: 4px 6px; border-radius: 10px; font-size: 15px; white-space: nowrap; }
+
+/* The Start button: large, and kept in reach at the bottom of the screen while the
+   choices scroll past on a phone. */
+.doc .tool .g-start {
+  position: sticky;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 3;
+  width: 100%;
+  min-height: 54px;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* The game bar: one short status line, then small icon buttons. ----------------- */
+
+.g-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 0 0 8px;
+}
+.doc .tool .g-bar__status {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--lightest-slate);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.g-bar__actions { display: flex; flex: none; align-items: center; gap: 6px; }
+.doc .tool .g-icon {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 10px;
+  justify-content: center;
+  font-size: 16px;
+}
+.doc .tool .g-exit { min-height: 40px; padding: 0 12px; font-size: 15px; }
+
+/* "Leave this game?" floats at the top of the screen, also in full screen. */
+.g-leave {
+  position: fixed;
+  z-index: 80;
+  top: calc(var(--nav-height, 62px) + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 10px 12px;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 14px;
+  background: var(--raised, var(--light-navy));
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+}
+.g-leave__text { color: var(--lightest-slate); font-weight: 700; }
+.fx-max .g-leave, :fullscreen .g-leave { top: 12px; }
+
+/* Full screen: only the game and its bar. */
+.fx-max .g-bar { margin-bottom: 6px; }
+.fx-max [data-stage-part="setup"], .fx-max .g-results { display: none !important; }
+
+/* Narrow phones: the status gets its own line above the buttons, and may wrap. */
+@media (max-width: 480px) {
+  .g-bar { flex-wrap: wrap; row-gap: 6px; }
+  .doc .tool .g-bar__status { flex-basis: 100%; white-space: normal; }
+  .g-bar__actions { margin-left: auto; }
+}
+
+@media (max-width: 560px) {
+  .doc .tool .g-bar__status { font-size: 15px; }
+  .doc .tool .g-icon { min-width: 38px; min-height: 38px; padding: 0 8px; }
+  .doc .tool .g-exit { padding: 0 10px; }
+}
+
+/* A game screen that goes full screen fills the whole window (iPhones) or screen.
+   !important: each game sizes its screen for the page, and full screen must win. */
+.doc .tool [data-stage-part="play"].fx-max,
+.doc .tool [data-stage-part="play"]:fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1000;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border-radius: 0;
+  overflow: auto;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: var(--navy);
+  opacity: 1 !important;
+  filter: none !important;
+}
+[data-stage-part="play"]:fullscreen::backdrop { background: var(--navy); }

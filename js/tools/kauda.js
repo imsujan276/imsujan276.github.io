@@ -268,20 +268,18 @@
     var types = seats.types();
     if (types.length < 2) return;
     clock.reset();
-    var each = +$("kd-length").value || 3;
+    var each = +((document.querySelector("input[name=kd-length]:checked") || {}).value) || 3;
     g = {
       id: Math.random(), types: types, n: types.length, names: C.names(types),
       humans: types.filter(function (t) { return t === "human"; }).length,
       points: types.map(function () { return START; }), round: 0, rounds: types.length * each,
       thrower: types.length - 1, history: [], counts: [], over: false, tok: 0, timeNote: ""
     };
-    $("kd-setup").hidden = true;
-    $("kd-game").hidden = false;
     $("kd-results").hidden = false;
     $("kd-summary").hidden = true;
+    $("kd-count").hidden = true;
     restShells();
     nextRound();
-    $("kauda").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function nextRound() {
@@ -588,7 +586,7 @@
   function render() {
     if (!g) return;
     var n = g.n;
-    $("kd-round").textContent = "Round " + Math.min(g.round, g.rounds) + " of " + g.rounds;
+    $("kd-round").textContent = "Round " + Math.min(g.round, g.rounds) + "/" + g.rounds;
 
     // Players.
     var box = $("kd-players");
@@ -696,24 +694,24 @@
 
     // Status.
     var msg;
-    if (g.phase === "pick") {
+    if (g.phase === "preview") msg = "";
+    else if (g.phase === "pick") {
       var who = g.names[g.picking];
-      msg = canPick ? who + ": tap a spot to put " + chip + " points on it." : (g.note || who + " is picking…");
-    } else if (g.phase === "throw") msg = human(g.thrower) ? g.names[g.thrower] + ", throw the shells." : g.names[g.thrower] + " is throwing…";
-    else if (g.phase === "rolling") msg = "Sixteen shells in the air…";
+      msg = canPick ? (g.humans > 1 ? who + ": " : "") + "Tap a spot to add " + chip + "." : (g.note || who + " is picking…");
+    } else if (g.phase === "throw") msg = human(g.thrower) ? (g.humans > 1 ? g.names[g.thrower] + ": t" : "T") + "hrow the shells." : g.names[g.thrower] + " is throwing…";
+    else if (g.phase === "rolling") msg = "Shells in the air…";
     else {
       var L = g.last, sp2 = SPOTS[L.spot];
       var win = [];
       for (var w = 0; w < n; w++) if (w !== g.thrower && g.history.length && g.history[g.history.length - 1].delta[w] > 0) win.push(g.names[w]);
-      msg = L.count + " mouth up: " + sp2.name + ". " + (L.count === 0 || L.count === SHELLS ? "All sixteen the same way! " : "") +
-        (win.length ? win.join(", ") + (win.length > 1 ? " win" : " wins") + " from " + g.names[g.thrower] + "." :
-          g.stakes.some(function (st) { return sum(st) > 0; }) ? g.names[g.thrower] + " keeps what was on the mat." : "Nobody had points on the mat.") +
-        (L.short ? " The thrower ran out, so the winners shared what was there." : "");
+      msg = L.count + " up: " + sp2.name + ". " +
+        (win.length ? (win.length > 1 ? win.length + " players win." : win[0] + " wins.") :
+          g.stakes.some(function (st) { return sum(st) > 0; }) ? g.names[g.thrower] + " keeps the mat." : "Nothing on the mat.");
     }
     if (g.timeNote) msg = g.timeNote + " " + msg;
     if (!$("kd-status").classList.contains("is-warn")) $("kd-status").textContent = msg;
     if (g.phase !== "pick") g.note = "";
-    results();
+    if (g.phase !== "preview") results();
   }
 
   var COLORS = ["#4fc3f7", "#ff8a65", "#ba68c8", "#ffd54f", "#81c784"];
@@ -772,7 +770,6 @@
   });
 
   clock.picker($("kd-speed"));
-  $("kd-start").addEventListener("click", newGame);
   $("kd-clear").addEventListener("click", clearPicks);
   $("kd-done").addEventListener("click", donePicking);
   $("kd-throw-btn").addEventListener("click", function () {
@@ -783,17 +780,35 @@
   });
   $("kd-next").addEventListener("click", function () { if (g && g.phase === "done" && !g.over) nextRound(); });
   $("kd-again").addEventListener("click", newGame);
-  $("kd-new").addEventListener("click", function () {
-    var playing = !!(g && g.round > 1 && !g.over);
-    var go = function () {
+  // Back at the setup: a quiet, empty game for the next start.
+  function preview() {
+    var types = seats.types();
+    if (g) g.id = 0;
+    clearTimeout(flashTimer);
+    $("kd-status").classList.remove("is-warn");
+    g = {
+      id: 0, types: types, n: types.length, names: C.names(types),
+      humans: types.filter(function (t) { return t === "human"; }).length,
+      points: types.map(function () { return START; }), round: 0, rounds: 0, thrower: types.length - 1,
+      history: [], counts: [], stakes: types.map(function () { return [0, 0, 0, 0]; }),
+      over: false, tok: 0, timeNote: "", phase: "preview", picking: -1, pickers: [], last: null, delta: null
+    };
+    $("kd-summary").hidden = true;
+    $("kd-count").hidden = true;
+    restShells();
+    render();
+    $("kd-round").textContent = "";
+  }
+
+  window.GameStage.init($("kauda"), {
+    start: newGame,
+    exit: function () {
       if (g) g.id = 0;
       endTurn();
       clock.reset();
-      $("kd-game").hidden = true;
-      $("kd-setup").hidden = false;
-      $("kd-setup").scrollIntoView({ block: "center" });
-    };
-    if (window.Sfx && window.Sfx.askThen) window.Sfx.askThen(playing, "Leave this game and start a new one?", go);
-    else if (!playing || window.confirm("Leave this game and start a new one?")) go();
+      C.leave($("kd-game"));
+    },
+    busy: function () { return !!(g && g.id && !g.over); },
+    preview: preview
   });
 })();

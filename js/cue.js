@@ -817,8 +817,7 @@
     var statusEl = $("cue-status"), playersEl = $("cue-players");
     var panel = $("cue-panel"), panelTitle = $("cue-panel-title"), panelText = $("cue-panel-text"), panelBtn = $("cue-panel-btn");
     var powerEl = $("cue-power"), powerFill = $("cue-power-fill"), spinEl = $("cue-spin"), spinDot = $("cue-spin-dot");
-    var newBtn = $("cue-new"), concedeBtn = $("cue-concede"), levelSel = $("cue-level"), optSel = $("cue-opt");
-    var seatSels = [$("cue-seat-0"), $("cue-seat-1")];
+    var newBtn = $("cue-new"), concedeBtn = $("cue-concede"), levelOpt = $("cue-level-opt");
     var KEY = rules.id + "-setup";
     var HX = T.L + T.cush + T.wood, HY = T.W + T.cush + T.wood;
 
@@ -826,39 +825,65 @@
 
     /* --- Settings, seats and results ------------------------------------------------ */
 
-    var cfg = null, names = ["Player 1", "Computer 1"], game = null, st = null, gen = 0, firstBreaker = 0;
+    var cfg = null, names = ["Player 1", "Bot 1"], game = null, st = null, gen = 0, firstBreaker = 0;
     var phase = "idle", shots = 0, lastSeat = -1, matchOver = false;
     var aim = { angle: 0, power: 0, sx: 0, sy: 0 }, charging = false, drag = null, pdrag = null;
     var play = null, shotState = null, tweens = [], sinks = [], stick = null, lastSound = { b: 0, c: 0 };
     // Turn timers: time-outs in a row per seat, and seats marked away (a computer plays them).
     var away = [false, false], outs = [0, 0], awayOff = [null, null], turnId = 0, TIMER = rules.timer || 30;
 
+    /* The setup is radio choices (js/game-stage.js shows it before the game):
+         cue-seat-0, cue-seat-1   "human" (a person) or "cpu" (a bot) for each seat
+         cue-level 0, 1 or 2 (shown only when the computer plays)
+         cue-opt   how long the game is; with cue-mode (billiards) it reads "three-10" */
+    function radios(name) { return Array.prototype.slice.call(form.querySelectorAll('input[name="' + name + '"]')); }
+    function pick(name) { var r = form.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ""; }
+    function choose(name, value) {
+      var r = radios(name).filter(function (x) { return x.value === String(value); })[0];
+      if (r) { r.checked = true; return true; }
+      return false;
+    }
+    function seatTypes() {
+      return [0, 1].map(function (i) { return pick("cue-seat-" + i) === "cpu" ? "cpu" : "human"; });
+    }
+    function optValue() {
+      var mode = pick("cue-mode"), opt = pick("cue-opt");
+      return mode ? mode + "-" + opt : opt;
+    }
+
     function readCfg() {
       return {
-        types: seatSels.map(function (s) { return s.value === "cpu" ? "cpu" : "human"; }),
-        level: Math.max(0, Math.min(2, parseInt(levelSel.value, 10) || 0)),
-        opt: optSel ? optSel.value : ""
+        types: seatTypes(),
+        level: Math.max(0, Math.min(2, parseInt(pick("cue-level"), 10) || 0)),
+        opt: optValue()
       };
     }
 
     function syncSeats() {
-      var types = seatSels.map(function (s) { return s.value === "cpu" ? "cpu" : "human"; }), nm = UI.names(types);
-      seatSels.forEach(function (s, i) {
-        var out = s.parentNode.querySelector(".cue-seat__name");
-        out.textContent = "";
-        out.appendChild(UI.avatar(types[i], i));
-        out.appendChild(document.createTextNode(nm[i]));
+      var types = seatTypes(), nm = UI.names(types);
+      if (levelOpt) levelOpt.hidden = types.indexOf("cpu") < 0;
+      [0, 1].forEach(function (i) {
+        var tile = $("cue-seat-" + i);
+        if (!tile) return;
+        tile.querySelector(".cue-seat__name").textContent = nm[i];
+        var av = tile.querySelector(".cue-seat__av");
+        av.textContent = "";
+        av.appendChild(UI.avatar(types[i], i));
       });
-      try { localStorage.setItem(KEY, JSON.stringify({ seats: types, level: levelSel.value, opt: optSel ? optSel.value : "" })); } catch (e) { /* private mode */ }
+      try { localStorage.setItem(KEY, JSON.stringify({ seats: types, level: pick("cue-level"), opt: optValue() })); } catch (e) { /* private mode */ }
     }
 
     (function restore() {
       var saved = null;
       try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { saved = null; }
       if (!saved) return;
-      if (Array.isArray(saved.seats)) saved.seats.forEach(function (v, i) { if (seatSels[i] && (v === "human" || v === "cpu")) seatSels[i].value = v; });
-      if (["0", "1", "2"].indexOf(saved.level) >= 0) levelSel.value = saved.level;
-      if (optSel && saved.opt && optSel.querySelector('option[value="' + saved.opt + '"]')) optSel.value = saved.opt;
+      if (Array.isArray(saved.seats)) saved.seats.forEach(function (v, i) { if (v === "human" || v === "cpu") choose("cue-seat-" + i, v); });
+      if (["0", "1", "2"].indexOf(saved.level) >= 0) choose("cue-level", saved.level);
+      if (saved.opt) {
+        var parts = String(saved.opt).split("-");
+        if (parts.length === 2 && radios("cue-mode").length) { choose("cue-mode", parts[0]); choose("cue-opt", parts[1]); }
+        else choose("cue-opt", saved.opt);
+      }
     })();
 
     var results = UI.results($("cue-results"), { key: rules.id + "-results", col: rules.col || "Score" });
@@ -1562,7 +1587,25 @@
 
     function status(text, cls) {
       statusEl.textContent = text;
-      statusEl.className = "g-status cue-status" + (cls ? " " + cls : "");
+      statusEl.className = "g-bar__status g-status cue-status" + (cls ? " " + cls : "");
+    }
+
+    // What just happened (a foul, a pot, a choice of group): a short note over the
+    // table that fades, so the bar keeps one line.
+    var toastEl = document.createElement("p"), toastT = 0, hinted = false;
+    toastEl.className = "cue-toast";
+    toastEl.setAttribute("aria-live", "polite");
+    toastEl.hidden = true;
+    stage.appendChild(toastEl);
+    function toast(text, ms) {
+      clearTimeout(toastT);
+      if (!text) { toastEl.hidden = true; return; }
+      toastEl.textContent = text;
+      toastEl.hidden = false;
+      toastEl.classList.remove("is-in");
+      void toastEl.offsetWidth;
+      toastEl.classList.add("is-in");
+      toastT = setTimeout(function () { toastEl.hidden = true; }, ms || Math.min(6000, 2200 + text.length * 40));
     }
 
     function miniBall(id) {
@@ -1644,7 +1687,8 @@
       charging = false;
       stick = null;
       setPower(0);
-      var text = (prefix ? prefix + " " : "") + rules.status(st, names);
+      var text = rules.short ? rules.short(st, names) : rules.status(st, names);
+      if (prefix) toast(prefix);
       if (type === "cpu") {
         phase = "cpu";
         canvas.classList.remove("is-mine");
@@ -1653,7 +1697,7 @@
           setTimeout(function () { if (my === gen) concede(); }, 700);
           return;
         }
-        status(text + " " + (away[st.turn] ? "The computer plays for " + names[st.turn] + "." : names[st.turn] + " is thinking…"), "is-thinking");
+        status(away[st.turn] ? "Bot plays for " + names[st.turn] : names[st.turn] + " is aiming…", "is-thinking");
         setTimeout(function () { if (my === gen) cpuThink(); }, 260);
         timerOn(true);
       } else {
@@ -1661,7 +1705,12 @@
         canvas.classList.add("is-mine");
         defaultAim();
         setSpin(0, 0);
-        status(text + (shots < 2 || st.hand ? " " + (st.hand ? "Drag the cue ball to place it. " : "") + rules.help : ""));
+        status(text);
+        // Once a visit: how to shoot, unless something else is being said.
+        if (!hinted && !prefix) {
+          hinted = true;
+          toast((st.hand ? "Drag the cue ball to place it. " : "") + "Drag to aim, then pull Power down and let go.", 5000);
+        }
         if (lastSeat !== st.turn) {
           UI.turn(canvas);
           if (!solo() && lastSeat >= 0) sfx("turn");
@@ -1703,7 +1752,7 @@
       phase = "cpu";
       canvas.classList.remove("is-mine");
       renderPlayers();
-      status("Time up: auto shot for " + names[seat] + ".", "is-thinking");
+      status("Time up: auto shot", "is-thinking");
       cpuThink(0);
     }
 
@@ -1773,7 +1822,7 @@
       var cb = cueBall();
       if (st.hand && !canPlace(T, st.balls, cb.id, cb.x, cb.y, st.hand)) {
         sfx("error");
-        status("The cue ball cannot go there. Drag it to a clear spot" + (st.hand === "kitchen" ? " behind the line." : st.hand === "d" ? " inside the D." : "."));
+        toast("The cue ball cannot go there. Drag it to a clear spot" + (st.hand === "kitchen" ? " behind the line." : st.hand === "d" ? " inside the D." : "."));
         aim.power = 0;
         setPower(0);
         return;
@@ -1844,7 +1893,8 @@
       panelText.textContent = o.text + (game.race > 1 ? " " + names[0] + " " + game.wins[0] + ", " + names[1] + " " + game.wins[1] + "." : "");
       panelBtn.textContent = matchOver ? "Play again" : "Next " + unit;
       panel.hidden = false;
-      status(msg);
+      toast("");
+      status(panelTitle.textContent);
       setTimeout(function () { panelBtn.focus({ preventScroll: true }); }, 60);
     }
 
@@ -1879,6 +1929,41 @@
 
     function busy() { return !!(game && !matchOver && shots > 0); }
 
+    // Exit: the computer, the shot, the timers and the sounds all stop.
+    function stopAll() {
+      gen++;
+      turnId++;
+      timerOff();
+      clearAway();
+      UI.endTurn();
+      tweens = [];
+      play = null;
+      shotState = null;
+      stick = null;
+      charging = false;
+      drag = pdrag = null;
+      phase = "idle";
+      panel.hidden = true;
+      toast("");
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      clearTimeout(nudge);
+      lastT = 0;
+      aim.power = 0;
+      setPower(0);
+      canvas.classList.remove("is-mine");
+    }
+
+    // The setup is showing (the table is hidden): nothing runs until Start.
+    function reset() {
+      stopAll();
+      st = null;
+      game = null;
+      matchOver = false;
+      shots = 0;
+      lastSeat = -1;
+      playersEl.textContent = "";
+    }
+
     newBtn.addEventListener("click", function () {
       var go = function () { syncSeats(); startMatch(); };
       if (window.Sfx && window.Sfx.askThen) window.Sfx.askThen(busy(), "Leave this game and start a new one?", go);
@@ -1896,13 +1981,9 @@
       else go(true);
     });
 
-    seatSels.concat(optSel ? [optSel] : [], [levelSel]).forEach(function (s) {
-      s.addEventListener("change", function () {
-        syncSeats();
-        if (s === levelSel && cfg) { cfg.level = Math.max(0, Math.min(2, parseInt(levelSel.value, 10) || 0)); draw(); return; }
-        if (!busy()) startMatch();
-        else status("Press New game to play with the new choices.");
-      });
+    // The choices only show in the setup and apply from the next Start.
+    ["cue-seat-0", "cue-seat-1", "cue-level", "cue-opt", "cue-mode"].forEach(function (name) {
+      radios(name).forEach(function (r) { r.addEventListener("change", syncSeats); });
     });
 
     window.addEventListener("resize", layout);
@@ -1917,7 +1998,13 @@
 
     syncSeats();
     layout();
-    startMatch();
+    var stageCtl = window.GameStage ? window.GameStage.init(form, {
+      start: function () { syncSeats(); startMatch(); },
+      exit: stopAll,
+      busy: busy,
+      preview: reset
+    }) : null;
+    if (!stageCtl) startMatch();
     return { state: function () { return st; }, phase: function () { return phase; }, fire: fire, aim: aim, layout: layout, view: view };
   }
 

@@ -508,6 +508,8 @@
   // How to play: "cpu" (one person and computers), "local" (friends on this device,
   // any seat a person or a computer) or "online" (see the Online section below).
   var how = "cpu";
+  var stage = null;                       // js/game-stage.js: the setup first, the game after Start
+  function playing() { return !!(stage && stage.playing()); }
 
   function seatTypes(n) {
     if (how === "cpu") return [0, 1, 2, 3].slice(0, n).map(function (i) { return i ? "cpu" : "human"; });
@@ -524,53 +526,46 @@
     var n = modeSel.value === "4" ? 4 : 2;
     var types = seatTypes(n);
     var nm = UI.names(types);
-    Array.prototype.forEach.call(document.querySelectorAll(".cr-team"), function (t, k) {
-      t.querySelector(".cr-team__name").textContent = (n === 4 ? "Team " + (k + 1) + " · " : "") + (k ? "Black" : "White");
-    });
     seatSels.forEach(function (s, i) {
       var row = s.closest(".cr-seat");
       row.hidden = i >= n;
-      var lab = row.querySelector(".cr-seat__label");
-      lab.textContent = "Seat " + (i + 1) + (n === 4 ? ", team " + (i % 2 + 1) : "");
       var out = row.querySelector(".cr-seat__name");
       out.textContent = "";
-      if (i < n) {
-        out.appendChild(UI.avatar(types[i], i));
-        var txt = document.createElement("span");
-        txt.innerHTML = "<strong></strong><small></small>";
-        txt.firstChild.textContent = nm[i];
-        txt.lastChild.textContent = "Seat " + (i + 1);
-        out.appendChild(txt);
-      }
-      // Player / Computer buttons in place of the menu (the menu stays for the game's logic).
-      var pills = row.querySelector(".cr-seat__pills");
-      if (pills && !pills.childNodes.length) {
-        [["human", "Player"], ["cpu", "Computer"]].forEach(function (o) {
-          var b = document.createElement("button");
-          b.type = "button";
-          b.className = "cr-pill";
-          b.dataset.value = o[0];
-          b.setAttribute("role", "radio");
-          b.textContent = o[1];
-          b.addEventListener("click", function () {
-            if (s.value === o[0]) return;
-            s.value = o[0];
-            s.dispatchEvent(new Event("change", { bubbles: true }));
-          });
-          pills.appendChild(b);
-        });
-      }
-      if (pills) Array.prototype.forEach.call(pills.children, function (b) {
-        var on = b.dataset.value === s.value;
-        b.classList.toggle("is-on", on);
-        b.setAttribute("aria-checked", on ? "true" : "false");
-      });
+      if (i >= n) return;
+      var side = i % 2;
+      out.appendChild(UI.avatar(types[i], i));
+      var name = document.createElement("strong");
+      name.textContent = nm[i];
+      out.appendChild(name);
+      var coin = document.createElement("small");
+      coin.className = "cr-seat__side cr-seat__side--" + (side ? "black" : "white");
+      coin.textContent = (side ? "Black" : "White") + (n === 4 ? " · team " + (side + 1) : "");
+      out.appendChild(coin);
     });
+    syncChoices();
     showMode();
     try { localStorage.setItem("carrom-seats", JSON.stringify({ how: how === "online" ? "cpu" : how, mode: modeSel.value, seats: seatSels.map(function (s) { return s.value; }), level: levelSel.value, target: targetSel.value })); } catch (e) { /* private mode */ }
   }
 
   // Friends on this device: at least two seats are people.
+  // The option cards are radio buttons; the hidden menus behind them hold the values
+  // the game reads (and the online room copies), so each choice sets its menu.
+  var choiceBoxes = Array.prototype.slice.call(form.querySelectorAll(".g-choices[data-for]"));
+  function syncChoices() {
+    choiceBoxes.forEach(function (box) {
+      var sel = $(box.dataset.for);
+      Array.prototype.forEach.call(box.querySelectorAll("input"), function (r) { r.checked = r.value === sel.value; });
+    });
+  }
+  choiceBoxes.forEach(function (box) {
+    var sel = $(box.dataset.for);
+    box.addEventListener("change", function (e) {
+      if (!e.target.matches("input") || sel.value === e.target.value) return;
+      sel.value = e.target.value;
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  });
+
   function localSeats() {
     var n = modeSel.value === "4" ? 4 : 2;
     var people = seatSels.slice(0, n).filter(function (s) { return s.value === "human"; }).length;
@@ -585,11 +580,20 @@
     $("cr-level-field").hidden = on || seatTypes(modeSel.value === "4" ? 4 : 2).indexOf("cpu") < 0;
     $("cr-target-field").hidden = on;
     $("cr-online").hidden = !on || !!online;
-    $("cr-play").hidden = on && !online;
+    $("cr-start").hidden = on;                            // online, the room's own Start begins the game
     $("cr-results-wrap").hidden = on && !online;
     newBtn.hidden = !!online;
-    $("cr-leave").hidden = $("cr-chip").hidden = !online;
+    $("cr-chip").hidden = !online;
+    var exitBtn = $("cr-exit");                           // in a room you leave it; offline you end the game
+    exitBtn.textContent = online ? "Leave game" : "End game";
+    if (online) exitBtn.setAttribute("data-leave-online", ""); else exitBtn.removeAttribute("data-leave-online");
     $("cr-speed").hidden = !!(online && !online.isHost);   // the host's timer counts
+    // The setup has two columns: an odd card out takes the whole row, so no half row stays empty.
+    var half = ["cr-mode-field", "cr-level-field", "cr-target-field", "cr-speed"].map($).filter(function (el) {
+      el.classList.remove("g-opt--wide");
+      return !el.hidden && !el.closest("[hidden]");
+    });
+    if (half.length % 2) half[half.length - 1].classList.add("g-opt--wide");
   }
 
   (function restore() {
@@ -644,7 +648,7 @@
 
   function status(text, cls) {
     statusEl.textContent = (note ? note + " " : "") + text;
-    statusEl.className = "g-status cr-status" + (cls ? " " + cls : "");
+    statusEl.className = "g-bar__status g-status cr-status" + (cls ? " " + cls : "");
   }
 
   function setMeter(pw, on) {
@@ -1113,8 +1117,9 @@
 
   function hint() {
     var who = names[st.turn], c = colourName(st.colour[sideOf(st.turn)]), me = online && st.turn === online.seat;
-    if (st.queen === "pending" && st.queenBy === sideOf(st.turn)) return (me ? "Your turn: cover" : who + ": cover") + " the queen with a " + c + " coin.";
-    return me ? "Your turn (" + c + ")." : who + " to shoot (" + c + ").";
+    if (!me && !online && solo() && cfg.types[st.turn] === "human") me = true;
+    if (st.queen === "pending" && st.queenBy === sideOf(st.turn)) return (me ? "Your turn" : who) + ": cover the queen (" + c + ").";
+    return me ? "Your turn (" + c + ")." : who + "'s turn (" + c + ").";
   }
 
   function startTurn(fresh) {
@@ -1151,13 +1156,22 @@
     } else {
       phase = "place";
       canvas.classList.add("is-mine");
-      status(hint() + " Slide the striker, then pull back and let go.");
+      status(hint());
+      tip();
       if (fresh && window.Sfx && window.Sfx.turn) window.Sfx.turn({ el: canvas });
       if (fresh && !solo() && cfg.types.indexOf("human") >= 0) sfx("turn");
     }
     renderPlayers();
     draw();
     if (!isCpu(st.turn)) startTurnTimer(st.turn);
+  }
+
+  // How to shoot, once per visit, under the players (the status line stays short).
+  var tipped = false;
+  function tip() {
+    if (tipped) return;
+    tipped = true;
+    showNote("Slide the striker along your line, pull back from it to aim, and let go to shoot.");
   }
 
   // The computer's shot for the current cpuTask: slide, aim, then fire. Each
@@ -1248,24 +1262,23 @@
     var o = r.out, mc = before.colour[o.side], oc = before.colour[1 - o.side], msg = [];
     if (o.foul) {
       sfx("foul");
-      msg.push("Foul: the striker went in.");
-      if (o.own) msg.push(cap(plural(o.own, colourName(mc))) + " pocketed on that shot " + (o.own === 1 ? "goes" : "go") + " back.");
-      if (o.queenBack) msg.push("The queen goes back to the centre.");
-      msg.push(o.paid[o.side] ? "A " + colourName(mc) + " coin goes back as the penalty." : "The penalty coin is owed until one is pocketed.");
+      msg.push("Foul!");
+      if (o.own) msg.push(o.own + " " + colourName(mc) + " back.");
+      if (o.queenBack) msg.push("Queen back.");
+      msg.push(o.paid[o.side] ? "Penalty paid." : "Penalty owed.");
     } else {
-      if (o.own) msg.push(who + " pocketed " + plural(o.own, colourName(mc)) + ".");
-      if (o.other) msg.push(cap(plural(o.other, colourName(oc))) + " went in for the other side.");
+      if (o.own) msg.push("+" + o.own + " " + colourName(mc) + ".");
+      if (o.other) msg.push("+" + o.other + " " + colourName(oc) + " (other side).");
       if (o.covered) { sfx("trick"); msg.push("Queen covered!"); }
-      else if (st.queen === "pending" && o.queenIn) msg.push("Queen pocketed: cover it with a " + colourName(mc) + " coin next shot.");
-      else if (o.queenBack) msg.push("The queen was not covered and goes back to the centre.");
-      if (o.paid[o.side]) msg.push("One goes back to pay the penalty owed.");
+      else if (st.queen === "pending" && o.queenIn) msg.push("Queen in!");
+      else if (o.queenBack) msg.push("Queen back to the centre.");
+      if (o.paid[o.side]) msg.push("Penalty paid.");
     }
-    if (o.paid[1 - o.side]) msg.push("A " + colourName(oc) + " coin goes back to pay a penalty.");
-    o.lastBack.forEach(function (c) { msg.push("The last " + colourName(c) + " coin cannot go in before the queen is covered, so it goes back."); });
+    if (o.paid[1 - o.side]) msg.push(cap(colourName(oc)) + " pays a penalty.");
+    o.lastBack.forEach(function (c) { msg.push("Last " + colourName(c) + " goes back (queen first)."); });
     if (st.over) { boardOver(msg); return; }
-    if (!msg.length) msg.push(who + ": nothing went in.");
+    if (!msg.length) msg.push("Nothing in.");
     var same = st.turn === before.turn;
-    if (same) msg.push(who + " shoots again.");
     startTurn(!same);
     if (!isCpu(st.turn)) status(msg.join(" ") + " " + hint());
     else status(msg.join(" ") + " " + cpuLine(st.turn), "is-thinking");
@@ -1307,7 +1320,7 @@
     match.over = done;
     if (done) clearAway();
     renderPlayers();
-    status(msg.concat([title + ": " + text]).join(" "), "is-over");
+    status(title + (done && goal ? " and the game!" : "!"), "is-over");
     draw();
     if (quiet) return;
     var mySide = online ? sideOf(online.seat) : -1;
@@ -1359,9 +1372,7 @@
     seatX = {};
     if (online) firstRing();
     startTurn(true);
-    var two = cfg.n === 4, here = !isCpu(st.turn) && (!online || st.turn === online.seat);
-    status(sideName(sideOf(st.turn)) + (two ? " break and play" : " breaks and plays") + " white. " + hint() +
-      (here ? " Slide the striker, then pull back and let go." : ""), isCpu(st.turn) ? "is-thinking" : "");
+    status("Board " + (boardNo + 1) + ". " + (isCpu(st.turn) ? cpuLine(st.turn) : hint()), isCpu(st.turn) ? "is-thinking" : "");
   }
 
   function renderResults() {
@@ -1423,7 +1434,6 @@
     if (online) { seatsAway(); firstRing(); }
     st = freshBoard(cfg.n, 0);
     startTurn(true);
-    if (!isCpu(st.turn) && (!online || st.turn === online.seat)) status(hint() + " Slide the striker along your line, then pull back from it to aim and let go to shoot.");
   }
 
   // Stops everything on the board (going to the online lobby).
@@ -1442,8 +1452,28 @@
 
   function busy() { return !!(st && match && !match.over && (st.shots > 0 || boardNo > 0)); }
 
+  // The board under the setup: the starting arrangement for the chosen players.
+  // Nothing moves, no timer runs and no sound plays until Start.
+  function preview() {
+    if (online) return;
+    stopPlay();
+    cfg = readCfg();
+    names = UI.names(cfg.types);
+    match = null;
+    boardNo = 0;
+    seatX = {};
+    st = newBoard(cfg.n, 0);
+    strikerX = freeX(st.coins, shooterPos(), 0) || 0;
+    canvas.classList.remove("is-mine");
+    $("cr-note").hidden = true;
+    setView(false);
+    renderPlayers();
+    showMode();
+    draw();
+  }
+
   newBtn.addEventListener("click", function () {
-    var go = function () { syncSeats(); startGame(); sfx("start"); };
+    var go = function () { startGame(cfg && !online ? cfg : undefined); sfx("start"); };
     if (window.Sfx && window.Sfx.askThen) window.Sfx.askThen(busy(), "Leave this game and start a new one?", go);
     else go();
   });
@@ -1461,9 +1491,8 @@
         if (s === modeSel && !online && !(lobbyUi && lobbyUi.room())) enterLobby();
         return;
       }
+      if (!playing()) { preview(); return; }
       if (s === levelSel && cfg) { cfg.level = parseInt(levelSel.value, 10) || 0; return; }
-      if (!busy()) startGame();
-      else status("Press New game to play with the new choices.");
     });
   });
 
@@ -1539,11 +1568,11 @@
       if (!freeAt(st.coins, shooterPos(), strikerX)) {
         aim.on = false;
         sfx("error");
-        status("The striker cannot sit on a coin. Slide it to a clear spot first.");
+        status("The striker is on a coin: move it.");
       } else { personFire(aim.ang, aim.pw); return; }
     } else if (d.mode === "place" || d.mode === "?") {
-      if (!freeAt(st.coins, shooterPos(), strikerX)) status("The striker cannot sit on a coin. Slide it to a clear spot.");
-      else status(hint() + " Now pull back from the striker and let go.");
+      if (!freeAt(st.coins, shooterPos(), strikerX)) status("The striker is on a coin: move it.");
+      else status("Pull back to aim, let go to shoot.");
     }
     aim.on = false;
     setMeter(0, false);
@@ -1561,13 +1590,13 @@
       if (k === "ArrowLeft") strikerX = clampX(strikerX - (fine ? 1.5 : 7));
       else if (k === "ArrowRight") strikerX = clampX(strikerX + (fine ? 1.5 : 7));
       else if (k === " " || k === "Enter" || k === "ArrowUp") {
-        if (!freeAt(st.coins, shooterPos(), strikerX)) { sfx("error"); status("The striker cannot sit on a coin. Move it to a clear spot."); }
+        if (!freeAt(st.coins, shooterPos(), strikerX)) { sfx("error"); status("The striker is on a coin: move it."); }
         else {
           phase = "aim";
           aim.on = true;
           setMeter(aim.pw, true);
           sfx("tap");
-          status("Aim with left and right, set the power with up and down, then press Space to shoot. Escape goes back.");
+          status("Aim ← →, power ↑ ↓, Space shoots.");
         }
       } else used = false;
     } else {
@@ -1576,7 +1605,7 @@
       else if (k === "ArrowUp") aim.pw = Math.min(1, aim.pw + (fine ? 0.01 : 0.05));
       else if (k === "ArrowDown") aim.pw = Math.max(0.03, aim.pw - (fine ? 0.01 : 0.05));
       else if (k === " " || k === "Enter") { e.preventDefault(); personFire(aim.ang, aim.pw); return; }
-      else if (k === "Escape") { phase = "place"; aim.on = false; setMeter(0, false); status(hint() + " Move the striker with left and right, then press Space to aim."); }
+      else if (k === "Escape") { phase = "place"; aim.on = false; setMeter(0, false); status(hint()); }
       else used = false;
       if (aim.on) setMeter(aim.pw, true);
     }
@@ -1652,8 +1681,8 @@
     setMeter(0, false);
     phase = "cpu";
     canvas.classList.remove("is-mine");
-    note = "Time up: auto shot for " + names[seat] + ".";
-    status(names[seat] + " shoots in a moment…", "is-thinking");
+    note = "Time up: auto shot.";
+    status(names[seat] + " shoots…", "is-thinking");
     renderPlayers();
     startCpuTurn(0);
   }
@@ -1941,7 +1970,8 @@
     if (t === online.seat && !isCpu(t)) {
       phase = "place";
       canvas.classList.add("is-mine");
-      status(hint() + " Slide the striker, then pull back and let go.");
+      status(hint());
+      tip();
       if (fresh && window.Sfx && window.Sfx.turn) window.Sfx.turn({ el: canvas });
       if (fresh) sfx("turn");
     } else {
@@ -1957,7 +1987,7 @@
 
   function cpuLine(t) {
     if (cfg.types[t] === "cpu" || !online) return names[t] + " is thinking…";
-    return t === online.seat ? "You are away. The computer shoots for you." : names[t] + " is away. The computer shoots for them.";
+    return t === online.seat ? "Away: a bot shoots for you." : names[t] + " is away: a bot shoots.";
   }
 
   function stopGuestRing() {
@@ -1997,7 +2027,7 @@
         phase = "remote";
         canvas.classList.remove("is-mine");
         sfx("timeout");
-        status("Time is up. The computer shoots for you.", "is-thinking");
+        status("Time is up. A bot shoots for you.", "is-thinking");
         draw();
       }
     }
@@ -2125,8 +2155,8 @@
       var now = seatState(i), was = seatSeen[i] || "on", host = i === online.hostSeat;
       if (now !== was) {
         if (now === "on") { sfx("join"); showNote(names[i] + " is back."); }
-        else if (now === "left") { sfx("leave"); showNote(names[i] + " left the room." + (host ? "" : " The computer plays for them.")); }
-        else { sfx("notify"); showNote(names[i] + " lost the connection. " + (host ? "Waiting for them to come back…" : "The computer plays for them until they are back.")); }
+        else if (now === "left") { sfx("leave"); showNote(names[i] + " left the room." + (host ? "" : " A bot plays for them.")); }
+        else { sfx("notify"); showNote(names[i] + " lost the connection. " + (host ? "Waiting for them to come back…" : "A bot plays for them until they are back.")); }
       }
       seatSeen[i] = now;
     }
@@ -2172,6 +2202,7 @@
     if (picker) picker.set("online");
     showMode();
     startGame(c);                        // every phone starts the same board; a reload waits for the game
+    if (stage) stage.play();
     if (resumed) {
       lastAsk = Date.now();
       room.send({ t: "sync?" }, room.isHost ? "all" : "host");
@@ -2203,7 +2234,7 @@
     panelBtn.hidden = false;
     sfx("notify");
     showNote(info.text + (st && match && !match.over ? " The game goes on here, on this device." : ""), true);
-    if (!st || !cfg) return;
+    if (!st || !cfg) { if (stage) stage.setup(); return; }
     names = UI.names(cfg.types);
     if (!wasKnown) { startGame(cfg); return; }
     if (world) authoritative = null;                     // the shot ends here, by this device's rules
@@ -2239,8 +2270,8 @@
   // The host chooses the length of the game and the computers' level in the waiting room.
   function lobbyOptions(box) {
     box.innerHTML = '<div class="field-row cr-online-opts">' +
-      '<div class="field"><label for="cr-o-target">Play</label><select id="cr-o-target">' + targetSel.innerHTML + "</select></div>" +
-      '<div class="field"><label for="cr-o-level">Computer level</label><select id="cr-o-level">' + levelSel.innerHTML + "</select></div></div>";
+      '<div class="field"><label for="cr-o-target">How long is the game?</label><select id="cr-o-target">' + targetSel.innerHTML + "</select></div>" +
+      '<div class="field"><label for="cr-o-level">How good are the bots?</label><select id="cr-o-level">' + levelSel.innerHTML + "</select></div></div>";
     var t = box.querySelector("#cr-o-target"), l = box.querySelector("#cr-o-level");
     t.value = targetSel.value;
     l.value = levelSel.value;
@@ -2268,7 +2299,7 @@
       li.className = "ol-seat" + (s ? (s.online ? "" : " is-away") : " is-empty");
       li.appendChild(window.Online.avatar(s ? "human" : "cpu", i));
       name.className = "ol-seat__name";
-      name.textContent = s ? s.name + (s.seat === r.seat ? " (you)" : "") : "Computer";
+      name.textContent = s ? s.name + (s.seat === r.seat ? " (you)" : "") : "Bot";
       li.appendChild(name);
       if (s && s.seat === r.hostSeat) { var b = document.createElement("span"); b.className = "ol-badge"; b.textContent = "Host"; li.appendChild(b); }
       list.appendChild(li);
@@ -2283,11 +2314,10 @@
       if (online || (lobbyUi && lobbyUi.room())) leaveRoom();
       how = m;
       showNote("");
-      if (m === "online") { stopPlay(); enterLobby(); return; }
+      if (m === "online") { stopPlay(); enterLobby(); preview(); return; }
       if (m === "local") localSeats();
       syncSeats();
-      startGame();
-      sfx("start");
+      preview();
     };
     var inGame = online ? !!(match && !match.over) : how !== "online" && busy();
     if (!inGame || !window.Sfx || !window.Sfx.ask) { go(); return; }
@@ -2296,13 +2326,7 @@
     });
   }
 
-  function leaveText() { return online && online.isHost ? "Leave the room? It closes for everyone." : "Leave the room? The computer takes your seat."; }
-
-  $("cr-leave").addEventListener("click", function () {
-    var go = function () { leaveRoom(); stopPlay(); showNote(""); enterLobby(); };
-    if (!(match && !match.over) || !window.Sfx || !window.Sfx.ask) { go(); return; }
-    window.Sfx.ask(leaveText(), "Leave room").then(function (ok) { if (ok) go(); });
-  });
+  function leaveText() { return online && online.isHost ? "Leave the room? It closes for everyone." : "Leave the room? A bot takes your seat."; }
 
   /* --- Start --------------------------------------------------------------------------- */
 
@@ -2313,13 +2337,24 @@
     picker = window.Online.modePicker($("cr-modes"), {
       game: "carrom",
       value: roomCode ? "online" : how,
-      lines: { cpu: "Easy, medium or hard.", local: "Take turns on one phone or computer.", online: "Friends join from their own phones with a room code." },
+      labels: { cpu: "You vs bots", local: "Friends on this device", online: "Friends online" },
+      lines: { cpu: "Play on your own.", local: "Take turns on this phone or computer.", online: "Each friend plays on their own phone." },
       onChoose: choose
     });
   }
   syncSeats();
   renderResults();
+
+  stage = window.GameStage.init(form, {
+    start: function () { syncSeats(); startGame(); sfx("start"); },
+    exit: function () {
+      if (online || (lobbyUi && lobbyUi.room())) { leaveRoom(); stopPlay(); showNote(""); enterLobby(); }
+      else stopPlay();
+      if (window.Sfx && window.Sfx.endTurn) window.Sfx.endTurn();
+    },
+    busy: function () { return online ? !!(match && !match.over) : busy(); },
+    preview: preview
+  });
   if (roomCode) { how = "online"; enterLobby(roomCode); }
-  else startGame();
   resize();
 })();

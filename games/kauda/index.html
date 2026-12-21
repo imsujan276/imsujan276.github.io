@@ -25,15 +25,17 @@
 
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/logo192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="/logo192.png">
   <link rel="manifest" href="/manifest.json">
 
   <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/global.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/page.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/tools.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/games/cards.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/games/kauda.css?v=12b26f50">
+  <link rel="stylesheet" href="/css/global.css?v=a733396c">
+  <link rel="stylesheet" href="/css/page.css?v=a733396c">
+  <link rel="stylesheet" href="/css/tools.css?v=a733396c">
+  <link rel="stylesheet" href="/css/games/stage.css?v=a733396c">
+  <link rel="stylesheet" href="/css/games/cards.css?v=a733396c">
+  <link rel="stylesheet" href="/css/games/kauda.css?v=a733396c">
 
   <script>
     (function () {
@@ -49,9 +51,6 @@
   </script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-9000154121468885">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9000154121468885"
-    crossorigin="anonymous"></script>
-
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4YWZT8ERH"></script>
   <script>
@@ -72,7 +71,7 @@
         "name": "Kauda Online - Play the Tihar Cowrie Shell Game Free",
         "description": "Play Kauda (कौडा), the Tihar game of 16 cowrie shells, for points only. Pick a spot, throw the shells and count how many land mouth up. 2 to 6 players.",
         "inLanguage": "en",
-        "dateModified": "2026-12-16",
+        "dateModified": "2026-12-21",
         "isPartOf": {
           "@id": "https://sujangainju.com.np/#website"
         },
@@ -103,10 +102,20 @@
         "url": "https://sujangainju.com.np/me/",
         "jobTitle": "Senior Software Engineer",
         "image": "https://sujangainju.com.np/assets/profile.png",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Nerd Platoon Pvt. Ltd."
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bhaktapur",
+          "addressCountry": "NP"
+        },
         "sameAs": [
           "https://github.com/imsujan276",
           "https://www.linkedin.com/in/sujan-gainju-415147114",
-          "https://pub.dev/publishers/sujangainju.com.np/packages"
+          "https://pub.dev/publishers/sujangainju.com.np/packages",
+          "https://play.google.com/store/apps/dev?id=6505221814874321222"
         ]
       },
       {
@@ -173,7 +182,7 @@
             "name": "Can I play with friends?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Set each seat to Player or Computer before you start. Everything is on the mat for all to see, so you simply take turns on one device."
+              "text": "Yes. Set each seat to Person or Bot before you start. Everything is on the mat for all to see, so you simply take turns on one device."
             }
           },
           {
@@ -181,7 +190,7 @@
             "name": "Is this played for money?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. This is a free game for fun, with points only."
+              "text": "No. This is a free game for fun, with points only. Points have no value: you cannot buy more, win prizes with them, or turn them into money. Nothing is paid or collected on this website."
             }
           }
         ]
@@ -221,10 +230,13 @@
     <p class="doc__intro">
       Kauda is the cowrie-shell game families play at Tihar. Sixteen shells are thrown, and the number
       that land mouth up decides which of four spots wins. This version is for points only: everyone
-      starts with 100 points. Play against the computer or with friends on one phone or computer, for
+      starts with 100 points. Play against bots or with friends on one phone or computer, for
       2 to 6 players.
     </p>
-    <div class="ad-spot" data-spot="below-intro" hidden></div>
+    <p class="doc__intro">
+      <strong>Points only.</strong> There is no real money here: nothing to pay, nothing to buy, no
+      prizes, and points cannot be cashed out or traded. Each game starts again from 100 points.
+    </p>
 
     <svg class="kd-defs" width="0" height="0" aria-hidden="true" focusable="false">
       <defs>
@@ -254,32 +266,34 @@
     </svg>
 
     <form class="tool ct kd" id="kauda" novalidate onsubmit="return false">
-      <div class="ct-setup" id="kd-setup">
-        <p class="ct-setup__title">Who is playing?</p>
-        <div class="seats" id="kd-seats-setup"></div>
-        <div class="kd-speed" id="kd-speed"></div>
-        <div class="field kd-length">
-          <label for="kd-length">Game length</label>
-          <select id="kd-length">
-            <option value="2">Short: everyone throws twice</option>
-            <option value="3" selected>Normal: everyone throws three times</option>
-            <option value="5">Long: everyone throws five times</option>
-          </select>
+      <div class="ct-setup g-setup" id="kd-setup" data-stage-part="setup">
+        <p class="g-setup__note">Two to six players. Everyone starts with 100 points.</p>
+        <div class="g-opt g-opt--wide">
+          <span class="g-opt__label">Who is playing?</span>
+          <div class="g-seats" id="kd-seats-setup"></div>
         </div>
-        <p class="tool__note">Two to six players. Each shell lands mouth up or mouth down with an even
-          chance, using your browser's secure random numbers.</p>
-        <button class="btn" type="button" id="kd-start">Start game</button>
+        <div class="g-opt">
+          <span class="g-opt__label" id="kd-length-label">How long should the game be?</span>
+          <div class="g-choices" role="radiogroup" aria-labelledby="kd-length-label">
+            <label class="g-choice"><input type="radio" name="kd-length" value="2"><span>Short<small>Everyone throws twice</small></span></label>
+            <label class="g-choice"><input type="radio" name="kd-length" value="3" checked><span>Normal<small>Everyone throws 3 times</small></span></label>
+            <label class="g-choice"><input type="radio" name="kd-length" value="5"><span>Long<small>Everyone throws 5 times</small></span></label>
+          </div>
+          <span class="g-opt__help">The shells land fairly: each one has the same chance to land mouth up or down.</span>
+        </div>
+        <div class="kd-speed" id="kd-speed"></div>
+        <button class="btn g-start" type="button" id="kd-start" data-stage-start>Start game</button>
       </div>
 
-      <div class="ct-game" id="kd-game" hidden>
-        <div class="ct-bar">
+      <div class="ct-game" id="kd-game" data-stage-part="play">
+        <div class="ct-bar" data-stage-bar>
           <span class="ct-round" id="kd-round"></span>
           <p class="ct-status" id="kd-status" role="status" aria-live="polite"></p>
           <div class="ct-bar__actions">
-            <button class="btn btn--sm btn--ghost" type="button" data-sfx-toggle aria-pressed="true">🔊</button>
-            <button class="btn btn--sm btn--ghost" type="button" data-vibrate-toggle aria-pressed="true">📳</button>
-            <button class="btn btn--sm btn--ghost" type="button" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
-            <button class="btn btn--sm btn--ghost" type="button" id="kd-new">New game</button>
+            <button class="btn btn--sm btn--ghost g-icon" type="button" data-sfx-toggle aria-pressed="true">🔊</button>
+            <button class="btn btn--sm btn--ghost g-icon" type="button" data-vibrate-toggle aria-pressed="true">📳</button>
+            <button class="btn btn--sm btn--ghost g-icon" type="button" data-fullscreen aria-label="Full screen" title="Full screen">⛶</button>
+            <button class="btn btn--sm btn--ghost g-exit" type="button" id="kd-new" data-stage-exit>End game</button>
           </div>
         </div>
         <div class="ct-table kd-table" id="kd-table">
@@ -323,7 +337,6 @@
         </div>
       </section>
     </form>
-    <div class="ad-spot" data-spot="below-tool" hidden></div>
     <div class="doc__body">
       <div class="doc__article">
 
@@ -374,7 +387,6 @@
         has. A player with no points left is out, and the throw passes over them.
       </p>
 
-      <div class="ad-spot" data-spot="in-article" hidden></div>
       <h2 id="tips">Tips</h2>
       <ul>
         <li>Every throw is new. A spot that has not won for a while is no more likely to win next.</li>
@@ -395,11 +407,13 @@
         because it has five winning counts, including 0 and 16.
       </p>
       <p>
-        <strong>Can I play with friends?</strong> Yes. Set each seat to Player or Computer before you start.
+        <strong>Can I play with friends?</strong> Yes. Set each seat to Person or Bot before you start.
         Everything is on the mat for all to see, so you simply take turns on one device.
       </p>
       <p>
         <strong>Is this played for money?</strong> No. This is a free game for fun, with points only.
+        Points have no value: you cannot buy more, win prizes with them, or turn them into money.
+        Nothing is paid or collected on this website.
       </p>
       </div>
       <nav class="doc__toc" aria-label="On this page">
@@ -430,13 +444,12 @@
 
     <h2 id="related">Related tools</h2>
     <ul class="hub-list related">
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/teen-patti/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6v12H3zM9 5h6v12H9zM15 7h6v12h-6z"/></svg></span><strong>Teen Patti</strong><span class="hub-feature__desc">Nepal&#x27;s three-card game</span><span class="hub-feature__line">2 to 6 players or computers</span></a></li>
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/carrom/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 4l3 3M20 4l-3 3M4 20l3-3M20 20l-3-3M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM8 18h8"/></svg></span><strong>Carrom</strong><span class="hub-feature__desc">Flick, pocket and cover the queen</span><span class="hub-feature__line">2 to 4 players, online or computer</span></a></li>
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/8-ball-pool/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.4a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM12 10.8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></span><strong>8-Ball Pool</strong><span class="hub-feature__desc">Solids, stripes and the black 8</span><span class="hub-feature__line">2 players or computer</span></a></li>
-      <li class="cat-games"><a class="hub-feature cat-games" href="/games/9-ball-pool/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM4.3 8.5h15.4M4.3 15.5h15.4M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></span><strong>9-Ball Pool</strong><span class="hub-feature__desc">Lowest ball first, sink the 9</span><span class="hub-feature__line">2 players or computer</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/teen-patti/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6v12H3zM9 5h6v12H9zM15 7h6v12h-6z"/></svg></span><strong>Teen Patti</strong><span class="hub-feature__desc">Nepal&#x27;s three-card game</span><span class="hub-feature__line">2 to 6 players or bots</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/carrom/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 4l3 3M20 4l-3 3M4 20l3-3M20 20l-3-3M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM8 18h8"/></svg></span><strong>Carrom</strong><span class="hub-feature__desc">Flick, pocket and cover the queen</span><span class="hub-feature__line">2 to 4 players, online or bots</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/8-ball-pool/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.4a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM12 10.8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></span><strong>8-Ball Pool</strong><span class="hub-feature__desc">Solids, stripes and the black 8</span><span class="hub-feature__line">2 players or bots</span></a></li>
+      <li class="cat-games"><a class="hub-feature cat-games" href="/games/9-ball-pool/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM4.3 8.5h15.4M4.3 15.5h15.4M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></span><strong>9-Ball Pool</strong><span class="hub-feature__desc">Lowest ball first, sink the 9</span><span class="hub-feature__line">2 players or bots</span></a></li>
     </ul>
-    <div class="ad-spot" data-spot="page-end" hidden></div>
-    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-16">16 December 2026</time>.</p>
+    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-21">21 December 2026</time>.</p>
   </main>
 
   <footer class="footer">
@@ -452,10 +465,11 @@
     <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
   </footer>
 
-  <script src="/js/main.js?v=12b26f50" defer></script>
-  <script src="/js/sfx.js?v=12b26f50" defer></script>
-  <script src="/js/cards.js?v=12b26f50" defer></script>
-  <script src="/js/tools/kauda.js?v=12b26f50" defer></script>
+  <script src="/js/main.js?v=a733396c" defer></script>
+  <script src="/js/sfx.js?v=a733396c" defer></script>
+  <script src="/js/cards.js?v=a733396c" defer></script>
+  <script src="/js/game-stage.js?v=a733396c" defer></script>
+  <script src="/js/tools/kauda.js?v=a733396c" defer></script>
 </body>
 
 </html>

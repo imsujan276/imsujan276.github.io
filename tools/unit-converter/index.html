@@ -25,13 +25,14 @@
 
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/logo192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="/logo192.png">
   <link rel="manifest" href="/manifest.json">
 
   <link rel="preload" href="/fonts/ntr-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/global.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/page.css?v=12b26f50">
-  <link rel="stylesheet" href="/css/tools.css?v=12b26f50">
+  <link rel="stylesheet" href="/css/global.css?v=a733396c">
+  <link rel="stylesheet" href="/css/page.css?v=a733396c">
+  <link rel="stylesheet" href="/css/tools.css?v=a733396c">
 
   <script>
     (function () {
@@ -70,7 +71,7 @@
         "name": "Unit Converter - Length, Weight, Tola, Temperature and More",
         "description": "Convert feet, metres, kilograms, tola, litres, Celsius, acres, km/h, GB and more. See your amount in every unit at once.",
         "inLanguage": "en",
-        "dateModified": "2026-12-14",
+        "dateModified": "2026-12-21",
         "isPartOf": {
           "@id": "https://sujangainju.com.np/#website"
         },
@@ -101,10 +102,20 @@
         "url": "https://sujangainju.com.np/me/",
         "jobTitle": "Senior Software Engineer",
         "image": "https://sujangainju.com.np/assets/profile.png",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Nerd Platoon Pvt. Ltd."
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bhaktapur",
+          "addressCountry": "NP"
+        },
         "sameAs": [
           "https://github.com/imsujan276",
           "https://www.linkedin.com/in/sujan-gainju-415147114",
-          "https://pub.dev/publishers/sujangainju.com.np/packages"
+          "https://pub.dev/publishers/sujangainju.com.np/packages",
+          "https://play.google.com/store/apps/dev?id=6505221814874321222"
         ]
       },
       {
@@ -315,6 +326,25 @@
         170.18 centimetres.
       </p>
 
+      <h2 id="temperature">Converting temperature</h2>
+      <p>
+        Temperature is the one kind where you cannot simply multiply, because the two scales start
+        from different zero points. To turn Celsius into Fahrenheit, multiply by 9, divide by 5 and
+        add 32. To go back, take away 32, multiply by 5 and divide by 9.
+      </p>
+      <ul>
+        <li>Water freezes at 0 &deg;C (32 &deg;F) and boils at 100 &deg;C (212 &deg;F) at sea level.</li>
+        <li>Normal body temperature is about 37 &deg;C, which is 98.6 &deg;F. A thermometer reading of
+          100.4 &deg;F is 38 &deg;C.</li>
+        <li>A hot Terai summer day of 40 &deg;C is 104 &deg;F.</li>
+      </ul>
+      <h2 id="volume-area">Gallons, acres and speed</h2>
+      <p>
+        A US gallon (3.785 litres) is smaller than a UK gallon (4.546 litres), so check which one a
+        recipe or a car manual means. One hectare is 10,000 square metres, about 2.47 acres. For speed,
+        1 metre per second is 3.6 kilometres per hour, so a runner covering 100 metres in 12.5 seconds
+        is moving at 8 m/s, or 28.8 km/h. A speed limit of 60 mph is about 96.6 km/h.
+      </p>
       <h2 id="faq">Common questions</h2>
       <p>
         <strong>How many grams are in 1 tola?</strong> One tola is 11.6638 grams, so 10 tola is about
@@ -344,6 +374,8 @@
           <li><a href="#how-to-use">How to use it</a></li>
           <li><a href="#values">Useful values</a></li>
           <li><a href="#example">Worked example</a></li>
+          <li><a href="#temperature">Converting temperature</a></li>
+          <li><a href="#volume-area">Gallons, acres and speed</a></li>
           <li><a href="#faq">Common questions</a></li>
         </ol>
       </nav>
@@ -372,7 +404,7 @@
       <li class="cat-converters"><a class="hub-feature cat-converters" href="/tools/land-area-converter/"><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span><strong>Land Converter (Nepal)</strong><span class="hub-feature__desc">Ropani, Aana, Bigha, Kattha and square feet</span><span class="hub-feature__line">Ropani, aana, bigha and kattha</span></a></li>
     </ul>
     <div class="ad-spot" data-spot="page-end" hidden></div>
-    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-14">14 December 2026</time>.</p>
+    <p class="doc__byline">Made by <a href="/about/">Sujan Gainju</a> in Bhaktapur, Nepal. Last updated <time datetime="2026-12-21">21 December 2026</time>.</p>
   </main>
 
   <footer class="footer">
@@ -388,8 +420,8 @@
     <div class="footer__meta">All rights reserved. &copy; <span data-year>2024</span></div>
   </footer>
 
-  <script src="/js/main.js?v=12b26f50" defer></script>
-  <script src="/js/tools/units.js?v=12b26f50" defer></script>
+  <script src="/js/main.js?v=a733396c" defer></script>
+  <script src="/js/tools/units.js?v=a733396c" defer></script>
 </body>
 
 </html>
